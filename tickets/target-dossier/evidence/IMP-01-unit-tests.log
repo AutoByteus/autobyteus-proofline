@@ -1,8 +1,8 @@
 # IMP-01
 # command: npm test
-# commit: 9a3148d
+# commit: 934b96c
 # environment: Linux arm64 container, Node v22.23.5
-# date: 2026-12-02 11:53 CET
+# date: 2026-12-02 12:14 CET
 
 ok 1 - REQ-1: target must be letters, digits or dashes up to 40 characters
 ok 2 - REQ-7: the 4th live run from one IP within the hour is refused; another IP is not

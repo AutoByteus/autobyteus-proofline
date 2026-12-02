@@ -1,8 +1,8 @@
 # IMP-02
-# command: node server.js (default limits: 3 per IP per hour); 4 x POST /api/run {"target":"XYZZY1"}
-# commit: 9a3148d
+# command: node server.js (default limits: 3 per IP per hour); 4 x POST /api/run {"target":"XYZZY1"}; 1 invalid
+# commit: 934b96c
 # environment: Linux arm64 container, Node v22.23.5
-# date: 2026-12-02 11:53 CET
+# date: 2026-12-02 12:14 CET
 
 run 1 -> HTTP 200
 run 2 -> HTTP 200
@@ -12,3 +12,5 @@ run 4 -> HTTP 429
 {"error":"Live-run limit reached (3 per hour per visitor). The example dossiers below are always available."}
 invalid input (no model call):
 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."} -> HTTP 400
+CF-Connecting-IP isolates visitors: a 5th request from another IP:
+HTTP 200
