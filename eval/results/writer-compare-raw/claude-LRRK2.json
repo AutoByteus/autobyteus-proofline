@@ -1,0 +1,230 @@
+{
+ "target": "LRRK2",
+ "writer": "claude",
+ "claims": 23,
+ "verified": 23,
+ "sectionsFilled": 6,
+ "droppedUnsourced": 0,
+ "costUsd": 0.109048,
+ "latencyMs": 20889,
+ "promptTokens": 12652,
+ "completionTokens": 2922,
+ "dossier": {
+  "sections": [
+   {
+    "title": "Summary",
+    "claims": [
+     {
+      "text": "LRRK2 variants are described as the most common genetic cause of Parkinson's disease.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41876647/",
+      "sourceTitle": "PubMed 41876647 (2026, Nature medicine): LRRK2-targeting antisense oligonucleotide in Parkinson's disease: a phase 1 randomized controlled trial.",
+      "quote": "LRRK2 (encoding leucine-rich repeat kinase 2) variants are the most common genetic cause of Parkinson's disease (PD).",
+      "verified": true
+     },
+     {
+      "text": "Pathogenic LRRK2 mutations increase kinase activity, and LRRK2 kinase inhibitors have been neuroprotective in preclinical PD models.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31980808/",
+      "sourceTitle": "PubMed 31980808 (2020, Nature reviews. Neurology): LRRK2 in Parkinson disease: challenges of clinical trials.",
+      "quote": "pathogenic mutations in the LRRK2 gene increase LRRK2 kinase activity and that small-molecule LRRK2 kinase inhibitors can be neuroprotective in preclinical models of PD",
+      "verified": true
+     },
+     {
+      "text": "The investigational LRRK2 inhibitor BIIB122 was generally well tolerated in phase 1/1b studies and showed peripheral and CNS target inhibition.",
+      "source": "S4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36807624/",
+      "sourceTitle": "PubMed 36807624 (2023, Movement disorders : official journal of the Movement Disorder Society): LRRK2 Inhibition by BIIB122 in Healthy Participants and Patients with Parkinson's Disease.",
+      "quote": "BIIB122 achieved substantial peripheral LRRK2 kinase inhibition and modulation of lysosomal pathways downstream of LRRK2, with evidence of CNS distribution and target inhibition.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Biology & function",
+    "claims": [
+     {
+      "text": "LRRK2 is a serine/threonine kinase acting in processes including neuronal plasticity, innate immunity, autophagy and vesicle trafficking.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q5S007/entry",
+      "sourceTitle": "UniProt Q5S007 (Leucine-rich repeat serine/threonine-protein kinase 2): function",
+      "quote": "Serine/threonine-protein kinase which phosphorylates a broad range of proteins involved in multiple processes such as neuronal plasticity, innate immunity, autophagy, and vesicle trafficking",
+      "verified": true
+     },
+     {
+      "text": "LRRK2 is a key regulator of RAB GTPases through phosphorylation.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q5S007/entry",
+      "sourceTitle": "UniProt Q5S007 (Leucine-rich repeat serine/threonine-protein kinase 2): function",
+      "quote": "Is a key regulator of RAB GTPases by regulating the GTP/GDP exchange and interaction partners of RABs through phosphorylation",
+      "verified": true
+     },
+     {
+      "text": "LRRK2 kinase activity regulates lysosomal lipids, with LRRK2-mediated inhibition of GCase causing glycosphingolipid accumulation in microglia.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40770658/",
+      "sourceTitle": "PubMed 40770658 (2025, Molecular neurodegeneration): LRRK2 kinase activity regulates Parkinson's disease-relevant lipids at the lysosome.",
+      "quote": "LRRK2-mediated inhibition of β-glucocerebrosidase (GCase), a PD-linked enzyme involved in GSL catabolism, leads to lysosomal GSL accumulation",
+      "verified": true
+     },
+     {
+      "text": "In Lrrk2 G2019S knockin mice, surface AMPAR composition in striatal projection neurons is shifted to favor GluA1 over GluA2.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38968112/",
+      "sourceTitle": "PubMed 38968112 (2024, Proceedings of the National Academy of Sciences of the United States of America): Parkinson's-linked LRRK2-G2019S derails AMPAR trafficking, mobility, and composition in striatum with cell-type and subunit specificity.",
+      "quote": "surface AMPAR subunit stoichiometry is altered biochemically and functionally in mutant SPNs in dorsomedial striatum to favor the incorporation of GluA1 over GluA2",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Disease evidence",
+    "claims": [
+     {
+      "text": "UniProt links LRRK2 to Parkinson disease 8, a slowly progressive neurodegenerative disorder.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/Q5S007/entry",
+      "sourceTitle": "UniProt Q5S007 (Leucine-rich repeat serine/threonine-protein kinase 2): disease annotations",
+      "quote": "Parkinson disease 8: A slowly progressive neurodegenerative disorder characterized by bradykinesia, rigidity, resting tremor, postural instability, neuronal loss in the substantia nigra",
+      "verified": true
+     },
+     {
+      "text": "Open Targets gives LRRK2 an overall Parkinson disease association score of 0.76 with a genetic association score of 0.82.",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000188906",
+      "sourceTitle": "Open Targets LRRK2 (leucine rich repeat kinase 2): disease associations for Parkinson disease",
+      "quote": "Parkinson disease (overall association score 0.76; literature 1.00, affected_pathway 0.56, genetic_association 0.82, genetic_literature 0.73)",
+      "verified": true
+     },
+     {
+      "text": "LRRK2 mutations, especially Gly2019Ser, occur in both autosomal dominant and apparently sporadic PD.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31980808/",
+      "sourceTitle": "PubMed 31980808 (2020, Nature reviews. Neurology): LRRK2 in Parkinson disease: challenges of clinical trials.",
+      "quote": "LRRK2 mutations, and particularly the most common mutation Gly2019Ser, are observed in patients with autosomal dominant PD and in those with apparent sporadic PD",
+      "verified": true
+     },
+     {
+      "text": "Recent work suggests LRRK2 also plays a role in idiopathic PD, potentially broadening the treatable population.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31980808/",
+      "sourceTitle": "PubMed 31980808 (2020, Nature reviews. Neurology): LRRK2 in Parkinson disease: challenges of clinical trials.",
+      "quote": "Recent investigations also suggest that LRRK2 has a role in the pathogenesis of idiopathic PD and that LRRK2 therapies might, therefore, be beneficial in this common subtype of PD.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Therapeutic landscape",
+    "claims": [
+     {
+      "text": "In phase 1/1b, BIIB122 reduced whole-blood pS935 LRRK2 and PBMC pRab10 in a dose-dependent manner.",
+      "source": "S4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36807624/",
+      "sourceTitle": "PubMed 36807624 (2023, Movement disorders : official journal of the Movement Disorder Society): LRRK2 Inhibition by BIIB122 in Healthy Participants and Patients with Parkinson's Disease.",
+      "quote": "Dose-dependent median reductions from baseline were observed in whole-blood phosphorylated serine 935 LRRK2 (≤98%), peripheral blood mononuclear cell phosphorylated threonine 73 pRab10 (≤93%)",
+      "verified": true
+     },
+     {
+      "text": "A Phase 2a placebo-controlled study of investigational BIIB122 in LRRK2-associated PD is active, not recruiting.",
+      "source": "S18",
+      "url": "https://clinicaltrials.gov/study/NCT06602193",
+      "sourceTitle": "ClinicalTrials.gov NCT06602193 (ACTIVE_NOT_RECRUITING, PHASE2)",
+      "quote": "This Phase 2a, multicenter, randomized, 12-week double-blind, placebo-controlled, parallel-group study, followed by an OLE, is designed to evaluate the safety, tolerability, and pharmacodynamic effects of BIIB122",
+      "verified": true
+     },
+     {
+      "text": "The investigational intrathecal antisense oligonucleotide BIIB094 lowered CSF LRRK2 and phosphorylated Rab10 regardless of variant status.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41876647/",
+      "sourceTitle": "PubMed 41876647 (2026, Nature medicine): LRRK2-targeting antisense oligonucleotide in Parkinson's disease: a phase 1 randomized controlled trial.",
+      "quote": "Cerebrospinal fluid (CSF) LRRK2 and phosphorylated Rab10 levels were lowered by up to 59% and up to 50%, respectively, irrespective of LRRK2 variant status.",
+      "verified": true
+     },
+     {
+      "text": "Registries and genetic screening studies aim to identify LRRK2 carriers and connect them to trials.",
+      "source": "S19",
+      "url": "https://clinicaltrials.gov/study/NCT06151002",
+      "sourceTitle": "ClinicalTrials.gov NCT06151002 (RECRUITING, phase not stated)",
+      "quote": "participants are offered genetic sequencing for two common genetic risk factors for Parkinson's Disease, the GBA1 and LRRK2 gene, with an at-home sample collection kit.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Recent literature",
+    "claims": [
+     {
+      "text": "A 2025 study found LRRK2 inhibition normalizes lysosomal function and reduces glycosphingolipids in preclinical models and LRRK2-PD patient CSF.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40770658/",
+      "sourceTitle": "PubMed 40770658 (2025, Molecular neurodegeneration): LRRK2 kinase activity regulates Parkinson's disease-relevant lipids at the lysosome.",
+      "quote": "LRRK2 inhibition normalizes lysosomal function and reduces GSL levels in preclinical models and CSF from LRRK2-PD patients.",
+      "verified": true
+     },
+     {
+      "text": "LRRK2 deletion or inhibition lowers urine BMP by reducing secretion of BMP-containing vesicles from kidney.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40770658/",
+      "sourceTitle": "PubMed 40770658 (2025, Molecular neurodegeneration): LRRK2 kinase activity regulates Parkinson's disease-relevant lipids at the lysosome.",
+      "quote": "LRRK2 deletion or inhibition lowers urine BMP levels by reducing the secretion of BMP-containing vesicles from kidney into urine.",
+      "verified": true
+     },
+     {
+      "text": "The 2026 BIIB094 phase 1 trial reported concomitant reductions in CSF lysosomal proteins.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41876647/",
+      "sourceTitle": "PubMed 41876647 (2026, Nature medicine): LRRK2-targeting antisense oligonucleotide in Parkinson's disease: a phase 1 randomized controlled trial.",
+      "quote": "Concomitant reductions in CSF lysosomal protein levels suggested a potential mechanism whereby LRRK2 therapeutics may impact underlying PD pathophysiology.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Risks and open questions",
+    "claims": [
+     {
+      "text": "LRRK2 mutations show incomplete penetrance, implying other modifiers influence disease and complicating patient selection.",
+      "source": "S12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30761591/",
+      "sourceTitle": "PubMed 30761591 (2019, Annals of neurology): Higher urate in LRRK2 mutation carriers resistant to Parkinson disease.",
+      "quote": "LRRK2 mutations, the most common genetic cause of Parkinson disease (PD), display incomplete penetrance, indicating the importance of other genetic and environmental influences on disease pathogenesis",
+      "verified": true
+     },
+     {
+      "text": "Adverse events were common with BIIB094, reported in 84.8% of part B participants, though mainly mild to moderate.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41876647/",
+      "sourceTitle": "PubMed 41876647 (2026, Nature medicine): LRRK2-targeting antisense oligonucleotide in Parkinson's disease: a phase 1 randomized controlled trial.",
+      "quote": "Adverse events were reported by 64.5% (20/31) of participants in part A and by 84.8% (28/33) of participants in part B.",
+      "verified": true
+     },
+     {
+      "text": "The mechanism linking LRRK2 to BMP and lysosomal dysfunction in PD was described as poorly defined.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40770658/",
+      "sourceTitle": "PubMed 40770658 (2025, Molecular neurodegeneration): LRRK2 kinase activity regulates Parkinson's disease-relevant lipids at the lysosome.",
+      "quote": "how LRRK2 regulates BMP and its significance with respect to lysosomal dysfunction in PD are poorly defined.",
+      "verified": true
+     },
+     {
+      "text": "The provided sources report pharmacodynamic and safety outcomes but no clinical efficacy data for LRRK2 therapies; available studies only support continued investigation.",
+      "source": "S4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36807624/",
+      "sourceTitle": "PubMed 36807624 (2023, Movement disorders : official journal of the Movement Disorder Society): LRRK2 Inhibition by BIIB122 in Healthy Participants and Patients with Parkinson's Disease.",
+      "quote": "These studies support continued investigation of LRRK2 inhibition with BIIB122 for the treatment of PD.",
+      "verified": true
+     },
+     {
+      "text": "Optimal patient selection and trial timing for LRRK2 disease-modification trials remain open challenges.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31980808/",
+      "sourceTitle": "PubMed 31980808 (2020, Nature reviews. Neurology): LRRK2 in Parkinson disease: challenges of clinical trials.",
+      "quote": "focusing on how to identify which patients are the optimal candidates and how to decide on the timing of such trials.",
+      "verified": true
+     }
+    ]
+   }
+  ]
+ }
+}

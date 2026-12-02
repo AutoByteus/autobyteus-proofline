@@ -1,0 +1,246 @@
+{
+ "target": "PCSK9",
+ "writer": "claude",
+ "claims": 25,
+ "verified": 25,
+ "sectionsFilled": 6,
+ "droppedUnsourced": 0,
+ "costUsd": 0.134404,
+ "latencyMs": 23216,
+ "promptTokens": 17611,
+ "completionTokens": 3198,
+ "dossier": {
+  "sections": [
+   {
+    "title": "Summary",
+    "claims": [
+     {
+      "text": "PCSK9 promotes degradation of the hepatic LDL receptor, making it a key regulator of LDL cholesterol clearance.",
+      "source": "S16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37331523/",
+      "sourceTitle": "PubMed 37331523 (2023, Pharmacology & therapeutics): Targeting PCSK9 to tackle cardiovascular disease.",
+      "quote": "PCSK9 induces lysosomal degradation of the low-density lipoprotein (LDL) receptor in the liver, which is responsible for clearing LDL-cholesterol (LDL-C) from the circulation.",
+      "verified": true
+     },
+     {
+      "text": "Human genetics supports the target: gain-of-function PCSK9 mutations cause familial hypercholesterolemia, while loss-of-function mutations are associated with low LDL-C and protection against coronary artery disease.",
+      "source": "S16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37331523/",
+      "sourceTitle": "PubMed 37331523 (2023, Pharmacology & therapeutics): Targeting PCSK9 to tackle cardiovascular disease.",
+      "quote": "gain-of-function PCSK9 mutations are causative of familial hypercholesterolemia, a severe condition with extremely high plasma cholesterol levels and increased ASCVD risk, whereas loss-of-function PCSK9 mutations are associated with very low LDL-C levels and protection against CAD",
+      "verified": true
+     },
+     {
+      "text": "In a cardiovascular outcomes trial, the PCSK9 antibody evolocumab given on top of statins reduced the risk of the primary composite cardiovascular end point.",
+      "source": "S15",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28304224/",
+      "sourceTitle": "PubMed 28304224 (2017, The New England journal of medicine): Evolocumab and Clinical Outcomes in Patients with Cardiovascular Disease.",
+      "quote": "evolocumab treatment significantly reduced the risk of the primary end point (1344 patients [9.8%] vs. 1563 patients [11.3%]; hazard ratio, 0.85",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Biology & function",
+    "claims": [
+     {
+      "text": "UniProt describes PCSK9 as binding several LDL receptor family members and promoting their degradation in intracellular acidic compartments.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q8NBP7/entry",
+      "sourceTitle": "UniProt Q8NBP7 (Proprotein convertase subtilisin/kexin type 9): function",
+      "quote": "Binds to low-density lipid receptor family members: low density lipoprotein receptor (LDLR), very low density lipoprotein receptor (VLDLR), apolipoprotein E receptor (LRP1/APOER)",
+      "verified": true
+     },
+     {
+      "text": "PCSK9 enhances hepatic LDLR degradation through a non-proteolytic mechanism.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q8NBP7/entry",
+      "sourceTitle": "UniProt Q8NBP7 (Proprotein convertase subtilisin/kexin type 9): function",
+      "quote": "Acts via a non-proteolytic mechanism to enhance the degradation of the hepatic LDLR through a clathrin LDLRAP1/ARH-mediated pathway.",
+      "verified": true
+     },
+     {
+      "text": "UniProt also lists functions outside LDLR regulation, including inhibition of ENaC-mediated sodium absorption.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q8NBP7/entry",
+      "sourceTitle": "UniProt Q8NBP7 (Proprotein convertase subtilisin/kexin type 9): function",
+      "quote": "Inhibits epithelial Na(+) channel (ENaC)-mediated Na(+) absorption by reducing ENaC surface expression primarily by increasing its proteasomal degradation.",
+      "verified": true
+     },
+     {
+      "text": "A translational study reported that PCSK9 inhibition reversed intermittent-hypoxia-induced endothelial permeability and monocyte migration.",
+      "source": "S23",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42648450/",
+      "sourceTitle": "PubMed 42648450 (2027, Biochimica et biophysica acta. Molecular basis of disease): PCSK9 as a mediator of monocytes transendothelial activation in obstructive sleep apnoea: A translational study.",
+      "quote": "PCSK9 inhibition reverses IH-induced endothelial permeability and monocyte migration, suggesting that PCSK9 could be a key player in IH-induced vascular remodelling.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Disease evidence",
+    "claims": [
+     {
+      "text": "UniProt annotates PCSK9 with familial hypercholesterolemia type 3, an autosomal dominant disorder.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/Q8NBP7/entry",
+      "sourceTitle": "UniProt Q8NBP7 (Proprotein convertase subtilisin/kexin type 9): disease annotations",
+      "quote": "Hypercholesterolemia, familial, 3: A form of hypercholesterolemia, a disorder of lipoprotein metabolism characterized by elevated serum low-density lipoprotein (LDL) cholesterol levels",
+      "verified": true
+     },
+     {
+      "text": "Open Targets gives PCSK9 a high association score with hypercholesterolemia, including strong genetic and clinical evidence.",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000169174",
+      "sourceTitle": "Open Targets PCSK9 (proprotein convertase subtilisin/kexin type 9): disease associations for Hypercholesterolemia",
+      "quote": "Hypercholesterolemia (overall association score 0.83; literature 0.86, genetic_association 0.95, genetic_literature 0.61, clinical 0.97).",
+      "verified": true
+     },
+     {
+      "text": "Carriers of PCSK9 loss-of-function variants have lower LDL cholesterol and fewer atherosclerotic events.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42187087/",
+      "sourceTitle": "PubMed 42187087 (2026, The New England journal of medicine): In Vivo Base Editing of PCSK9 with VERVE-102 for Hypercholesterolemia.",
+      "quote": "Persons carrying loss-of-function variants of proprotein convertase subtilisin-kexin type 9 (PCSK9) have reduced levels of low-density lipoprotein (LDL) cholesterol and fewer atherosclerotic cardiovascular disease events",
+      "verified": true
+     },
+     {
+      "text": "In ODYSSEY OUTCOMES patients with recent acute coronary syndrome, alirocumab reduced the risk of major adverse cardiovascular events.",
+      "source": "S18",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42291078/",
+      "sourceTitle": "PubMed 42291078 (2026, American journal of preventive cardiology): Small, dense LDL-C as a predictor of cardiovascular risk and benefit of alirocumab in patients with recent acute coronary syndrome receiving optimized statin treatment.",
+      "quote": "Alirocumab reduced risk of MACE (HR 0.87, 95% CI 0.79, 0.95).",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Therapeutic landscape",
+    "claims": [
+     {
+      "text": "A 2023 review states that two antibody-based PCSK9 inhibitors are in clinical use and that an siRNA inhibitor has been FDA-approved.",
+      "source": "S16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37331523/",
+      "sourceTitle": "PubMed 37331523 (2023, Pharmacology & therapeutics): Targeting PCSK9 to tackle cardiovascular disease.",
+      "quote": "Today, two antibody-based PCSK9 inhibitors have successfully progressed to clinical application",
+      "verified": true
+     },
+     {
+      "text": "Open Targets lists inclisiran, alirocumab and evolocumab at Phase 4, with several other PCSK9 antibodies, including tafolecimab and ongericimab, at Phase 3.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000169174",
+      "sourceTitle": "Open Targets PCSK9: drugs and clinical candidates",
+      "quote": "INCLISIRAN SODIUM (max clinical stage PHASE_4; indications: Hypercholesterolemia, familial hypercholesterolemia, atherosclerosis, cardiovascular disorder); ALIROCUMAB (max clinical stage PHASE_4",
+      "verified": true
+     },
+     {
+      "text": "Enlicitide, an investigational oral PCSK9 inhibitor, completed a Phase 3 trial comparing it with ezetimibe and/or bempedoic acid for LDL-C lowering.",
+      "source": "S11",
+      "url": "https://clinicaltrials.gov/study/NCT06450366",
+      "sourceTitle": "ClinicalTrials.gov NCT06450366 (COMPLETED, PHASE3)",
+      "quote": "The main purpose of this study is to assess whether enlicitide is superior to ezetimibe or bempedoic acid or ezetimibe + bempedoic acid in reducing low-density lipoprotein cholesterol (LDL-C)",
+      "verified": true
+     },
+     {
+      "text": "VERVE-101, an investigational base-editing therapy designed to disrupt hepatic PCSK9, was evaluated in a completed Phase 1b study.",
+      "source": "S12",
+      "url": "https://clinicaltrials.gov/study/NCT05398029",
+      "sourceTitle": "ClinicalTrials.gov NCT05398029 (COMPLETED, PHASE1)",
+      "quote": "VERVE-101 uses base-editing technology designed to disrupt the expression of the PCSK9 gene in the liver and lower circulating PCSK9 and LDL-C",
+      "verified": true
+     },
+     {
+      "text": "In a completed Phase 3 trial, the investigational anti-PCSK9 antibody JS002 was tested in combination with statins.",
+      "source": "S9",
+      "url": "https://clinicaltrials.gov/study/NCT05532800",
+      "sourceTitle": "ClinicalTrials.gov NCT05532800 (COMPLETED, PHASE3)",
+      "quote": "JS002 is a recombinant humanized anti-PCSK9 monoclonal antibody.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Recent literature",
+    "claims": [
+     {
+      "text": "A single dose of the investigational base editor VERVE-102 produced LDL-C reductions of up to 62% at the highest dose.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42187087/",
+      "sourceTitle": "PubMed 42187087 (2026, The New England journal of medicine): In Vivo Base Editing of PCSK9 with VERVE-102 for Hypercholesterolemia.",
+      "quote": "Corresponding reductions in the LDL cholesterol level ranged from 9% at the 0.3-mg-per-kilogram dose to 62% at the 1.0-mg-per-kilogram dose",
+      "verified": true
+     },
+     {
+      "text": "In the Phase 2 PURSUIT trial, the investigational oral PCSK9 inhibitor AZD0780 produced dose-dependent LDL-C reductions on top of statin therapy.",
+      "source": "S14",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40167413/",
+      "sourceTitle": "PubMed 40167413 (2025, Journal of the American College of Cardiology): An Oral PCSK9 Inhibitor for Treatment of Hypercholesterolemia: The PURSUIT Randomized Trial.",
+      "quote": "AZD0780 demonstrated robust, dose-dependent reductions in LDL-C with a favorable safety and tolerability profile",
+      "verified": true
+     },
+     {
+      "text": "A meta-analysis found that PCSK9-targeting RNA therapy produced the largest LDL-C reductions among the RNA-based lipid-lowering therapies studied.",
+      "source": "S26",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42863556/",
+      "sourceTitle": "PubMed 42863556 (2026, European journal of pharmacology): Effectiveness and safety of target-specific RNA-based lipid-lowering therapies: A systematic review and meta-analysis of randomized controlled trials.",
+      "quote": "PCSK9-targeting therapy produced the greatest reductions in LDL-C (MD -53.01%, 95% CI -57.56 to -48.45)",
+      "verified": true
+     },
+     {
+      "text": "The ORION-4 outcomes trial of inclisiran randomized more than 16,000 participants.",
+      "source": "S24",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42567431/",
+      "sourceTitle": "PubMed 42567431 (2027, American heart journal): HPS-4/TIMI 65/ORION-4: A double-blind randomized placebo-controlled trial assessing the effects of inclisiran on clinical outcomes among people with atherosclerotic cardiovascular disease: Trial design, recruitment, and baseline characteristics.",
+      "quote": "Between 2019 and 2023 a total of 16,124 participants were randomized in the UK and the US.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Risks and open questions",
+    "claims": [
+     {
+      "text": "According to the ORION-4 design paper, inclisiran's cardiovascular outcome efficacy had not yet been proven in a dedicated outcomes trial.",
+      "source": "S24",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42567431/",
+      "sourceTitle": "PubMed 42567431 (2027, American heart journal): HPS-4/TIMI 65/ORION-4: A double-blind randomized placebo-controlled trial assessing the effects of inclisiran on clinical outcomes among people with atherosclerotic cardiovascular disease: Trial design, recruitment, and baseline characteristics.",
+      "quote": "To date, however, the efficacy and safety of inclisiran have not been proven in a cardiovascular outcomes trial.",
+      "verified": true
+     },
+     {
+      "text": "In the CAVIAR trial, alirocumab lowered LDL-C after heart transplant but did not reduce coronary plaque progression.",
+      "source": "S17",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41212178/",
+      "sourceTitle": "PubMed 41212178 (2026, Circulation): Cardiac Allograft Vasculopathy Inhibition With Alirocumab: The CAVIAR Trial.",
+      "quote": "safely lowers low-density lipoprotein cholesterol but did not reduce coronary artery plaque progression after 1 year compared with rosuvastatin alone",
+      "verified": true
+     },
+     {
+      "text": "Base editing with VERVE-102 was associated with infusion reactions and transient liver enzyme elevations.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42187087/",
+      "sourceTitle": "PubMed 42187087 (2026, The New England journal of medicine): In Vivo Base Editing of PCSK9 with VERVE-102 for Hypercholesterolemia.",
+      "quote": "Mild-to-moderate infusion-related reactions and transient elevations in alanine aminotransferase levels were observed.",
+      "verified": true
+     },
+     {
+      "text": "A Phase 1 trial of SPC5001 was terminated, and the source does not state the reason.",
+      "source": "S7",
+      "url": "https://clinicaltrials.gov/study/NCT01350960",
+      "sourceTitle": "ClinicalTrials.gov NCT01350960 (TERMINATED, PHASE1)",
+      "quote": "Multiple Ascending Dose Study of SPC5001 in Treatment of Healthy Subjects and Subjects With FH. Status: TERMINATED.",
+      "verified": true
+     },
+     {
+      "text": "A meta-analysis of RNA-based lipid-lowering therapies notes that long-term clinical outcome data remain limited.",
+      "source": "S26",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42863556/",
+      "sourceTitle": "PubMed 42863556 (2026, European journal of pharmacology): Effectiveness and safety of target-specific RNA-based lipid-lowering therapies: A systematic review and meta-analysis of randomized controlled trials.",
+      "quote": "the limited availability of long-term clinical outcome data highlight the need for further investigation",
+      "verified": true
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "title": "Same sources, different writer",
+ "generatedAt": "2026-12-02T12:25:30.401Z",
+ "basis": "The same 12 targets, the same saved sources, the same writer prompt and the same quote check; only the writer model differs. Writer calls only (retrieval and planning excluded). Claude Opus 5.5 at low effort, no temperature; refusals count as failures.",
+ "rows": [
+  {
+   "writer": "Nemotron 3 Super (low reasoning, as in the app)",
+   "completed": "12 of 12",
+   "claims": "221 of 234 (94.4%)",
+   "costPerDossierUsd": 0.0061083,
+   "medianLatencyMs": 12132,
+   "note": "all 12 targets"
+  },
+  {
+   "writer": "Nemotron 3 Super, only the targets Claude completed",
+   "completed": "9 of 9",
+   "claims": "167 of 180 (92.8%)",
+   "costPerDossierUsd": 0.005989366666666666,
+   "medianLatencyMs": 11293,
+   "note": "9 targets, like for like with Claude"
+  },
+  {
+   "writer": "Claude Opus 5.5 (low effort)",
+   "completed": "9 of 12",
+   "claims": "220 of 221 (99.5%)",
+   "costPerDossierUsd": 0.10701533333333331,
+   "costPerCompletedUsd": 0.11776133333333333,
+   "medianLatencyMs": 20836,
+   "note": "3 of 12 requests refused by the API (category bio: APOE, BRAF, CD274); the refusals repeated when rerun; refused requests are billed and counted as failures"
+  }
+ ],
+ "ratios": {
+  "costVsNemotronAllAttempts": 17.51965904315985,
+  "costVsNemotronSameTargets": 19.66173385054625,
+  "latencyVsNemotronSameTargets": 1.84503674842823
+ },
+ "refused": [
+  {
+   "target": "APOE",
+   "stopReason": "refusal",
+   "category": "bio",
+   "repeatedOnRerun": true
+  },
+  {
+   "target": "BRAF",
+   "stopReason": "refusal",
+   "category": "bio",
+   "repeatedOnRerun": true
+  },
+  {
+   "target": "CD274",
+   "stopReason": "refusal",
+   "category": "bio",
+   "repeatedOnRerun": true
+  }
+ ]
+}

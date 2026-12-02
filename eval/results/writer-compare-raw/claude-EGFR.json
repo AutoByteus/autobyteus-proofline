@@ -1,0 +1,246 @@
+{
+ "target": "EGFR",
+ "writer": "claude",
+ "claims": 25,
+ "verified": 25,
+ "sectionsFilled": 6,
+ "droppedUnsourced": 0,
+ "costUsd": 0.109208,
+ "latencyMs": 20836,
+ "promptTokens": 12957,
+ "completionTokens": 2869,
+ "dossier": {
+  "sections": [
+   {
+    "title": "Summary",
+    "claims": [
+     {
+      "text": "Open Targets reports a strong overall association between EGFR and non-small cell lung carcinoma, with maximal clinical evidence.",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000146648",
+      "sourceTitle": "Open Targets EGFR (epidermal growth factor receptor): disease associations for non-small cell lung carcinoma",
+      "quote": "non-small cell lung carcinoma (overall association score 0.85; clinical 1.00, genetic_literature 0.61, affected_pathway 0.82, literature 1.00",
+      "verified": true
+     },
+     {
+      "text": "Activating EGFR mutations enabled targeted tyrosine kinase inhibitors that changed lung cancer management.",
+      "source": "S8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40673977/",
+      "sourceTitle": "PubMed 40673977 (2025, CA: a cancer journal for clinicians): Personalized care for patients with EGFR-mutant nonsmall cell lung cancer: Navigating early to advanced disease management.",
+      "quote": "The discovery of activating mutations in the epidermal growth factor receptor (EGFR) gene has revolutionized the management of lung cancer, enabling the development of targeted tyrosine kinase inhibitors (TKIs).",
+      "verified": true
+     },
+     {
+      "text": "Acquired resistance remains a central limitation of EGFR-targeted therapy, even with third-generation TKIs such as osimertinib.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34911336/",
+      "sourceTitle": "PubMed 34911336 (2022, Future oncology (London, England)): MARIPOSA: phase 3 study of first-line amivantamab + lazertinib versus osimertinib in EGFR-mutant non-small-cell lung cancer.",
+      "quote": "Third-generation EGFR tyrosine kinase inhibitors (TKIs), such as osimertinib, have demonstrated efficacy in patients with EGFR-mutant non-small-cell lung cancer; however, almost all patients will eventually relapse.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Biology & function",
+    "claims": [
+     {
+      "text": "EGFR is a receptor tyrosine kinase that binds EGF-family ligands and activates signaling cascades.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P00533/entry",
+      "sourceTitle": "UniProt P00533 (Epidermal growth factor receptor): function",
+      "quote": "Receptor tyrosine kinase binding ligands of the EGF family and activating several signaling cascades to convert extracellular cues into appropriate cellular responses",
+      "verified": true
+     },
+     {
+      "text": "Ligand binding induces EGFR dimerization and autophosphorylation of cytoplasmic residues.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P00533/entry",
+      "sourceTitle": "UniProt P00533 (Epidermal growth factor receptor): function",
+      "quote": "Ligand binding triggers receptor homo- and/or heterodimerization and autophosphorylation on key cytoplasmic residues",
+      "verified": true
+     },
+     {
+      "text": "EGFR activates at least four major downstream pathways, including RAS-RAF-MEK-ERK and PI3K-AKT.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P00533/entry",
+      "sourceTitle": "UniProt P00533 (Epidermal growth factor receptor): function",
+      "quote": "Activates at least 4 major downstream signaling cascades including the RAS-RAF-MEK-ERK, PI3 kinase-AKT, PLCgamma-PKC and STATs modules",
+      "verified": true
+     },
+     {
+      "text": "In NSCLC cells, EGF-activated EGFR has been linked to ferroptosis suppression.",
+      "source": "S10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42854880/",
+      "sourceTitle": "PubMed 42854880 (2027, Cellular signalling): Epidermal growth factor receptor activation is associated with NSCLC cells resistance to ferroptosis and correlates with ROS-NRF2-GCLC/GCLM pathway activation.",
+      "quote": "we identified the epidermal growth factor (EGF)-activated EGFR as a correlate of ferroptosis suppression in non-small cell lung carcinoma (NSCLC) cells",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Disease evidence",
+    "claims": [
+     {
+      "text": "UniProt annotates EGFR with lung cancer, and notes that NSCLC is the most common form.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/P00533/entry",
+      "sourceTitle": "UniProt P00533 (Epidermal growth factor receptor): disease annotations",
+      "quote": "The most common form of lung cancer is non-small cell lung cancer (NSCLC) that can be divided into 3 major histologic subtypes",
+      "verified": true
+     },
+     {
+      "text": "Open Targets assigns high somatic mutation and genetic association evidence scores for EGFR in NSCLC.",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000146648",
+      "sourceTitle": "Open Targets EGFR (epidermal growth factor receptor): disease associations for non-small cell lung carcinoma",
+      "quote": "genetic_association 0.70, somatic_mutation 0.83",
+      "verified": true
+     },
+     {
+      "text": "NSCLC frequently harbors EGFR mutations, and exon 20 insertions account for 1-10% of these mutations.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38892105/",
+      "sourceTitle": "PubMed 38892105 (2024, International journal of molecular sciences): Targeted Therapies for EGFR Exon 20 Insertion Mutation in Non-Small-Cell Lung Cancer.",
+      "quote": "Non-small-cell lung cancer (NSCLC) frequently harbors mutations in the epidermal growth factor receptor (EGFR), with exon 20 insertions comprising 1-10% of these mutations.",
+      "verified": true
+     },
+     {
+      "text": "Patients with EGFR del19 or L858R mutations achieve progression-free survival of 9 to 11 months on gefitinib.",
+      "source": "S17",
+      "url": "https://clinicaltrials.gov/study/NCT03486496",
+      "sourceTitle": "ClinicalTrials.gov NCT03486496 (UNKNOWN, PHASE2)",
+      "quote": "patients harboring epidermal growth factor receptor (EGFR) mutations (del19 or L858R) show an impressive progression-free survival between 9 and 11 months when treated with gefitinib",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Therapeutic landscape",
+    "claims": [
+     {
+      "text": "Open Targets lists lazertinib as approved, with NSCLC among its indications.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000146648",
+      "sourceTitle": "Open Targets EGFR: drugs and clinical candidates",
+      "quote": "LAZERTINIB (max clinical stage APPROVAL; indications: non-small cell lung carcinoma, neoplasm, lung cancer, lung adenocarcinoma)",
+      "verified": true
+     },
+     {
+      "text": "Osimertinib is described as the standard first-line treatment for late-stage EGFR-mutant NSCLC.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42869130/",
+      "sourceTitle": "PubMed 42869130 (2026, Life sciences): Inhibition of the MEK-ERK signaling pathway reverses acquired osimertinib resistance in NSCLC attributed to AXL overexpression.",
+      "quote": "is the standard first-line treatment for patients with EGFR-activating mutation of late-stage non-small cell lung cancer (NSCLC)",
+      "verified": true
+     },
+     {
+      "text": "The phase 3 MARIPOSA study compares amivantamab plus lazertinib with osimertinib in the first-line setting.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34911336/",
+      "sourceTitle": "PubMed 34911336 (2022, Future oncology (London, England)): MARIPOSA: phase 3 study of first-line amivantamab + lazertinib versus osimertinib in EGFR-mutant non-small-cell lung cancer.",
+      "quote": "compare the efficacy and safety of amivantamab and lazertinib combination therapy versus single-agent osimertinib as first-line treatment for EGFR-mutant non-small-cell lung cancer",
+      "verified": true
+     },
+     {
+      "text": "The phase III NeoADAURA study is evaluating neoadjuvant osimertinib in resectable EGFR-mutant NSCLC.",
+      "source": "S9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34278827/",
+      "sourceTitle": "PubMed 34278827 (2021, Future oncology (London, England)): Neoadjuvant osimertinib with/without chemotherapy versus chemotherapy alone for EGFR-mutated resectable non-small-cell lung cancer: NeoADAURA.",
+      "quote": "evaluate neoadjuvant osimertinib with or without chemotherapy versus chemotherapy alone prior to surgery, in patients with resectable stage II-IIIB N2 EGFR mutation-positive NSCLC",
+      "verified": true
+     },
+     {
+      "text": "A phase 2 trial is testing osimertinib with amivantamab as first-line therapy for EGFR-mutant NSCLC.",
+      "source": "S15",
+      "url": "https://clinicaltrials.gov/study/NCT05801029",
+      "sourceTitle": "ClinicalTrials.gov NCT05801029 (ACTIVE_NOT_RECRUITING, PHASE2)",
+      "quote": "This study will assess the safety and efficacy of Osimertinib with Amivantamab as First-line Treatment in Participants with Epidermal Growth Factor Receptor Mutation-Positive",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Recent literature",
+    "claims": [
+     {
+      "text": "A 2025 review reports that TKIs are now used in early-stage and locally advanced EGFR-mutant disease.",
+      "source": "S8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40673977/",
+      "sourceTitle": "PubMed 40673977 (2025, CA: a cancer journal for clinicians): Personalized care for patients with EGFR-mutant nonsmall cell lung cancer: Navigating early to advanced disease management.",
+      "quote": "TKIs are now incorporated into the management of early stage and locally advanced disease, and phase 3 trials have explored combination strategies in metastatic settings.",
+      "verified": true
+     },
+     {
+      "text": "Preclinical work found that adding a MEK inhibitor to osimertinib reversed AXL-driven osimertinib resistance.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42869130/",
+      "sourceTitle": "PubMed 42869130 (2026, Life sciences): Inhibition of the MEK-ERK signaling pathway reverses acquired osimertinib resistance in NSCLC attributed to AXL overexpression.",
+      "quote": "The combination use of MEK inhibitor with osimertinib reversed the acquired osimertinib resistance in vitro and in vivo.",
+      "verified": true
+     },
+     {
+      "text": "Cancer-associated fibroblasts were found to reduce EGFR expression and osimertinib sensitivity in NSCLC cell lines.",
+      "source": "S11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42810632/",
+      "sourceTitle": "PubMed 42810632 (2027, Cellular signalling): Targeting the CAF-LPL-STAT3 axis mitigates osimertinib resistance associated with EGFR downregulation.",
+      "quote": "CAF co-culture reduced EGFR expression and osimertinib sensitivity and triggered EMT in H1975/PC9 cells.",
+      "verified": true
+     },
+     {
+      "text": "Several investigational agents, including amivantamab and sunvozertinib, are being studied for EGFR exon 20 insertions.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38892105/",
+      "sourceTitle": "PubMed 38892105 (2024, International journal of molecular sciences): Targeted Therapies for EGFR Exon 20 Insertion Mutation in Non-Small-Cell Lung Cancer.",
+      "quote": "This review explores key therapeutic agents, such as Amivantamab, Mobocertinib, Poziotinib, Zipalertinib, and Sunvozertinib, which have shown promise in treating NSCLC with EGFR exon 20 insertions.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Risks and open questions",
+    "claims": [
+     {
+      "text": "Intensified combination approaches improve progression-free survival but bring greater toxicity and cost.",
+      "source": "S8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40673977/",
+      "sourceTitle": "PubMed 40673977 (2025, CA: a cancer journal for clinicians): Personalized care for patients with EGFR-mutant nonsmall cell lung cancer: Navigating early to advanced disease management.",
+      "quote": "Although these intensified approaches improve progression-free survival, they come with increased toxicity and higher costs, underscoring the need for precise patient selection to maximize benefit.",
+      "verified": true
+     },
+     {
+      "text": "No established targetable agent exists after resistance to osimertinib develops.",
+      "source": "S22",
+      "url": "https://clinicaltrials.gov/study/NCT04438902",
+      "sourceTitle": "ClinicalTrials.gov NCT04438902 (TERMINATED, PHASE2)",
+      "quote": "acquired resistance to osimertinib is still inevitable and there is no established targetable agent currently.",
+      "verified": true
+     },
+     {
+      "text": "Overcoming resistance mutations and improving CNS penetration remain unresolved challenges for exon 20 therapies.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38892105/",
+      "sourceTitle": "PubMed 38892105 (2024, International journal of molecular sciences): Targeted Therapies for EGFR Exon 20 Insertion Mutation in Non-Small-Cell Lung Cancer.",
+      "quote": "Despite these advances, challenges in overcoming resistance mutations and improving central nervous system penetration remain.",
+      "verified": true
+     },
+     {
+      "text": "Most neoadjuvant immunochemotherapy studies excluded EGFR-altered patients, leaving an evidence gap for this group.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38636443/",
+      "sourceTitle": "PubMed 38636443 (2024, Cancer treatment reviews): Neoadjuvant EGFR-TKI therapy in Non-Small cell lung cancer.",
+      "quote": "A majority of these studies excluded patients with EGFR and ALK alterations.",
+      "verified": true
+     },
+     {
+      "text": "The ferroptosis findings in EGFR-driven NSCLC are explicitly hypothesis-generating and have not been validated.",
+      "source": "S10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42854880/",
+      "sourceTitle": "PubMed 42854880 (2027, Cellular signalling): Epidermal growth factor receptor activation is associated with NSCLC cells resistance to ferroptosis and correlates with ROS-NRF2-GCLC/GCLM pathway activation.",
+      "quote": "though our findings are hypothesis-generating and require further mechanistic validation.",
+      "verified": true
+     }
+    ]
+   }
+  ]
+ }
+}

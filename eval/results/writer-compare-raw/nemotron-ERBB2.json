@@ -1,0 +1,222 @@
+{
+ "target": "ERBB2",
+ "writer": "nemotron",
+ "claims": 22,
+ "verified": 20,
+ "sectionsFilled": 6,
+ "droppedUnsourced": 0,
+ "costUsd": 0.005997,
+ "latencyMs": 13735,
+ "promptTokens": 8638,
+ "completionTokens": 3784,
+ "dossier": {
+  "sections": [
+   {
+    "title": "Summary",
+    "claims": [
+     {
+      "text": "ERBB2 encodes a receptor tyrosine‑protein kinase that is part of cell surface receptor complexes and requires a coreceptor for ligand binding.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P04626/entry",
+      "sourceTitle": "UniProt P04626 (Receptor tyrosine-protein kinase erbB-2): function",
+      "quote": "Protein tyrosine kinase that is part of several cell surface receptor complexes, but that apparently needs a coreceptor for ligand binding.",
+      "verified": true
+     },
+     {
+      "text": "ERBB2 shows a strong overall association with breast cancer (score 0.64; literature 1.00, clinical 0.99).",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000141736",
+      "sourceTitle": "Open Targets ERBB2 (erb-b2 receptor tyrosine kinase 2): disease associations for breast cancer",
+      "quote": "breast cancer (overall association score 0.64; literature 1.00, clinical 0.99).",
+      "verified": true
+     },
+     {
+      "text": "Several HER2‑targeted agents are approved for breast cancer, including trastuzumab, lapatinib, pertuzumab, trastuzumab emtansine and tucatinib.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000141736",
+      "sourceTitle": "Open Targets ERBB2: drugs and clinical candidates",
+      "quote": "TRASTUZUMAB (max clinical stage PHASE_4; indications: breast cancer, breast carcinoma, cancer, breast neoplasm); LAPATINIB DITOSYLATE (max clinical stage APPROVAL; indications: breast cancer, breast carcinoma, urinary bladder cancer, inflammatory breast carcinoma); PERTUZUMAB (max clinical stage PHASE_4; indications: breast cancer, breast carcinoma, cancer, breast neoplasm); TRASTUZUMAB EMTANSINE (max clinical stage PHASE_4; indications: breast cancer, breast carcinoma, breast neoplasm, neoplasm); TUCATINIB (max clinical stage APPROVAL; indications: HER2 positive breast carcinoma, metastasis, breast neoplasm, breast cancer);",
+      "verified": false
+     }
+    ]
+   },
+   {
+    "title": "Biology & function",
+    "claims": [
+     {
+      "text": "ERBB2 regulates the outgrowth and stabilization of peripheral microtubules.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P04626/entry",
+      "sourceTitle": "UniProt P04626 (Receptor tyrosine-protein kinase erbB-2): function",
+      "quote": "Regulates outgrowth and stabilization of peripheral microtubules (MTs).",
+      "verified": true
+     },
+     {
+      "text": "ERBB2 associates with a specific DNA motif in the PTGS2/COX‑2 promoter to activate transcription.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P04626/entry",
+      "sourceTitle": "UniProt P04626 (Receptor tyrosine-protein kinase erbB-2): function",
+      "quote": "Associates with the 5'-TCAAATTC-3' sequence in the PTGS2/COX-2 promoter and activates its transcription.",
+      "verified": true
+     },
+     {
+      "text": "ERBB2 is involved in ribosomal RNA transcription by RNA polymerase I, enhancing protein synthesis and cell growth.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P04626/entry",
+      "sourceTitle": "UniProt P04626 (Receptor tyrosine-protein kinase erbB-2): function",
+      "quote": "Involved in the transcription of rRNA genes by RNA Pol I and enhances protein synthesis and cell growth",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Disease evidence",
+    "claims": [
+     {
+      "text": "Chromosomal aberrations involving ERBB2, such as 17q12 deletions generating CDK12‑ERBB2 fusions, may cause gastric cancer.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/P04626/entry",
+      "sourceTitle": "UniProt P04626 (Receptor tyrosine-protein kinase erbB-2): disease annotations",
+      "quote": "Chromosomal aberrations involving ERBB2 may be a cause gastric cancer. Deletions within 17q12 region producing fusion transcripts with CDK12, leading to CDK12-ERBB2 fusion leading to truncated CDK12 protein not in-frame with ERBB2",
+      "verified": true
+     },
+     {
+      "text": "HER2‑low early breast cancer exhibits lower pathologic complete response rates after neoadjuvant therapy compared with HER2‑zero disease.",
+      "source": "S8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42248318/",
+      "sourceTitle": "PubMed 42248318 (2027, Clinica chimica acta; international journal of clinical chemistry): Clinicopathological response and survival outcomes of HER2-low versus HER2-zero early breast Cancer: A systematic review and Meta-analysis.",
+      "quote": "HER2-low patients showed significantly lower pCR rates (OR = 0.58, 95% CI: 0.52-0.65).",
+      "verified": true
+     },
+     {
+      "text": "In HR+/HER2‑negative advanced breast cancer, CDK4/6 inhibitors yield superior outcomes in low‑altitude versus high‑altitude patient cohorts.",
+      "source": "S9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42337391/",
+      "sourceTitle": "PubMed 42337391 (2026, Cancer biology & therapy): Efficacy and safety profiles of CDK4/6 inhibitor in patients with hormone receptor-positive and human epidermal growth factor receptor 2-negative (HR+/HER2-) advanced breast cancer (ABC) from the high-altitude versus low-altitude regions: a multi-center retrospective study.",
+      "quote": "In the 1 L, objective response rate (ORR, 23.7% versus 5.3%, p = 0.01), clinical benefit rate (CBR, 88.1% versus 57.9%, p < 0.0001), and median progression-free survival (PFS, 42.1 months versus 15.2 months, p = 0.001) in the low-altitude group were superior to those in the high-altitude group.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Therapeutic landscape",
+    "claims": [
+     {
+      "text": "Trastuzumab is an approved HER2‑targeted antibody for breast cancer.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000141736",
+      "sourceTitle": "Open Targets ERBB2: drugs and clinical candidates",
+      "quote": "TRASTUZUMAB (max clinical stage PHASE_4; indications: breast cancer, breast carcinoma, cancer, breast neoplasm);",
+      "verified": false
+     },
+     {
+      "text": "Lapatinib ditosylate is an approved small‑molecule HER2/EGFR inhibitor for breast cancer.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000141736",
+      "sourceTitle": "Open Targets ERBB2: drugs and clinical candidates",
+      "quote": "LAPATINIB DITOSYLATE (max clinical stage APPROVAL; indications: breast cancer, breast carcinoma, urinary bladder cancer, inflammatory breast carcinoma);",
+      "verified": true
+     },
+     {
+      "text": "Pertuzumab is an approved HER2‑directed antibody used in breast cancer therapy.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000141736",
+      "sourceTitle": "Open Targets ERBB2: drugs and clinical candidates",
+      "quote": "PERTUZUMAB (max clinical stage PHASE_4; indications: breast cancer, breast carcinoma, cancer, breast neoplasm);",
+      "verified": true
+     },
+     {
+      "text": "Trastuzumab deruxtecan (T‑DXd) is an approved antibody‑drug conjugate for HER2‑positive breast cancer.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000141736",
+      "sourceTitle": "Open Targets ERBB2: drugs and clinical candidates",
+      "quote": "TRASTUZUMAB EMTANSINE (max clinical stage PHASE_4; indications: breast cancer, breast carcinoma, breast neoplasm, neoplasm);",
+      "verified": true
+     },
+     {
+      "text": "Tucatinib is an approved HER2‑selective tyrosine kinase inhibitor for HER2‑positive breast cancer.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000141736",
+      "sourceTitle": "Open Targets ERBB2: drugs and clinical candidates",
+      "quote": "TUCATINIB (max clinical stage APPROVAL; indications: HER2 positive breast carcinoma, metastasis, breast neoplasm, breast cancer);",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Recent literature",
+    "claims": [
+     {
+      "text": "HER2‑positive patients treated with T‑DXd had a median PFS of 12.2 months versus 10.2 months for HER2‑low patients.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42710145/",
+      "sourceTitle": "PubMed 42710145 (2027, Computational biology and chemistry): Construction of efficacy prediction model for T-DXd treatment of HER2-positive and HER2-low expression breast cancer based on hematological indicators: A real-world study.",
+      "quote": "HER2-positive patients had a progression-free survival (PFS) of 12.2 months vs. 10.2 months for HER2-low.",
+      "verified": true
+     },
+     {
+      "text": "HER2 functions as a transmembrane receptor driving proliferation, differentiation and survival signaling in breast cancer cells.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42815653/",
+      "sourceTitle": "PubMed 42815653 (2027, Bioorganic & medicinal chemistry letters): Uncovering the importance of lipofection for aptamer-mediated therapeutic oligonucleotide delivery in a HER2+ SKBR3 breast cancer cell line.",
+      "quote": "The human epidermal growth factor receptor 2 (HER2) plays an important role as a transmembrane receptor, contributing to signaling activities implicated in cellular proliferation, differentiation, and survival.",
+      "verified": true
+     },
+     {
+      "text": "Long‑term exposure to 27‑hydroxycholesterol induces multidrug resistance in ER‑positive breast cancer cells by elevating HER2 expression.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42312677/",
+      "sourceTitle": "PubMed 42312677 (2027, Journal of applied toxicology : JAT): 27-Hydroxycholesterol Induces Multidrug Resistance in Estrogen Receptor-Positive Breast Cancer Cells via Elevation of HER2.",
+      "quote": "Long-term exposure to 27HC clearly induced MDR in ERα-positive breast cancer cells.",
+      "verified": true
+     },
+     {
+      "text": "crVDAC3‑derived circular RNA confers trastuzumab deruxtecan resistance in HER2‑low breast cancer by blocking HSPB1 ubiquitination.",
+      "source": "S12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39243601/",
+      "sourceTitle": "PubMed 39243601 (2024, Drug resistance updates : reviews and commentaries in antimicrobial and anticancer chemotherapy): crVDAC3 alleviates ferroptosis by impeding HSPB1 ubiquitination and confers trastuzumab deruxtecan resistance in HER2-low breast cancer.",
+      "quote": "crVDAC3 alleviates ferroptosis by impeding HSPB1 ubiquitination and confers trastuzumab deruxtecan resistance in HER2-low breast cancer.",
+      "verified": true
+     },
+     {
+      "text": "A PI3K PROTAC can overcome lapatinib resistance in PIK3CA‑mutant HER2‑positive breast cancer.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38986734/",
+      "sourceTitle": "PubMed 38986734 (2024, Cancer letters): PI3K PROTAC overcomes the lapatinib resistance in PIK3CA-mutant HER2 positive breast cancer.",
+      "quote": "PI3K PROTAC overcomes the lapatinib resistance in PIK3CA-mutant HER2 positive breast cancer.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Risks and open questions",
+    "claims": [
+     {
+      "text": "The HER2‑low subgroup’s status as a stable, independent subtype still requires further validation through prospective studies, standardized testing and multi‑omics investigation.",
+      "source": "S8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42248318/",
+      "sourceTitle": "PubMed 42248318 (2027, Clinica chimica acta; international journal of clinical chemistry): Clinicopathological response and survival outcomes of HER2-low versus HER2-zero early breast Cancer: A systematic review and Meta-analysis.",
+      "quote": "while its status as a stable and independent subtype still requires further validation through prospective studies, standardized testing, and multi-omics investigation.",
+      "verified": true
+     },
+     {
+      "text": "Hematological toxicity is a recognized concern with T‑DXd therapy, necessitating rigorous monitoring of blood counts to mitigate risk.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42710145/",
+      "sourceTitle": "PubMed 42710145 (2027, Computational biology and chemistry): Construction of efficacy prediction model for T-DXd treatment of HER2-positive and HER2-low expression breast cancer based on hematological indicators: A real-world study.",
+      "quote": "Hematological toxicity is a recognized concern with T-DXd therapy. Our predictive model demonstrates strong performance in identifying patients suitable for treatment, highlighting that rigorous monitoring of hematological indicators is critical for mitigating risk and upholding safety standards in clinical practice.",
+      "verified": true
+     },
+     {
+      "text": "The molecular mechanism of trastuzumab deruxtecan resistance in HER2‑low breast cancer remains incompletely understood, motivating further research.",
+      "source": "S12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39243601/",
+      "sourceTitle": "PubMed 39243601 (2024, Drug resistance updates : reviews and commentaries in antimicrobial and anticancer chemotherapy): crVDAC3 alleviates ferroptosis by impeding HSPB1 ubiquitination and confers trastuzumab deruxtecan resistance in HER2-low breast cancer.",
+      "quote": "However, resistance to T-DXd still exists in a subset of patients, and the molecular mechanism remains unclear.",
+      "verified": true
+     }
+    ]
+   }
+  ]
+ }
+}

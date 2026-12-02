@@ -1,0 +1,246 @@
+{
+ "target": "KRAS",
+ "writer": "claude",
+ "claims": 25,
+ "verified": 25,
+ "sectionsFilled": 6,
+ "droppedUnsourced": 0,
+ "costUsd": 0.116084,
+ "latencyMs": 22213,
+ "promptTokens": 14351,
+ "completionTokens": 2934,
+ "dossier": {
+  "sections": [
+   {
+    "title": "Summary",
+    "claims": [
+     {
+      "text": "KRAS is mutated in up to 90% of pancreatic ductal adenocarcinomas and is considered an attractive therapeutic target.",
+      "source": "S16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38686056/",
+      "sourceTitle": "PubMed 38686056 (2024, Oncology research): Targeting KRAS in pancreatic cancer.",
+      "quote": "The Kirsten rat sarcoma virus (KRAS) oncogene is mutated in up to 90% of all pancreatic ductal adenocarcinomas (PDACs) and constitutes an attractive target for therapy.",
+      "verified": true
+     },
+     {
+      "text": "In a phase 1-2 trial of previously treated KRAS p.G12C-mutated pancreatic cancer, sotorasib produced a 21% centrally confirmed objective response rate.",
+      "source": "S19",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36546651/",
+      "sourceTitle": "PubMed 36546651 (2023, The New England journal of medicine): Sotorasib in KRAS p.G12C-Mutated Advanced Pancreatic Cancer.",
+      "quote": "A total of 8 patients had a centrally confirmed objective response (21%; 95% confidence interval [CI], 10 to 37).",
+      "verified": true
+     },
+     {
+      "text": "KRAS inhibitors show clinical efficacy in PDAC, but resistance is common.",
+      "source": "S18",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38975874/",
+      "sourceTitle": "PubMed 38975874 (2024, Cancer discovery): Mechanisms of Resistance to Oncogenic KRAS Inhibition in Pancreatic Cancer.",
+      "quote": "KRAS inhibitors demonstrate clinical efficacy in pancreatic ductal adenocarcinoma (PDAC); however, resistance is common.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Biology & function",
+    "claims": [
+     {
+      "text": "KRAS is a signal transducer in the Ras-MAPK pathway that regulates cell proliferation and survival.",
+      "source": "S13",
+      "url": "https://www.uniprot.org/uniprotkb/P01116/entry",
+      "sourceTitle": "UniProt P01116 (GTPase KRas): function",
+      "quote": "Signal transducer in the Ras-MAPK signaling pathway that regulates cell proliferation and survival",
+      "verified": true
+     },
+     {
+      "text": "Ras proteins bind GDP/GTP and have intrinsic GTPase activity.",
+      "source": "S13",
+      "url": "https://www.uniprot.org/uniprotkb/P01116/entry",
+      "sourceTitle": "UniProt P01116 (GTPase KRas): function",
+      "quote": "Ras proteins bind GDP/GTP and possess intrinsic GTPase activity",
+      "verified": true
+     },
+     {
+      "text": "Oncogenic KRAS plays a critical role in initiating and maintaining pancreatic tumors.",
+      "source": "S17",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33676749/",
+      "sourceTitle": "PubMed 33676749 (2021, Seminars in oncology): KRAS mutation in pancreatic cancer.",
+      "quote": "The KRAS oncogene plays a critical role in the initiation and maintenance of pancreatic tumors and its signaling network represents a major target for therapeutic intervention.",
+      "verified": true
+     },
+     {
+      "text": "KRAS-driven PDIA6 suppresses PERK-dependent immunogenic cell death, fostering immune exclusion in PDAC.",
+      "source": "S27",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41797299/",
+      "sourceTitle": "PubMed 41797299 (2026, Oncoimmunology): KRAS-elicited PDIA6 blocks PERK-dependent immunogenic cell death in pancreatic carcinoma.",
+      "quote": "Wang et al. identified PDIA6 as a KRAS-driven suppressor of PERK-dependent immunogenic cell death, fostering immune exclusion.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Disease evidence",
+    "claims": [
+     {
+      "text": "Open Targets gives KRAS an overall association score of 0.41 with pancreatic neoplasm, with strong literature and somatic mutation evidence.",
+      "source": "S1",
+      "url": "https://platform.opentargets.org/target/ENSG00000133703",
+      "sourceTitle": "Open Targets KRAS (KRas proto-oncogene, GTPase): disease associations for pancreatic neoplasm",
+      "quote": "pancreatic neoplasm (overall association score 0.41; literature 0.99, somatic_mutation 0.61, clinical 0.17).",
+      "verified": true
+     },
+     {
+      "text": "The most common KRAS mutations in PDAC are G12D, G12V and G12R, which are not addressed by G12C-directed inhibitors.",
+      "source": "S16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38686056/",
+      "sourceTitle": "PubMed 38686056 (2024, Oncology research): Targeting KRAS in pancreatic cancer.",
+      "quote": "the most common KRAS mutations in PDAC are G12D (44%), G12V (34%) and G12R (20%) that are not amenable to treatment by KRAS G12C-directed cysteine-reactive KRAS inhibitors",
+      "verified": true
+     },
+     {
+      "text": "KRAS p.G12C mutation occurs in only about 1 to 2% of pancreatic cancers.",
+      "source": "S19",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36546651/",
+      "sourceTitle": "PubMed 36546651 (2023, The New England journal of medicine): Sotorasib in KRAS p.G12C-Mutated Advanced Pancreatic Cancer.",
+      "quote": "KRAS p.G12C mutation occurs in approximately 1 to 2% of pancreatic cancers.",
+      "verified": true
+     },
+     {
+      "text": "Prevalent oncogenic KRAS mutation is described as a hallmark of pancreatic cancer.",
+      "source": "S17",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33676749/",
+      "sourceTitle": "PubMed 33676749 (2021, Seminars in oncology): KRAS mutation in pancreatic cancer.",
+      "quote": "A hallmark of pancreatic cancer is the prevalence of oncogenic mutation in the KRAS gene.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Therapeutic landscape",
+    "claims": [
+     {
+      "text": "Sotorasib and adagrasib are listed by Open Targets at approval stage, with indications including non-small cell lung carcinoma and colorectal cancer.",
+      "source": "S2",
+      "url": "https://platform.opentargets.org/target/ENSG00000133703",
+      "sourceTitle": "Open Targets KRAS: drugs and clinical candidates",
+      "quote": "SOTORASIB (max clinical stage APPROVAL; indications: non-small cell lung carcinoma, neoplasm, colorectal cancer, lung cancer); ADAGRASIB (max clinical stage APPROVAL;",
+      "verified": true
+     },
+     {
+      "text": "The investigational KRAS G12D inhibitor MRTX1133 has entered clinical trials, with more such inhibitors in development.",
+      "source": "S16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38686056/",
+      "sourceTitle": "PubMed 38686056 (2024, Oncology research): Targeting KRAS in pancreatic cancer.",
+      "quote": "Recently, the KRAS G12D-directed MRTX1133 inhibitor has entered clinical trials and more of such inhibitors are in development.",
+      "verified": true
+     },
+     {
+      "text": "A planned phase 2/3 trial is testing investigational DN022150 plus AG chemotherapy versus AG alone as first-line treatment for KRAS G12D pancreatic cancer.",
+      "source": "S6",
+      "url": "https://clinicaltrials.gov/study/NCT07656376",
+      "sourceTitle": "ClinicalTrials.gov NCT07656376 (NOT_YET_RECRUITING, PHASE2/PHASE3)",
+      "quote": "patients were randomized 1:1 to receive either the experimental regimen DN022150 plus AG or the control regimen AG alone.",
+      "verified": true
+     },
+     {
+      "text": "An active phase 1 trial is evaluating investigational KRAS-specific autologous TCR-T cells in tumors harboring KRAS G12V.",
+      "source": "S8",
+      "url": "https://clinicaltrials.gov/study/NCT06767046",
+      "sourceTitle": "ClinicalTrials.gov NCT06767046 (ACTIVE_NOT_RECRUITING, PHASE1)",
+      "quote": "evaluating the safety and preliminary efficacy of KRAS-specific autologous TCR-T cells in patients with advanced solid tumors harboring KRAS G12V mutation.",
+      "verified": true
+     },
+     {
+      "text": "Salirasib reached phase 2 with indications including pancreatic neoplasm.",
+      "source": "S2",
+      "url": "https://platform.opentargets.org/target/ENSG00000133703",
+      "sourceTitle": "Open Targets KRAS: drugs and clinical candidates",
+      "quote": "SALIRASIB (max clinical stage PHASE_2; indications: lung cancer, non-small cell lung carcinoma, pancreatic neoplasm, malignant pancreatic neoplasm).",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Recent literature",
+    "claims": [
+     {
+      "text": "Inhibitors targeting KRAS variants beyond G12C have shown preliminary antitumor activity in pancreatic cancer.",
+      "source": "S15",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38637634/",
+      "sourceTitle": "PubMed 38637634 (2024, Nature medicine): Targeting KRAS in cancer.",
+      "quote": "Inhibitors targeting other variants beyond G12C have shown preliminary antitumor activity in highly refractory malignancies such as pancreatic cancer.",
+      "verified": true
+     },
+     {
+      "text": "A classical epithelial cell state is acutely resistant to KRAS inhibition and acts as a reservoir for relapse.",
+      "source": "S20",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38975873/",
+      "sourceTitle": "PubMed 38975873 (2024, Cancer discovery): A Classical Epithelial State Drives Acute Resistance to KRAS Inhibition in Pancreatic Cancer.",
+      "quote": "We find that a classical epithelial cancer cell state is acutely resistant to KRAS inhibition and serves as a reservoir for disease relapse.",
+      "verified": true
+     },
+     {
+      "text": "Combining KRAS G12D inhibition with chemotherapy significantly improved tumor control in PDAC mouse models.",
+      "source": "S18",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38975874/",
+      "sourceTitle": "PubMed 38975874 (2024, Cancer discovery): Mechanisms of Resistance to Oncogenic KRAS Inhibition in Pancreatic Cancer.",
+      "quote": "Combination treatment with KRASG12D inhibition and chemotherapy significantly improved tumor control in PDAC mouse models.",
+      "verified": true
+     },
+     {
+      "text": "CRISPR screens found KRAS Q61H-mutant PDAC cell lines intrinsically less dependent on KRAS for survival.",
+      "source": "S21",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41248420/",
+      "sourceTitle": "PubMed 41248420 (2026, Cancer research): CRISPR-Cas9 Screening Identifies Resistance Mechanisms to KRAS Inhibition in Pancreatic Cancer.",
+      "quote": "KRASQ61H-mutant PDAC cell lines were intrinsically less dependent on KRAS for survival than other KRAS mutational subtypes.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Risks and open questions",
+    "claims": [
+     {
+      "text": "Despite early responses, most patients treated with KRAS inhibitors relapse due to intrinsic or acquired resistance.",
+      "source": "S21",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41248420/",
+      "sourceTitle": "PubMed 41248420 (2026, Cancer research): CRISPR-Cas9 Screening Identifies Resistance Mechanisms to KRAS Inhibition in Pancreatic Cancer.",
+      "quote": "Despite promising preliminary clinical responses, most patients relapse due to intrinsic or acquired resistance.",
+      "verified": true
+     },
+     {
+      "text": "Secondary KRAS mutations confer resistance to multiple G12D-selective inhibitors, including MRTX1133, HRS-4642 and RMC-9805.",
+      "source": "S24",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42971499/",
+      "sourceTitle": "PubMed 42971499 (2027, Cancer letters): Saturation mutagenesis library screening identifies on-target secondary resistance mutations in KRASG12D-selective inhibitors.",
+      "quote": "we identified Y64W, A59G, and R73P as mutations that concurrently confer resistance to the tri-complex inhibitor RMC-9805, as well as to the allosteric inhibitors MRTX1133 and HRS-4642.",
+      "verified": true
+     },
+     {
+      "text": "Survival with sotorasib in G12C pancreatic cancer was modest, with median progression-free survival of 4.0 months.",
+      "source": "S19",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36546651/",
+      "sourceTitle": "PubMed 36546651 (2023, The New England journal of medicine): Sotorasib in KRAS p.G12C-Mutated Advanced Pancreatic Cancer.",
+      "quote": "The median progression-free survival was 4.0 months (95% CI, 2.8 to 5.6), and the median overall survival was 6.9 months",
+      "verified": true
+     },
+     {
+      "text": "Several pancreatic KRAS trials were withdrawn, including a phase 2 study of GFH375 in G12D metastatic pancreatic cancer.",
+      "source": "S5",
+      "url": "https://clinicaltrials.gov/study/NCT07026916",
+      "sourceTitle": "ClinicalTrials.gov NCT07026916 (WITHDRAWN, PHASE2)",
+      "quote": "A Phase II Study to Evaluate GFH375 in Patients With KRAS G12D Mutant Metastatic Pancreatic Cancer. Status: WITHDRAWN.",
+      "verified": true
+     },
+     {
+      "text": "Earlier inhibitors of kinase effectors in Ras pathways have shown disappointing clinical activity.",
+      "source": "S17",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33676749/",
+      "sourceTitle": "PubMed 33676749 (2021, Seminars in oncology): KRAS mutation in pancreatic cancer.",
+      "quote": "A number of inhibitors have been developed against kinase effectors in various Ras signaling pathways. Their clinical activity, however, has been disappointing thus far.",
+      "verified": true
+     }
+    ]
+   }
+  ]
+ }
+}

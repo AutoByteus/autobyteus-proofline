@@ -80,5 +80,22 @@ async function dossiers() {
     : el('tr', {}, el('td', {}, el('b', { textContent: r.target })), el('td', { colSpan: 5, textContent: `Run failed: ${r.error}` })))));
   $('dossier-card').hidden = false;
 }
+async function writers() {
+  const res = await fetch('/eval-writers.json');
+  if (!res.ok) return;
+  const w = await res.json();
+  const [nemAll, nemSame, claude] = w.rows;
+  $('writers-title').textContent = w.title;
+  $('writers-sub').textContent = `${w.basis} On the dossiers Claude completed its quotes are better grounded (${claude.claims.split(' (')[1].replace(')', '')} against ${nemSame.claims.split(' (')[1].replace(')', '')} for Nemotron on the same targets). It costs ${w.ratios.costVsNemotronSameTargets.toFixed(1)}× more per completed dossier, is ${w.ratios.latencyVsNemotronSameTargets.toFixed(1)}× slower, and the Anthropic API refused ${w.refused.length} of ${claude.completed.split(' of ')[1]} requests (category ${[...new Set(w.refused.map((r) => r.category))].join(', ')}; ${w.refused.map((r) => r.target).join(', ')}; they refused again when rerun).`;
+  $('writers-table').tBodies[0].replaceChildren(...w.rows.map((r) => el('tr', { className: r.writer.startsWith('Claude') ? '' : 'hl' },
+    el('td', {}, el('b', { textContent: r.writer }), el('small', { textContent: r.note })),
+    el('td', { textContent: r.completed }),
+    el('td', { textContent: r.claims }),
+    el('td', {}, r.costPerCompletedUsd ? `$${r.costPerCompletedUsd.toFixed(4)}` : `$${r.costPerDossierUsd.toFixed(4)}`, r.costPerCompletedUsd ? el('br') : null, r.costPerCompletedUsd ? el('small', { textContent: `$${r.costPerDossierUsd.toFixed(4)} per attempt, refusals billed` }) : null),
+    el('td', { textContent: sec(r.medianLatencyMs) }))));
+  $('writers-foot').textContent = 'Writer calls only, retrieval and planning excluded. One prompt, one Claude effort setting (low), 12 targets: not a claim about Claude in general.';
+  $('writers-card').hidden = false;
+}
 dossiers().catch(() => {});
+writers().catch(() => {});
 main().catch(() => { $('intro').textContent = 'Results could not be loaded.'; });

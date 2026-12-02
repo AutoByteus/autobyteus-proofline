@@ -1,0 +1,230 @@
+{
+ "target": "BTK",
+ "writer": "nemotron",
+ "claims": 23,
+ "verified": 21,
+ "sectionsFilled": 6,
+ "droppedUnsourced": 0,
+ "costUsd": 0.0054066,
+ "latencyMs": 10444,
+ "promptTokens": 8560,
+ "completionTokens": 3154,
+ "dossier": {
+  "sections": [
+   {
+    "title": "Summary",
+    "claims": [
+     {
+      "text": "Binding of antigen to the B-cell antigen receptor (BCR) triggers signaling that ultimately leads to B-cell activation.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q06187/entry",
+      "sourceTitle": "UniProt Q06187 (Tyrosine-protein kinase BTK): function",
+      "quote": "Binding of antigen to the B-cell antigen receptor (BCR) triggers signaling that ultimately leads to B-cell activation (PubMed:19290921).",
+      "verified": true
+     },
+     {
+      "text": "BTK is strongly associated with B-cell chronic lymphocytic leukemia in genetic and clinical data.",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000010671",
+      "sourceTitle": "Open Targets BTK (Bruton tyrosine kinase): disease associations",
+      "quote": "B-cell chronic lymphocytic leukemia (overall association score 0.72; literature 0.97, affected_pathway 0.61, somatic_mutation 0.61, clinical 0.98)",
+      "verified": true
+     },
+     {
+      "text": "BTK inhibitors have transformed the treatment of chronic lymphocytic leukemia (CLL)/small lymphocytic lymphoma (SLL), but strategies to deepen and prolong response are needed.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43042224/",
+      "sourceTitle": "PubMed 43042224 (2026, EJHaem): A Phase 1, Dose Escalation Study of Lenalidomide and Ibrutinib for Relapsed/Refractory Chronic Lymphocytic Leukemia.",
+      "quote": "BTK inhibitors have transformed the treatment of chronic lymphocytic leukemia (CLL)/small lymphocytic lymphoma (SLL), but strategies to deepen and prolong response are needed.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Biology & function",
+    "claims": [
+     {
+      "text": "After BCR engagement, BTK phosphorylates PLCG2 at several sites, igniting downstream signaling through calcium mobilization and PKC activation.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q06187/entry",
+      "sourceTitle": "UniProt Q06187 (Tyrosine-protein kinase BTK): function",
+      "quote": "After BCR engagement and activation at the plasma membrane, phosphorylates PLCG2 at several sites, igniting the downstream signaling pathway through calcium mobilization, followed by activation of the protein kinase C (PKC) family members (PubMed:11606584).",
+      "verified": true
+     },
+     {
+      "text": "BTK acts as a platform to bring together diverse signaling proteins and is implicated in cytokine receptor signaling pathways.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q06187/entry",
+      "sourceTitle": "UniProt Q06187 (Tyrosine-protein kinase BTK): function",
+      "quote": "BTK acts as a platform to bring together a diverse array of signaling proteins and is implicated in cytokine receptor signaling pathways (PubMed:16517732, PubMed:17932028).",
+      "verified": true
+     },
+     {
+      "text": "BTK induces NF‑kappa‑B activity, regulating transcription of hundreds of genes.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q06187/entry",
+      "sourceTitle": "UniProt Q06187 (Tyrosine-protein kinase BTK): function",
+      "quote": "Induces the activity of NF-kappa-B, which is involved in regulating the expression of hundreds of genes (PubMed:19290921).",
+      "verified": true
+     },
+     {
+      "text": "Within the TLR pathway, BTK induces tyrosine phosphorylation of TIRAP leading to TIRAP degradation.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q06187/entry",
+      "sourceTitle": "UniProt Q06187 (Tyrosine-protein kinase BTK): function",
+      "quote": "Within the TLR pathway, induces tyrosine phosphorylation of TIRAP which leads to TIRAP degradation (PubMed:16415872).",
+      "verified": true
+     },
+     {
+      "text": "BTK has a dual role in the regulation of apoptosis.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q06187/entry",
+      "sourceTitle": "UniProt Q06187 (Tyrosine-protein kinase BTK): function",
+      "quote": "BTK has a dual role in the regulation of apoptosis (PubMed:9751072).",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Disease evidence",
+    "claims": [
+     {
+      "text": "X-linked agammaglobulinemia results from BTK deficiency, causing absent mature B cells and recurrent bacterial infections.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/Q06187/entry",
+      "sourceTitle": "UniProt Q06187 (Tyrosine-protein kinase BTK): disease annotations",
+      "quote": "X-linked agammaglobulinemia: Humoral immunodeficiency disease which results in developmental defects in the maturation pathway of B-cells. Affected boys have normal levels of pre-B-cells in their bone marrow but virtually no circulating mature B-lymphocytes. This results in a lack of immunoglobulins of all classes and leads to recurrent bacterial infections like otitis, conjunctivitis, dermatitis, sinusitis in the first few years of life...",
+      "verified": true
+     },
+     {
+      "text": "BTK shows strong genetic association with isolated growth hormone deficiency type III.",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000010671",
+      "sourceTitle": "Open Targets BTK (Bruton tyrosine kinase): disease associations",
+      "quote": "isolated growth hormone deficiency type III (overall association score 0.73; animal_model 0.36, genetic_association 0.94, genetic_literature 0.72)",
+      "verified": true
+     },
+     {
+      "text": "In BTK inhibitor‑treated CLL patients, complex karyotype and TP53 mutations are enriched among progressors.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43041018/",
+      "sourceTitle": "PubMed 43041018 (2026, British journal of haematology): Complex karyotype and non-BTK driver mutations associated with BTK inhibitor resistance in chronic lymphocytic leukaemia.",
+      "quote": "Complex karyotype, specifically 8p loss, was significantly enriched in the PD group. tumour protein p53 (TP53), splicing factor 3b subunit 1 (SF3B1)... were also significantly more prevalent in the PD group (all p < 0.05).",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Therapeutic landscape",
+    "claims": [
+     {
+      "text": "Multiple BTK inhibitors are in clinical development for CLL, including pirtobrutinib (phase 4), acalabrutinib (phase 4), zanubrutinib (phase 4) and orelabrutinib (approved).",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000010671",
+      "sourceTitle": "Open Targets BTK: drugs and clinical candidates",
+      "quote": "PIRTOBRUTINIB (max clinical stage PHASE_4; indications: mantle cell lymphoma, non-Hodgkin lymphoma, neoplasm, B-cell chronic lymphocytic leukemia); ACALABRUTINIB (max clinical stage PHASE_4; indications: mantle cell lymphoma, B-cell chronic lymphocytic leukemia, childhood leukemia, neoplasm); ZANUBRUTINIB (max clinical stage PHASE_4; indications: Waldenstrom macroglobulinemia, mantle cell lymphoma, B-cell chronic lymphocytic leukemia, lymphoplasmacytic lymphoma); ORELABRUTINIB (max clinical stage APPROVAL; indications: neoplasm, B-cell chronic lymphocytic leukemia, B-cell non-Hodgkin lymphoma, mantle cell lymphoma)",
+      "verified": false
+     },
+     {
+      "text": "A phase 3 study is recruiting to compare tacabrutideg with investigator's choice in CLL patients previously exposed to both BTK and BCL2 inhibitors.",
+      "source": "S15",
+      "url": "https://clinicaltrials.gov/study/NCT06846671",
+      "sourceTitle": "ClinicalTrials.gov NCT06846671 (RECRUITING, PHASE3)",
+      "quote": "A Study of Tacabrutideg (BGB-16673) Compared to Investigator's Choice in Participants With Chronic Lymphocytic Leukemia or Small Lymphocytic Lymphoma Previously Exposed to Both Bruton Tyrosine Kinase (BTK) and B-cell Leukemia/Lymphoma 2 Protein (BCL2) Inhibitors.",
+      "verified": true
+     },
+     {
+      "text": "Fixed‑duration venetoclax consolidation is being tested in CLL patients on BTK inhibitor monotherapy in a phase 2 trial.",
+      "source": "S20",
+      "url": "https://clinicaltrials.gov/study/NCT06958705",
+      "sourceTitle": "ClinicalTrials.gov NCT06958705 (RECRUITING, PHASE2)",
+      "quote": "Venetoclax as Consolidation in CLL Patients Treated With BTK Inhibitor Monotherapy.... This is an open-label, multicenter, phase 2, non-randomized study aiming to study the efficacy and safety of fixed-duration venetoclax consolidation in CLL patients who are on BTK inhibitor monotherapy.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Recent literature",
+    "claims": [
+     {
+      "text": "Biologic therapies for CLL, including BTK inhibitors, improve efficacy but infection risk remains considerable.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43119803/",
+      "sourceTitle": "PubMed 43119803 (2026, Infectious disease clinics of North America): Infectious Complications Related to Biologics in Chronic Lymphocytic Leukemia and B-cell Lymphoma.",
+      "quote": "Novel biologic therapies such as monoclonal antibodies and Bruton tyrosine kinase and B-cell lymphoma 2 inhibitors have demonstrated excellent efficacy and tolerability; however, the risk of infections remains considerable.",
+      "verified": true
+     },
+     {
+      "text": "Combining zilovertamab with ibrutinib showed comparable safety and exploratory prolonged disease control in del(17p) CLL.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42827116/",
+      "sourceTitle": "PubMed 42827116 (2026, Leukemia): Inhibition of ROR1 signaling with zilovertamab plus ibrutinib in chronic lymphocytic leukemia: safety, mechanistic insights, and an exploratory signal in del(17p) disease.",
+      "quote": "Z + I was well tolerated, with no dose‑limiting toxicities and safety profile consistent with BTK inhibition. In a post hoc subset of 10 patients with del(17p), Z + I was associated with prolonged disease control relative to historical BTK inhibitor experience;",
+      "verified": false
+     },
+     {
+      "text": "The BTKA428D mutation confers pan‑resistance to both BTK inhibitors and degraders via steric clash with the adenine‑mimetic moiety.",
+      "source": "S9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42484277/",
+      "sourceTitle": "PubMed 42484277 (2026, Cancer discovery): Molecular and Structural Basis of Pan-Resistance to BTK Degraders and Inhibitors.",
+      "quote": "BTKA428D conferred pan-resistance to BTK inhibitors and degraders. In the absence of BTK-directed therapies, however, cells bearing BTKA428D exhibited a competitive disadvantage. A crystal structure of BTKA428D revealed that the mutant aspartate clashes with the adenine ring of adenosine triphosphate and the adenine-mimetic moiety of BTK inhibitors and degraders.",
+      "verified": true
+     },
+     {
+      "text": "Non‑covalent BTK inhibitors such as pirtobrutinib overcome C481‑mediated resistance and show improved cardiovascular safety.",
+      "source": "S10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106288/",
+      "sourceTitle": "PubMed 43106288 (2026, Current hematologic malignancy reports): Non-Covalent BTK Inhibitors and Next-Generation BTK Targeting in Chronic Lymphocytic Leukemia.",
+      "quote": "ncBTKis were developed to overcome BTK C481-mediated resistance to covalent Bruton tyrosine kinase inhibitors (cBTKis). The ncBTKi pirtobrutinib was initially approved for relapsed CLL patients based on the phase 1/2 BRUIN and phase 3 BRUIN CLL-321 trials. In treatment-naive patients, pirtobrutinib demonstrated superior progression-free survival (PFS) versus chemoimmunotherapy and noninferior overall response rate (ORR) versus ibrutinib, with an improved cardiovascular safety profile.",
+      "verified": true
+     },
+     {
+      "text": "Kinase‑deficient BTK variants may retain scaffolding functions that sustain downstream signaling, challenging the catalytic‑only inhibition model.",
+      "source": "S11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43102279/",
+      "sourceTitle": "PubMed 43102279 (2026, Expert review of hematology): Mechanisms of resistance to BTK inhibitors in chronic lymphocytic leukemia: the emerging role of kinase-deficient BTK variants.",
+      "quote": "Emerging evidence suggests that some kinase-deficient BTK variants, including kinase-impaired and kinase-dead variants, may retain the capacity to sustain downstream signaling through non-catalytic scaffold functions, challenging the traditional paradigm that therapeutic efficacy depends solely on catalytic inhibition.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Risks and open questions",
+    "claims": [
+     {
+      "text": "BTK inhibitor therapy carries an unexpectedly high risk of cardiac toxicity, including heart failure and ventricular arrhythmia.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43042224/",
+      "sourceTitle": "PubMed 43042224 (2026, EJHaem): A Phase 1, Dose Escalation Study of Lenalidomide and Ibrutinib for Relapsed/Refractory Chronic Lymphocytic Leukemia.",
+      "quote": "Significant cardiac toxicity occurred in 26%, including heart failure and ventricular arrhythmia (2 patients [7%] each).",
+      "verified": true
+     },
+     {
+      "text": "Pan‑resistance mutations like BTKA428D limit the durability of BTK‑directed therapies and require combination strategies.",
+      "source": "S9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42484277/",
+      "sourceTitle": "PubMed 42484277 (2026, Cancer discovery): Molecular and Structural Basis of Pan-Resistance to BTK Degraders and Inhibitors.",
+      "quote": "BTKA428D conferred pan-resistance to BTK inhibitors and degraders... Combining BTK degraders with venetoclax mitigated the expansion of BTKA428D.",
+      "verified": true
+     },
+     {
+      "text": "Complex karyotype and TP53 aberrations are enriched in BTK inhibitor‑resistant CLL, suggesting non‑BTK drivers of resistance.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43041018/",
+      "sourceTitle": "PubMed 43041018 (2026, British journal of haematology): Complex karyotype and non-BTK driver mutations associated with BTK inhibitor resistance in chronic lymphocytic leukaemia.",
+      "quote": "Complex karyotype, specifically 8p loss, was significantly enriched in the PD group. tumour protein p53 (TP53)... were also significantly more prevalent in the PD group (all p < 0.05).",
+      "verified": true
+     },
+     {
+      "text": "The long‑term role of allogeneic transplantation in the BTK inhibitor era remains undefined due to transplant‑related mortality and evolving therapies.",
+      "source": "S12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43068680/",
+      "sourceTitle": "PubMed 43068680 (2026, European journal of haematology): The Changing Role of Allogeneic Transplantation in Chronic Lymphocytic Leukaemia: Referral and Timing in the Targeted Therapy Era.",
+      "quote": "Allogeneic haematopoietic cell transplantation (allo-HCT) remains a potentially curative option for selected patients with chronic lymphocytic leukaemia (CLL), but carries substantial non-relapse mortality and graft-versus-host disease.",
+      "verified": true
+     }
+    ]
+   }
+  ]
+ }
+}

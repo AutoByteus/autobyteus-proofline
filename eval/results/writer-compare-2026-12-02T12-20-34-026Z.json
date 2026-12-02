@@ -1,0 +1,406 @@
+{
+ "generatedAt": "2026-12-02T12:20:34.026Z",
+ "targets": [
+  "APOE",
+  "BRAF",
+  "BTK",
+  "CD274",
+  "EGFR",
+  "ERBB2",
+  "IDH1",
+  "JAK2",
+  "KRAS",
+  "LRRK2",
+  "PCSK9",
+  "TREM2"
+ ],
+ "setup": {
+  "sources": "the saved sources of the published Nemotron 3 Super dossier runs (eval/results/dossier-runs); no new retrieval",
+  "prompt": "the app writer prompt (src/agent.js), checked against the source at start",
+  "verification": "src/verify.js",
+  "maxTokens": 8000,
+  "concurrency": 3,
+  "nemotron": {
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reasoningEffort": "low",
+   "temperature": 0,
+   "price": {
+    "input": 0.3,
+    "output": 0.8999999999999999
+   }
+  },
+  "claude": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "temperature": "not sent (not accepted by this model)",
+   "price": {
+    "input": 4,
+    "output": 20
+   },
+   "budgetUsd": 2
+  },
+  "latencyNote": "writer call(s) only, including the one JSON retry when needed; retrieval and planning excluded; three requests in flight"
+ },
+ "nemotron": {
+  "attempted": 12,
+  "skipped": 0,
+  "failures": 0,
+  "failureReasons": [],
+  "claims": 234,
+  "verified": 221,
+  "verifiedShare": 0.9444444444444444,
+  "runsAllSixSections": 12,
+  "runsAtLeast80PctVerified": 12,
+  "meanCostUsd": 0.0061083,
+  "totalCostUsd": 0.07329959999999999,
+  "medianLatencyMs": 12132,
+  "p90LatencyMs": 17262,
+  "meanPromptTokens": 8787,
+  "meanCompletionTokens": 3858
+ },
+ "claude": {
+  "attempted": 12,
+  "skipped": 0,
+  "failures": 3,
+  "failureReasons": [
+   "APOE: refusal",
+   "BRAF: refusal",
+   "CD274: refusal"
+  ],
+  "claims": 221,
+  "verified": 220,
+  "verifiedShare": 0.995475113122172,
+  "runsAllSixSections": 9,
+  "runsAtLeast80PctVerified": 9,
+  "meanCostUsd": 0.10701533333333331,
+  "totalCostUsd": 1.2841839999999998,
+  "medianLatencyMs": 20836,
+  "p90LatencyMs": 23216,
+  "meanPromptTokens": 14600,
+  "meanCompletionTokens": 2431
+ },
+ "publishedNemotronFullRun": {
+  "note": "full-run figures of the published dossier runs (planner calls, retrieval and writer together; writer-only is not separable in the saved records)",
+  "claims": 236,
+  "verified": 222,
+  "medianLatencyMs": 21887,
+  "meanCostUsd": 0.009926875
+ },
+ "rows": [
+  {
+   "target": "APOE",
+   "nemotron": {
+    "target": "APOE",
+    "writer": "nemotron",
+    "claims": 18,
+    "verified": 18,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.006641699999999999,
+    "latencyMs": 17262,
+    "promptTokens": 8051,
+    "completionTokens": 4696
+   },
+   "claude": {
+    "target": "APOE",
+    "writer": "claude",
+    "failure": "refusal",
+    "costUsd": 0.056656,
+    "latencyMs": 2807,
+    "promptTokens": 13484,
+    "completionTokens": 136
+   }
+  },
+  {
+   "target": "BRAF",
+   "nemotron": {
+    "target": "BRAF",
+    "writer": "nemotron",
+    "claims": 18,
+    "verified": 18,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.006267,
+    "latencyMs": 17264,
+    "promptTokens": 7837,
+    "completionTokens": 4351
+   },
+   "claude": {
+    "target": "BRAF",
+    "writer": "claude",
+    "failure": "refusal",
+    "costUsd": 0.069044,
+    "latencyMs": 9329,
+    "promptTokens": 13021,
+    "completionTokens": 848
+   }
+  },
+  {
+   "target": "BTK",
+   "nemotron": {
+    "target": "BTK",
+    "writer": "nemotron",
+    "claims": 23,
+    "verified": 21,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.0054066,
+    "latencyMs": 10444,
+    "promptTokens": 8560,
+    "completionTokens": 3154
+   },
+   "claude": {
+    "target": "BTK",
+    "writer": "claude",
+    "claims": 25,
+    "verified": 25,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.113692,
+    "latencyMs": 20661,
+    "promptTokens": 13873,
+    "completionTokens": 2910
+   }
+  },
+  {
+   "target": "CD274",
+   "nemotron": {
+    "target": "CD274",
+    "writer": "nemotron",
+    "claims": 18,
+    "verified": 18,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.0064865999999999995,
+    "latencyMs": 15531,
+    "promptTokens": 8149,
+    "completionTokens": 4491
+   },
+   "claude": {
+    "target": "CD274",
+    "writer": "claude",
+    "failure": "refusal",
+    "costUsd": 0.098632,
+    "latencyMs": 19188,
+    "promptTokens": 13983,
+    "completionTokens": 2135
+   }
+  },
+  {
+   "target": "EGFR",
+   "nemotron": {
+    "target": "EGFR",
+    "writer": "nemotron",
+    "claims": 26,
+    "verified": 22,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.0046898999999999995,
+    "latencyMs": 10533,
+    "promptTokens": 7659,
+    "completionTokens": 2658
+   },
+   "claude": {
+    "target": "EGFR",
+    "writer": "claude",
+    "claims": 25,
+    "verified": 25,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.109208,
+    "latencyMs": 20836,
+    "promptTokens": 12957,
+    "completionTokens": 2869
+   }
+  },
+  {
+   "target": "ERBB2",
+   "nemotron": {
+    "target": "ERBB2",
+    "writer": "nemotron",
+    "claims": 22,
+    "verified": 20,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.005997,
+    "latencyMs": 13735,
+    "promptTokens": 8638,
+    "completionTokens": 3784
+   },
+   "claude": {
+    "target": "ERBB2",
+    "writer": "claude",
+    "claims": 24,
+    "verified": 24,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.111236,
+    "latencyMs": 20218,
+    "promptTokens": 14419,
+    "completionTokens": 2678
+   }
+  },
+  {
+   "target": "IDH1",
+   "nemotron": {
+    "target": "IDH1",
+    "writer": "nemotron",
+    "claims": 20,
+    "verified": 19,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.006954299999999999,
+    "latencyMs": 13384,
+    "promptTokens": 8517,
+    "completionTokens": 4888
+   },
+   "claude": {
+    "target": "IDH1",
+    "writer": "claude",
+    "claims": 25,
+    "verified": 25,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.112096,
+    "latencyMs": 19987,
+    "promptTokens": 14079,
+    "completionTokens": 2789
+   }
+  },
+  {
+   "target": "JAK2",
+   "nemotron": {
+    "target": "JAK2",
+    "writer": "nemotron",
+    "claims": 13,
+    "verified": 12,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.006379799999999999,
+    "latencyMs": 10437,
+    "promptTokens": 11513,
+    "completionTokens": 3251
+   },
+   "claude": {
+    "target": "JAK2",
+    "writer": "claude",
+    "claims": 25,
+    "verified": 25,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.135904,
+    "latencyMs": 21093,
+    "promptTokens": 18646,
+    "completionTokens": 3066
+   }
+  },
+  {
+   "target": "KRAS",
+   "nemotron": {
+    "target": "KRAS",
+    "writer": "nemotron",
+    "claims": 16,
+    "verified": 16,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.0060297,
+    "latencyMs": 12132,
+    "promptTokens": 8555,
+    "completionTokens": 3848
+   },
+   "claude": {
+    "target": "KRAS",
+    "writer": "claude",
+    "claims": 25,
+    "verified": 25,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.116084,
+    "latencyMs": 22213,
+    "promptTokens": 14351,
+    "completionTokens": 2934
+   }
+  },
+  {
+   "target": "LRRK2",
+   "nemotron": {
+    "target": "LRRK2",
+    "writer": "nemotron",
+    "claims": 19,
+    "verified": 19,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.007272299999999999,
+    "latencyMs": 15339,
+    "promptTokens": 7831,
+    "completionTokens": 5470
+   },
+   "claude": {
+    "target": "LRRK2",
+    "writer": "claude",
+    "claims": 23,
+    "verified": 23,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.109048,
+    "latencyMs": 20889,
+    "promptTokens": 12652,
+    "completionTokens": 2922
+   }
+  },
+  {
+   "target": "PCSK9",
+   "nemotron": {
+    "target": "PCSK9",
+    "writer": "nemotron",
+    "claims": 19,
+    "verified": 18,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.006481199999999999,
+    "latencyMs": 11293,
+    "promptTokens": 10591,
+    "completionTokens": 3671
+   },
+   "claude": {
+    "target": "PCSK9",
+    "writer": "claude",
+    "claims": 25,
+    "verified": 25,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.134404,
+    "latencyMs": 23216,
+    "promptTokens": 17611,
+    "completionTokens": 3198
+   }
+  },
+  {
+   "target": "TREM2",
+   "nemotron": {
+    "target": "TREM2",
+    "writer": "nemotron",
+    "claims": 22,
+    "verified": 20,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.0046935,
+    "latencyMs": 6528,
+    "promptTokens": 9546,
+    "completionTokens": 2033
+   },
+   "claude": {
+    "target": "TREM2",
+    "writer": "claude",
+    "claims": 24,
+    "verified": 23,
+    "sectionsFilled": 6,
+    "droppedUnsourced": 0,
+    "costUsd": 0.11818,
+    "latencyMs": 19557,
+    "promptTokens": 16125,
+    "completionTokens": 2684
+   }
+  }
+ ]
+}

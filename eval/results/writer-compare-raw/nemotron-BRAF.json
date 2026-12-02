@@ -1,0 +1,190 @@
+{
+ "target": "BRAF",
+ "writer": "nemotron",
+ "claims": 18,
+ "verified": 18,
+ "sectionsFilled": 6,
+ "droppedUnsourced": 0,
+ "costUsd": 0.006267,
+ "latencyMs": 17264,
+ "promptTokens": 7837,
+ "completionTokens": 4351,
+ "dossier": {
+  "sections": [
+   {
+    "title": "Summary",
+    "claims": [
+     {
+      "text": "BRAF is a serine/threonine-protein kinase that transduces mitogenic signals from the cell membrane to the nucleus and activates the MAPK pathway by phosphorylating MAP2K1.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P15056/entry",
+      "sourceTitle": "UniProt P15056 (Serine/threonine-protein kinase B-raf): function",
+      "quote": "Protein kinase involved in the transduction of mitogenic signals from the cell membrane to the nucleus (Probable). Phosphorylates MAP2K1, and thereby activates the MAP kinase signal transduction pathway",
+      "verified": true
+     },
+     {
+      "text": "The BRAF V600E mutant is a prevalent cancer-associated kinase mutation, especially in melanoma, where it drives RAF/MEK/ERK pathway activation.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42727358/",
+      "sourceTitle": "PubMed 42727358 (2027, Computational biology and chemistry): Combined multi-parameter filtering and prioritization of a chemical library for cancer disease target.",
+      "quote": "The B-Raf V600E mutant is prevalent cancer-associated kinase mutation, particularly in melanoma, where it promotes the activation of the RAF/MEK/ERK.",
+      "verified": true
+     },
+     {
+      "text": "Dabrafenib mesylate is an approved BRAF inhibitor for melanoma, metastatic melanoma, low-grade glioma, and Erdheim-Chester disease.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000157764",
+      "sourceTitle": "Open Targets BRAF: drugs and clinical candidates",
+      "quote": "DABRAFENIB MESYLATE (max clinical stage APPROVAL; indications: melanoma, metastatic melanoma, low grade glioma, Erdheim-Chester disease)",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Biology & function",
+    "claims": [
+     {
+      "text": "BRAF phosphorylates MAP2K1, thereby activating the MAP kinase signal transduction pathway.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P15056/entry",
+      "sourceTitle": "UniProt P15056 (Serine/threonine-protein kinase B-raf): function",
+      "quote": "Phosphorylates MAP2K1, and thereby activates the MAP kinase signal transduction pathway",
+      "verified": true
+     },
+     {
+      "text": "BRAF may play a role in the postsynaptic responses of hippocampal neurons.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P15056/entry",
+      "sourceTitle": "UniProt P15056 (Serine/threonine-protein kinase B-raf): function",
+      "quote": "May play a role in the postsynaptic responses of hippocampal neurons (PubMed:1508179)",
+      "verified": true
+     },
+     {
+      "text": "RAF kinases are key players in the mitogen-activated protein kinase (MAPK) pathway.",
+      "source": "S14",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26601866/",
+      "sourceTitle": "PubMed 26601866 (2016, Cancer treatment and research): Targeted Therapy for Melanoma.",
+      "quote": "RAF kinases, which are key players in the mitogen-activated protein kinase (MAPK) pathway.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Disease evidence",
+    "claims": [
+     {
+      "text": "Defects in BRAF are found in a wide range of cancers.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/P15056/entry",
+      "sourceTitle": "UniProt P15056 (Serine/threonine-protein kinase B-raf): disease annotations",
+      "quote": "Defects in BRAF are found in a wide range of cancers",
+      "verified": true
+     },
+     {
+      "text": "BRAF shows a strong association with melanoma (overall association score 0.82; clinical 0.98, affected_pathway 0.43, literature 1.00, genetic_association 0.70, somatic_mutation 0.80).",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000157764",
+      "sourceTitle": "Open Targets BRAF (B-Raf proto-oncogene, serine/threonine kinase): disease associations",
+      "quote": "melanoma (overall association score 0.82; clinical 0.98, affected_pathway 0.43, literature 1.00, genetic_association 0.70, somatic_mutation 0.80)",
+      "verified": true
+     },
+     {
+      "text": "Primary dermal melanoma exhibits a lower prevalence of BRAF alterations compared with metastatic cutaneous melanoma.",
+      "source": "S9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42849799/",
+      "sourceTitle": "PubMed 42849799 (2026, Human pathology): Comprehensive genomic characterization of primary dermal melanoma: Delineating it from metastatic melanoma with unknown primary.",
+      "quote": "Compared with CMM, PDM demonstrated a distinct mutational profile, characterized by a higher frequency of NRAS and TP53 mutations, and a lower prevalence of BRAF alterations.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Therapeutic landscape",
+    "claims": [
+     {
+      "text": "Encorafenib is in Phase 4 development for melanoma, colorectal neoplasm, and metastatic melanoma.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000157764",
+      "sourceTitle": "Open Targets BRAF: drugs and clinical candidates",
+      "quote": "ENCORAFENIB (max clinical stage PHASE_4; indications: melanoma, colorectal neoplasm, neoplasm, metastatic melanoma)",
+      "verified": true
+     },
+     {
+      "text": "Pixorafenib is a Phase 2 investigational BRAF inhibitor indicated for melanoma, thyroid cancer, neoplasm, and hairy cell leukemia.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000157764",
+      "sourceTitle": "Open Targets BRAF: drugs and clinical candidates",
+      "quote": "PLIXORAFENIB (max clinical stage PHASE_2; indications: melanoma, thyroid cancer, neoplasm, hairy cell leukemia)",
+      "verified": true
+     },
+     {
+      "text": "XL-281 is a Phase 1/2 investigational agent being evaluated for colorectal cancer and melanoma.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000157764",
+      "sourceTitle": "Open Targets BRAF: drugs and clinical candidates",
+      "quote": "XL-281 (max clinical stage PHASE_1_2; indications: colorectal cancer, melanoma)",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Recent literature",
+    "claims": [
+     {
+      "text": "FAK inhibition combined with the RAF-MEK clamp avutometinib overcomes resistance in models derived from BRAFi/MEKi-resistant melanoma patients and immunotherapy-resistant syngeneic mouse models.",
+      "source": "S10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40020669/",
+      "sourceTitle": "PubMed 40020669 (2025, Cancer cell): FAK inhibition combined with the RAF-MEK clamp avutometinib overcomes resistance to targeted and immune therapies in BRAF V600E melanoma.",
+      "quote": "FAKi plus avutometinib overcomes resistance in multiple models derived from BRAFi plus MEKi-resistant melanoma patients and immunotherapy-resistant syngeneic mouse models.",
+      "verified": true
+     },
+     {
+      "text": "Inhibition of polyamine biosynthesis or c-Myc reversed vemurafenib resistance both in vitro cell line models and in vivo in a xenograft model.",
+      "source": "S11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38965534/",
+      "sourceTitle": "PubMed 38965534 (2024, Molecular cancer): Polyamine and EIF5A hypusination downstream of c-Myc confers targeted therapy resistance in BRAF mutant melanoma.",
+      "quote": "Inhibition of polyamine biosynthesis or c-Myc reversed vemurafenib resistance both in vitro cell line models and in vivo in a xenograft model.",
+      "verified": true
+     },
+     {
+      "text": "Multiple genetic and non-genetic mechanisms contribute to treatment failure, commonly leading to reactivation of the MAPK pathway.",
+      "source": "S12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32956754/",
+      "sourceTitle": "PubMed 32956754 (2021, Biochimica et biophysica acta. General subjects): Resistance mechanisms to targeted therapy in BRAF-mutant melanoma - A mini review.",
+      "quote": "Multiple genetic and non-genetic mechanisms contribute to treatment failure, commonly leading to the reactivation of the MAPK pathway.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Risks and open questions",
+    "claims": [
+     {
+      "text": "Numerous issues related to dose, tolerability, and administration sequence of BRAF-targeted therapies still need clarification.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33419275/",
+      "sourceTitle": "PubMed 33419275 (2020, International journal of molecular sciences): Clinical Implications of Acquired BRAF Inhibitors Resistance in Melanoma.",
+      "quote": "However, numerous issues related to dose, tolerability and administration sequence still need to be clarified, as is to be expected from currently ongoing trials.",
+      "verified": true
+     },
+     {
+      "text": "Bladder involvement in melanoma is rare and associated with poor prognosis, highlighting a gap in understanding atypical metastatic sites.",
+      "source": "S8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42973940/",
+      "sourceTitle": "PubMed 42973940 (2026, Molecular and clinical oncology): Bladder metastasis from cutaneous melanoma during adjuvant immunotherapy: A case report and literature review.",
+      "quote": "Bladder involvement is rare and associated with poor prognosis.",
+      "verified": true
+     },
+     {
+      "text": "The sources do not report efficacy outcomes for the adjuvant encorafenib/binimetinib trial in high-risk stage II melanoma.",
+      "source": "S18",
+      "url": "https://clinicaltrials.gov/study/NCT05270044",
+      "sourceTitle": "ClinicalTrials.gov NCT05270044 (ACTIVE_NOT_RECRUITING, PHASE3)",
+      "quote": "The purpose of the Columbus-AD study is to evaluate the efficacy and safety of 12 months of encorafenib in combination with binimetinib in adjuvant setting of BRAF V600E/K mutant stage IIB/C melanoma versus the current standard of care (surveillance).",
+      "verified": true
+     }
+    ]
+   }
+  ]
+ }
+}

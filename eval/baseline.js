@@ -29,5 +29,5 @@ export async function baselineChat({ model, system, user, messages, maxTokens, e
   const started = Date.now();
   const res = await client.messages.create({ model, max_tokens: maxTokens, system, messages: messages ?? [{ role: 'user', content: user }], output_config: { effort } });
   const text = res.stop_reason === 'refusal' ? '' : res.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
-  return { message: { content: text }, usage: { prompt_tokens: res.usage.input_tokens, completion_tokens: res.usage.output_tokens }, ms: Date.now() - started, stopReason: res.stop_reason };
+  return { message: { content: text }, usage: { prompt_tokens: res.usage.input_tokens, completion_tokens: res.usage.output_tokens }, ms: Date.now() - started, stopReason: res.stop_reason, stopDetails: res.stop_details ?? null };
 }

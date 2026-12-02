@@ -1,0 +1,198 @@
+{
+ "target": "PCSK9",
+ "writer": "nemotron",
+ "claims": 19,
+ "verified": 18,
+ "sectionsFilled": 6,
+ "droppedUnsourced": 0,
+ "costUsd": 0.006481199999999999,
+ "latencyMs": 11293,
+ "promptTokens": 10591,
+ "completionTokens": 3671,
+ "dossier": {
+  "sections": [
+   {
+    "title": "Summary",
+    "claims": [
+     {
+      "text": "PCSK9 is a crucial player in the regulation of plasma cholesterol homeostasis.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q8NBP7/entry",
+      "sourceTitle": "UniProt Q8NBP7 (Proprotein convertase subtilisin/kexin type 9): function",
+      "quote": "Crucial player in the regulation of plasma cholesterol homeostasis.",
+      "verified": true
+     },
+     {
+      "text": "Gain‑of‑function PCSK9 mutations cause familial hypercholesterolemia type 3.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/Q8NBP7/entry",
+      "sourceTitle": "UniProt Q8NBP7 (Proprotein convertase subtilisin/kexin type 9): disease annotations",
+      "quote": "A form of hypercholesterolemia, a disorder of lipoprotein metabolism characterized by elevated serum low-density lipoprotein (LDL) cholesterol levels",
+      "verified": true
+     },
+     {
+      "text": "PCSK9 shows a strong overall association with hypercholesterolemia (score 0.83) in Open Targets.",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000169174",
+      "sourceTitle": "Open Targets PCSK9 (proprotein convertase subtilisin/kexin type 9): disease associations for Hypercholesterolemia",
+      "quote": "Open Targets associations for PCSK9: Hypercholesterolemia (overall association score 0.83; literature 0.86, genetic_association 0.95, genetic_literature 0.61, clinical 0.97).",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Biology & function",
+    "claims": [
+     {
+      "text": "PCSK9 binds LDLR family members and promotes their degradation in intracellular acidic compartments.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q8NBP7/entry",
+      "sourceTitle": "UniProt Q8NBP7 (Proprotein convertase subtilisin/kexin type 9): function",
+      "quote": "Binds to low-density lipid receptor family members: low density lipoprotein receptor (LDLR), very low density lipoprotein receptor (VLDLR), apolipoprotein E receptor (LRP1/APOER) and apolipoprotein receptor 2 (LRP8/APOER2), and promotes their degradation in intracellular acidic compartments",
+      "verified": true
+     },
+     {
+      "text": "It can inhibit LDLR recycling or direct it to lysosomes for degradation via a clathrin‑LDLRAP1/ARH‑mediated pathway.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q8NBP7/entry",
+      "sourceTitle": "UniProt Q8NBP7 (Proprotein convertase subtilisin/kexin type 9): function",
+      "quote": "Acts via a non-proteolytic mechanism to enhance the degradation of the hepatic LDLR through a clathrin LDLRAP1/ARH-mediated pathway. May prevent the recycling of LDLR from endosomes to the cell surface or direct it to lysosomes for degradation.",
+      "verified": true
+     },
+     {
+      "text": "PCSK9 can induce ubiquitination of LDLR leading to its subsequent degradation.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q8NBP7/entry",
+      "sourceTitle": "UniProt Q8NBP7 (Proprotein convertase subtilisin/kexin type 9): function",
+      "quote": "Can induce ubiquitination of LDLR leading to its subsequent degradation (PubMed:17461796, PubMed:18197702, PubMed:18799458, PubMed:22074827).",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Disease evidence",
+    "claims": [
+     {
+      "text": "Familial hypercholesterolemia type 3 is autosomal dominant and features elevated LDL‑cholesterol, tendon xanthomas and premature coronary heart disease.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/Q8NBP7/entry",
+      "sourceTitle": "UniProt Q8NBP7 (Proprotein convertase subtilisin/kexin type 9): disease annotations",
+      "quote": "Hypercholesterolemia, familial, 3: A form of hypercholesterolemia, a disorder of lipoprotein metabolism characterized by elevated serum low-density lipoprotein (LDL) cholesterol levels, which result in excess deposition of cholesterol in tissues and leads to xanthelasma, xanthomas, accelerated atherosclerosis and increased risk of premature coronary heart disease. FHCL3 inheritance is autosomal dominant.",
+      "verified": true
+     },
+     {
+      "text": "Loss‑of‑function PCSK9 variants are associated with very low LDL‑C and protection against atherosclerotic cardiovascular disease.",
+      "source": "S16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37331523/",
+      "sourceTitle": "PubMed 37331523 (2023, Pharmacology & therapeutics): Targeting PCSK9 to tackle cardiovascular disease.",
+      "quote": "loss-of-function PCSK9 mutations are associated with very low LDL-C levels and protection against CAD.",
+      "verified": true
+     },
+     {
+      "text": "Gain‑of‑function PCSK9 mutations cause severe hypercholesterolemia and increased ASCVD risk.",
+      "source": "S16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37331523/",
+      "sourceTitle": "PubMed 37331523 (2023, Pharmacology & therapeutics): Targeting PCSK9 to tackle cardiovascular disease.",
+      "quote": "gain-of-function PCSK9 mutations are causative of familial hypercholesterolemia, a severe condition with extremely high plasma cholesterol levels and increased ASCVD risk",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Therapeutic landscape",
+    "claims": [
+     {
+      "text": "Several anti‑PCSK9 monoclonal antibodies are in clinical development, including bococizumab, lerodalcip, ongericimab, tafolecimab and others.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000169174",
+      "sourceTitle": "Open Targets PCSK9: drugs and clinical candidates",
+      "quote": "Drugs and clinical candidates for PCSK9: BOCOCIZUMAB (max clinical stage PHASE_3; indications: chronic obstructive pulmonary disease, hyperlipidemia, familial hypercholesterolemia, inherited lipid metabolism disorder); LERODALCIBEP (max clinical stage PHASE_3; indications: familial hypercholesterolemia, cardiovascular disorder, Hypercholesterolemia); ONGERICIMAB (max clinical stage PHASE_3; indications: Combined hyperlipidemia, familial hypercholesterolemia, colorectal cancer, hyperlipidemia); TAFOLECIMAB (max clinical stage PHASE_3; indications: familial hypercholesterolemia, Hypercholesterolemia, Combined hyperlipidemia, rectal cancer);",
+      "verified": true
+     },
+     {
+      "text": "Inclisiran sodium, a siRNA targeting PCSK9, has reached Phase 4 and is investigated for hypercholesterolemia and cardiovascular outcomes.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000169174",
+      "sourceTitle": "Open Targets PCSK9: drugs and clinical candidates",
+      "quote": "INCLISIRAN SODIUM (max clinical stage PHASE_4; indications: Hypercholesterolemia, familial hypercholesterolemia, atherosclerosis, cardiovascular disorder);",
+      "verified": true
+     },
+     {
+      "text": "Alirocumab and evolocumab are Phase 4 anti‑PCSK9 antibodies evaluated for cardiovascular disorder and familial hypercholesterolemia.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000169174",
+      "sourceTitle": "Open Targets PCSK9: drugs and clinical candidates",
+      "quote": "ALIROCUMAB (max clinical stage PHASE_4; indications: cardiovascular disorder, coronary artery disorder, familial hypercholesterolemia, Hypercholesterolemia); EVOLOCUMAB (max clinical stage PHASE_4; indications: cardiovascular disorder, familial hypercholesterolemia, Hypercholesterolemia, coronary artery disorder);",
+      "verified": false
+     },
+     {
+      "text": "Enlicitide (MK‑0616) is an oral PCSK9 inhibitor currently in Phase 3 trials for hypercholesterolemia.",
+      "source": "S11",
+      "url": "https://clinicaltrials.gov/study/NCT06450366",
+      "sourceTitle": "ClinicalTrials.gov NCT06450366 (COMPLETED, PHASE3)",
+      "quote": "A Study to Evaluate the Efficacy and Safety of Enlicitide (MK-0616, Oral PCSK9 Inhibitor) Compared With Ezetimibe or Bempedoic Acid or Ezetimibe and Bempedoic Acid in Adults With Hypercholesterolemia (MK-0616-018/CORALreef AddOn).",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Recent literature",
+    "claims": [
+     {
+      "text": "Evolocumab reduced LDL‑C by a mean of 59% versus placebo and lowered the risk of major cardiovascular events (HR 0.85).",
+      "source": "S15",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28304224/",
+      "sourceTitle": "PubMed 28304224 (2017, The New England journal of medicine): Evolocumab and Clinical Outcomes in Patients with Cardiovascular Disease.",
+      "quote": "At 48 weeks, the least-squares mean percentage reduction in LDL cholesterol levels with evolocumab, as compared with placebo, was 59%, from a median baseline value of 92 mg per deciliter (2.4 mmol per liter) to 30 mg per deciliter (0.78 mmol per liter) (P<0.001). Relative to placebo, evolocumab treatment significantly reduced the risk of the primary end point (1344 patients [9.8%] vs. 1563 patients [11.3%]; hazard ratio, 0.85; 95% confidence interval [CI], 0.79 to 0.92; P<0.001)",
+      "verified": true
+     },
+     {
+      "text": "The oral small‑molecule PCSK9 inhibitor AZD0780 produced dose‑dependent LDL‑C reductions of up to ‑50.7% at 30 mg versus placebo.",
+      "source": "S14",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40167413/",
+      "sourceTitle": "PubMed 40167413 (2025, Journal of the American College of Cardiology): An Oral PCSK9 Inhibitor for Treatment of Hypercholesterolemia: The PURSUIT Randomized Trial.",
+      "quote": "At week 12, compared with baseline, the placebo-corrected difference in least squares mean percent change of LDL-C for AZD0780 1, 3, 10, and 30 mg vs placebo was -35.3% (95% CI: -43.6% to -26.9%), -37.9% (95% CI:-46.3% to -29.5%), -45.2% (95% CI: -53.5% to -36.9%), and -50.7% (95% CI: -59.0% to -42.4%), respectively.",
+      "verified": true
+     },
+     {
+      "text": "VERVE‑102 base‑editing achieved up to 88% PCSK9 reduction and a corresponding 62% LDL‑C decrease at the highest dose.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42187087/",
+      "sourceTitle": "PubMed 42187087 (2026, The New England journal of medicine): In Vivo Base Editing of PCSK9 with VERVE-102 for Hypercholesterolemia.",
+      "quote": "Dose-dependent mean reductions in the PCSK9 level ranged from 51% at the 0.3-mg-per-kilogram dose to 88% at the 1.0-mg-per-kilogram dose. Corresponding reductions in the LDL cholesterol level ranged from 9% at the 0.3-mg-per-kilogram dose to 62% at the 1.0-mg-per-kilogram dose, with an absolute reduction of 78 mg per deciliter at the highest dose.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Risks and open questions",
+    "claims": [
+     {
+      "text": "Long‑term cardiovascular outcome data for inclisiran remain limited, as its efficacy in outcomes trials has not yet been proven.",
+      "source": "S24",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42567431/",
+      "sourceTitle": "PubMed 42567431 (2027, American heart journal): HPS-4/TIMI 65/ORION-4: A double-blind randomized placebo-controlled trial assessing the effects of inclisiran on clinical outcomes among people with atherosclerotic cardiovascular disease: Trial design, recruitment, and baseline characteristics.",
+      "quote": "To date, however, the efficacy and safety of inclisiran have not been proven in a cardiovascular outcomes trial.",
+      "verified": true
+     },
+     {
+      "text": "The durability and safety of oral PCSK9 inhibitors such as AZD0780 require further investigation beyond 12‑week trials.",
+      "source": "S14",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40167413/",
+      "sourceTitle": "PubMed 40167413 (2025, Journal of the American College of Cardiology): An Oral PCSK9 Inhibitor for Treatment of Hypercholesterolemia: The PURSUIT Randomized Trial.",
+      "quote": "AZD0780 demonstrated robust, dose-dependent reductions in LDL-C with a favorable safety and tolerability profile supporting further development of this once daily, oral tr…",
+      "verified": true
+     },
+     {
+      "text": "Base‑editing approaches like VERVE‑102 need longer follow‑up to confirm sustained LDL‑C lowering and assess off‑target effects.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42187087/",
+      "sourceTitle": "PubMed 42187087 (2026, The New England journal of medicine): In Vivo Base Editing of PCSK9 with VERVE-102 for Hypercholesterolemia.",
+      "quote": "Reductions appeared to be durable throughout follow-up, which was at least 1 year in 15 participants.",
+      "verified": true
+     }
+    ]
+   }
+  ]
+ }
+}

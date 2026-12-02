@@ -1,0 +1,121 @@
+{
+ "generatedAt": "2026-12-02T12:24:51.795Z",
+ "targets": [
+  "APOE",
+  "BRAF",
+  "CD274"
+ ],
+ "setup": {
+  "sources": "the saved sources of the published Nemotron 3 Super dossier runs (eval/results/dossier-runs); no new retrieval",
+  "prompt": "the app writer prompt (src/agent.js), checked against the source at start",
+  "verification": "src/verify.js",
+  "maxTokens": 8000,
+  "concurrency": 3,
+  "nemotron": {
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reasoningEffort": "low",
+   "temperature": 0,
+   "price": {
+    "input": 0.3,
+    "output": 0.8999999999999999
+   }
+  },
+  "claude": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "temperature": "not sent (not accepted by this model)",
+   "price": {
+    "input": 4,
+    "output": 20
+   },
+   "budgetUsd": 1
+  },
+  "latencyNote": "writer call(s) only, including the one JSON retry when needed; retrieval and planning excluded; three requests in flight"
+ },
+ "nemotron": null,
+ "claude": {
+  "attempted": 3,
+  "skipped": 0,
+  "failures": 3,
+  "failureReasons": [
+   "APOE: refusal",
+   "BRAF: refusal",
+   "CD274: refusal"
+  ],
+  "claims": 0,
+  "verified": 0,
+  "verifiedShare": null,
+  "runsAllSixSections": 0,
+  "runsAtLeast80PctVerified": 0,
+  "meanCostUsd": 0.08623733333333333,
+  "totalCostUsd": 0.258712,
+  "medianLatencyMs": null,
+  "p90LatencyMs": null,
+  "meanPromptTokens": 13496,
+  "meanCompletionTokens": 1613
+ },
+ "publishedNemotronFullRun": {
+  "note": "full-run figures of the published dossier runs (planner calls, retrieval and writer together; writer-only is not separable in the saved records)",
+  "claims": 55,
+  "verified": 51,
+  "medianLatencyMs": 20987,
+  "meanCostUsd": 0.0094602
+ },
+ "rows": [
+  {
+   "target": "APOE",
+   "claude": {
+    "target": "APOE",
+    "writer": "claude",
+    "failure": "refusal",
+    "stopReason": "refusal",
+    "stopDetails": {
+     "type": "refusal",
+     "category": "bio",
+     "explanation": "API integrators: you can reduce refusals for your users by configuring a fallback model — see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"
+    },
+    "costUsd": 0.053936,
+    "latencyMs": 1331,
+    "promptTokens": 13484,
+    "completionTokens": 0
+   }
+  },
+  {
+   "target": "BRAF",
+   "claude": {
+    "target": "BRAF",
+    "writer": "claude",
+    "failure": "refusal",
+    "stopReason": "refusal",
+    "stopDetails": {
+     "type": "refusal",
+     "category": "bio",
+     "explanation": "API integrators: you can reduce refusals for your users by configuring a fallback model — see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"
+    },
+    "costUsd": 0.092244,
+    "latencyMs": 17599,
+    "promptTokens": 13021,
+    "completionTokens": 2008
+   }
+  },
+  {
+   "target": "CD274",
+   "claude": {
+    "target": "CD274",
+    "writer": "claude",
+    "failure": "refusal",
+    "stopReason": "refusal",
+    "stopDetails": {
+     "type": "refusal",
+     "category": "bio",
+     "explanation": "API integrators: you can reduce refusals for your users by configuring a fallback model — see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"
+    },
+    "costUsd": 0.112532,
+    "latencyMs": 27221,
+    "promptTokens": 13983,
+    "completionTokens": 2830
+   }
+  }
+ ],
+ "partial": true
+}

@@ -1,0 +1,150 @@
+{
+ "target": "JAK2",
+ "writer": "nemotron",
+ "claims": 13,
+ "verified": 12,
+ "sectionsFilled": 6,
+ "droppedUnsourced": 0,
+ "costUsd": 0.006379799999999999,
+ "latencyMs": 10437,
+ "promptTokens": 11513,
+ "completionTokens": 3251,
+ "dossier": {
+  "sections": [
+   {
+    "title": "Summary",
+    "claims": [
+     {
+      "text": "Primary myelofibrosis is a myeloproliferative neoplasm often driven by JAK2, CALR, or MPL mutations.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36680511/",
+      "sourceTitle": "PubMed 36680511 (2023, American journal of hematology): Primary myelofibrosis: 2023 update on diagnosis, risk-stratification, and management.",
+      "quote": "Primary myelofibrosis (PMF) is a myeloproliferative neoplasm (MPN) characterized by stem cell-derived clonal myeloproliferation that is often but not always accompanied by JAK2, CALR, or MPL mutations",
+      "verified": true
+     },
+     {
+      "text": "JAK2 shows a strong overall association with myelofibrosis (score 0.74) especially clinically (0.97).",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000096968",
+      "sourceTitle": "Open Targets JAK2 (Janus kinase 2): disease associations for myelofibrosis",
+      "quote": "myelofibrosis (overall association score 0.74; clinical 0.97, genetic_literature 0.61, affected_pathway 0.61, literature 0.60, somatic_mutation 0.61, animal_model 0.35)",
+      "verified": true
+     },
+     {
+      "text": "Fedratinib hydrochloride is an approved JAK2 inhibitor for myelofibrosis.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000096968",
+      "sourceTitle": "Open Targets JAK2: drugs and clinical candidates",
+      "quote": "FEDRATINIB HYDROCHLORIDE (max clinical stage APPROVAL; indications: myelofibrosis, primary myelofibrosis)",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Biology & function",
+    "claims": [
+     {
+      "text": "JAK2 is a non‑membrane spanning tyrosine kinase that phosphorylates type I cytokine receptors such as GHR, PRLR, LEPR, EPOR and MPL/TPOR.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/O60674/entry",
+      "sourceTitle": "UniProt O60674 (Tyrosine-protein kinase JAK2): function",
+      "quote": "Non-membrane spanning protein tyrosine kinase that phosphorylates type I receptors such as growth hormone (GHR), prolactin (PRLR), leptin (LEPR), erythropoietin (EPOR), thrombopoietin receptor (MPL/TPOR)",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Disease evidence",
+    "claims": [
+     {
+      "text": "Myelofibrosis is defined by bone marrow replacement with fibrous tissue and presents with anemia, splenomegaly, bleeding and portal hypertension.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/O60674/entry",
+      "sourceTitle": "UniProt O60674 (Tyrosine-protein kinase JAK2): disease annotations",
+      "quote": "Myelofibrosis: A disorder characterized by replacement of the bone marrow by fibrous tissue, occurring in association with a myeloproliferative disorder. Clinical manifestations may include anemia, pallor, splenomegaly, hypermetabolic state, petechiae, ecchymosis, bleeding, lymphadenopathy, hepatomegaly, portal hypertension.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Therapeutic landscape",
+    "claims": [
+     {
+      "text": "Fedratinib is approved for myelofibrosis, while pacritinib also holds approval for primary myelofibrosis.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000096968",
+      "sourceTitle": "Open Targets JAK2: drugs and clinical candidates",
+      "quote": "FEDRATINIB HYDROCHLORIDE (max clinical stage APPROVAL; indications: myelofibrosis, primary myelofibrosis); PACRITINIB (max clinical stage APPROVAL; indications: myelofibrosis, neoplasm, primary myelofibrosis, marginal zone lymphoma)",
+      "verified": false
+     },
+     {
+      "text": "NS-018 is an investigational JAK2 inhibitor currently in phase 2 trials for myelofibrosis.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000096968",
+      "sourceTitle": "Open Targets JAK2: drugs and clinical candidates",
+      "quote": "NS-018 (max clinical stage PHASE_2; indications: myelofibrosis, primary myelofibrosis)",
+      "verified": true
+     },
+     {
+      "text": "Ruxolitinib, fedratinib and pacritinib are JAK2 inhibitors used to treat myelofibrosis‑related symptoms and splenomegaly.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36680511/",
+      "sourceTitle": "PubMed 36680511 (2023, American journal of hematology): Primary myelofibrosis: 2023 update on diagnosis, risk-stratification, and management.",
+      "quote": "JAK2 INHIBITORS: Ruxolitinib, fedratinib, and pacritinib are FD…",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Recent literature",
+    "claims": [
+     {
+      "text": "A 2023 update describes primary myelofibrosis as a stem‑cell derived clonal MPN often accompanied by JAK2/CALR/MPL mutations and notes fibrosis, anemia and splenomegaly.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36680511/",
+      "sourceTitle": "PubMed 36680511 (2023, American journal of hematology): Primary myelofibrosis: 2023 update on diagnosis, risk-stratification, and management.",
+      "quote": "Primary myelofibrosis (PMF) is a myeloproliferative neoplasm (MPN) characterized by stem cell-derived clonal myeloproliferation that is often but not always accompanied by JAK2, CALR, or MPL mutations; additional features include bone marrow reticulin/collagen fibrosis, aberrant inflammatory cytokine expression, anemia, hepatosplenomegaly, extramedullary hematopoiesis (EMH), constitutional symptoms, cachexia, risk of leukemic progression, and shortened survival.",
+      "verified": true
+     },
+     {
+      "text": "In a phase 3 trial, pacritinib achieved significantly greater spleen volume reduction than best available therapy in thrombocytopenic myelofibrosis patients.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29522138/",
+      "sourceTitle": "PubMed 29522138 (2018, JAMA oncology): Pacritinib vs Best Available Therapy, Including Ruxolitinib, in Patients With Myelofibrosis: A Randomized Clinical Trial.",
+      "quote": "Pacritinib (arms combined) was more effective than BAT for 35% or more SVR (27 patients [18%] vs 2 patients [3%]; P = .001)",
+      "verified": true
+     },
+     {
+      "text": "Classic myeloproliferative neoplasms are driven by gain‑of‑function JAK2, CALR or MPL mutations that activate cytokine signaling.",
+      "source": "S8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42617115/",
+      "sourceTitle": "PubMed 42617115 (2026, The New England journal of medicine): Myeloproliferative Neoplasms.",
+      "quote": "These disorders are driven by gain-of-function mutations in the genes Janus kinase 2 (JAK2), calreticulin (CALR), or the thrombopoietin receptor (MPL) that activate cytokine signaling.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Risks and open questions",
+    "claims": [
+     {
+      "text": "JAK inhibitors improve symptoms but do not eradicate the malignant clone, reduce allele burden or reverse fibrosis.",
+      "source": "S17",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42887720/",
+      "sourceTitle": "PubMed 42887720 (2026, Experimental hematology): Beyond the genetic blueprint: disrupting the epitranscriptomic code in myeloproliferative neoplasms.",
+      "quote": "JAK inhibitors modify symptoms but fail to eradicate the malignant clone, reduce mutant allele burden, or reverse fibrosis.",
+      "verified": true
+     },
+     {
+      "text": "Long‑term disease modification remains limited, prompting investigation of combination strategies.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28500170/",
+      "sourceTitle": "PubMed 28500170 (2017, Blood): JAK2 inhibitors for myeloproliferative neoplasms: what is next?",
+      "quote": "Although JAK2 inhibitors provide substantial clinical benefit, their disease‑modifying activity is limited, and rational combinations with other targeted agents are needed, particularly in MF, in which survival is short.",
+      "verified": true
+     }
+    ]
+   }
+  ]
+ }
+}

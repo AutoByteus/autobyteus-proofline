@@ -1,0 +1,238 @@
+{
+ "target": "ERBB2",
+ "writer": "claude",
+ "claims": 24,
+ "verified": 24,
+ "sectionsFilled": 6,
+ "droppedUnsourced": 0,
+ "costUsd": 0.111236,
+ "latencyMs": 20218,
+ "promptTokens": 14419,
+ "completionTokens": 2678,
+ "dossier": {
+  "sections": [
+   {
+    "title": "Summary",
+    "claims": [
+     {
+      "text": "HER2/ERBB2 is an established therapeutic target in breast cancer selected by HER2 overexpression or ERBB2 amplification.",
+      "source": "S10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39039196/",
+      "sourceTitle": "PubMed 39039196 (2024, Nature reviews. Clinical oncology): HER2-targeted therapies beyond breast cancer - an update.",
+      "quote": "is a well-established therapeutic target in patients with breast or gastric cancer selected on the basis of HER2 overexpression on immunohistochemistry and/or ERBB2 amplification on in situ hybridization",
+      "verified": true
+     },
+     {
+      "text": "Open Targets reports a strong association between ERBB2 and breast cancer, driven by literature and clinical evidence.",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000141736",
+      "sourceTitle": "Open Targets ERBB2 (erb-b2 receptor tyrosine kinase 2): disease associations for breast cancer",
+      "quote": "breast cancer (overall association score 0.64; literature 1.00, clinical 0.99)",
+      "verified": true
+     },
+     {
+      "text": "Despite approved HER2-targeted drugs, most patients with terminal HER2-positive breast cancer die from the disease due to drug resistance.",
+      "source": "S11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38875362/",
+      "sourceTitle": "PubMed 38875362 (2024, Medicine): HER2/PI3K/AKT pathway in HER2-positive breast cancer: A review.",
+      "quote": "most patients with terminal HER2-positive breast cancer ultimately suffer death from the disease due to primary or acquired drug resistance",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Biology & function",
+    "claims": [
+     {
+      "text": "ERBB2 is a protein tyrosine kinase that appears to require a coreceptor for ligand binding.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P04626/entry",
+      "sourceTitle": "UniProt P04626 (Receptor tyrosine-protein kinase erbB-2): function",
+      "quote": "Protein tyrosine kinase that is part of several cell surface receptor complexes, but that apparently needs a coreceptor for ligand binding",
+      "verified": true
+     },
+     {
+      "text": "In the nucleus, ERBB2 is involved in transcriptional regulation, including activation of PTGS2/COX-2.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P04626/entry",
+      "sourceTitle": "UniProt P04626 (Receptor tyrosine-protein kinase erbB-2): function",
+      "quote": "In the nucleus is involved in transcriptional regulation. Associates with the 5'-TCAAATTC-3' sequence in the PTGS2/COX-2 promoter and activates its transcription",
+      "verified": true
+     },
+     {
+      "text": "HER2 signaling is implicated in cellular proliferation, differentiation, and survival, and is pro-oncogenic in select tumor types.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42815653/",
+      "sourceTitle": "PubMed 42815653 (2027, Bioorganic & medicinal chemistry letters): Uncovering the importance of lipofection for aptamer-mediated therapeutic oligonucleotide delivery in a HER2+ SKBR3 breast cancer cell line.",
+      "quote": "contributing to signaling activities implicated in cellular proliferation, differentiation, and survival. Across select tumor types, HER2 is pro-oncogenic",
+      "verified": true
+     },
+     {
+      "text": "Aberrant AKT signaling is prevalent in HER2-positive breast cancer and the PI3K/AKT pathway plays a major role in drug resistance.",
+      "source": "S11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38875362/",
+      "sourceTitle": "PubMed 38875362 (2024, Medicine): HER2/PI3K/AKT pathway in HER2-positive breast cancer: A review.",
+      "quote": "the phosphatidylinositol-3-kinase (PI3K)/AKT pathway, as the most common mutated pathway in breast cancer, plays a major role in the mechanism of drug resistance",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Disease evidence",
+    "claims": [
+     {
+      "text": "HER2-positive breast cancer accounts for 15% to 20% of breast cancer cases.",
+      "source": "S11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38875362/",
+      "sourceTitle": "PubMed 38875362 (2024, Medicine): HER2/PI3K/AKT pathway in HER2-positive breast cancer: A review.",
+      "quote": "the human epidermal growth factor receptor 2 (HER2)-positive breast cancer accounts for 15% to 20%",
+      "verified": true
+     },
+     {
+      "text": "A meta-analysis of 115,182 patients found HER2-low early breast cancer had lower pCR but better long-term survival than HER2-zero.",
+      "source": "S8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42248318/",
+      "sourceTitle": "PubMed 42248318 (2027, Clinica chimica acta; international journal of clinical chemistry): Clinicopathological response and survival outcomes of HER2-low versus HER2-zero early breast Cancer: A systematic review and Meta-analysis.",
+      "quote": "HER2-low early breast cancer shows lower pCR after neoadjuvant therapy but better long-term survival.",
+      "verified": true
+     },
+     {
+      "text": "UniProt disease annotations for ERBB2 list glioma, ovarian, lung, and gastric cancer.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/P04626/entry",
+      "sourceTitle": "UniProt P04626 (Receptor tyrosine-protein kinase erbB-2): disease annotations",
+      "quote": "Chromosomal aberrations involving ERBB2 may be a cause gastric cancer.",
+      "verified": true
+     },
+     {
+      "text": "HER2 upregulation has been described as a mechanism underlying endocrine resistance in breast cancer.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42312677/",
+      "sourceTitle": "PubMed 42312677 (2027, Journal of applied toxicology : JAT): 27-Hydroxycholesterol Induces Multidrug Resistance in Estrogen Receptor-Positive Breast Cancer Cells via Elevation of HER2.",
+      "quote": "human epidermal growth factor receptor 2 (HER2) upregulation represents a novel mechanism underlying endocrine resistance in breast cancer",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Therapeutic landscape",
+    "claims": [
+     {
+      "text": "Tucatinib has reached approval stage with indications including HER2 positive breast carcinoma.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000141736",
+      "sourceTitle": "Open Targets ERBB2: drugs and clinical candidates",
+      "quote": "TUCATINIB (max clinical stage APPROVAL; indications: HER2 positive breast carcinoma, metastasis, breast neoplasm, breast cancer)",
+      "verified": true
+     },
+     {
+      "text": "Trastuzumab and pertuzumab are approved HER2-targeted drugs for early and/or advanced breast cancer.",
+      "source": "S11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38875362/",
+      "sourceTitle": "PubMed 38875362 (2024, Medicine): HER2/PI3K/AKT pathway in HER2-positive breast cancer: A review.",
+      "quote": "Common HER2-targeted drugs approved for treating early and/or advanced breast cancer include trastuzumab and pertuzumab",
+      "verified": true
+     },
+     {
+      "text": "Trastuzumab deruxtecan received a histology-agnostic approval for HER2-overexpressing solid tumours.",
+      "source": "S10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39039196/",
+      "sourceTitle": "PubMed 39039196 (2024, Nature reviews. Clinical oncology): HER2-targeted therapies beyond breast cancer - an update.",
+      "quote": "the recent histology-agnostic approval of the anti-HER2 antibody-drug conjugate trastuzumab deruxtecan for patients with HER2-overexpressing solid tumours",
+      "verified": true
+     },
+     {
+      "text": "A phase 3 study of T-DXd in previously treated HER2-positive breast cancer with or without brain metastasis is active, not recruiting.",
+      "source": "S20",
+      "url": "https://clinicaltrials.gov/study/NCT04739761",
+      "sourceTitle": "ClinicalTrials.gov NCT04739761 (ACTIVE_NOT_RECRUITING, PHASE3)",
+      "quote": "A Study of T-DXd in Participants With or Without Brain Metastasis Who Have Previously Treated Advanced or Metastatic HER2 Positive Breast Cancer. Status: ACTIVE_NOT_RECRUITING. Phase: PHASE3.",
+      "verified": true
+     },
+     {
+      "text": "Investigational patritumab deruxtecan is being studied in a recruiting phase 1/2 trial in HER2 positive breast cancer.",
+      "source": "S22",
+      "url": "https://clinicaltrials.gov/study/NCT06686394",
+      "sourceTitle": "ClinicalTrials.gov NCT06686394 (RECRUITING, PHASE1/PHASE2)",
+      "quote": "Researchers want to learn if patritumab deruxtecan (MK-1022) can treat certain breast cancers.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Recent literature",
+    "claims": [
+     {
+      "text": "A real-world study reported PFS of 12.2 months for HER2-positive versus 10.2 months for HER2-low patients on T-DXd.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42710145/",
+      "sourceTitle": "PubMed 42710145 (2027, Computational biology and chemistry): Construction of efficacy prediction model for T-DXd treatment of HER2-positive and HER2-low expression breast cancer based on hematological indicators: A real-world study.",
+      "quote": "HER2-positive patients had a progression-free survival (PFS) of 12.2 months vs. 10.2 months for HER2-low.",
+      "verified": true
+     },
+     {
+      "text": "A circular RNA, crVDAC3, was found to confer T-DXd resistance in HER2-low breast cancer by inhibiting ferroptosis.",
+      "source": "S12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39243601/",
+      "sourceTitle": "PubMed 39243601 (2024, Drug resistance updates : reviews and commentaries in antimicrobial and anticancer chemotherapy): crVDAC3 alleviates ferroptosis by impeding HSPB1 ubiquitination and confers trastuzumab deruxtecan resistance in HER2-low breast cancer.",
+      "quote": "Inhibition of crVDAC3 induces ferroptosis in breast cancer cells by reducing HSPB1 expression, thereby mediating T-DXd resistance.",
+      "verified": true
+     },
+     {
+      "text": "A preclinical PI3K PROTAC restored lapatinib sensitivity in PIK3CA-mutant HER2-positive breast cancer cell lines.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38986734/",
+      "sourceTitle": "PubMed 38986734 (2024, Cancer letters): PI3K PROTAC overcomes the lapatinib resistance in PIK3CA-mutant HER2 positive breast cancer.",
+      "quote": "Importantly, even at very low concentrations, PI3K PROTAC restored sensitivity to lapatinib.",
+      "verified": true
+     },
+     {
+      "text": "HER2-targeted CAR-NK cells showed specific cytotoxicity against ErbB2-positive breast cancer in organoid and mouse models.",
+      "source": "S14",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40285353/",
+      "sourceTitle": "PubMed 40285353 (2025, Molecular therapy : the journal of the American Society of Gene Therapy): ErbB2/HER2-targeted CAR-NK cells eliminate breast cancer cells in an organoid model that recapitulates tumor progression.",
+      "quote": "NK-92/5.28.z cells retained high and specific cytotoxicity against these breast cancer cells in vitro and in an aggressive organoid-based in vivo mouse model",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Risks and open questions",
+    "claims": [
+     {
+      "text": "There is no approved standard treatment for HER2-positive advanced breast cancer progressing after T-DXd.",
+      "source": "S17",
+      "url": "https://clinicaltrials.gov/study/NCT07836257",
+      "sourceTitle": "ClinicalTrials.gov NCT07836257 (NOT_YET_RECRUITING, PHASE2)",
+      "quote": "acquired resistance inevitably develops, and there is currently no approved standard treatment for patients progressing after T-DXd",
+      "verified": true
+     },
+     {
+      "text": "Hematological toxicity is a recognized concern with T-DXd therapy.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42710145/",
+      "sourceTitle": "PubMed 42710145 (2027, Computational biology and chemistry): Construction of efficacy prediction model for T-DXd treatment of HER2-positive and HER2-low expression breast cancer based on hematological indicators: A real-world study.",
+      "quote": "Hematological toxicity is a recognized concern with T-DXd therapy.",
+      "verified": true
+     },
+     {
+      "text": "Whether HER2-low is a stable, independent subtype remains unvalidated.",
+      "source": "S8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42248318/",
+      "sourceTitle": "PubMed 42248318 (2027, Clinica chimica acta; international journal of clinical chemistry): Clinicopathological response and survival outcomes of HER2-low versus HER2-zero early breast Cancer: A systematic review and Meta-analysis.",
+      "quote": "its status as a stable and independent subtype still requires further validation through prospective studies, standardized testing, and multi-omics investigation",
+      "verified": true
+     },
+     {
+      "text": "Resistance to trastuzumab, pertuzumab, and lapatinib frequently develops during treatment.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38986734/",
+      "sourceTitle": "PubMed 38986734 (2024, Cancer letters): PI3K PROTAC overcomes the lapatinib resistance in PIK3CA-mutant HER2 positive breast cancer.",
+      "quote": "resistance to agents like trastuzumab, pertuzumab, and lapatinib frequently develops in patients undergoing treatment",
+      "verified": true
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "target": "JAK2",
+ "writer": "claude",
+ "claims": 25,
+ "verified": 25,
+ "sectionsFilled": 6,
+ "droppedUnsourced": 0,
+ "costUsd": 0.135904,
+ "latencyMs": 21093,
+ "promptTokens": 18646,
+ "completionTokens": 3066,
+ "dossier": {
+  "sections": [
+   {
+    "title": "Summary",
+    "claims": [
+     {
+      "text": "Classic myeloproliferative neoplasms, including primary myelofibrosis, are driven by gain-of-function mutations in JAK2, CALR, or MPL that activate cytokine signaling.",
+      "source": "S8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42617115/",
+      "sourceTitle": "PubMed 42617115 (2026, The New England journal of medicine): Myeloproliferative Neoplasms.",
+      "quote": "These disorders are driven by gain-of-function mutations in the genes Janus kinase 2 (JAK2), calreticulin (CALR), or the thrombopoietin receptor (MPL) that activate cytokine signaling.",
+      "verified": true
+     },
+     {
+      "text": "Open Targets reports a JAK2-myelofibrosis overall association score of 0.74, with a clinical score of 0.97.",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000096968",
+      "sourceTitle": "Open Targets JAK2 (Janus kinase 2): disease associations for myelofibrosis",
+      "quote": "myelofibrosis (overall association score 0.74; clinical 0.97, genetic_literature 0.61, affected_pathway 0.61, literature 0.60, somatic_mutation 0.61, animal_model 0.35)",
+      "verified": true
+     },
+     {
+      "text": "JAK2 inhibitors improve symptoms in myelofibrosis but do not cure it; allogeneic transplantation is the only potential cure.",
+      "source": "S26",
+      "url": "https://clinicaltrials.gov/study/NCT06674382",
+      "sourceTitle": "ClinicalTrials.gov NCT06674382 (RECRUITING, NA)",
+      "quote": "JAK2 inhibitors improve symptoms but do not cure MF. Allogeneic stem cell transplantation (allo-HSCT) is the only potential cure",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Biology & function",
+    "claims": [
+     {
+      "text": "JAK2 is a non-membrane spanning tyrosine kinase that phosphorylates type I cytokine receptors, including EPOR and the thrombopoietin receptor MPL.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/O60674/entry",
+      "sourceTitle": "UniProt O60674 (Tyrosine-protein kinase JAK2): function",
+      "quote": "Non-membrane spanning protein tyrosine kinase that phosphorylates type I receptors such as growth hormone (GHR), prolactin (PRLR), leptin (LEPR), erythropoietin (EPOR), thrombopoietin receptor (MPL/TPOR)",
+      "verified": true
+     },
+     {
+      "text": "After ligand binding, JAK2 phosphorylates receptor cytoplasmic tails to create STAT docking sites.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/O60674/entry",
+      "sourceTitle": "UniProt O60674 (Tyrosine-protein kinase JAK2): function",
+      "quote": "following ligand-binding to cell surface receptors, phosphorylates specific tyrosine residues on the cytoplasmic tails of the receptor, creating docking sites for STATs proteins",
+      "verified": true
+     },
+     {
+      "text": "During erythropoiesis, JAK2 recruits, phosphorylates and activates STAT5.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/O60674/entry",
+      "sourceTitle": "UniProt O60674 (Tyrosine-protein kinase JAK2): function",
+      "quote": "Then, STAT5 (STAT5A or STAT5B) is recruited, phosphorylated and activated by JAK2.",
+      "verified": true
+     },
+     {
+      "text": "In the nucleus, JAK2 phosphorylates histone H3 at Tyr-41.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/O60674/entry",
+      "sourceTitle": "UniProt O60674 (Tyrosine-protein kinase JAK2): function",
+      "quote": "In the nucleus, plays a key role in chromatin by specifically mediating phosphorylation of 'Tyr-41' of histone H3 (H3Y41ph)",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Disease evidence",
+    "claims": [
+     {
+      "text": "UniProt lists myelofibrosis among JAK2 disease annotations and defines it as marrow replacement by fibrous tissue associated with a myeloproliferative disorder.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/O60674/entry",
+      "sourceTitle": "UniProt O60674 (Tyrosine-protein kinase JAK2): disease annotations",
+      "quote": "Myelofibrosis: A disorder characterized by replacement of the bone marrow by fibrous tissue, occurring in association with a myeloproliferative disorder.",
+      "verified": true
+     },
+     {
+      "text": "Primary myelofibrosis is often, but not always, accompanied by JAK2, CALR, or MPL mutations.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36680511/",
+      "sourceTitle": "PubMed 36680511 (2023, American journal of hematology): Primary myelofibrosis: 2023 update on diagnosis, risk-stratification, and management.",
+      "quote": "characterized by stem cell-derived clonal myeloproliferation that is often but not always accompanied by JAK2, CALR, or MPL mutations",
+      "verified": true
+     },
+     {
+      "text": "In a single-center cohort, JAK2 was the most frequent driver mutation in myelofibrosis.",
+      "source": "S15",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42237068/",
+      "sourceTitle": "PubMed 42237068 (2026, Hematology (Amsterdam, Netherlands)): Distinct clinical, molecular, and treatment response profiles in primary and secondary myelofibrosis: a single-center retrospective study.",
+      "quote": "Mutational analysis showed that JAK2 was the most frequent driver mutation, followed by CALR and MPL, and approximately one-third of PMF cases were triple-negative.",
+      "verified": true
+     },
+     {
+      "text": "Approximately 15% of patients with ET or PV might progress to post-ET/PV myelofibrosis.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36680511/",
+      "sourceTitle": "PubMed 36680511 (2023, American journal of hematology): Primary myelofibrosis: 2023 update on diagnosis, risk-stratification, and management.",
+      "quote": "Approximately 15% of patients with ET or polycythemia vera (PV) might progress into post-ET/PV MF.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Therapeutic landscape",
+    "claims": [
+     {
+      "text": "Ruxolitinib, fedratinib and pacritinib are described as FDA-approved JAK2 inhibitors in a 2023 myelofibrosis review.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36680511/",
+      "sourceTitle": "PubMed 36680511 (2023, American journal of hematology): Primary myelofibrosis: 2023 update on diagnosis, risk-stratification, and management.",
+      "quote": "JAK2 INHIBITORS: Ruxolitinib, fedratinib, and pacritinib are FD…",
+      "verified": true
+     },
+     {
+      "text": "In the phase 3 PERSIST-2 trial, pacritinib was more effective than best available therapy for ≥35% spleen volume reduction in thrombocytopenic myelofibrosis.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29522138/",
+      "sourceTitle": "PubMed 29522138 (2018, JAMA oncology): Pacritinib vs Best Available Therapy, Including Ruxolitinib, in Patients With Myelofibrosis: A Randomized Clinical Trial.",
+      "quote": "Pacritinib (arms combined) was more effective than BAT for 35% or more SVR (27 patients [18%] vs 2 patients [3%]; P = .001)",
+      "verified": true
+     },
+     {
+      "text": "Momelotinib, a JAK1/JAK2/ACVR1 inhibitor, is approved for myelofibrosis with splenomegaly, symptoms, and moderate-to-severe anemia.",
+      "source": "S12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42118670/",
+      "sourceTitle": "PubMed 42118670 (2026, Cancer): Clinical benefit and predictors of response to momelotinib after ruxolitinib failure: A cooperative real-world study.",
+      "quote": "Momelotinib, a JAK1/JAK2/ACVR1 inhibitor, is approved for treating myelofibrosis with splenomegaly, symptoms, and moderate-to-severe anemia.",
+      "verified": true
+     },
+     {
+      "text": "LY5830966, an investigational type II JAK2 inhibitor, is in a recruiting phase 1 trial in myelofibrosis after type I JAK2 inhibitor failure.",
+      "source": "S20",
+      "url": "https://clinicaltrials.gov/study/NCT06343805",
+      "sourceTitle": "ClinicalTrials.gov NCT06343805 (RECRUITING, PHASE1)",
+      "quote": "an orally administered type II Janus Kinase 2 (JAK2) inhibitor, LY5830966, in participants with primary or secondary myelofibrosis previously treated with at least one type I JAK2 inhibitor.",
+      "verified": true
+     },
+     {
+      "text": "Open Targets lists NS-018 as an investigational JAK2 inhibitor at phase 2 for myelofibrosis.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000096968",
+      "sourceTitle": "Open Targets JAK2: drugs and clinical candidates",
+      "quote": "NS-018 (max clinical stage PHASE_2; indications: myelofibrosis, primary myelofibrosis)",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Recent literature",
+    "claims": [
+     {
+      "text": "A 2026 real-world study found that 30.0% of patients achieved SR50 at 6 months on momelotinib after ruxolitinib failure.",
+      "source": "S12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42118670/",
+      "sourceTitle": "PubMed 42118670 (2026, Cancer): Clinical benefit and predictors of response to momelotinib after ruxolitinib failure: A cooperative real-world study.",
+      "quote": "At 6 months, 30.0% achieved ≥50% spleen length reduction (SR50), with higher responses in those with prior SR50 to ruxolitinib and shorter transition intervals.",
+      "verified": true
+     },
+     {
+      "text": "In a phase 1/2 study, the investigational LSD1 inhibitor bomedemstat reduced spleen volume in 66% of evaluable participants.",
+      "source": "S14",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42054549/",
+      "sourceTitle": "PubMed 42054549 (2026, Blood advances): The lysine-specific demethylase 1 (LSD1) inhibitor bomedemstat in myelofibrosis: results from a phase 1/2 study.",
+      "quote": "Of 35 participants with spleen volume data at week 24, 23 (66%) had a reduction in spleen volume; 9 (26%) had a reduction of ≥20%.",
+      "verified": true
+     },
+     {
+      "text": "A 2026 NEJM review proposes that therapies selectively targeting JAK2 V617F could be a breakthrough.",
+      "source": "S8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42617115/",
+      "sourceTitle": "PubMed 42617115 (2026, The New England journal of medicine): Myeloproliferative Neoplasms.",
+      "quote": "Emerging therapies that selectively target mutant CALR and JAK2 V617F using immunotherapy and selective inhibitors could be a breakthrough",
+      "verified": true
+     },
+     {
+      "text": "A 2026 review proposes epitranscriptomic regulators as an underexplored layer of MPN pathobiology.",
+      "source": "S17",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42887720/",
+      "sourceTitle": "PubMed 42887720 (2026, Experimental hematology): Beyond the genetic blueprint: disrupting the epitranscriptomic code in myeloproliferative neoplasms.",
+      "quote": "Emerging evidence implicates epitranscriptomics, the dynamic chemical modification of RNA, as an underexplored but fundamentally critical layer of regulatory control in MPN pathobiology.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Risks and open questions",
+    "claims": [
+     {
+      "text": "JAK inhibitors reportedly fail to eradicate the malignant clone, reduce mutant allele burden, or reverse fibrosis.",
+      "source": "S17",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42887720/",
+      "sourceTitle": "PubMed 42887720 (2026, Experimental hematology): Beyond the genetic blueprint: disrupting the epitranscriptomic code in myeloproliferative neoplasms.",
+      "quote": "JAK inhibitors modify symptoms but fail to eradicate the malignant clone, reduce mutant allele burden, or reverse fibrosis.",
+      "verified": true
+     },
+     {
+      "text": "About 50% of patients discontinued ruxolitinib for resistance and/or intolerance after 3 years.",
+      "source": "S11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36017560/",
+      "sourceTitle": "PubMed 36017560 (2022, Current opinion in oncology): Novel therapeutic agents for myelofibrosis after failure or suboptimal response to JAK2 inhbitors.",
+      "quote": "after 3 years of treatment, about 50% of patients discontinued ruxolitinib for resistance and/or intolerance",
+      "verified": true
+     },
+     {
+      "text": "RAS/CBL mutations predict resistance to ruxolitinib therapy.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36680511/",
+      "sourceTitle": "PubMed 36680511 (2023, American journal of hematology): Primary myelofibrosis: 2023 update on diagnosis, risk-stratification, and management.",
+      "quote": "RAS/CBL mutations predict resistance to ruxolitinib therapy.",
+      "verified": true
+     },
+     {
+      "text": "Thrombocytopenia limits use of ruxolitinib in myelofibrosis.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29522138/",
+      "sourceTitle": "PubMed 29522138 (2018, JAMA oncology): Pacritinib vs Best Available Therapy, Including Ruxolitinib, in Patients With Myelofibrosis: A Randomized Clinical Trial.",
+      "quote": "Thrombocytopenia is a poor prognostic feature and limits use of Janus kinase 1 (JAK1)/Janus kinase 2 (JAK2) inhibitor ruxolitinib.",
+      "verified": true
+     },
+     {
+      "text": "Fedratinib shows off-target inhibition of multiple mitotic kinases, raising selectivity questions.",
+      "source": "S16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42442343/",
+      "sourceTitle": "PubMed 42442343 (2026, Molecular cancer therapeutics): Fedratinib Induces Nonclassical G2-M Arrest via Mitotic Kinase Inhibition and Synergizes with Mitomycin C to Suppress Pancreatic Ductal Adenocarcinoma.",
+      "quote": "Kinome profiling revealed off-target inhibition of multiple mitotic kinases, which was confirmed by CETSA.",
+      "verified": true
+     }
+    ]
+   }
+  ]
+ }
+}

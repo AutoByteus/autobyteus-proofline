@@ -1,0 +1,190 @@
+{
+ "target": "APOE",
+ "writer": "nemotron",
+ "claims": 18,
+ "verified": 18,
+ "sectionsFilled": 6,
+ "droppedUnsourced": 0,
+ "costUsd": 0.006641699999999999,
+ "latencyMs": 17262,
+ "promptTokens": 8051,
+ "completionTokens": 4696,
+ "dossier": {
+  "sections": [
+   {
+    "title": "Summary",
+    "claims": [
+     {
+      "text": "APOE is an apolipoprotein that mainly functions in lipoprotein-mediated lipid transport between organs via plasma and interstitial fluids.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P02649/entry",
+      "sourceTitle": "UniProt P02649 (Apolipoprotein E): function",
+      "quote": "APOE is an apolipoprotein, a protein associating with lipid particles, that mainly functions in lipoprotein-mediated lipid transport between organs via the plasma and interstitial fluids",
+      "verified": true
+     },
+     {
+      "text": "The APOE4 allele is pathogenic and conveys a high risk for sporadic late-onset Alzheimer's disease.",
+      "source": "S9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42543712/",
+      "sourceTitle": "PubMed 42543712 (2026, Human gene therapy): Adeno-Associated Virus-Mediated Central Nervous System Gene Transfer to Suppress Alzheimer's Disease High-Risk APOE4 Variant and Replace with Protective APOE2.",
+      "quote": "APOE4 is pathogenic and conveys a high risk",
+      "verified": true
+     },
+     {
+      "text": "Open Targets reports an overall association score of 0.70 for APOE with Alzheimer disease.",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000130203",
+      "sourceTitle": "Open Targets APOE (apolipoprotein E): disease associations for Alzheimer disease",
+      "quote": "Open Targets associations for APOE: Alzheimer disease (overall association score 0.70; literature 1.00, affected_pathway 0.27, genetic_association 0.88)",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Biology & function",
+    "claims": [
+     {
+      "text": "A main function of APOE is to mediate lipoprotein clearance through the uptake of chylomicrons, VLDLs, and HDLs by hepatocytes.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P02649/entry",
+      "sourceTitle": "UniProt P02649 (Apolipoprotein E): function",
+      "quote": "A main function of APOE is to mediate lipoprotein clearance through the uptake of chylomicrons, VLDLs, and HDLs by hepatocytes",
+      "verified": true
+     },
+     {
+      "text": "APOE binds a wide range of cellular receptors including LDLR, LRP1, LRP2, LRP8 and VLDLR.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P02649/entry",
+      "sourceTitle": "UniProt P02649 (Apolipoprotein E): function",
+      "quote": "It also binds a wide range of cellular receptors including the LDL receptor/LDLR, the LDL receptor-related proteins LRP1, LRP2 and LRP8 and the very low-density lipoprotein receptor/VLDLR",
+      "verified": true
+     },
+     {
+      "text": "APOE has heparin-binding activity and binds heparan-sulfate proteoglycans supporting lipoprotein uptake.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/P02649/entry",
+      "sourceTitle": "UniProt P02649 (Apolipoprotein E): function",
+      "quote": "Finally, APOE also has a heparin-binding activity and binds heparan-sulfate proteoglycans on the surface of cells, a property that supports the capture and the receptor-mediated uptake of APOE-containing lipoproteins by cells",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Disease evidence",
+    "claims": [
+     {
+      "text": "Alzheimer disease 2 is defined as a late-onset form of Alzheimer disease.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/P02649/entry",
+      "sourceTitle": "UniProt P02649 (Apolipoprotein E): disease annotations",
+      "quote": "Alzheimer disease 2: A late-onset form of Alzheimer disease",
+      "verified": true
+     },
+     {
+      "text": "APOE ε4 was associated with stronger coupling of local plaque pathology to pTau-associated molecular programs.",
+      "source": "S12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43060145/",
+      "sourceTitle": "PubMed 43060145 (2026, bioRxiv : the preprint server for biology): Subcellular Spatial Profiling Unveils Links Between Neuritic Plaques with Selective Tau Vulnerability in Alzheimer's Disease.",
+      "quote": "APOE ε4 was associated with stronger coupling of local plaque pathology to pTau-associated molecular programs",
+      "verified": true
+     },
+     {
+      "text": "CAA‑ri cases were significantly enriched for APOE ε4 homozygosity compared to non‑inflammatory CAA (p = 0.008).",
+      "source": "S8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43117526/",
+      "sourceTitle": "PubMed 43117526 (2026, Acta neuropathologica): Spontaneous CAA-related inflammation: relevance to Aβ immunotherapy-induced amyloid-related imaging abnormalities.",
+      "quote": "CAA-ri cases were significantly enriched for APOE ε4 homozygosity compared to non-inflammatory CAA (p = 0.008)",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Therapeutic landscape",
+    "claims": [
+     {
+      "text": "AAV-mediated CNS transfer of anti‑APOE4 miRNA significantly suppresses APOE4 expression.",
+      "source": "S9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42543712/",
+      "sourceTitle": "PubMed 42543712 (2026, Human gene therapy): Adeno-Associated Virus-Mediated Central Nervous System Gene Transfer to Suppress Alzheimer's Disease High-Risk APOE4 Variant and Replace with Protective APOE2.",
+      "quote": "AAV-mediated CNS transfer of anti-APOE4 microRNA (miRNA) significantly suppresses the expression of APOE4",
+      "verified": true
+     },
+     {
+      "text": "AAV vector delivering APOE2(R) increases the CNS APOE2/APOE4 ratio 6.3‑fold when combined with miRNA.",
+      "source": "S9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42543712/",
+      "sourceTitle": "PubMed 42543712 (2026, Human gene therapy): Adeno-Associated Virus-Mediated Central Nervous System Gene Transfer to Suppress Alzheimer's Disease High-Risk APOE4 Variant and Replace with Protective APOE2.",
+      "quote": "both vectors with APOE2(R) increased the E2/E4 ratio relative to controls by 3.5 ± 0.6-fold for APOE2(R) and 6.3 ± 0.4-fold for APOE2(R) + miRNAs",
+      "verified": true
+     },
+     {
+      "text": "Dihydrocaffeic acid improves cognition and reduces amyloid deposition via LRP1/p38 MAPK signaling in APOE4 mice.",
+      "source": "S4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42950904/",
+      "sourceTitle": "PubMed 42950904 (2027, Journal of ethnopharmacology): Dihydrocaffeic acid alleviates APOE4-associated astrocyte dysfunction and cognitive impairment via LRP1/p38 MAPK signaling.",
+      "quote": "DHCA improved object recognition and spatial learning and memory, reduced amyloid deposition and tau phosphorylation",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Recent literature",
+    "claims": [
+     {
+      "text": "Mineralized blood vessels are enriched in deep gray matter in Alzheimer disease, highest in globus pallidus (58.3%).",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42805035/",
+      "sourceTitle": "PubMed 42805035 (2027, Neurobiology of aging): Regional distribution of mineralized blood vessels in Alzheimer disease and clinicopathological associations: A multicenter autopsy study.",
+      "quote": "MBV frequency differed across regions, with highest involvement in the globus pallidus (58.3%), followed by the posterior hippocampus (28.6%), and putamen (13.8%)",
+      "verified": true
+     },
+     {
+      "text": "ApoER2 exon 19 correction provides AD‑specific preclinical evidence for splice‑event modulation.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42744164/",
+      "sourceTitle": "PubMed 42744164 (2026, Gene): Alternative splicing in Alzheimer's disease: event-level evidence, risk-locus biology, and RNA-based therapeutic perspectives.",
+      "quote": "ApoER2 exon 19 correction provides AD-specific preclinical evidence for splice-event modulation",
+      "verified": true
+     },
+     {
+      "text": "Astrocytic APOE‑neuronal LRP1 co‑expression increased significantly along the pTau‑vulnerable trajectory.",
+      "source": "S12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43060145/",
+      "sourceTitle": "PubMed 43060145 (2026, bioRxiv : the preprint server for biology): Subcellular Spatial Profiling Unveils Links Between Neuritic Plaques with Selective Tau Vulnerability in Alzheimer's Disease.",
+      "quote": "Notably, astrocytic APOE-neuronal LRP1 co-expression increased significantly along the pTau-vulnerable trajectory",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Risks and open questions",
+    "claims": [
+     {
+      "text": "Although the available data are still limited, excessive fructose intake may be associated with the development of Alzheimer's disease.",
+      "source": "S10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43043510/",
+      "sourceTitle": "PubMed 43043510 (2026, Metabolic brain disease): Dietary and endogenous fructose metabolism in Alzheimer's disease: a critical review of mechanistic, preclinical, and epidemiological evidence.",
+      "quote": "Although the available data are still limited, excessive fructose intake may be associated with the development of Alzheimer's disease",
+      "verified": true
+     },
+     {
+      "text": "However, its association with late-life vascular and neurodegenerative brain changes remains unclear.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42981558/",
+      "sourceTitle": "PubMed 42981558 (2026, Neurology): Reproductive Lifespan and Hormonal Therapy in Relation to Later-Life Neurovascular Health in Community-Dwelling Older Women.",
+      "quote": "However, its association with late-life vascular and neurodegenerative brain changes remains unclear",
+      "verified": true
+     },
+     {
+      "text": "Status: RECRUITING. Phase: phase not stated.",
+      "source": "S14",
+      "url": "https://clinicaltrials.gov/study/NCT07089303",
+      "sourceTitle": "ClinicalTrials.gov NCT07089303 (RECRUITING, phase not stated)",
+      "quote": "Status: RECRUITING. Phase: phase not stated",
+      "verified": true
+     }
+    ]
+   }
+  ]
+ }
+}

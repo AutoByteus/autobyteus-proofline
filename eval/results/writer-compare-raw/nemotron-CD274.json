@@ -1,0 +1,190 @@
+{
+ "target": "CD274",
+ "writer": "nemotron",
+ "claims": 18,
+ "verified": 18,
+ "sectionsFilled": 6,
+ "droppedUnsourced": 0,
+ "costUsd": 0.0064865999999999995,
+ "latencyMs": 15531,
+ "promptTokens": 8149,
+ "completionTokens": 4491,
+ "dossier": {
+  "sections": [
+   {
+    "title": "Summary",
+    "claims": [
+     {
+      "text": "CD274 (PD‑L1) shows a strong overall association with non‑small cell lung carcinoma (score 0.68).",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000120217",
+      "sourceTitle": "Open Targets CD274 (CD274 molecule): disease associations",
+      "quote": "non-small cell lung carcinoma (overall association score 0.68; literature 1.00, somatic_mutation 0.46, clinical 0.98)",
+      "verified": true
+     },
+     {
+      "text": "Atezolizumab is an approved anti‑PD‑L1 antibody for non‑small cell lung carcinoma.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000120217",
+      "sourceTitle": "Open Targets CD274: drugs and clinical candidates",
+      "quote": "ATEZOLIZUMAB (max clinical stage PHASE_4; indications: non-small cell lung carcinoma, lung cancer, urothelial carcinoma, breast cancer)",
+      "verified": true
+     },
+     {
+      "text": "Lenvatinib enhances the antitumor effect of radiotherapy plus PD‑L1 blockade in lung adenocarcinoma.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41481002/",
+      "sourceTitle": "PubMed 41481002 (2026, Cancer biology & therapy): Lenvatinib potentiates the antitumor efficacy of combined radiotherapy and PD-L1 blockade in lung adenocarcinoma.",
+      "quote": "Lenvatinib potentiates the antitumor efficacy of combined radiotherapy and PD-L1 blockade in lung adenocarcinoma.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Biology & function",
+    "claims": [
+     {
+      "text": "PD‑L1 acts as a ligand for the inhibitory receptor PD‑1, modulating T‑cell activation threshold and limiting effector response.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q9NZQ7/entry",
+      "sourceTitle": "UniProt Q9NZQ7 (Programmed cell death 1 ligand 1): function",
+      "quote": "As a ligand for the inhibitory receptor PDCD1/PD-1, modulates the activation threshold of T-cells and limits T-cell effector response",
+      "verified": true
+     },
+     {
+      "text": "Truncation of the 3′‑UTR of CD274 transcripts leads to elevated PD‑L1 expression in multiple cancers.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/Q9NZQ7/entry",
+      "sourceTitle": "UniProt Q9NZQ7 (Programmed cell death 1 ligand 1): disease annotations",
+      "quote": "Truncation of the 3'-untranslated (3'-UTR) region of CD274 transcripts leads to elevated expression of CD274 in multiple cancers including T-cell leukemia, diffuse large B-cell lymphoma and stomach adenocarcinoma (PubMed:27281199)",
+      "verified": true
+     },
+     {
+      "text": "Under hypoxia, PD‑L1 can act as a transcription co‑activator that promotes GSDMC transcription and pyroptosis.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/Q9NZQ7/entry",
+      "sourceTitle": "UniProt Q9NZQ7 (Programmed cell death 1 ligand 1): function",
+      "quote": "Can also act as a transcription coactivator: in response to hypoxia, translocates into the nucleus via its interaction with phosphorylated STAT3 and promotes transcription of GSDMC, leading to pyroptosis",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Disease evidence",
+    "claims": [
+     {
+      "text": "CD274 is associated with Merkel cell skin cancer (overall association score 0.64).",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000120217",
+      "sourceTitle": "Open Targets CD274 (CD274 molecule): disease associations",
+      "quote": "Merkel cell skin cancer (overall association score 0.64; literature 0.91, somatic_mutation 0.46, clinical 0.93)",
+      "verified": true
+     },
+     {
+      "text": "An autosomal recessive multisystem infantile‑onset autoimmune disease is linked to CD274 dysregulation.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/Q9NZQ7/entry",
+      "sourceTitle": "UniProt Q9NZQ7 (Programmed cell death 1 ligand 1): disease annotations",
+      "quote": "Autoimmune disease, multisystem, infantile-onset, 5: An autosomal recessive disorder characterized by autoimmune manifestations apparent in the first months or years of life.",
+      "verified": true
+     },
+     {
+      "text": "Immune aggregates induced by NT‑I7 contain TLS‑like structures enriched for Cd274 (PD‑L1) transcripts.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42756448/",
+      "sourceTitle": "PubMed 42756448 (2027, Genes & diseases): Efineptakin alfa (NT-I7) improves overall survival and induces immune niches in murine tumors.",
+      "quote": "Spatial transcriptomic analyses of the TME further demonstrated that the immune aggregates induced by NT-I7 included TLS-like structures with enrichment of Cd274 (PD-L1) transcripts and genes involved in antigen processing and presentation.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Therapeutic landscape",
+    "claims": [
+     {
+      "text": "Durvalumab is an approved anti‑PD‑L1 antibody indicated for non‑small cell lung carcinoma.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000120217",
+      "sourceTitle": "Open Targets CD274: drugs and clinical candidates",
+      "quote": "DURVALUMAB (max clinical stage PHASE_4; indications: non-small cell lung carcinoma, small cell lung carcinoma, urothelial carcinoma, neoplasm)",
+      "verified": true
+     },
+     {
+      "text": "Lenvatinib potentiates radiotherapy and anti‑PD‑L1 therapy in lung adenocarcinoma through dual immune‑vascular modulation.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41481002/",
+      "sourceTitle": "PubMed 41481002 (2026, Cancer biology & therapy): Lenvatinib potentiates the antitumor efficacy of combined radiotherapy and PD-L1 blockade in lung adenocarcinoma.",
+      "quote": "Lenvatinib potentiates RT and anti-PD-L1 therapy in LUAD through dual immune-vascular modulation, supporting the clinical translation of this triple-combination strategy.",
+      "verified": true
+     },
+     {
+      "text": "BLZF1 functions as an oncogene that upregulates PD‑L1 in NSCLC and suppresses CD8+ T‑cell responses via the mTORC1 pathway.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43108603/",
+      "sourceTitle": "PubMed 43108603 (2026, FASEB journal : official publication of the Federation of American Societies for Experimental Biology): Tumor BLZF1 Promotes PD-L1 Expression and Indirectly Suppresses CD8+ T-Cell Responses in Non-Small Cell Lung Cancer via the mTORC1 Pathway.",
+      "quote": "BLZF1 functions as an oncogene that upregulated PD-L1 in NSCLC and non-cell-autonomously suppressed CD8+ T-cell responses via the mTORC1 pathway.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Recent literature",
+    "claims": [
+     {
+      "text": "Efineptakin alfa induces TLS‑like structures that enrich Cd274 (PD‑L1) transcripts in the tumor microenvironment.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42756448/",
+      "sourceTitle": "PubMed 42756448 (2027, Genes & diseases): Efineptakin alfa (NT-I7) improves overall survival and induces immune niches in murine tumors.",
+      "quote": "Spatial transcriptomic analyses of the TME further demonstrated that the immune aggregates induced by NT-I7 included TLS-like structures with enrichment of Cd274 (PD-L1) transcripts and genes involved in antigen processing and presentation.",
+      "verified": true
+     },
+     {
+      "text": "Lenvatinib suppresses radiation‑induced PD‑L1 expression and disrupts angiogenic support in LUAD.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41481002/",
+      "sourceTitle": "PubMed 41481002 (2026, Cancer biology & therapy): Lenvatinib potentiates the antitumor efficacy of combined radiotherapy and PD-L1 blockade in lung adenocarcinoma.",
+      "quote": "Lenvatinib suppressed radiation-induced PD-L1 and VEGFR2 expression, inhibited angiogenesis, and disrupted HUVEC-facilitated LUAD proliferation.",
+      "verified": true
+     },
+     {
+      "text": "Silencing of BLZF1 downregulates PD‑L1 and inhibits the mTORC1 pathway in NSCLC cells.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43108603/",
+      "sourceTitle": "PubMed 43108603 (2026, FASEB journal : official publication of the Federation of American Societies for Experimental Biology): Tumor BLZF1 Promotes PD-L1 Expression and Indirectly Suppresses CD8+ T-Cell Responses in Non-Small Cell Lung Cancer via the mTORC1 Pathway.",
+      "quote": "Silencing of BLZF1 downregulated PD-L1 expression and inhibited the mTORC1 pathway.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Risks and open questions",
+    "claims": [
+     {
+      "text": "Dual PD‑1/CTLA‑4 blockade may increase the risk of drug‑related adverse reactions while improving efficacy.",
+      "source": "S10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39068460/",
+      "sourceTitle": "PubMed 39068460 (2024, Journal of hematology & oncology): Dual blockade immunotherapy targeting PD-1/PD-L1 and CTLA-4 in lung cancer.",
+      "quote": "This emerging dual therapy heralds a new direction for cancer immunotherapy, which, however, may increase the risk of drug-related adverse reactions while improving efficacy.",
+      "verified": true
+     },
+     {
+      "text": "Poor lymphocyte recovery after chemotherapy is linked to shorter progression‑free survival and resistance to PD‑1/PD‑L1 inhibitors.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34981670/",
+      "sourceTitle": "PubMed 34981670 (2022, Cancer communications (London, England)): Anti-PD-L1/TGF-βR fusion protein (SHR-1701) overcomes disrupted lymphocyte recovery-induced resistance to PD-1/PD-L1 inhibitors in lung cancer.",
+      "quote": "For lung cancer patients treated with anti-PD-1/PD-L1 antibodies, poor lymphocyte recovery was associated with a shorter progression-free survival (PFS; P < 0.001), an accumulation of regulatory T cells (Tregs), and an elimination of CD8+ T cells in the peripheral blood.",
+      "verified": true
+     },
+     {
+      "text": "c‑MET overexpression predicts shorter overall and progression‑free survival in patients receiving immunochemotherapy.",
+      "source": "S9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42815071/",
+      "sourceTitle": "PubMed 42815071 (2026, International immunopharmacology): c-MET/NF-κB axis modulates PD-L1 and CCL22-mediated immune evasion and its inhibition enhances anti-PD-1 efficacy in non-small cell lung cancer.",
+      "quote": "c-MET overexpression was associated with shorter overall and progression-free survival in patients receiving immunochemotherapy and emerged as a potential prognostic factor in this exploratory cohort.",
+      "verified": true
+     }
+    ]
+   }
+  ]
+ }
+}

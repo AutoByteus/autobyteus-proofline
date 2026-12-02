@@ -1,0 +1,246 @@
+{
+ "target": "IDH1",
+ "writer": "claude",
+ "claims": 25,
+ "verified": 25,
+ "sectionsFilled": 6,
+ "droppedUnsourced": 0,
+ "costUsd": 0.112096,
+ "latencyMs": 19987,
+ "promptTokens": 14079,
+ "completionTokens": 2789,
+ "dossier": {
+  "sections": [
+   {
+    "title": "Summary",
+    "claims": [
+     {
+      "text": "Mutant IDH1 is a major molecular marker used for glioma classification and diagnosis.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42198334/",
+      "sourceTitle": "PubMed 42198334 (2026, Pharmaceuticals (Basel, Switzerland)): Fluorinated Derivatives of AG-881 for Positron Emission Tomography Detection of Mutated Isocitrate Dehydrogenase 1.",
+      "quote": "Since 2016, the mutation of isocitrate dehydrogenase 1 (mIDH1) enzymes has become a major molecular marker for glioma classification and diagnosis.",
+      "verified": true
+     },
+     {
+      "text": "Vorasidenib, a brain-penetrant dual mutant IDH1/2 inhibitor, improved progression-free survival in the phase 3 INDIGO trial.",
+      "source": "S8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41175888/",
+      "sourceTitle": "PubMed 41175888 (2025, The Lancet. Oncology): Vorasidenib in IDH1-mutant or IDH2-mutant low-grade glioma (INDIGO): secondary and exploratory endpoints from a randomised, double-blind, placebo-controlled, phase 3 trial.",
+      "quote": "vorasidenib, an oral brain-penetrant inhibitor of mutant isocitrate dehydrogenase 1 and 2 (IDH1/2), resulted in improved progression-free survival (primary endpoint) and time to next intervention",
+      "verified": true
+     },
+     {
+      "text": "IDH1/2 inhibitors have been FDA-approved for IDH-mutant glioma, among other indications.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40181550/",
+      "sourceTitle": "PubMed 40181550 (2026, International journal of cancer): Therapeutic targeting of chromatin alterations in leukemia and solid tumors.",
+      "quote": "have been FDA-approved for the treatment of IDH-mutant glioma, cholangiocarcinoma, and myeloid malignancies",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Biology & function",
+    "claims": [
+     {
+      "text": "Wild-type IDH1 catalyzes NADP(+)-dependent oxidative decarboxylation of isocitrate to 2-ketoglutarate.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/O75874/entry",
+      "sourceTitle": "UniProt O75874 (Isocitrate dehydrogenase [NADP] cytoplasmic): function",
+      "quote": "Catalyzes the NADP(+)-dependent oxidative decarboxylation of isocitrate (D-threo-isocitrate) to 2-ketoglutarate (2-oxoglutarate)",
+      "verified": true
+     },
+     {
+      "text": "IDH1 plays a critical role in generating NADPH.",
+      "source": "S1",
+      "url": "https://www.uniprot.org/uniprotkb/O75874/entry",
+      "sourceTitle": "UniProt O75874 (Isocitrate dehydrogenase [NADP] cytoplasmic): function",
+      "quote": "Plays a critical role in the generation of NADPH, an important cofactor in many biosynthesis pathways",
+      "verified": true
+     },
+     {
+      "text": "Arg-132 mutations switch IDH1 activity to producing R(-)-2-hydroxyglutarate.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/O75874/entry",
+      "sourceTitle": "UniProt O75874 (Isocitrate dehydrogenase [NADP] cytoplasmic): disease annotations",
+      "quote": "Mutations of Arg-132 to Cys, Gly or His abolish the conversion of isocitrate to alpha-ketoglutarate. Instead, alpha-ketoglutarate is converted to R(-)-2-hydroxyglutarate",
+      "verified": true
+     },
+     {
+      "text": "IDH1/2 inhibitors are described as acting at the interface of epigenetic and metabolic vulnerabilities.",
+      "source": "S7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40181550/",
+      "sourceTitle": "PubMed 40181550 (2026, International journal of cancer): Therapeutic targeting of chromatin alterations in leukemia and solid tumors.",
+      "quote": "Inhibitors of IDH1/2 act at the interface of epigenetic and metabolic vulnerabilities",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Disease evidence",
+    "claims": [
+     {
+      "text": "UniProt annotates IDH1 with glioma as an associated disease.",
+      "source": "S2",
+      "url": "https://www.uniprot.org/uniprotkb/O75874/entry",
+      "sourceTitle": "UniProt O75874 (Isocitrate dehydrogenase [NADP] cytoplasmic): disease annotations",
+      "quote": "Glioma: Gliomas are benign or malignant central nervous system neoplasms derived from glial cells.",
+      "verified": true
+     },
+     {
+      "text": "Open Targets scores the IDH1-glioma association at 0.64 overall, with maximal literature evidence.",
+      "source": "S3",
+      "url": "https://platform.opentargets.org/target/ENSG00000138413",
+      "sourceTitle": "Open Targets IDH1 (isocitrate dehydrogenase (NADP(+)) 1): disease associations",
+      "quote": "glioma (overall association score 0.64; clinical 0.80, genetic_literature 0.61, affected_pathway 0.61, literature 1.00, somatic_mutation 0.61)",
+      "verified": true
+     },
+     {
+      "text": "IDH1 mutations are frequently observed in WHO grade 2 gliomas.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41206766/",
+      "sourceTitle": "PubMed 41206766 (2026, Neuro-oncology): Phase II study of safusidenib erbumine in patients with chemotherapy- and radiotherapy-naïve isocitrate dehydrogenase 1-mutated WHO grade 2 gliomas.",
+      "quote": "Isocitrate dehydrogenase 1 (IDH1) mutations are frequently observed in WHO grade 2 gliomas.",
+      "verified": true
+     },
+     {
+      "text": "IDH1 is used alongside TERT and MGMT for molecular stratification in the 2021 WHO classification.",
+      "source": "S14",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42737836/",
+      "sourceTitle": "PubMed 42737836 (2026, International journal of molecular sciences): Redox Regulation in Glioblastoma: Mechanisms, Biomarkers, and Therapeutic Implications.",
+      "quote": "Molecular stratification, using biomarkers such as IDH1, TERT, and MGMT, is a crucial step in the 2021 WHO classification",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Therapeutic landscape",
+    "claims": [
+     {
+      "text": "Open Targets lists vorasidenib at approval stage with glioma indications.",
+      "source": "S4",
+      "url": "https://platform.opentargets.org/target/ENSG00000138413",
+      "sourceTitle": "Open Targets IDH1: drugs and clinical candidates",
+      "quote": "VORASIDENIB (max clinical stage APPROVAL; indications: oligodendroglioma, astrocytoma (excluding glioblastoma), glioma, acute myeloid leukemia by FAB classification)",
+      "verified": true
+     },
+     {
+      "text": "Investigational safusidenib achieved a 44.4% confirmed objective response rate in a phase II study of treatment-naïve IDH1-mutated grade 2 gliomas.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41206766/",
+      "sourceTitle": "PubMed 41206766 (2026, Neuro-oncology): Phase II study of safusidenib erbumine in patients with chemotherapy- and radiotherapy-naïve isocitrate dehydrogenase 1-mutated WHO grade 2 gliomas.",
+      "quote": "The confirmed objective response rate according to the Response Assessment in Neuro-Oncology criteria for WHO grade 2 gliomas was 44.4%.",
+      "verified": true
+     },
+     {
+      "text": "The phase 3 SIGMA trial is recruiting to test investigational safusidenib maintenance versus placebo in IDH1-mutant glioma.",
+      "source": "S18",
+      "url": "https://clinicaltrials.gov/study/NCT05303519",
+      "sourceTitle": "ClinicalTrials.gov NCT05303519 (RECRUITING, PHASE3)",
+      "quote": "evaluate the efficacy of maintenance safusidenib treatment versus placebo in IDH1-mutant Grade 2 or Grade 3 astrocytoma with high-risk features",
+      "verified": true
+     },
+     {
+      "text": "A completed phase 1 trial tested an investigational IDH1R132H peptide vaccine with avelumab in progressive glioma.",
+      "source": "S21",
+      "url": "https://clinicaltrials.gov/study/NCT03893903",
+      "sourceTitle": "ClinicalTrials.gov NCT03893903 (COMPLETED, PHASE1)",
+      "quote": "The trial will address safety and tolerability of the combination of the IDH1R132H-specific vaccine with checkpoint blockade",
+      "verified": true
+     },
+     {
+      "text": "A phase 1 trial combines vorasidenib with pembrolizumab in recurrent IDH1-mutant glioma.",
+      "source": "S17",
+      "url": "https://clinicaltrials.gov/study/NCT05484622",
+      "sourceTitle": "ClinicalTrials.gov NCT05484622 (ACTIVE_NOT_RECRUITING, PHASE1)",
+      "quote": "Vorasidenib in combination with pembrolizumab in participants with recurrent or progressive isocitrate dehydrogenase-1 (IDH-1) mutant Glioma.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Recent literature",
+    "claims": [
+     {
+      "text": "INDIGO exploratory analyses showed lower seizure rates with vorasidenib than placebo.",
+      "source": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42757504/",
+      "sourceTitle": "PubMed 42757504 (2026, Current opinion in oncology): Emerging role of targeted therapy in drug-resistant epilepsy in patients with glioma.",
+      "quote": "an on-treatment seizure rate of 18.2 per person-year with vorasidenib vs. 51.2 with placebo [rate ratio 0.36, 95% confidence interval (CI) 0.14-0.89]",
+      "verified": true
+     },
+     {
+      "text": "Investigational LY3410738 showed an 11.1% response rate and 63.0% disease control in IDH1-mutant glioma.",
+      "source": "S9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41026608/",
+      "sourceTitle": "PubMed 41026608 (2025, Clinical cancer research : an official journal of the American Association for Cancer Research): Final Results from a First-in-Human Phase I Study of the Dual Isocitrate Dehydrogenase (IDH) 1/2 Inhibitor, LY3410738, in Advanced Solid Tumors Harboring IDH1 or IDH2 Mutations.",
+      "quote": "Overall response rates of 5.2% and 11.1% and disease control rates of 56.9% and 63.0% were observed for patients with relapsed/refractory IDH1- or IDH2-mutant cholangiocarcinoma or IDH1-mutant glioma, respectively.",
+      "verified": true
+     },
+     {
+      "text": "Vaccines against clonal IDH1 mutations can generate durable antigen-specific immunity.",
+      "source": "S10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43001484/",
+      "sourceTitle": "PubMed 43001484 (2026, Current opinion in neurology): Immunotherapy for gliomas: from checkpoint blockade to vaccines, cellular therapy, local immune engineering and combinations.",
+      "quote": "vaccines directed against clonal IDH1 and H3K27M mutations can generate durable antigen-specific immunity",
+      "verified": true
+     },
+     {
+      "text": "A fluorinated vorasidenib analogue PET tracer failed to show selective uptake.",
+      "source": "S5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42198334/",
+      "sourceTitle": "PubMed 42198334 (2026, Pharmaceuticals (Basel, Switzerland)): Fluorinated Derivatives of AG-881 for Positron Emission Tomography Detection of Mutated Isocitrate Dehydrogenase 1.",
+      "quote": "Following successful radiofluorination, in vitro cell uptake studies showed no selective accumulation of [18F]6.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "title": "Risks and open questions",
+    "claims": [
+     {
+      "text": "Vorasidenib's effect on overall survival and resistance mechanisms remain unanswered.",
+      "source": "S12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43013409/",
+      "sourceTitle": "PubMed 43013409 (2026, Expert review of anticancer therapy): Evaluating vorasidenib in the treatment of IDH1-mutant or IDH2-mutant low-grade gliomas.",
+      "quote": "Key unanswered questions include its effect on overall survival, mechanisms of resistance, optimal treatment duration and sequencing, comparative effectiveness, and outcomes in real-world practice.",
+      "verified": true
+     },
+     {
+      "text": "Benefit in grade 2 IDH-mutant glioma does not establish efficacy in glioblastoma.",
+      "source": "S11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42992587/",
+      "sourceTitle": "PubMed 42992587 (2026, Oncology reports): Dual‑targeting therapeutic strategies for glioblastoma (Review).",
+      "quote": "its clinical benefit in grade 2 IDH-mutant glioma does not demonstrate efficacy in GBM",
+      "verified": true
+     },
+     {
+      "text": "Primary and secondary resistance limit IDH inhibitor potential.",
+      "source": "S9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41026608/",
+      "sourceTitle": "PubMed 41026608 (2025, Clinical cancer research : an official journal of the American Association for Cancer Research): Final Results from a First-in-Human Phase I Study of the Dual Isocitrate Dehydrogenase (IDH) 1/2 Inhibitor, LY3410738, in Advanced Solid Tumors Harboring IDH1 or IDH2 Mutations.",
+      "quote": "However, primary resistance and secondary resistance limit their therapeutic potential.",
+      "verified": true
+     },
+     {
+      "text": "Safusidenib was associated with treatment-related grade 3 or higher adverse events in 18.5% of patients.",
+      "source": "S6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41206766/",
+      "sourceTitle": "PubMed 41206766 (2026, Neuro-oncology): Phase II study of safusidenib erbumine in patients with chemotherapy- and radiotherapy-naïve isocitrate dehydrogenase 1-mutated WHO grade 2 gliomas.",
+      "quote": "The incidence of treatment-related grade ≥3 TEAEs was 18.5%.",
+      "verified": true
+     },
+     {
+      "text": "Positioning of mutant IDH inhibitors in grade 3 glioma remains undefined.",
+      "source": "S19",
+      "url": "https://clinicaltrials.gov/study/NCT07832123",
+      "sourceTitle": "ClinicalTrials.gov NCT07832123 (NOT_YET_RECRUITING, PHASE2)",
+      "quote": "The precise positioning of the emerging group of pharmacological inhibitors of mutant IDH enzymes remains to be refined by further studies",
+      "verified": true
+     }
+    ]
+   }
+  ]
+ }
+}
