@@ -24,6 +24,11 @@ const MODELS = [
   { key: 'kimi-pro', id: 'moonshotai/Kimi-K3.1-Pro', label: 'Kimi K3.1 Pro (premium open model)', maxTokens: 8000, open: true },
 ];
 for (const m of closedModels) MODELS.push({ key: m.id, id: m.id, label: 'Claude Opus 5.5 (closed baseline) · low effort', maxTokens: 4000, open: false, closed: true, price: m.price, effort: m.effort });
+// The same model at its API-default effort (medium, sent explicitly) and at high effort; more output budget so thinking is not truncated.
+for (const m of closedModels) {
+  MODELS.push({ key: `${m.id}-medium`, id: m.id, label: 'Claude Opus 5.5 (closed baseline) · default effort (medium)', maxTokens: 16000, open: false, closed: true, price: m.price, effort: 'medium' });
+  MODELS.push({ key: `${m.id}-high`, id: m.id, label: 'Claude Opus 5.5 (closed baseline) · high effort', maxTokens: 16000, open: false, closed: true, price: m.price, effort: 'high' });
+}
 const wanted = arg('models', '');
 const selected = wanted ? MODELS.filter((m) => wanted.split(',').includes(m.key)) : MODELS;
 
@@ -38,7 +43,7 @@ async function ask(model, item) {
   const user = userPrompt(item);
   try {
     const res = model.closed
-      ? await baselineChat({ model: model.id, system: SYSTEM, user, maxTokens: model.maxTokens })
+      ? await baselineChat({ model: model.id, system: SYSTEM, user, maxTokens: model.maxTokens, effort: model.effort })
       : await chat({ model: model.id, messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }], maxTokens: model.maxTokens, effort: model.effort, timeoutMs: 120_000 });
     if (model.closed && res.stopReason === 'refusal') return { id: item.id, label: item.label, answer: null, failed: true, error: 'refusal', quoteVerified: false, promptTokens: res.usage.prompt_tokens, completionTokens: res.usage.completion_tokens, ms: res.ms };
     const json = extractJson(res.message.content);
@@ -99,7 +104,7 @@ for (const model of selected) {
   console.log(`${model.key}: accuracy ${(s.accuracy * 100).toFixed(0)}%, quotes ${(s.quoteVerifiedRate * 100).toFixed(0)}%, failures ${s.failures}, $${s.costPer1000Usd?.toFixed(2)}/1k, median ${(s.medianMs / 1000).toFixed(1)} s`);
 }
 
-const report = { generatedAt: new Date().toISOString(), dataset: 'PubMedQA-L (qiaojin/PubMedQA, pqa_labeled, expert labels)', n: sample.length, seed: SEED, promptVersion: PROMPT_VERSION, labelDistribution, majorityLabel, majorityBaseline: majorityCount / sample.length, systemPrompt: SYSTEM, userPromptTemplate: userPrompt({ question: '<question>', contexts: ['<abstract>'], labels: [''] }), models: summaries, closedBaselineNote: closedModels.length ? `Closed baseline: ${CLOSED_MODEL.id} through the Anthropic API, effort ${CLOSED_MODEL.effort}, no temperature (not accepted by this model), prices $${CLOSED_MODEL.price.input}/$${CLOSED_MODEL.price.output} per 1M input/output tokens from the provider's price page.` : 'No closed baseline in this run.' };
+const report = { generatedAt: new Date().toISOString(), dataset: 'PubMedQA-L (qiaojin/PubMedQA, pqa_labeled, expert labels)', n: sample.length, seed: SEED, promptVersion: PROMPT_VERSION, labelDistribution, majorityLabel, majorityBaseline: majorityCount / sample.length, systemPrompt: SYSTEM, userPromptTemplate: userPrompt({ question: '<question>', contexts: ['<abstract>'], labels: [''] }), models: summaries, closedBaselineNote: closedModels.length ? `Closed baseline: ${CLOSED_MODEL.id} through the Anthropic API at three effort settings (low, default medium, high; each row says which), no temperature (not accepted by this model), max_tokens 4,000 at low and 16,000 at medium and high, prices $${CLOSED_MODEL.price.input}/$${CLOSED_MODEL.price.output} per 1M input/output tokens from the provider's price page.` : 'No closed baseline in this run.' };
 const stamp = report.generatedAt.replace(/[:.]/g, '-');
 writeFileSync(`${root}${stamp}.json`, JSON.stringify(report, null, 1));
 writeFileSync(`${root}${stamp}.md`, markdown(report));

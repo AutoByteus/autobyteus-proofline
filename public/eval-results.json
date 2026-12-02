@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T12:14:00.109Z",
+ "generatedAt": "2026-12-02T12:22:38.628Z",
  "dataset": "PubMedQA-L (qiaojin/PubMedQA, pqa_labeled, expert labels)",
  "n": 100,
  "seed": 7,
@@ -312,7 +312,81 @@
     "yes->no": 3,
     "yes->maybe": 6
    }
+  },
+  {
+   "key": "claude-opus-5-5-medium",
+   "id": "claude-opus-5-5",
+   "label": "Claude Opus 5.5 (closed baseline) · default effort (medium)",
+   "open": false,
+   "maxTokens": 16000,
+   "reasoningEffort": "medium",
+   "n": 100,
+   "correct": 80,
+   "accuracy": 0.8,
+   "accuracyCi95": [
+    0.7111690380734976,
+    0.8666340774409013
+   ],
+   "quoteVerifiedRate": 1,
+   "failures": 0,
+   "costPer1000Usd": 6.177720000000002,
+   "medianMs": 1651,
+   "p90Ms": 3997,
+   "avgPromptTokens": 663,
+   "avgCompletionTokens": 176,
+   "priceUsdPer1M": {
+    "input": 4,
+    "output": 20
+   },
+   "confusion": {
+    "maybe->no": 4,
+    "maybe->maybe": 2,
+    "maybe->yes": 5,
+    "no->no": 29,
+    "no->maybe": 3,
+    "no->yes": 2,
+    "yes->yes": 49,
+    "yes->no": 3,
+    "yes->maybe": 3
+   }
+  },
+  {
+   "key": "claude-opus-5-5-high",
+   "id": "claude-opus-5-5",
+   "label": "Claude Opus 5.5 (closed baseline) · high effort",
+   "open": false,
+   "maxTokens": 16000,
+   "reasoningEffort": "high",
+   "n": 100,
+   "correct": 82,
+   "accuracy": 0.82,
+   "accuracyCi95": [
+    0.7333246397578691,
+    0.8829986834574897
+   ],
+   "quoteVerifiedRate": 1,
+   "failures": 0,
+   "costPer1000Usd": 7.005119999999998,
+   "medianMs": 2172,
+   "p90Ms": 4454,
+   "avgPromptTokens": 663,
+   "avgCompletionTokens": 218,
+   "priceUsdPer1M": {
+    "input": 4,
+    "output": 20
+   },
+   "confusion": {
+    "maybe->no": 6,
+    "maybe->maybe": 1,
+    "maybe->yes": 4,
+    "no->no": 31,
+    "no->yes": 1,
+    "no->maybe": 2,
+    "yes->yes": 50,
+    "yes->no": 3,
+    "yes->maybe": 2
+   }
   }
  ],
- "closedBaselineNote": "Closed baseline: claude-opus-5-5 through the Anthropic API, effort low, no temperature (not accepted by this model), prices $4/$20 per 1M input/output tokens from the provider's price page."
+ "closedBaselineNote": "Closed baseline: claude-opus-5-5 through the Anthropic API at three effort settings (low, default medium, high; each row says which), no temperature (not accepted by this model), max_tokens 4,000 at low and 16,000 at medium and high, prices $4/$20 per 1M input/output tokens from the provider's price page."
 }

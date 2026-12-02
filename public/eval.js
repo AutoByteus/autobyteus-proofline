@@ -32,13 +32,28 @@ async function main() {
   $('table-sub').textContent = `Sorted by accuracy. Accuracy is exact match with the expert label; always answering “${r.majorityLabel}” would score ${pct(r.majorityBaseline)}.`;
 
   const best = r.models.find((m) => m.key === 'nemotron-super-think');
-  const closed = r.models.find((m) => m.open === false);
+  // The headline compares Nemotron 3 Super with Claude Opus 5.5 at its default effort (what a buyer gets out of the box);
+  // the sub-line states where the other settings stand, plainly.
+  const closedRows = r.models.filter((m) => m.open === false);
+  const settingOf = (m) => (/default/.test(m.label) ? 'default' : /high/.test(m.label) ? 'high' : 'low');
+  const closed = closedRows.find((m) => settingOf(m) === 'default') ?? closedRows[0];
   if (best && closed) {
+    const points = (m) => Math.round(Math.abs(m.accuracy - best.accuracy) * 100);
+    const ahead = closedRows.filter((m) => m.accuracy > best.accuracy);
+    const behind = closedRows.filter((m) => m.accuracy < best.accuracy);
+    const range = (rows) => { const p = rows.map(points); return Math.min(...p) === Math.max(...p) ? `${Math.min(...p)}` : `${Math.min(...p)}–${Math.max(...p)}`; };
+    const names = (rows) => rows.map(settingOf).join(' and ');
+    const parts = [];
+    if (ahead.length) parts.push(`Claude is ${range(ahead)} points ahead at ${names(ahead)} effort (${ahead.map((m) => pct(m.accuracy)).join(', ')})`);
+    if (behind.length) parts.push(`${range(behind)} points behind at ${names(behind)} effort (${behind.map((m) => pct(m.accuracy)).join(', ')})`);
+    const allOverlap = closedRows.every((m) => best.accuracyCi95[0] <= m.accuracyCi95[1] && m.accuracyCi95[0] <= best.accuracyCi95[1]);
+    const accText = `${parts.join(' and ')}; at n=${r.n} the ${allOverlap ? 'intervals overlap, so the differences are not significant.' : 'intervals of some settings do not overlap.'}`;
     const ratio = closed.costPer1000Usd / best.costPer1000Usd;
-    const overlap = best.accuracyCi95[0] <= closed.accuracyCi95[1] && closed.accuracyCi95[0] <= best.accuracyCi95[1];
+    const cheapest = Math.min(...closedRows.map((m) => m.costPer1000Usd));
+    const priciest = Math.max(...closedRows.map((m) => m.costPer1000Usd));
     $('takeaways').replaceChildren(
-      take(`${ratio.toFixed(1)}× cheaper`, 'Nemotron 3 Super vs Claude Opus 5.5', `${usd(best.costPer1000Usd)} vs ${usd(closed.costPer1000Usd)} per 1,000 answers, live per-token prices.`),
-      take(`${pct(best.accuracy)} vs ${pct(closed.accuracy)}`, 'Accuracy against expert labels', overlap ? 'Statistically tied at n=100: the 95% intervals overlap.' : `Intervals: ${pct(best.accuracyCi95[0])}–${pct(best.accuracyCi95[1])} vs ${pct(closed.accuracyCi95[0])}–${pct(closed.accuracyCi95[1])}.`),
+      take(`${ratio.toFixed(1)}× cheaper`, 'Nemotron 3 Super vs Claude Opus 5.5 at default effort', `${usd(best.costPer1000Usd)} vs ${usd(closed.costPer1000Usd)} per 1,000 answers. Claude costs ${usd(cheapest)}–${usd(priciest)} across its three effort settings.`),
+      take(`${pct(best.accuracy)} vs ${pct(closed.accuracy)}`, 'Accuracy against expert labels', accText),
       take(`${sec(best.medianMs)} vs ${sec(closed.medianMs)}`, 'Median time per answer', best.medianMs > closed.medianMs ? 'The closed model is faster here; we report it anyway.' : 'Nemotron is also faster per answer.', true));
   }
 
