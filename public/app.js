@@ -8,10 +8,11 @@ const el = (tag, props = {}, ...kids) => {
 const safeHref = (u) => (/^https:\/\//.test(u) ? u : '#');
 const link = (url, text) => el('a', { href: safeHref(url), target: '_blank', rel: 'noopener noreferrer', textContent: text });
 
-const state = { steps: new Map() };
+const state = { steps: new Map(), status: null };
 
 function reset() {
   state.steps.clear();
+  state.status = null;
   $('steps').replaceChildren();
   $('error').hidden = true;
   $('result').hidden = true;
@@ -32,6 +33,12 @@ function showStep(e) {
   if (!li) { li = el('li'); state.steps.set(key, li); $('steps').append(li); }
   const status = e.status === 'start' ? '…' : e.status === 'done' ? `✓ ${e.count} result${e.count === 1 ? '' : 's'}` : `✗ ${e.error ?? 'failed'}`;
   li.replaceChildren(el('b', { textContent: e.tool }), ' ', el('span', { className: 'q', textContent: stepLabel(e) }), ' — ', status);
+}
+
+function showStatus(message) {
+  state.status?.remove();
+  state.status = el('li', { className: 'q', textContent: message });
+  $('steps').append(state.status);
 }
 
 function renderClaim(c) {
@@ -90,8 +97,9 @@ async function runLive(input) {
         const e = JSON.parse(line);
         if (e.type === 'start') current = e.input;
         else if (e.type === 'step') showStep(e);
+        else if (e.type === 'status') showStatus(e.message);
         else if (e.type === 'sources') renderSources(e.sources);
-        else if (e.type === 'dossier') renderDossier(e.dossier, current);
+        else if (e.type === 'dossier') { state.status?.remove(); renderDossier(e.dossier, current); }
         else if (e.type === 'metrics') renderMetrics(e.metrics);
         else if (e.type === 'error') showError(e.message);
       }

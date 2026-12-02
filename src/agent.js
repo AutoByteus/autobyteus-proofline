@@ -103,6 +103,7 @@ export async function runAgent(input, emit, signal) {
   emit({ type: 'sources', sources: registry.sources });
   if (!registry.sources.length) return noDataResult(input, meter, prices, toolCalls, started, emit);
 
+  emit({ type: 'status', message: `Nemotron is writing the dossier from ${registry.sources.length} sources, then each quote is checked against its source…` });
   const byId = registry.byId();
   const written = await chatJson({ model: config.model, maxTokens: 8000, effort: 'low', signal, timeoutMs: Math.max(20_000, config.runBudgetMs - (Date.now() - started)), messages: [{ role: 'system', content: WRITER_SYSTEM }, { role: 'user', content: writerPrompt(input, registry.sources) }] });
   written.usages.forEach((u) => meter.add(u));
