@@ -1,4 +1,6 @@
 // Quote verification: a quote is verified when its normalized text occurs in the normalized source text.
+import { compact } from './sources/match.js';
+
 export function normalize(text) {
   return String(text ?? '')
     .normalize('NFKC')
@@ -29,12 +31,7 @@ export function verifyDossier(dossier, sourcesById) {
   return { total, verified };
 }
 
-// Evidence is about the target when UniProt or Open Targets resolved it (both resolve aliases such as HER2 or p53 and return
-// nothing for unknown symbols), or when a retrieved text mentions the target as a whole word. PubMed alone is not enough:
-// it turns an unknown symbol plus "cancer therapy" into a million unrelated hits.
-const DATABASE_URL = /^https:\/\/(www\.uniprot\.org|platform\.opentargets\.org)\//;
-
-export function targetIsGrounded(sources, target) {
-  const wanted = ` ${normalize(target)} `;
-  return sources.some((s) => DATABASE_URL.test(s.url) || ` ${normalize(`${s.title} ${s.text}`)} `.includes(wanted));
-}
+// Evidence is about the target when the UniProt or Open Targets record that was retrieved is known by that name
+// (gene symbol, synonym, protein name: so HER2 finds ERBB2 and p53 finds TP53). Words such as "cancer" or "test" fail:
+// both databases still return their closest hit, and PubMed returns abstracts for any word, so neither counts on its own.
+export const targetIsGrounded = (names, target) => names.has(compact(target));

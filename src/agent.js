@@ -85,7 +85,7 @@ async function fallbackGather(input, registry, emit, signal) {
 }
 
 function noDataResult(input, meter, prices, toolCalls, started, emit) {
-  const dossier = { sections: SECTIONS.map((title) => ({ title, claims: [] })), noData: `No data found for "${input.target}": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol.` };
+  const dossier = { sections: SECTIONS.map((title) => ({ title, claims: [] })), noData: `No data found for "${input.target}": UniProt and Open Targets know no gene or protein by that name. Enter a gene symbol such as KRAS and check the spelling.` };
   const metrics = { ...meter.snapshot(prices.get(config.model)), latencyMs: Date.now() - started, toolCalls, sources: 0, claims: 0, verified: 0, droppedUnsourced: 0, usedFallbackGather: true };
   emit({ type: 'dossier', dossier });
   emit({ type: 'metrics', metrics });
@@ -100,8 +100,8 @@ export async function runAgent(input, emit, signal) {
 
   const toolCalls = await plan(input, registry, meter, emit, signal, started);
   // A model that skipped the databases must not cause a false "no data": look the target up deterministically first.
-  if (!targetIsGrounded(registry.sources, input.target)) await fallbackGather(input, registry, emit, signal);
-  const grounded = targetIsGrounded(registry.sources, input.target);
+  if (!targetIsGrounded(registry.names, input.target)) await fallbackGather(input, registry, emit, signal);
+  const grounded = targetIsGrounded(registry.names, input.target);
   emit({ type: 'sources', sources: grounded ? registry.sources : [] });
   if (!grounded) return noDataResult(input, meter, prices, toolCalls, started, emit);
 

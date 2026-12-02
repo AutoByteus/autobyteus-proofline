@@ -1,24 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { targetIsGrounded } from '../src/verify.js';
+import { compact, compactAll } from '../src/sources/match.js';
+import { createRegistry } from '../src/tools.js';
 
-const pubmed = (title, text) => ({ id: 'S1', url: 'https://pubmed.ncbi.nlm.nih.gov/1/', title, text });
-const UNRELATED = [pubmed('PubMed 1 (2024, Oncology): Bacteria-based cancer therapy', 'Engineered bacteria can colonise tumours and deliver therapy.'), pubmed('PubMed 2 (2023, Weed Science): Herbicide resistance mechanisms', 'Resistance to herbicides evolves in weeds.')];
-
-test('AC-10: PubMed noise that never mentions the target is not evidence about it', () => {
-  assert.equal(targetIsGrounded(UNRELATED, 'XYZZY1'), false);
-  assert.equal(targetIsGrounded([], 'XYZZY1'), false);
+test('names are compared ignoring case, dashes, spaces and punctuation', () => {
+  assert.equal(compact('PD-L1'), compact('pdl1'));
+  assert.equal(compact('her2'), compact('HER 2'));
+  assert.equal(compact('HLA-DRB1'), 'hladrb1');
+  assert.deepEqual(compactAll(['ERBB2', 'HER-2', 'her2', '', undefined]), ['erbb2', 'her2']);
 });
 
-test('a UniProt or Open Targets source counts: both resolve aliases such as HER2 or p53 themselves', () => {
-  const uniprot = { id: 'S1', url: 'https://www.uniprot.org/uniprotkb/P04626/entry', title: 'UniProt P04626 (Receptor tyrosine-protein kinase erbB-2): function', text: 'Protein tyrosine kinase.' };
-  const ot = { id: 'S2', url: 'https://platform.opentargets.org/target/ENSG00000141510', title: 'Open Targets TP53: disease associations', text: 'associations' };
-  assert.equal(targetIsGrounded([...UNRELATED, uniprot], 'HER2'), true);
-  assert.equal(targetIsGrounded([...UNRELATED, ot], 'p53'), true);
+test('a target is grounded only when a retrieved UniProt/Open Targets record is known by that name', () => {
+  const names = new Set(compactAll(['ERBB2', 'HER2', 'Receptor tyrosine-protein kinase erbB-2', 'NEU']));
+  assert.equal(targetIsGrounded(names, 'HER2'), true);
+  assert.equal(targetIsGrounded(names, 'her-2'), true);
+  assert.equal(targetIsGrounded(names, 'erbb2'), true);
+  for (const junk of ['test', 'hello', 'asdf', 'cancer', '12345', 'XYZZY1']) assert.equal(targetIsGrounded(names, junk), false, junk);
+  assert.equal(targetIsGrounded(new Set(), 'KRAS'), false, 'no record retrieved at all');
 });
 
-test('a literature-only target counts when a text mentions it as a whole word', () => {
-  assert.equal(targetIsGrounded([pubmed('PubMed 3 (2022): KRSA kinome analysis', 'The Kinome Random Sampling Analyzer (KRSA) infers kinase activity.')], 'KRSA'), true);
-  assert.equal(targetIsGrounded([pubmed('PubMed 4: PD-L1 blockade', 'Anti PD-L1 therapy.')], 'PD-L1'), true);
-  assert.equal(targetIsGrounded([pubmed('PubMed 5: XYZZY12 study', 'About XYZZY12 only.')], 'XYZZY1'), false);
+test('the registry collects record names from sources but does not keep them on the sources', () => {
+  const reg = createRegistry();
+  const added = reg.add([{ url: 'https://www.uniprot.org/uniprotkb/P01116/entry', title: 'UniProt P01116: function', text: 'Ras.', aliases: ['kras', 'k-ras'.replace('-', '')] }]);
+  assert.equal(reg.names.has('kras'), true);
+  assert.equal('aliases' in added[0], false);
+  assert.equal(targetIsGrounded(reg.names, 'KRAS'), true);
 });

@@ -18,8 +18,10 @@ const RUNNERS = { uniprot_lookup: uniprotLookup, opentargets_target: opentargets
 export function createRegistry() {
   const sources = [];
   const seen = new Set();
+  const names = new Set(); // compact names of the UniProt / Open Targets records retrieved: what the target must match
   return {
     sources,
+    names,
     byId: () => new Map(sources.map((s) => [s.id, s])),
     add(items) {
       const added = [];
@@ -27,7 +29,9 @@ export function createRegistry() {
         const key = `${item.url}|${item.title}`;
         if (seen.has(key)) continue;
         seen.add(key);
-        const source = { id: `S${sources.length + 1}`, ...item };
+        const { aliases = [], ...rest } = item;
+        aliases.forEach((a) => names.add(a));
+        const source = { id: `S${sources.length + 1}`, ...rest };
         sources.push(source);
         added.push(source);
       }
