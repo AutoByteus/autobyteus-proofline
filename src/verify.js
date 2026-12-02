@@ -28,3 +28,13 @@ export function verifyDossier(dossier, sourcesById) {
   }
   return { total, verified };
 }
+
+// Evidence is about the target when UniProt or Open Targets resolved it (both resolve aliases such as HER2 or p53 and return
+// nothing for unknown symbols), or when a retrieved text mentions the target as a whole word. PubMed alone is not enough:
+// it turns an unknown symbol plus "cancer therapy" into a million unrelated hits.
+const DATABASE_URL = /^https:\/\/(www\.uniprot\.org|platform\.opentargets\.org)\//;
+
+export function targetIsGrounded(sources, target) {
+  const wanted = ` ${normalize(target)} `;
+  return sources.some((s) => DATABASE_URL.test(s.url) || ` ${normalize(`${s.title} ${s.text}`)} `.includes(wanted));
+}

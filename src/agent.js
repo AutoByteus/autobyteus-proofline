@@ -4,7 +4,7 @@ import { config } from './config.js';
 import { chat, chatJson, getPrices } from './nebius.js';
 import { createMeter } from './cost.js';
 import { TOOLS, createRegistry, runTool, toolResultForModel } from './tools.js';
-import { verifyDossier } from './verify.js';
+import { targetIsGrounded, verifyDossier } from './verify.js';
 
 const SECTIONS = ['Summary', 'Biology & function', 'Disease evidence', 'Therapeutic landscape', 'Recent literature', 'Risks and open questions'];
 
@@ -85,7 +85,7 @@ async function fallbackGather(input, registry, emit, signal) {
 }
 
 function noDataResult(input, meter, prices, toolCalls, started, emit) {
-  const dossier = { sections: SECTIONS.map((title) => ({ title, claims: [] })), noData: `No data found for "${input.target}" in UniProt, Open Targets, PubMed or ClinicalTrials.gov. Check the spelling of the gene or protein symbol.` };
+  const dossier = { sections: SECTIONS.map((title) => ({ title, claims: [] })), noData: `No data found for "${input.target}": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol.` };
   const metrics = { ...meter.snapshot(prices.get(config.model)), latencyMs: Date.now() - started, toolCalls, sources: 0, claims: 0, verified: 0, droppedUnsourced: 0, usedFallbackGather: true };
   emit({ type: 'dossier', dossier });
   emit({ type: 'metrics', metrics });
@@ -99,9 +99,11 @@ export async function runAgent(input, emit, signal) {
   const prices = await getPrices();
 
   const toolCalls = await plan(input, registry, meter, emit, signal, started);
-  if (!registry.sources.length) await fallbackGather(input, registry, emit, signal);
-  emit({ type: 'sources', sources: registry.sources });
-  if (!registry.sources.length) return noDataResult(input, meter, prices, toolCalls, started, emit);
+  // A model that skipped the databases must not cause a false "no data": look the target up deterministically first.
+  if (!targetIsGrounded(registry.sources, input.target)) await fallbackGather(input, registry, emit, signal);
+  const grounded = targetIsGrounded(registry.sources, input.target);
+  emit({ type: 'sources', sources: grounded ? registry.sources : [] });
+  if (!grounded) return noDataResult(input, meter, prices, toolCalls, started, emit);
 
   emit({ type: 'status', message: `Nemotron is writing the dossier from ${registry.sources.length} sources, then each quote is checked against its source…` });
   const byId = registry.byId();
