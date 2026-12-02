@@ -183,8 +183,22 @@ fetch('/examples/index.json').then((r) => r.json()).then((list) => {
 const MAX_ASK_SOURCES = 40;
 const MAX_QUESTIONS = 10; // per dossier per page view
 const HISTORY_PAIRS = 4;
+const SUGGESTIONS = ['Which drugs are approved?', 'Which trials are recruiting?', 'What are the main risks?'];
+function showEmpty() {
+  $('ask-out').replaceChildren(el('div', { className: 'chat-empty', id: 'ask-empty' },
+    el('p', { textContent: 'Ask a question about this dossier. Answers come from its sources, with checked quotes.' }),
+    el('div', { className: 'chat-chips' }, ...SUGGESTIONS.map((q) => el('button', { type: 'button', className: 'chat-chip', textContent: q, onclick: () => { if (!$('ask-go').disabled) ask(q); } })))));
+}
+
+function setChatOpen(open) {
+  document.body.classList.toggle('chat-open', open);
+  if (open) $('ask-q').focus({ preventScroll: true });
+}
+
 function hideAsk() {
   $('ask').hidden = true;
+  $('ask-bar').hidden = true;
+  document.body.classList.remove('has-chat', 'chat-open');
   $('ask-out').replaceChildren();
   $('ask-q').value = '';
   if (state.view) { state.view.thread = []; state.view.asked = 0; }
@@ -195,23 +209,30 @@ function hideAsk() {
 function updateAsk() {
   const v = state.view;
   const usable = v?.ready && v.sources.length > 0 && v.sources.every((s) => typeof s.text === 'string' && s.text);
-  $('ask').hidden = !(state.askEnabled && usable);
-  if ($('ask').hidden) return;
+  const on = Boolean(state.askEnabled && usable);
+  $('ask').hidden = !on;
+  $('ask-bar').hidden = !on;
+  document.body.classList.toggle('has-chat', on);
+  if (!on) return;
   const n = Math.min(v.sources.length, MAX_ASK_SOURCES);
-  $('ask-fine').textContent = `Answers come only from the ${n === v.sources.length ? n : `first ${n} of the ${v.sources.length}`} sources retrieved above (abstracts and database records, not full papers). Earlier turns only help to understand a follow-up question. Research aid, not medical advice.`;
+  $('ask-fine').textContent = `Answers come only from the ${n === v.sources.length ? n : `first ${n} of ${v.sources.length}`} sources above (abstracts and records, not full papers). Research aid, not medical advice.`;
+  if (!$('ask-out').children.length) showEmpty();
 }
 
 async function ask(question) {
   const v = state.view;
   if (v.asked >= MAX_QUESTIONS) return;
   v.asked += 1;
+  $('ask-empty')?.remove();
   $('ask-go').disabled = true;
   $('ask-go').textContent = 'Asking…';
   $('ask-q').value = '';
   const body = el('div', { className: 'turn-a' }, el('p', { className: 'empty', textContent: 'Reading the sources…' }));
   const turn = el('div', { className: 'turn' }, el('p', { className: 'turn-q', textContent: question }), body);
   $('ask-out').append(turn);
-  turn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  const thread = $('ask-out');
+  const toEnd = () => thread.scrollTo({ top: thread.scrollHeight, behavior: 'smooth' });
+  toEnd();
   const say = (message) => body.replaceChildren(el('p', { className: 'empty', textContent: message }));
   try {
     const sources = v.sources.slice(0, MAX_ASK_SOURCES).map(({ id, url, title, text }) => ({ id, url, title, text }));
@@ -227,6 +248,7 @@ async function ask(question) {
       ...data.claims.map(renderClaim),
       el('p', { className: 'ask-meta', textContent: `${data.claims.filter((c) => c.verified).length} of ${data.claims.length} claims verified · ${(m.ms / 1000).toFixed(1)} s · ${m.costUsd == null ? '' : `$${m.costUsd.toFixed(4)} · `}${m.tokens.toLocaleString()} tokens` }));
   } catch { say('The connection was interrupted. Please try again.'); } finally {
+    toEnd();
     const done = v.asked >= MAX_QUESTIONS;
     $('ask-go').disabled = done;
     $('ask-q').disabled = done;
@@ -235,6 +257,9 @@ async function ask(question) {
   }
 }
 
+$('ask-open').addEventListener('click', () => setChatOpen(true));
+$('ask-close').addEventListener('click', () => setChatOpen(false));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setChatOpen(false); });
 $('ask-form').addEventListener('submit', (ev) => {
   ev.preventDefault();
   const q = $('ask-q').value.trim();
