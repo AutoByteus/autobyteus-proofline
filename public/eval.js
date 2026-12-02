@@ -54,4 +54,16 @@ async function main() {
     'Limits: PubMedQA is public and may be in every model’s training data; 100 questions give wide intervals, so gaps of a few points are not significant. The closed baseline is used only for this comparison; the app itself calls only open Nemotron on Token Factory.',
   ].map((t) => el('li', { textContent: t })));
 }
+async function dossiers() {
+  const res = await fetch('/eval-dossiers.json');
+  if (!res.ok) return;
+  const d = await res.json();
+  const u = d.summary;
+  $('dossier-sub').textContent = `The real agent (Nemotron 3 Super, four databases) run on ${d.runs} drug targets: ${u.verified} of ${u.claims} claims (${pct(u.verifiedShare)}) quote text that was found in the fetched source; median time ${sec(u.medianLatencyMs)}, slowest ${sec(u.maxLatencyMs)}, average cost $${u.meanCostUsd.toFixed(4)} per dossier. ${u.runsWithAllSixSections} of ${d.completed} dossiers filled all six sections; ${u.runsAtLeast80PctVerified} of ${d.completed} had at least 80% of claims verified.`;
+  $('dossier-table').tBodies[0].replaceChildren(...d.rows.map((r) => (r.ok
+    ? el('tr', {}, el('td', {}, el('b', { textContent: r.target }), el('small', { textContent: r.disease ?? 'no disease given' })), el('td', { textContent: `${r.verified} of ${r.claims} · ${pct(r.verifiedShare)}` }), el('td', { textContent: `${r.sources} from ${r.sourceFamilies} databases` }), el('td', { textContent: String(r.toolCalls) }), el('td', { textContent: sec(r.latencyMs) }), el('td', { textContent: `$${r.costUsd.toFixed(4)}` }))
+    : el('tr', {}, el('td', {}, el('b', { textContent: r.target })), el('td', { colSpan: 5, textContent: `Run failed: ${r.error}` })))));
+  $('dossier-card').hidden = false;
+}
+dossiers().catch(() => {});
 main().catch(() => { $('intro').textContent = 'Results could not be loaded.'; });

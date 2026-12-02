@@ -8,6 +8,10 @@
   "title": "KRAS · pancreatic cancer"
  },
  {
+  "file": "lrrk2-parkinson-disease.json",
+  "title": "LRRK2 · Parkinson disease"
+ },
+ {
   "file": "pcsk9-hypercholesterolemia.json",
   "title": "PCSK9 · hypercholesterolemia"
  }
