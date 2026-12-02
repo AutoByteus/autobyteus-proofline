@@ -9,6 +9,7 @@
 | IR-003 | API/E2E finding #2 (AC-10 failed about half the time on unknown targets), own instance, real model | API/E2E finding #2 | `Local Fix` | SR-001..003; IR-002; API-REV not assigned | 411a0e8: unknown symbols return no-data; a guard (`targetIsGrounded`) plus deterministic lookup before giving up |
 | IR-004 | Solution Designer DEC-2 (12:35 CET) on API/E2E's junk-word finding (API-07s-junk-word-*.log) | API/E2E junk-word finding | `Local Fix` (decision DEC-2, option b) | SR-005; IR-003; API-REV not assigned | 7eda2a2: the typed target must match a name of the retrieved UniProt/Open Targets record; PubMed mentions no longer count |
 | IR-005 | Solution Designer win-audit actions 2(b) and 4 (13:06 CET) | N/A | `Local Fix` (eval-only addition + static text) | SR-005; IR-004 | Nemotron 3.5 Super VL measured next to 3 Super (PubMedQA and 12 dossiers) without publishing; proof link on /eval |
+| IR-006 | Solution Designer decision (13:16 CET): publish the 3.5 Super VL row | N/A | `Local Fix` (static data + CSS) | IR-005 | 8 rows on /eval; 7 existing rows unchanged; dossier comparison stays unpublished |
 
 ## Revision Entries
 
@@ -101,3 +102,19 @@
 - Local validation and result: PubMedQA row 70% (60–78), 98% quotes verified, $1.08 per 1,000, 3.7 s median, 0 failures; 12-target dossiers 11 of 12 in the batch (BTK: provider HTTP 529) and 12 of 12 with the BTK rerun: 253 of 262 verified; measurement finding: `reasoning_effort: low` is not honored by 3.5 Super VL (empty answers), `enable_thinking: false` works. Key scan 0 hits. Spend about $0.45.
 - Next recipient or routing: Solution Designer decides what to publish; using 3.5 Super VL in the app needs a per-model thinking control (not done).
 - Remaining limitations or risks: the dossier comparison is not like for like (3 Super writes at low effort, 3.5 VL with thinking off via the shim); 3.5 VL's dossier run used a request shim, not the shipped app path.
+
+### IR-006 — The Nemotron 3.5 Super VL row is published on /eval
+
+- Triggering role, report path, and round: Solution Designer decision of 13:16 CET (keep Nemotron 3 Super in the product; publish the added row; leave the dossier comparison unpublished; write the fallback down).
+- Triggering finding IDs: N/A
+- Classification: `Local Fix` (static data and CSS only; no app code)
+- Prior authoritative result: IR-005 — the row existed only in unpublished eval files.
+- Current authoritative result: commit e64b415 — `public/eval-results.json` has 8 models; the new row is labeled "Nemotron 3.5 Super VL (Nebius-recommended) · default reasoning"; the 7 existing rows are identical in every field to the previously published JSON (compared per row), header fields identical except `generatedAt`; `public/eval-dossiers.json` unchanged (same md5).
+- Related solution revision IDs: SR-005/DEC decisions of 13:16 CET; architecture-review `N/A`; code-review `N/A`; API/E2E `N/A`; delivery `N/A`
+- Why this revision is recorded: the row is part of the model-choice evidence; the label and the 8-row table are what judges see.
+- Approved behavior or requirement IDs affected: REQ-9 / AC-8. No app behavior change.
+- Implementation delta: label change in `eval/pubmedqa.js`; rerun from the cache (no model calls) published the combined report; `public/style.css` lets long model names wrap (max column width 250 px) so Latency and Failed stay visible at 1280 px; fallback section in `eval/results/nemotron-35-super-vl-comparison.md`; README wording.
+- Changed files or areas: `eval/pubmedqa.js`, `public/eval-results.json`, `public/style.css`, `README.md`, `eval/results/2026-12-02T12-14-00-109Z.{json,md}`, `eval/results/nemotron-35-super-vl-comparison.md`.
+- Local validation and result: per-row byte comparison 7 of 7 identical; public URL serves 8 models and a rendered /eval with 8 rows and the proof line; table fits at 1280 and 1920 px; key scan 0 hits; no restart.
+- Next recipient or routing: none; fallback documented.
+- Remaining limitations or risks: the saved example dossiers and the 12-target table remain Nemotron 3 Super outputs; the 3.5 VL dossier comparison is unpublished because it used an evaluation-only request shim.
