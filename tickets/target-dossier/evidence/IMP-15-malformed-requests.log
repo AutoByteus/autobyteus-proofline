@@ -1,0 +1,25 @@
+# IMP-15 malformed request lines against the fixed server
+# command: node /tmp/crash-probe.mjs 8793 (raw sockets; private instance of server.js, no model call); API/E2E probe /tmp/api-e2e/crash-probe.mjs: 10 of 10 ok; node --test test/http-surface.test.js: 3 pass (0 of 3 on the old server.js)
+# commit: 1acbeb0
+# date: 2026-12-02 12:21 CET
+
+HTTP/1.1 400 Bad Request     GET /%
+HTTP/1.1 400 Bad Request     GET /%E0%A4%A
+HTTP/1.1 400 Bad Request     GET /eval%zz
+HTTP/1.1 400 Bad Request     GET /examples/%ff.json
+HTTP/1.1 400 Bad Request     GET http://[
+HTTP/1.1 400 Bad Request     GET /api/run%zz
+HTTP/1.1 404 Not Found       GET /..%2f..%2f.env
+HTTP/1.1 404 Not Found       GET /a%00b
+HTTP/1.1 400 Bad Request     GET //
+HTTP/1.1 200 OK              GET /eval
+HTTP/1.1 200 OK              GET /
+HTTP/1.1 200 OK              GET /examples/index.json
+HTTP/1.1 200 OK              GET /api/health
+HTTP/1.1 404 Not Found       GET /src/config.js
+HTTP/1.1 404 Not Found       GET /../server.js
+HTTP/1.1 404 Not Found       GET /api%2Frun
+HTTP/1.1 400 Bad Request     POST /api/run (no body: expect 400, no model call)
+alive after all: HTTP/1.1 200 OK
+--- server log after all requests:
+Proofline listening on http://localhost:8793
