@@ -1,0 +1,21 @@
+# DEL-01 independent other-network reachability of the public demo URL via check-host.net (each request is probed by 6 nodes on other networks; nodes differ per request); delivery engineer; 2026-12-02T11:54Z (12:54 CET); public server at the time: build 7eda2a2 plus docs-only commits; read-only GETs, no live run, no per-IP or daily counter used
+== GET /api/health, first request (request 5c7a8653kd5c; nodes: br1 Sao Paulo AS268581, br2 Osasco AS208690, id1 Jakarta AS200177, il1 Tel Aviv AS206446, us2 Dallas AS215703, us5 New York AS213535)
+{"br1.node.check-host.net":[[1,0.980336904525757,"OK","200","104.16.231.132"]],"br2.node.check-host.net":[[1,0.899219989776611,"OK","200","104.16.230.132"]],"id1.node.check-host.net":[[1,0.885042905807495,"OK","200","104.16.231.132"]],"il1.node.check-host.net":[[1,0.36700701713562,"OK","200","104.16.230.132"]],"us2.node.check-host.net":[[1,0.258909940719604,"OK","200","104.16.230.132"]],"us5.node.check-host.net":[[1,0.491782903671265,"OK","200","104.16.231.132"]]}
+== GET /api/health (request 5c7a8b55ka4c)
+{"ca1.node.check-host.net":[[1,0.468517065048218,"OK","200","104.16.231.132"]],"ch1.node.check-host.net":[[1,0.214621067047119,"OK","200","104.16.230.132"]],"in2.node.check-host.net":[[1,1.12660598754883,"OK","200","104.16.231.132"]],"ir5.node.check-host.net":[[1,0.476149797439575,"OK","200","104.16.231.132"]],"ir7.node.check-host.net":[[1,0.59604287147522,"OK","200","104.16.230.132"]],"is1.node.check-host.net":[[1,0.445096015930176,"OK","200","104.16.231.132"]]}
+== GET / (request 5c7a8d1fkd3a)
+"ch1.node.check-host.net":["ch","Switzerland","Zurich","141.255.165.104","AS51852"
+"il1.node.check-host.net":["il","Israel","Tel Aviv","94.154.123.196","AS206446"
+"in2.node.check-host.net":["in","India","Rajpura","162.141.0.13","AS215228"
+"md1.node.check-host.net":["md","Moldova","Chisinau","178.17.171.235","AS43289"
+"se2.node.check-host.net":["se","Sweden","Stockholm","195.137.245.1","AS214379"
+"us4.node.check-host.net":["us","USA","Miami","157.254.174.204","AS26141"
+{"ch1.node.check-host.net":[[1,0.242204904556274,"OK","200","104.16.230.132"]],"il1.node.check-host.net":[[1,0.22813892364502,"OK","200","104.16.230.132"]],"in2.node.check-host.net":[[1,0.597482919692993,"OK","200","104.16.231.132"]],"md1.node.check-host.net":[[1,0.327701091766357,"OK","200","104.16.230.132"]],"se2.node.check-host.net":[[1,0.288331985473633,"OK","200","104.16.230.132"]],"us4.node.check-host.net":[[1,0.403550863265991,"OK","200","104.16.231.132"]]}
+== GET /eval (request 5c7a8fd9k161)
+"de2.node.check-host.net":["de","Germany","Langen","185.244.28.180","AS212000"
+"ir1.node.check-host.net":["ir","Iran","Tehran","185.105.238.209","AS47430"
+"pt1.node.check-host.net":["pt","Portugal","Viana","185.83.213.25","AS44222"
+"sg1.node.check-host.net":["sg","Singapore","Singapore","217.15.166.168","AS141995"
+"ua1.node.check-host.net":["ua","Ukraine","Khmelnytskyi","185.86.77.126","AS201094"
+"us1.node.check-host.net":["us","USA","Los Angeles","38.145.202.12","AS18978"
+{"de2.node.check-host.net":[[1,0.187119007110596,"OK","200","104.16.230.132"]],"ir1.node.check-host.net":[[1,0.434534072875977,"OK","200","104.16.230.132"]],"pt1.node.check-host.net":[[1,0.402646064758301,"OK","200","104.16.230.132"]],"sg1.node.check-host.net":[[1,0.750909090042114,"OK","200","104.16.230.132"]],"ua1.node.check-host.net":[[1,0.383499145507812,"OK","200","104.16.231.132"]],"us1.node.check-host.net":[[1,0.397979974746704,"OK","200","104.16.231.132"]]}
