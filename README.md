@@ -18,7 +18,7 @@ Spend and abuse limits (`src/limits.js`, in memory, reset on restart): by defaul
 
 ## Measured, not claimed
 
-`node eval/pubmedqa.js` runs 100 expert-labeled PubMedQA-L questions through five open models on Token Factory (Nemotron 3 Super at two reasoning settings) and a closed baseline (Claude Opus 5.5) with an identical prompt, and writes accuracy with 95% intervals, the share of verified quotes, cost per 1,000 answers, latency and failures to `eval/results/` and the public `/eval` page. See the results there; the raw per-question answers are in `eval/results/raw-*.json`. `node eval/dossiers.js` runs the real agent on 12 targets and reports how many claim quotes are found in their sources.
+`node eval/pubmedqa.js` runs 100 expert-labeled PubMedQA-L questions through six open models on Token Factory (seven settings: Nemotron 3 Super at two reasoning settings) and a closed baseline (Claude Opus 5.5) with an identical prompt, and writes accuracy with 95% intervals, the share of verified quotes, cost per 1,000 answers, latency and failures to `eval/results/` and the public `/eval` page. See the results there; the raw per-question answers are in `eval/results/raw-*.json`. `node eval/dossiers.js` runs the real agent on 12 targets and reports how many claim quotes are found in their sources.
 
 ## Run it
 

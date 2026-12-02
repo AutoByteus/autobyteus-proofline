@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T11:02:48.836Z",
+ "generatedAt": "2026-12-02T12:14:00.109Z",
  "dataset": "PubMedQA-L (qiaojin/PubMedQA, pqa_labeled, expert labels)",
  "n": 100,
  "seed": 7,
@@ -86,6 +86,43 @@
     "yes->yes": 44,
     "yes->no": 3,
     "yes->maybe": 8
+   }
+  },
+  {
+   "key": "nemotron-35-super-vl",
+   "id": "nvidia/Nemotron-3.5-Super-VL",
+   "label": "Nemotron 3.5 Super VL (Nebius-recommended) · default reasoning",
+   "open": true,
+   "maxTokens": 8000,
+   "reasoningEffort": "provider default",
+   "n": 100,
+   "correct": 70,
+   "accuracy": 0.7,
+   "accuracyCi95": [
+    0.6041496156718804,
+    0.7810524613377188
+   ],
+   "quoteVerifiedRate": 0.98,
+   "failures": 0,
+   "costPer1000Usd": 1.077684,
+   "medianMs": 3673,
+   "p90Ms": 7077,
+   "avgPromptTokens": 437,
+   "avgCompletionTokens": 1052,
+   "priceUsdPer1M": {
+    "input": 0.3,
+    "output": 0.8999999999999999
+   },
+   "confusion": {
+    "maybe->no": 4,
+    "maybe->maybe": 3,
+    "maybe->yes": 4,
+    "no->no": 28,
+    "no->maybe": 5,
+    "no->yes": 1,
+    "yes->yes": 39,
+    "yes->no": 5,
+    "yes->maybe": 11
    }
   },
   {

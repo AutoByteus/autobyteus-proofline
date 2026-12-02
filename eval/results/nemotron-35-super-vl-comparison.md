@@ -30,3 +30,15 @@ In the batch run itself, 11 of 12 completed (BTK failed with a provider HTTP 529
 | `chat_template_kwargs.enable_thinking: false` | not tested | works: 1,588 tokens, 3.9 s, no reasoning |
 
 So the app as shipped (writer sends `reasoning_effort: low`) cannot use 3.5 Super VL: it would return no dossier. The evaluation run used an eval-only request shim (see `eval/dossiers.js`); the app code is unchanged. Using 3.5 Super VL in the app would need a per-model thinking control in `src/nebius.js` / `src/agent.js`.
+
+## Fallback if an organizer says Nemotron 3 Super is not an approved model
+
+The product stays on `nvidia/nemotron-3-super-120b-a12b` (decision of the Solution Designer, 2026-12-02 13:16 CET). The 3.5 Super VL row is published on /eval, labeled "Nebius-recommended"; the dossier comparison above is not published on the page because it used the shim.
+
+To switch the product to `nvidia/Nemotron-3.5-Super-VL` (about 10 minutes, then a re-run of the alias and junk-word matrix):
+
+1. In `src/nebius.js`, add a per-model thinking control: for this model the writing call (the one that now sends `reasoning_effort: "low"`) must send `chat_template_kwargs: { enable_thinking: false }` instead, because `reasoning_effort: low` is not honored by this model (empty answer after 8,000 reasoning tokens). The planner call keeps default reasoning (it worked in the 12-target run). Everything else in `src/agent.js` stays as is.
+2. Set `TD_MODEL=nvidia/Nemotron-3.5-Super-VL` on the server (no code change for the model id).
+3. Re-run: `npm test`; the junk-word and alias matrix (test, hello, asdf, cancer, 12345, XYZZY1 must be no-data; KRAS, HER2, PD-L1, p53, VEGF, PD1, HLA-DRB1, insulin, TREM2 must give dossiers); a handful of live runs for latency and verified share; the key scan.
+4. Expected from the measurements above: dossiers about as grounded (96.6% of quotes verified in the 12-target run with thinking off), median about 27 s instead of 22 s, similar cost per dossier; on PubMedQA the 3.5 model scored 70% against 78% for Nemotron 3 Super at default reasoning.
+5. The saved example dossiers were written by Nemotron 3 Super and would need the matching disclosure, or a re-save with the new model.
