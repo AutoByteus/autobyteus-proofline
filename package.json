@@ -1,0 +1,13 @@
+{
+  "name": "target-dossier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Target Dossier: a biomedical evidence agent. Nemotron on Nebius Token Factory plans tool calls over UniProt, PubMed, ClinicalTrials.gov and Open Targets, then writes a dossier whose every quote is checked against its source.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "eval": "node eval/pubmedqa.js"
+  }
+}
