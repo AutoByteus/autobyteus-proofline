@@ -1,0 +1,15 @@
+# KRAS + pancreatic cancer via http://localhost:8791 as CF-Connecting-IP 198.51.100.72; 2026-12-02T11:38:15.619Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "KRAS",
+#  "disease": "pancreatic cancer",
+#  "http": 200,
+#  "contentType": "application/x-ndjson; charset=utf-8",
+#  "wallMs": 490,
+#  "eventOrder": "start > error",
+#  "stepTimes": "",
+#  "firstEventMs": 45,
+#  "terminal": "error",
+#  "error": "Model service returned HTTP 401."
+# }
++    45ms {"type":"start","runId":"c310c64d","input":{"target":"KRAS","disease":"pancreatic cancer"},"model":"nvidia/nemotron-3-super-120b-a12b"}
++   490ms {"type":"error","message":"Model service returned HTTP 401."}

@@ -1,0 +1,1 @@
+{"dossierRuns":53,"claims":1021,"verified":985,"verifiedPct":96.5,"runsBelow80pct":[],"quotesOutside5to40words":67,"outsideShare":6.6,"outsideWordCounts":"3,4,4,4,4,4,4,4,4,4,4,4,4,4,41,41,41,41,41,41,41,41,42,42,42,42,42,43,43,43,43,44,45,45,45,45,46,46,47,47,47,47,47,47,47,47,48,50,50,50,50,52,52,52,53,53,53,54,54,54,56,61,62,65,66,76,139","costNotEqualTokensTimesPrice":0}

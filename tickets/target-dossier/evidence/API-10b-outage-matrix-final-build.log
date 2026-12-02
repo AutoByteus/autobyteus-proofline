@@ -1,0 +1,16 @@
+# API-10b outage probes repeated on FINAL build 7eda2a2 (the grounding rule changed since API-10); fault.mjs preload; KRAS + pancreatic cancer; 2026-12-02T11:47:04Z
+== G1-all-four-down: all four public sources return 503
+{"target":"KRAS","http":200,"terminal":"done","error":null,"noData":"No data found for \"KRAS\": UniProt and Open Targets know no gene or protein by that name. Enter a gene symbol such as KRAS and check the spelling.","wallMs":3313,"eventOrder":"start > step > sources > dossier > metrics > done","claims":0,"flaggedVerified":0,"metrics":{"toolCalls":7,"sources":0},"sourceFamiliesInSources":[]}
+   alive after: {"ok":true,"model":"
+== G2-uniprot-and-opentargets-down: UniProt and Open Targets down, PubMed and trials up
+{"target":"KRAS","http":200,"terminal":"done","error":null,"noData":"No data found for \"KRAS\": UniProt and Open Targets know no gene or protein by that name. Enter a gene symbol such as KRAS and check the spelling.","wallMs":9038,"eventOrder":"start > step > sources > dossier > metrics > done","claims":0,"flaggedVerified":0,"metrics":{"toolCalls":7,"sources":0},"sourceFamiliesInSources":[]}
+   alive after: {"ok":true,"model":"
+== G3-uniprot-down: UniProt down only
+{"target":"KRAS","http":200,"terminal":"done","error":null,"noData":null,"wallMs":15968,"eventOrder":"start > step > sources > status > dossier > metrics > done","claims":13,"flaggedVerified":13,"metrics":{"toolCalls":7,"sources":25},"sourceFamiliesInSources":["clinicaltrials.gov","platform.opentargets.org","pubmed.ncbi.nlm.nih.gov"]}
+   alive after: {"ok":true,"model":"
+== G4-opentargets-hang: Open Targets hangs (client timeout)
+{"target":"KRAS","http":200,"terminal":"done","error":null,"noData":null,"wallMs":26614,"eventOrder":"start > step > sources > status > dossier > metrics > done","claims":20,"flaggedVerified":19,"metrics":{"toolCalls":7,"sources":26},"sourceFamiliesInSources":["clinicaltrials.gov","www.uniprot.org","pubmed.ncbi.nlm.nih.gov"]}
+   alive after: {"ok":true,"model":"
+== G5-pubmed-and-trials-down: PubMed and ClinicalTrials.gov down
+{"target":"KRAS","http":200,"terminal":"done","error":null,"noData":null,"wallMs":9632,"eventOrder":"start > step > sources > status > dossier > metrics > done","claims":14,"flaggedVerified":12,"metrics":{"toolCalls":8,"sources":4},"sourceFamiliesInSources":["www.uniprot.org","platform.opentargets.org"]}
+   alive after: {"ok":true,"model":"

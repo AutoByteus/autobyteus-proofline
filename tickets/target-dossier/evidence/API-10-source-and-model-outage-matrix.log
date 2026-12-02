@@ -1,0 +1,26 @@
+# API-10 (rerun of F2..F7 after a harness error: in the first pass the F1 server was not stopped, so F2-F7 ran against it; those results were discarded) source/model outage probes via fetch fault injection preload (fault.mjs, kept in evidence); target KRAS + pancreatic cancer; commit 411a0e8 clean archive, instance D :8791; 2026-12-02T11:37:09Z
+== F2-trials-network-error: ClinicalTrials.gov network error (server pid 33386)
+{"target":"KRAS","http":200,"terminal":"done","error":null,"noData":null,"wallMs":18567,"eventOrder":"start > step > sources > status > dossier > metrics > done","claims":18,"flaggedVerified":18,"metrics":{"toolCalls":7,"sources":17},"sourceFamiliesInSources":["www.uniprot.org","platform.opentargets.org","pubmed.ncbi.nlm.nih.gov"],"body":null}
+   server log: 
+   alive after: {"ok":true,"model":"
+== F3-opentargets-hang: Open Targets never answers (15 s client timeout) (server pid 33485)
+{"target":"KRAS","http":200,"terminal":"done","error":null,"noData":null,"wallMs":29212,"eventOrder":"start > step > sources > status > dossier > metrics > done","claims":22,"flaggedVerified":22,"metrics":{"toolCalls":7,"sources":22},"sourceFamiliesInSources":["www.uniprot.org","clinicaltrials.gov","pubmed.ncbi.nlm.nih.gov"],"body":null}
+   server log: 
+   alive after: {"ok":true,"model":"
+== F4-all-four-sources-down: all four public sources return 503 (server pid 33595)
+{"target":"KRAS","http":200,"terminal":"done","error":null,"noData":"No data found for \"KRAS\": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol.","wallMs":2592,"eventOrder":"start > step > sources > dossier > metrics > done","claims":0,"flaggedVerified":0,"metrics":{"toolCalls":7,"sources":0},"sourceFamiliesInSources":[],"body":null}
+   server log: 
+   alive after: {"ok":true,"model":"
+== F5-model-host-unreachable: Token Factory unreachable (server pid 33630)
+{"target":"KRAS","http":200,"terminal":"error","error":"fetch failed","noData":null,"wallMs":37,"eventOrder":"start > error","claims":null,"flaggedVerified":null,"metrics":{"toolCalls":null,"sources":null},"sourceFamiliesInSources":null,"body":null}
+   server log: run 51368210 failed: fetch failed
+   alive after: {"ok":true,"model":"
+== F6-model-503: Token Factory returns 503 (retries) (server pid 33661)
+{"target":"KRAS","http":200,"terminal":"error","error":"Model service returned HTTP 503.","noData":null,"wallMs":4249,"eventOrder":"start > error","claims":null,"flaggedVerified":null,"metrics":{"toolCalls":null,"sources":null},"sourceFamiliesInSources":null,"body":null}
+   server log: run e59fd624 failed: Model service returned HTTP 503.
+   alive after: {"ok":true,"model":"
+== F7-invalid-key: invalid API key (real Token Factory answers 401) (server pid 33693)
+{"target":"KRAS","http":200,"terminal":"error","error":"Model service returned HTTP 401.","noData":null,"wallMs":490,"eventOrder":"start > error","claims":null,"flaggedVerified":null,"metrics":{"toolCalls":null,"sources":null},"sourceFamiliesInSources":null,"body":null}
+   server log: run c310c64d failed: Model service returned HTTP 401.
+   alive after: {"ok":true,"model":"
+F1 PubMed 503 (first pass, valid; instance D :8791, 411a0e8): completed in 8.97 s, 19 claims 19 verified, sources UniProt/Open Targets/ClinicalTrials.gov (file API-10-F1-pubmed-503.log)

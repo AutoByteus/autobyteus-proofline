@@ -1,0 +1,15 @@
+# KRAS + pancreatic cancer via http://localhost:8791 as CF-Connecting-IP 198.51.100.75; 2026-12-02T11:38:07.230Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "KRAS",
+#  "disease": "pancreatic cancer",
+#  "http": 200,
+#  "contentType": "application/x-ndjson; charset=utf-8",
+#  "wallMs": 37,
+#  "eventOrder": "start > error",
+#  "stepTimes": "",
+#  "firstEventMs": 36,
+#  "terminal": "error",
+#  "error": "fetch failed"
+# }
++    36ms {"type":"start","runId":"51368210","input":{"target":"KRAS","disease":"pancreatic cancer"},"model":"nvidia/nemotron-3-super-120b-a12b"}
++    36ms {"type":"error","message":"fetch failed"}

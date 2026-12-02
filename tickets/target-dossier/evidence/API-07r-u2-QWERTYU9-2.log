@@ -1,0 +1,90 @@
+# QWERTYU9 via http://localhost:8788 as CF-Connecting-IP 198.51.100.32; 2026-12-02T11:32:13.257Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "QWERTYU9",
+#  "disease": "",
+#  "http": 200,
+#  "contentType": "application/x-ndjson; charset=utf-8",
+#  "wallMs": 12459,
+#  "eventOrder": "start > step > sources > dossier > metrics > done",
+#  "stepTimes": "1452ms:uniprot_lookup:start 1452ms:opentargets_target:start 1452ms:pubmed_search:start 1452ms:pubmed_search:start 1452ms:pubmed_search:start 1452ms:trials_search:start 1484ms:opentargets_target:done 1571ms:trials_search:done 4397ms:uniprot_lookup:done 6693ms:pubmed_search:done 7799ms:pubmed_search:done 8647ms:pubmed_search:done 9486ms:uniprot_lookup:start 9486ms:opentargets_target:start 9486ms:pubmed_search:start 9486ms:trials_search:start 9641ms:opentargets_target:done 9657ms:trials_search:done 9697ms:uniprot_lookup:done 12459ms:pubmed_search:done",
+#  "firstEventMs": 34,
+#  "firstStepMs": 1452,
+#  "lastStepMs": 12459,
+#  "dossierEventMs": 12459,
+#  "doneMs": 12459,
+#  "terminal": "done",
+#  "noData": "No data found for \"QWERTYU9\": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol.",
+#  "sectionTitles": [
+#   "Summary",
+#   "Biology & function",
+#   "Disease evidence",
+#   "Therapeutic landscape",
+#   "Recent literature",
+#   "Risks and open questions"
+#  ],
+#  "sixSectionsInOrder": true,
+#  "claimsPerSection": [
+#   0,
+#   0,
+#   0,
+#   0,
+#   0,
+#   0
+#  ],
+#  "sourceFamiliesInSources": [],
+#  "sourceFamiliesCited": [],
+#  "claims": 0,
+#  "flaggedVerified": 0,
+#  "independentVerified": 0,
+#  "flagDisagreements": 0,
+#  "claimsWithUnknownSource": 0,
+#  "claimsWithoutUrl": 0,
+#  "quoteWordCounts": {
+#   "min": null,
+#   "max": null
+#  },
+#  "metrics": {
+#   "model": "nvidia/nemotron-3-super-120b-a12b",
+#   "latencyMs": 12428,
+#   "costUsd": 0.001326,
+#   "promptTokens": 3610,
+#   "completionTokens": 270,
+#   "toolCalls": 6,
+#   "sources": 0,
+#   "claims": 0,
+#   "verified": 0,
+#   "usedFallbackGather": true,
+#   "calls": 2
+#  },
+#  "metricsMatchDossier": true,
+#  "sourcesEventCountMatchesMetrics": true,
+#  "stepToolCalls": 6,
+#  "runId": "5d234b90",
+#  "recordMatchesStream": true,
+#  "recordSources": 0
+# }
++    34ms {"type":"start","runId":"5d234b90","input":{"target":"QWERTYU9"},"model":"nvidia/nemotron-3-super-120b-a12b"}
++  1452ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"QWERTYU9"},"status":"start"}
++  1452ms {"type":"step","tool":"opentargets_target","args":{"symbol":"QWERTYU9"},"status":"start"}
++  1452ms {"type":"step","tool":"pubmed_search","args":{"query":"QWERTYU9 cancer therapy","recent":false},"status":"start"}
++  1452ms {"type":"step","tool":"pubmed_search","args":{"query":"QWERTYU9 resistance mechanism","recent":false},"status":"start"}
++  1452ms {"type":"step","tool":"pubmed_search","args":{"query":"QWERTYU9 safety adverse events","recent":true},"status":"start"}
++  1452ms {"type":"step","tool":"trials_search","args":{"term":"QWERTYU9"},"status":"start"}
++  1484ms {"type":"step","tool":"opentargets_target","args":{"symbol":"QWERTYU9"},"status":"done","count":0}
++  1571ms {"type":"step","tool":"trials_search","args":{"term":"QWERTYU9"},"status":"done","count":0}
++  4397ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"QWERTYU9"},"status":"done","count":0}
++  6693ms {"type":"step","tool":"pubmed_search","args":{"query":"QWERTYU9 cancer therapy","recent":false},"status":"done","count":4}
++  7799ms {"type":"step","tool":"pubmed_search","args":{"query":"QWERTYU9 resistance mechanism","recent":false},"status":"done","count":5}
++  8647ms {"type":"step","tool":"pubmed_search","args":{"query":"QWERTYU9 safety adverse events","recent":true},"status":"done","count":5}
++  9486ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"QWERTYU9"},"status":"start","fallback":true}
++  9486ms {"type":"step","tool":"opentargets_target","args":{"symbol":"QWERTYU9"},"status":"start","fallback":true}
++  9486ms {"type":"step","tool":"pubmed_search","args":{"query":"QWERTYU9"},"status":"start","fallback":true}
++  9486ms {"type":"step","tool":"trials_search","args":{"term":"QWERTYU9"},"status":"start","fallback":true}
++  9641ms {"type":"step","tool":"opentargets_target","args":{"symbol":"QWERTYU9"},"status":"done","count":0,"fallback":true}
++  9657ms {"type":"step","tool":"trials_search","args":{"term":"QWERTYU9"},"status":"done","count":0,"fallback":true}
++  9697ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"QWERTYU9"},"status":"done","count":0,"fallback":true}
++ 12459ms {"type":"step","tool":"pubmed_search","args":{"query":"QWERTYU9"},"status":"done","count":0,"fallback":true}
++ 12459ms {"type":"sources","sources":[]}
++ 12459ms {"type":"dossier","dossier":{"sections":[{"title":"Summary","claims":[]},{"title":"Biology & function","claims":[]},{"title":"Disease evidence","claims":[]},{"title":"Therapeutic landscape","claims":[]},{"title":"Recent literature","claims":[]},{"title":"Risks and open questions","claims":[]}],"noData":"No data found for \"QWERTYU9\": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol."}}
++ 12459ms {"type":"metrics","metrics":{"model":"nvidia/nemotron-3-super-120b-a12b","calls":2,"promptTokens":3610,"completionTokens":270,"reasoningTokens":45,"costUsd":0.001326,"latencyMs":12428,"toolCalls":6,"sources":0,"claims":0,"verified":0,"droppedUnsourced":0,"usedFallbackGather":true}}
++ 12459ms {"type":"done"}

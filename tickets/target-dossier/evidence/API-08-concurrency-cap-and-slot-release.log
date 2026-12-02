@@ -1,0 +1,13 @@
+# API-08/API-17 concurrency cap (TD_MAX_CONCURRENT=2, instance C :8790) and slot release after client disconnect; commit 411a0e8 clean archive; 2026-12-02T11:34:46Z
+run1 KRAS: client aborts after 6 s (tab closed mid-run)
+run2 BRAF: full run
+run3 EGFR at +1.5 s: expect 429 busy
+run4 XYZZY1 at +9 s: expect 200 because run1's slot was released
+run3 {"target":"EGFR","http":429,"terminal":null,"wallMs":36,"body":"{\"error\":\"The demo is busy right now. Please try again in a minute, or open an example dossier.\"}","claims":null,"flaggedVerified":null}
+run1 {"target":"KRAS","http":200,"terminal":"step","wallMs":6013,"body":null,"claims":null,"flaggedVerified":null}
+run4 {"target":"XYZZY1","http":200,"terminal":"done","wallMs":1842,"body":null,"claims":0,"flaggedVerified":0}
+run2 {"target":"BRAF","http":200,"terminal":"done","wallMs":17137,"body":null,"claims":14,"flaggedVerified":13}
+server C alive: {"ok":true,"model":"nvidia/nem
+server C log tail:
+Proofline listening on http://localhost:8790
+run 6095933b failed: This operation was aborted

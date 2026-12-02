@@ -1,0 +1,80 @@
+# hello + pancreatic cancer via http://localhost:8788 as CF-Connecting-IP 198.51.100.159; 2026-12-02T11:41:41.321Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "hello",
+#  "disease": "pancreatic cancer",
+#  "http": 200,
+#  "contentType": "application/x-ndjson; charset=utf-8",
+#  "wallMs": 3323,
+#  "eventOrder": "start > step > sources > dossier > metrics > done",
+#  "stepTimes": "1029ms:uniprot_lookup:start 1261ms:uniprot_lookup:done 1261ms:uniprot_lookup:start 1261ms:opentargets_target:start 1261ms:pubmed_search:start 1261ms:trials_search:start 1325ms:opentargets_target:done 1438ms:trials_search:done 2264ms:pubmed_search:done 3322ms:uniprot_lookup:done",
+#  "firstEventMs": 44,
+#  "firstStepMs": 1029,
+#  "lastStepMs": 3322,
+#  "dossierEventMs": 3322,
+#  "doneMs": 3322,
+#  "terminal": "done",
+#  "noData": "No data found for \"hello\": UniProt and Open Targets know no gene or protein by that name. Enter a gene symbol such as KRAS and check the spelling.",
+#  "sectionTitles": [
+#   "Summary",
+#   "Biology & function",
+#   "Disease evidence",
+#   "Therapeutic landscape",
+#   "Recent literature",
+#   "Risks and open questions"
+#  ],
+#  "sixSectionsInOrder": true,
+#  "claimsPerSection": [
+#   0,
+#   0,
+#   0,
+#   0,
+#   0,
+#   0
+#  ],
+#  "sourceFamiliesInSources": [],
+#  "sourceFamiliesCited": [],
+#  "claims": 0,
+#  "flaggedVerified": 0,
+#  "independentVerified": 0,
+#  "flagDisagreements": 0,
+#  "claimsWithUnknownSource": 0,
+#  "claimsWithoutUrl": 0,
+#  "quoteWordCounts": {
+#   "min": null,
+#   "max": null
+#  },
+#  "metrics": {
+#   "model": "nvidia/nemotron-3-super-120b-a12b",
+#   "latencyMs": 3282,
+#   "costUsd": 0.00033089999999999997,
+#   "promptTokens": 857,
+#   "completionTokens": 82,
+#   "toolCalls": 1,
+#   "sources": 0,
+#   "claims": 0,
+#   "verified": 0,
+#   "usedFallbackGather": true,
+#   "calls": 1
+#  },
+#  "metricsMatchDossier": true,
+#  "sourcesEventCountMatchesMetrics": true,
+#  "stepToolCalls": 1,
+#  "runId": "e35076a5",
+#  "recordMatchesStream": true,
+#  "recordSources": 0
+# }
++    44ms {"type":"start","runId":"e35076a5","input":{"target":"hello","disease":"pancreatic cancer"},"model":"nvidia/nemotron-3-super-120b-a12b"}
++  1029ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"HELLO"},"status":"start"}
++  1261ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"HELLO"},"status":"done","count":0}
++  1261ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"hello"},"status":"start","fallback":true}
++  1261ms {"type":"step","tool":"opentargets_target","args":{"symbol":"hello","disease":"pancreatic cancer"},"status":"start","fallback":true}
++  1261ms {"type":"step","tool":"pubmed_search","args":{"query":"hello pancreatic cancer"},"status":"start","fallback":true}
++  1261ms {"type":"step","tool":"trials_search","args":{"term":"hello","condition":"pancreatic cancer"},"status":"start","fallback":true}
++  1325ms {"type":"step","tool":"opentargets_target","args":{"symbol":"hello","disease":"pancreatic cancer"},"status":"done","count":0,"fallback":true}
++  1438ms {"type":"step","tool":"trials_search","args":{"term":"hello","condition":"pancreatic cancer"},"status":"done","count":1,"fallback":true}
++  2264ms {"type":"step","tool":"pubmed_search","args":{"query":"hello pancreatic cancer"},"status":"done","count":3,"fallback":true}
++  3322ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"hello"},"status":"done","count":0,"fallback":true}
++  3322ms {"type":"sources","sources":[]}
++  3322ms {"type":"dossier","dossier":{"sections":[{"title":"Summary","claims":[]},{"title":"Biology & function","claims":[]},{"title":"Disease evidence","claims":[]},{"title":"Therapeutic landscape","claims":[]},{"title":"Recent literature","claims":[]},{"title":"Risks and open questions","claims":[]}],"noData":"No data found for \"hello\": UniProt and Open Targets know no gene or protein by that name. Enter a gene symbol such as KRAS and check the spelling."}}
++  3322ms {"type":"metrics","metrics":{"model":"nvidia/nemotron-3-super-120b-a12b","calls":1,"promptTokens":857,"completionTokens":82,"reasoningTokens":52,"costUsd":0.00033089999999999997,"latencyMs":3282,"toolCalls":1,"sources":0,"claims":0,"verified":0,"droppedUnsourced":0,"usedFallbackGather":true}}
++  3322ms {"type":"done"}

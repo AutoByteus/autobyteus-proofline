@@ -1,0 +1,90 @@
+# test via http://localhost:8788 as CF-Connecting-IP 198.51.100.191; 2026-12-02T11:42:26.673Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "test",
+#  "disease": "",
+#  "http": 200,
+#  "contentType": "application/x-ndjson; charset=utf-8",
+#  "wallMs": 27181,
+#  "eventOrder": "start > step > sources > dossier > metrics > done",
+#  "stepTimes": "3784ms:uniprot_lookup:start 3784ms:opentargets_target:start 3784ms:pubmed_search:start 3784ms:pubmed_search:start 3784ms:pubmed_search:start 3784ms:trials_search:start 4006ms:trials_search:done 4190ms:opentargets_target:done 5166ms:uniprot_lookup:done 16897ms:pubmed_search:done 17780ms:pubmed_search:done 18645ms:pubmed_search:done 19349ms:uniprot_lookup:start 19349ms:opentargets_target:start 19349ms:pubmed_search:start 19349ms:trials_search:start 19474ms:uniprot_lookup:done 19513ms:opentargets_target:done 19618ms:trials_search:done 27180ms:pubmed_search:done",
+#  "firstEventMs": 37,
+#  "firstStepMs": 3784,
+#  "lastStepMs": 27180,
+#  "dossierEventMs": 27180,
+#  "doneMs": 27180,
+#  "terminal": "done",
+#  "noData": "No data found for \"test\": UniProt and Open Targets know no gene or protein by that name. Enter a gene symbol such as KRAS and check the spelling.",
+#  "sectionTitles": [
+#   "Summary",
+#   "Biology & function",
+#   "Disease evidence",
+#   "Therapeutic landscape",
+#   "Recent literature",
+#   "Risks and open questions"
+#  ],
+#  "sixSectionsInOrder": true,
+#  "claimsPerSection": [
+#   0,
+#   0,
+#   0,
+#   0,
+#   0,
+#   0
+#  ],
+#  "sourceFamiliesInSources": [],
+#  "sourceFamiliesCited": [],
+#  "claims": 0,
+#  "flaggedVerified": 0,
+#  "independentVerified": 0,
+#  "flagDisagreements": 0,
+#  "claimsWithUnknownSource": 0,
+#  "claimsWithoutUrl": 0,
+#  "quoteWordCounts": {
+#   "min": null,
+#   "max": null
+#  },
+#  "metrics": {
+#   "model": "nvidia/nemotron-3-super-120b-a12b",
+#   "latencyMs": 27147,
+#   "costUsd": 0.0016313999999999999,
+#   "promptTokens": 4472,
+#   "completionTokens": 322,
+#   "toolCalls": 6,
+#   "sources": 0,
+#   "claims": 0,
+#   "verified": 0,
+#   "usedFallbackGather": true,
+#   "calls": 2
+#  },
+#  "metricsMatchDossier": true,
+#  "sourcesEventCountMatchesMetrics": true,
+#  "stepToolCalls": 6,
+#  "runId": "96bf7fcb",
+#  "recordMatchesStream": true,
+#  "recordSources": 0
+# }
++    37ms {"type":"start","runId":"96bf7fcb","input":{"target":"test"},"model":"nvidia/nemotron-3-super-120b-a12b"}
++  3784ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"TEST"},"status":"start"}
++  3784ms {"type":"step","tool":"opentargets_target","args":{"symbol":"TEST"},"status":"start"}
++  3784ms {"type":"step","tool":"pubmed_search","args":{"query":"TEST cancer","recent":true},"status":"start"}
++  3784ms {"type":"step","tool":"pubmed_search","args":{"query":"TEST resistance","recent":false},"status":"start"}
++  3784ms {"type":"step","tool":"pubmed_search","args":{"query":"TEST safety","recent":true},"status":"start"}
++  3784ms {"type":"step","tool":"trials_search","args":{"term":"TEST","condition":"cancer"},"status":"start"}
++  4006ms {"type":"step","tool":"trials_search","args":{"term":"TEST","condition":"cancer"},"status":"done","count":8}
++  4190ms {"type":"step","tool":"opentargets_target","args":{"symbol":"TEST"},"status":"done","count":1}
++  5166ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"TEST"},"status":"done","count":1}
++ 16897ms {"type":"step","tool":"pubmed_search","args":{"query":"TEST cancer","recent":true},"status":"done","count":5}
++ 17780ms {"type":"step","tool":"pubmed_search","args":{"query":"TEST resistance","recent":false},"status":"done","count":3}
++ 18645ms {"type":"step","tool":"pubmed_search","args":{"query":"TEST safety","recent":true},"status":"done","count":5}
++ 19349ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"test"},"status":"start","fallback":true}
++ 19349ms {"type":"step","tool":"opentargets_target","args":{"symbol":"test"},"status":"start","fallback":true}
++ 19349ms {"type":"step","tool":"pubmed_search","args":{"query":"test"},"status":"start","fallback":true}
++ 19349ms {"type":"step","tool":"trials_search","args":{"term":"test"},"status":"start","fallback":true}
++ 19474ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"test"},"status":"done","count":1,"fallback":true}
++ 19513ms {"type":"step","tool":"opentargets_target","args":{"symbol":"test"},"status":"done","count":1,"fallback":true}
++ 19618ms {"type":"step","tool":"trials_search","args":{"term":"test"},"status":"done","count":8,"fallback":true}
++ 27180ms {"type":"step","tool":"pubmed_search","args":{"query":"test"},"status":"done","count":5,"fallback":true}
++ 27180ms {"type":"sources","sources":[]}
++ 27180ms {"type":"dossier","dossier":{"sections":[{"title":"Summary","claims":[]},{"title":"Biology & function","claims":[]},{"title":"Disease evidence","claims":[]},{"title":"Therapeutic landscape","claims":[]},{"title":"Recent literature","claims":[]},{"title":"Risks and open questions","claims":[]}],"noData":"No data found for \"test\": UniProt and Open Targets know no gene or protein by that name. Enter a gene symbol such as KRAS and check the spelling."}}
++ 27180ms {"type":"metrics","metrics":{"model":"nvidia/nemotron-3-super-120b-a12b","calls":2,"promptTokens":4472,"completionTokens":322,"reasoningTokens":120,"costUsd":0.0016313999999999999,"latencyMs":27147,"toolCalls":6,"sources":0,"claims":0,"verified":0,"droppedUnsourced":0,"usedFallbackGather":true}}
++ 27180ms {"type":"done"}

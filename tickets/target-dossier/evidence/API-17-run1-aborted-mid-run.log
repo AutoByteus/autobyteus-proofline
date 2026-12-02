@@ -1,0 +1,29 @@
+# KRAS + pancreatic cancer via http://localhost:8790 as CF-Connecting-IP 198.51.100.61; 2026-12-02T11:34:46.760Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "KRAS",
+#  "disease": "pancreatic cancer",
+#  "http": 200,
+#  "contentType": "application/x-ndjson; charset=utf-8",
+#  "wallMs": 6013,
+#  "eventOrder": "start > step",
+#  "stepTimes": "1654ms:uniprot_lookup:start 1654ms:opentargets_target:start 1654ms:pubmed_search:start 1654ms:pubmed_search:start 1654ms:pubmed_search:start 1654ms:trials_search:start 1654ms:trials_search:start 1685ms:uniprot_lookup:done 1784ms:opentargets_target:done 1902ms:trials_search:done 1904ms:trials_search:done 4201ms:pubmed_search:done 4934ms:pubmed_search:done",
+#  "firstEventMs": 93,
+#  "firstStepMs": 1654,
+#  "lastStepMs": 4934,
+#  "terminal": "step"
+# }
++    93ms {"type":"start","runId":"6095933b","input":{"target":"KRAS","disease":"pancreatic cancer"},"model":"nvidia/nemotron-3-super-120b-a12b"}
++  1654ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"KRAS"},"status":"start"}
++  1654ms {"type":"step","tool":"opentargets_target","args":{"symbol":"KRAS","disease":"pancreatic cancer"},"status":"start"}
++  1654ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer therapy"},"status":"start"}
++  1654ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer resistance"},"status":"start"}
++  1654ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer","recent":true},"status":"start"}
++  1654ms {"type":"step","tool":"trials_search","args":{"term":"KRAS","condition":"pancreatic cancer"},"status":"start"}
++  1654ms {"type":"step","tool":"trials_search","args":{"term":"sotorasib","condition":"pancreatic cancer"},"status":"start"}
++  1685ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"KRAS"},"status":"done","count":2}
++  1784ms {"type":"step","tool":"opentargets_target","args":{"symbol":"KRAS","disease":"pancreatic cancer"},"status":"done","count":2}
++  1902ms {"type":"step","tool":"trials_search","args":{"term":"sotorasib","condition":"pancreatic cancer"},"status":"done","count":2}
++  1904ms {"type":"step","tool":"trials_search","args":{"term":"KRAS","condition":"pancreatic cancer"},"status":"done","count":8}
++  4201ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer therapy"},"status":"done","count":5}
++  4934ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer resistance"},"status":"done","count":5}
++6013ms CLIENT AbortError: This operation was aborted

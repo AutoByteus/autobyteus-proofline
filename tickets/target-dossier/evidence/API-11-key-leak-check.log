@@ -1,0 +1,7 @@
+# API-11 key-leak check: node scripts/check-secrets.mjs --keys <Nebius env file>,<Claude baseline key file> --also <captured files and public URLs>; repo at 973f3f8 + untracked files; 2026-12-02T11:48:34Z; prints names only
+extra targets: 93 local files (server stderr logs of my 9 instances/scenarios, run records /runs/*.json written by my runs, a 400 response body, header log) + 11 public URLs
+checked 3 secret value(s) against 210 repo files, git history and 104 extra target(s)
+no secret values found
+exit 0
+checked 2 secret value(s) against 210 repo files, git history and 1 extra target(s)
+LEAK in: /tmp/api-e2e/plant/planted.txt

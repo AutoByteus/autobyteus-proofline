@@ -1,0 +1,10 @@
+# API-03d one post-fix probe through the public URL after the SD restarted node on 1acbeb0, 2026-12-02T11:21:54Z
+GET /% -> 400
+GET // -> 400
+GET /eval%zz -> 400
+GET /api/health afterwards -> 200
+restart log:
+2026-12-02T11:20:59Z server exited with code 0; restarting
+22471 Wed Dec  2 11:21:00 2026 node server.js
+22561 Wed Dec  2 11:21:06 2026 node server.js
+22847 Wed Dec  2 11:21:25 2026 node server.js

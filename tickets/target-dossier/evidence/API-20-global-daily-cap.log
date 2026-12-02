@@ -1,0 +1,5 @@
+# API-20 global daily cap on own instance G :8793 (TD_GLOBAL_PER_DAY=2, per-IP 10/h), final build 7eda2a2; three different visitors run the cheap no-data target BLORPT3; 2026-12-02T11:50:19Z
+{"visitor":"198.51.100.201","http":200,"terminal":"done","body":null,"wallMs":2248}
+{"visitor":"198.51.100.202","http":200,"terminal":"done","body":null,"wallMs":1907}
+{"visitor":"198.51.100.203","http":429,"terminal":null,"body":"{\"error\":\"The daily live-run budget of this demo is used up. The example dossiers below are always available.\"}","wallMs":36}
+health after: {"ok":true,"model":"nvidia/nemotron-3-super-120b-a12b","configured":true,"limits":{"perIpPerHour":10,"globalPerDay":2}}

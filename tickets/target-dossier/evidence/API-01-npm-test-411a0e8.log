@@ -1,0 +1,105 @@
+# API-01 npm test on clean archive of commit 411a0e8 plus untracked test/http-surface.test.js; 2026-12-02T11:31:45Z; Linux arm64 Node v22.23.5; cmd: npm test
+
+> proofline@0.1.0 test
+> node --test "test/*.test.js"
+
+TAP version 13
+# Subtest: unknown symbol plus unrelated PubMed hits ends in "no data" and never calls the writer
+ok 1 - unknown symbol plus unrelated PubMed hits ends in "no data" and never calls the writer
+  ---
+  duration_ms: 1170.100125
+  type: 'test'
+  ...
+# Subtest: AC-10: PubMed noise that never mentions the target is not evidence about it
+ok 2 - AC-10: PubMed noise that never mentions the target is not evidence about it
+  ---
+  duration_ms: 1.150125
+  type: 'test'
+  ...
+# Subtest: a UniProt or Open Targets source counts: both resolve aliases such as HER2 or p53 themselves
+ok 3 - a UniProt or Open Targets source counts: both resolve aliases such as HER2 or p53 themselves
+  ---
+  duration_ms: 0.121459
+  type: 'test'
+  ...
+# Subtest: a literature-only target counts when a text mentions it as a whole word
+ok 4 - a literature-only target counts when a text mentions it as a whole word
+  ---
+  duration_ms: 0.164209
+  type: 'test'
+  ...
+# Subtest: malformed request URLs get a 4xx answer and the server keeps running
+ok 5 - malformed request URLs get a 4xx answer and the server keeps running
+  ---
+  duration_ms: 160.158667
+  type: 'test'
+  ...
+# Subtest: only public/ is served: source, env, run records and traversal answer 404
+ok 6 - only public/ is served: source, env, run records and traversal answer 404
+  ---
+  duration_ms: 13.318291
+  type: 'test'
+  ...
+# Subtest: /api/run: wrong method, non-JSON, oversized and invalid bodies are refused with 4xx and reserve no slot
+ok 7 - /api/run: wrong method, non-JSON, oversized and invalid bodies are refused with 4xx and reserve no slot
+  ---
+  duration_ms: 41.86425
+  type: 'test'
+  ...
+# Subtest: REQ-1: target must be letters, digits or dashes up to 40 characters
+ok 8 - REQ-1: target must be letters, digits or dashes up to 40 characters
+  ---
+  duration_ms: 0.989958
+  type: 'test'
+  ...
+# Subtest: REQ-7: the 4th live run from one IP within the hour is refused; another IP is not
+ok 9 - REQ-7: the 4th live run from one IP within the hour is refused; another IP is not
+  ---
+  duration_ms: 0.323208
+  type: 'test'
+  ...
+# Subtest: client IP comes from CF-Connecting-IP, else the socket address
+ok 10 - client IP comes from CF-Connecting-IP, else the socket address
+  ---
+  duration_ms: 0.095792
+  type: 'test'
+  ...
+# Subtest: parses id, title, year, journal and labelled abstract; decodes entities; skips articles without abstract
+ok 11 - parses id, title, year, journal and labelled abstract; decodes entities; skips articles without abstract
+  ---
+  duration_ms: 1.092333
+  type: 'test'
+  ...
+# Subtest: verbatim quote is verified, ignoring case, punctuation and whitespace
+ok 12 - verbatim quote is verified, ignoring case, punctuation and whitespace
+  ---
+  duration_ms: 1.8685
+  type: 'test'
+  ...
+# Subtest: paraphrase, wrong source text and empty quote are not verified
+ok 13 - paraphrase, wrong source text and empty quote are not verified
+  ---
+  duration_ms: 0.217125
+  type: 'test'
+  ...
+# Subtest: an ellipsis joins fragments that each occur in the source
+ok 14 - an ellipsis joins fragments that each occur in the source
+  ---
+  duration_ms: 0.178458
+  type: 'test'
+  ...
+# Subtest: verifyDossier flags each claim and counts them
+ok 15 - verifyDossier flags each claim and counts them
+  ---
+  duration_ms: 1.194917
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3216.846293

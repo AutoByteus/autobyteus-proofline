@@ -1,0 +1,11 @@
+# API-03b crash probe re-run on fixed commit 1acbeb0 (git archive in a temp dir), 2026-12-02T11:21:38Z, Linux arm64 Node v22.23.5, fresh server per request line, no model calls
+ok    | malformed percent escape         | GET /% HTTP/1.1                    | reply: HTTP/1.1 400 Bad Request
+ok    | truncated UTF-8 escape           | GET /%E0%A4%A HTTP/1.1             | reply: HTTP/1.1 400 Bad Request
+ok    | bad escape after a real page     | GET /eval%zz HTTP/1.1              | reply: HTTP/1.1 400 Bad Request
+ok    | invalid utf-8 byte escape        | GET /examples/%ff.json HTTP/1.1    | reply: HTTP/1.1 400 Bad Request
+ok    | unparseable absolute URL         | GET http://[ HTTP/1.1              | reply: HTTP/1.1 400 Bad Request
+ok    | bad escape on api path           | GET /api/run%zz HTTP/1.1           | reply: HTTP/1.1 400 Bad Request
+ok    | encoded traversal                | GET /..%2f..%2f.env HTTP/1.1       | reply: HTTP/1.1 404 Not Found
+ok    | encoded NUL                      | GET /a%00b HTTP/1.1                | reply: HTTP/1.1 404 Not Found
+ok    | double slash                     | GET // HTTP/1.1                    | reply: HTTP/1.1 400 Bad Request
+ok    | control: normal page             | GET /eval HTTP/1.1                 | reply: HTTP/1.1 200 OK

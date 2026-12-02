@@ -1,0 +1,117 @@
+# API-01 npm test on clean archive of commit 7eda2a2 plus untracked test/http-surface.test.js; 2026-12-02T11:39:40Z; Linux arm64 Node v22.23.5; cmd: npm test
+
+> proofline@0.1.0 test
+> node --test "test/*.test.js"
+
+TAP version 13
+# Subtest: unknown symbol plus unrelated PubMed hits ends in "no data" and never calls the writer
+ok 1 - unknown symbol plus unrelated PubMed hits ends in "no data" and never calls the writer
+  ---
+  duration_ms: 1198.840542
+  type: 'test'
+  ...
+# Subtest: a junk word that both databases still answer with a closest hit ("cancer") ends in "no data"
+ok 2 - a junk word that both databases still answer with a closest hit ("cancer") ends in "no data"
+  ---
+  duration_ms: 1530.967042
+  type: 'test'
+  ...
+# Subtest: an alias still works: HER2 resolves through the UniProt entry for ERBB2 and a dossier is written
+ok 3 - an alias still works: HER2 resolves through the UniProt entry for ERBB2 and a dossier is written
+  ---
+  duration_ms: 1537.337917
+  type: 'test'
+  ...
+# Subtest: names are compared ignoring case, dashes, spaces and punctuation
+ok 4 - names are compared ignoring case, dashes, spaces and punctuation
+  ---
+  duration_ms: 0.966417
+  type: 'test'
+  ...
+# Subtest: a target is grounded only when a retrieved UniProt/Open Targets record is known by that name
+ok 5 - a target is grounded only when a retrieved UniProt/Open Targets record is known by that name
+  ---
+  duration_ms: 0.180167
+  type: 'test'
+  ...
+# Subtest: the registry collects record names from sources but does not keep them on the sources
+ok 6 - the registry collects record names from sources but does not keep them on the sources
+  ---
+  duration_ms: 0.150666
+  type: 'test'
+  ...
+# Subtest: malformed request URLs get a 4xx answer and the server keeps running
+ok 7 - malformed request URLs get a 4xx answer and the server keeps running
+  ---
+  duration_ms: 208.701375
+  type: 'test'
+  ...
+# Subtest: only public/ is served: source, env, run records and traversal answer 404
+ok 8 - only public/ is served: source, env, run records and traversal answer 404
+  ---
+  duration_ms: 14.464292
+  type: 'test'
+  ...
+# Subtest: /api/run: wrong method, non-JSON, oversized and invalid bodies are refused with 4xx and reserve no slot
+ok 9 - /api/run: wrong method, non-JSON, oversized and invalid bodies are refused with 4xx and reserve no slot
+  ---
+  duration_ms: 35.230125
+  type: 'test'
+  ...
+# Subtest: REQ-1: target must be letters, digits or dashes up to 40 characters
+ok 10 - REQ-1: target must be letters, digits or dashes up to 40 characters
+  ---
+  duration_ms: 3.624958
+  type: 'test'
+  ...
+# Subtest: REQ-7: the 4th live run from one IP within the hour is refused; another IP is not
+ok 11 - REQ-7: the 4th live run from one IP within the hour is refused; another IP is not
+  ---
+  duration_ms: 0.985125
+  type: 'test'
+  ...
+# Subtest: client IP comes from CF-Connecting-IP, else the socket address
+ok 12 - client IP comes from CF-Connecting-IP, else the socket address
+  ---
+  duration_ms: 3.001084
+  type: 'test'
+  ...
+# Subtest: parses id, title, year, journal and labelled abstract; decodes entities; skips articles without abstract
+ok 13 - parses id, title, year, journal and labelled abstract; decodes entities; skips articles without abstract
+  ---
+  duration_ms: 8.00975
+  type: 'test'
+  ...
+# Subtest: verbatim quote is verified, ignoring case, punctuation and whitespace
+ok 14 - verbatim quote is verified, ignoring case, punctuation and whitespace
+  ---
+  duration_ms: 6.589916
+  type: 'test'
+  ...
+# Subtest: paraphrase, wrong source text and empty quote are not verified
+ok 15 - paraphrase, wrong source text and empty quote are not verified
+  ---
+  duration_ms: 0.160208
+  type: 'test'
+  ...
+# Subtest: an ellipsis joins fragments that each occur in the source
+ok 16 - an ellipsis joins fragments that each occur in the source
+  ---
+  duration_ms: 0.191208
+  type: 'test'
+  ...
+# Subtest: verifyDossier flags each claim and counts them
+ok 17 - verifyDossier flags each claim and counts them
+  ---
+  duration_ms: 7.010541
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4712.37071

@@ -1,0 +1,93 @@
+# KRAS + pancreatic cancer via http://localhost:8791 as CF-Connecting-IP 198.51.100.80; 2026-12-02T11:48:09.576Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "KRAS",
+#  "disease": "pancreatic cancer",
+#  "http": 200,
+#  "contentType": "application/x-ndjson; charset=utf-8",
+#  "wallMs": 9632,
+#  "eventOrder": "start > step > sources > status > dossier > metrics > done",
+#  "stepTimes": "1670ms:uniprot_lookup:start 1670ms:opentargets_target:start 1670ms:pubmed_search:start 1670ms:pubmed_search:start 1670ms:pubmed_search:start 1670ms:trials_search:start 1670ms:trials_search:start 1670ms:trials_search:failed 1670ms:trials_search:failed 1670ms:pubmed_search:failed 1961ms:uniprot_lookup:done 2013ms:opentargets_target:done 2050ms:pubmed_search:failed 2437ms:pubmed_search:failed 3740ms:pubmed_search:start 3740ms:pubmed_search:failed",
+#  "firstEventMs": 48,
+#  "firstStepMs": 1670,
+#  "lastStepMs": 3740,
+#  "dossierEventMs": 9632,
+#  "doneMs": 9632,
+#  "terminal": "done",
+#  "noData": null,
+#  "sectionTitles": [
+#   "Summary",
+#   "Biology & function",
+#   "Disease evidence",
+#   "Therapeutic landscape",
+#   "Recent literature",
+#   "Risks and open questions"
+#  ],
+#  "sixSectionsInOrder": true,
+#  "claimsPerSection": [
+#   3,
+#   3,
+#   2,
+#   2,
+#   2,
+#   2
+#  ],
+#  "sourceFamiliesInSources": [
+#   "www.uniprot.org",
+#   "platform.opentargets.org"
+#  ],
+#  "sourceFamiliesCited": [
+#   "platform.opentargets.org",
+#   "www.uniprot.org"
+#  ],
+#  "claims": 14,
+#  "flaggedVerified": 12,
+#  "independentVerified": 12,
+#  "flagDisagreements": 0,
+#  "claimsWithUnknownSource": 0,
+#  "claimsWithoutUrl": 0,
+#  "quoteWordCounts": {
+#   "min": 9,
+#   "max": 47
+#  },
+#  "metrics": {
+#   "model": "nvidia/nemotron-3-super-120b-a12b",
+#   "latencyMs": 9596,
+#   "costUsd": 0.0034548,
+#   "promptTokens": 3779,
+#   "completionTokens": 2579,
+#   "toolCalls": 8,
+#   "sources": 4,
+#   "claims": 14,
+#   "verified": 12,
+#   "usedFallbackGather": false,
+#   "calls": 3
+#  },
+#  "metricsMatchDossier": true,
+#  "sourcesEventCountMatchesMetrics": true,
+#  "stepToolCalls": 8,
+#  "runId": "f479acb7",
+#  "recordMatchesStream": true,
+#  "recordSources": 4
+# }
++    48ms {"type":"start","runId":"f479acb7","input":{"target":"KRAS","disease":"pancreatic cancer"},"model":"nvidia/nemotron-3-super-120b-a12b"}
++  1670ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"KRAS"},"status":"start"}
++  1670ms {"type":"step","tool":"opentargets_target","args":{"symbol":"KRAS","disease":"pancreatic cancer"},"status":"start"}
++  1670ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer therapy"},"status":"start"}
++  1670ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer resistance"},"status":"start"}
++  1670ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer","recent":true},"status":"start"}
++  1670ms {"type":"step","tool":"trials_search","args":{"term":"KRAS","condition":"pancreatic cancer"},"status":"start"}
++  1670ms {"type":"step","tool":"trials_search","args":{"term":"sotorasib","condition":"pancreatic cancer"},"status":"start"}
++  1670ms {"type":"step","tool":"trials_search","args":{"term":"KRAS","condition":"pancreatic cancer"},"status":"failed","count":0,"error":"HTTP 503 from clinicaltrials.gov"}
++  1670ms {"type":"step","tool":"trials_search","args":{"term":"sotorasib","condition":"pancreatic cancer"},"status":"failed","count":0,"error":"HTTP 503 from clinicaltrials.gov"}
++  1670ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer therapy"},"status":"failed","count":0,"error":"HTTP 503 from eutils.ncbi.nlm.nih.gov"}
++  1961ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"KRAS"},"status":"done","count":2}
++  2013ms {"type":"step","tool":"opentargets_target","args":{"symbol":"KRAS","disease":"pancreatic cancer"},"status":"done","count":2}
++  2050ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer resistance"},"status":"failed","count":0,"error":"HTTP 503 from eutils.ncbi.nlm.nih.gov"}
++  2437ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer","recent":true},"status":"failed","count":0,"error":"HTTP 503 from eutils.ncbi.nlm.nih.gov"}
++  3740ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer therapy"},"status":"start"}
++  3740ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer therapy"},"status":"failed","count":0,"error":"HTTP 503 from eutils.ncbi.nlm.nih.gov"}
++  3740ms {"type":"sources","sources":[{"id":"S1","url":"https://www.uniprot.org/uniprotkb/P01116/entry","title":"UniProt P01116 (GTPase KRas): function","text":"Signal transducer in the Ras-MAPK signaling pathway that regulates cell proliferation and survival (PubMed:22711838, PubMed:23698361). Ras proteins bind GDP/GTP and possess intrinsic GTPase activity (PubMed:20949621, PubMed:39809765). Activates MAPK1/MAPK3 resulting in phosphorylation and ultimately degradation of GJA1 (By similarity). Plays a role in promoting oncogenic events by inducing transcriptional silencing of tumor suppressor genes (TSGs) in colorectal cancer (CRC) cells in a ZNF304-dependent manner (PubMed:24623306). Recognized by LZTR1 that mediates its ubiquitination by a BCR (BTB-CUL3-RBX1) E3 ubiquitin-protein ligase complex (PubMed:40934300)"},{"id":"S2","url":"https://www.uniprot.org/uniprotkb/P01116/entry","title":"UniProt P01116 (GTPase KRas): disease annotations","text":"Leukemia, acute myelogenous: A subtype of acute leukemia, a cancer of the white blood cells. AML is a malignant disease of bone marrow characterized by maturational arrest of hematopoietic precursors at an early stage of development. Clonal expansion of myeloid blasts occurs in bone marrow, blood, and other tissue. Myelogenous leukemias develop from changes in cells that normally produce neutrophils, basophils, eosinophils and monocytes. | Leukemia, juvenile myelomonocytic: An aggressive pediatric myelodysplastic syndrome/myeloproliferative disorder characterized by malignant transformation in the hematopoietic stem cell compartment with proliferation of differentiated progeny. Patients have splenomegaly, enlarged lymph nodes, rashes, and hemorrhages. | Noonan syndrome 3: A form of Noonan syndrome, a disease characterized by short stature, facial dysmorphic features such as hypertelorism, a downward eyeslant and low-set posteriorly rotated ears, and a high incidence of congenital heart defects and hypertrophic cardiomyopathy. Other features can include a short neck with webbing or redundancy of skin, deafness, motor delay, variable intellectual deficits, multiple skeletal defects, cryptorchidism, and bleeding diathesis. Individuals with Noonan syndrome are at risk of juvenile myelomonocytic leukemia, a myeloproliferative disorder characterized by excessive production of myelomonocytic cells. | Gastric cancer: A malignant disease which starts in the stomach, can spread to the esophagus or the small intestine, and can extend through the stomach wall to nearby lymph nodes and organs. It also can metastasize to other parts of the body. The term gastric cancer or gastric carcinoma refers to adenocarcinoma of the stomach that accounts for most of all gastric malignant tumors. Two main histologic types are recognized, diffuse type and intestinal type carcinomas. Diffuse tumors are poorly differentiated infiltrating lesions, resulting in thickening of the stomach. In contrast, intestinal tumors are usually exophytic, often ulcerating, and associated with intestinal metaplasia of the stomach, most often observed in sporadic disease. | Defects in KRAS are a cause of pylocytic astrocytoma (PA). Pylocytic astrocytomas are neoplasms of the brain and spinal cord derived from glial cells which vary from histologically benign forms to highly anaplastic and malignant tumors…"},{"id":"S3","url":"https://platform.opentargets.org/target/ENSG00000133703","title":"Open Targets KRAS (KRas proto-oncogene, GTPase): disease associations for pancreatic neoplasm","text":"Open Targets associations for KRAS: pancreatic neoplasm (overall association score 0.41; literature 0.99, somatic_mutation 0.61, clinical 0.17)."},{"id":"S4","url":"https://platform.opentargets.org/target/ENSG00000133703","title":"Open Targets KRAS: drugs and clinical candidates","text":"Drugs and clinical candidates for KRAS: SOTORASIB (max clinical stage APPROVAL; indications: non-small cell lung carcinoma, neoplasm, colorectal cancer, lung cancer); ADAGRASIB (max clinical stage APPROVAL; indications: non-small cell lung carcinoma, neoplasm, colorectal cancer, breast cancer); SALIRASIB (max clinical stage PHASE_2; indications: lung cancer, non-small cell lung carcinoma, pancreatic neoplasm, malignant pancreatic neoplasm)."}]}
++  3740ms {"type":"status","message":"Nemotron is writing the dossier from 4 sources, then each quote is checked against its source…"}
++  9632ms {"type":"dossier","dossier":{"sections":[{"title":"Summary","claims":[{"text":"KRAS is strongly associated with pancreatic neoplasm, showing an overall association score of 0.41 driven by high literature evidence.","source":"S3","url":"https://platform.opentargets.org/target/ENSG00000133703","sourceTitle":"Open Targets KRAS (KRas proto-oncogene, GTPase): disease associations for pancreatic neoplasm","quote":"pancreatic neoplasm (overall association score 0.41; literature 0.99, somatic_mutation 0.61, clinical 0.17)","verified":true},{"text":"KRAS functions as a signal transducer in the Ras-MAPK pathway regulating cell proliferation and survival.","source":"S1","url":"https://www.uniprot.org/uniprotkb/P01116/entry","sourceTitle":"UniProt P01116 (GTPase KRas): function","quote":"Signal transducer in the Ras-MAPK signaling pathway that regulates cell proliferation and survival","verified":true},{"text":"Clinical KRAS inhibitors include the approved agents sotorasib and adagrasib, and the investigational salirasib currently in Phase 2 for pancreatic neoplasm.","source":"S4","url":"https://platform.opentargets.org/target/ENSG00000133703","sourceTitle":"Open Targets KRAS: drugs and clinical candidates","quote":"SOTORASIB (max clinical stage APPROVAL; indications: non-small cell lung carcinoma, neoplasm, colorectal cancer, lung cancer); ADAGRASIB (max clinical stage APPROVAL; indications: non-small cell lung carcinoma, neoplasm, colorectal cancer, breast cancer); SALIRASIB (max clinical stage PHASE_2; indications: lung cancer, non-small cell lung carcinoma, pancreatic neoplasm, malignant pancreatic neoplasm)","verified":true}]},{"title":"Biology & function","claims":[{"text":"KRAS binds GDP/GTP and possesses intrinsic GTPase activity, cycling between active and inactive states.","source":"S1","url":"https://www.uniprot.org/uniprotkb/P01116/entry","sourceTitle":"UniProt P01116 (GTPase KRas): function","quote":"Ras proteins bind GDP/GTP and possess intrinsic GTPase activity","verified":true},{"text":"Activated KRAS stimulates MAPK1/MAPK3 leading to downstream signaling effects.","source":"S1","url":"https://www.uniprot.org/uniprotkb/P01116/entry","sourceTitle":"UniProt P01116 (GTPase KRas): function","quote":"Activates MAPK1/MAPK3 resulting in phosphorylation and ultimately degradation of GJA1","verified":true},{"text":"KRAS can promote oncogenic events by inducing transcriptional silencing of tumor suppressor genes in a ZNF304‑dependent manner.","source":"S1","url":"https://www.uniprot.org/uniprotkb/P01116/entry","sourceTitle":"UniProt P01116 (GTPase KRas): function","quote":"Plays a role in promoting oncogenic events by inducing transcriptional silencing of tumor suppressor genes (TSGs) in colorectal cancer (CRC) cells in a ZNF304‑dependent manner","verified":true}]},{"title":"Disease evidence","claims":[{"text":"The UniProt disease annotations for KRAS list leukemia, juvenile myelomonocytic leukemia, Noonan syndrome, gastric cancer and pylocytic astrocytoma, but do not mention pancreatic cancer.","source":"S2","url":"https://www.uniprot.org/uniprotkb/P01116/entry","sourceTitle":"UniProt P01116 (GTPase KRas): disease annotations","quote":"Leukemia, acute myelogenous: A subtype of acute leukemia, a cancer of the white blood cells. | Leukemia, juvenile myelomonocytic: An aggressive pediatric myelodysplastic syndrome/myeloproliferative disorder","verified":false},{"text":"Open Targets reports a notable association between KRAS and pancreatic neoplasm with a literature score of 0.99.","source":"S3","url":"https://platform.opentargets.org/target/ENSG00000133703","sourceTitle":"Open Targets KRAS (KRas proto-oncogene, GTPase): disease associations for pancreatic neoplasm","quote":"pancreatic neoplasm (overall association score 0.41; literature 0.99, somatic_mutation 0.61, clinical 0.17)","verified":true}]},{"title":"Therapeutic landscape","claims":[{"text":"Sotorasib and adagrasib are approved KRAS‑G12C inhibitors for non‑small cell lung carcinoma and other solid tumours.","source":"S4","url":"https://platform.opentargets.org/target/ENSG00000133703","sourceTitle":"Open Targets KRAS: drugs and clinical candidates","quote":"SOTORASIB (max clinical stage APPROVAL; indications: non-small cell lung carcinoma, neoplasm, colorectal cancer, lung cancer); ADAGRASIB (max clinical stage APPROVAL; indications: non-small cell lung carcinoma, neoplasm, colorectal cancer, breast cancer)","verified":true},{"text":"Salirasib is an investigational KRAS inhibitor currently in Phase 2 trials that includes pancreatic neoplasm among its indications.","source":"S4","url":"https://platform.opentargets.org/target/ENSG00000133703","sourceTitle":"Open Targets KRAS: drugs and clinical candidates","quote":"SALIRASIB (max clinical stage PHASE_2; indications: lung cancer, non-small cell lung carcinoma, pancreatic neoplasm, malignant pancreatic neoplasm)","verified":true}]},{"title":"Recent literature","claims":[{"text":"Studies indexed by PubMed IDs 22711838 and 23698361 describe KRAS as a signal transducer regulating cell proliferation and survival.","source":"S1","url":"https://www.uniprot.org/uniprotkb/P01116/entry","sourceTitle":"UniProt P01116 (GTPase KRas): function","quote":"Signal transducer in the Ras-MAPK signaling pathway that regulates cell proliferation and survival (PubMed:22711838, PubMed:23698361)","verified":true},{"text":"Research cited in PubMed 20949621 and 39809765 confirms KRAS binds nucleotides and has intrinsic GTPase activity.","source":"S1","url":"https://www.uniprot.org/uniprotkb/P01116/entry","sourceTitle":"UniProt P01116 (GTPase KRas): function","quote":"Ras proteins bind GDP/GTP and possess intrinsic GTPase activity (PubMed:20949621, PubMed:39809765)","verified":true}]},{"title":"Risks and open questions","claims":[{"text":"The UniProt disease annotation entry for KRAS does not include pancreatic cancer, indicating a gap in direct disease linkage.","source":"S2","url":"https://www.uniprot.org/uniprotkb/P01116/entry","sourceTitle":"UniProt P01116 (GTPase KRas): disease annotations","quote":"Leukemia, acute myelogenous: A subtype of acute leukemia, a cancer of the white blood cells. | Leukemia, juvenile myelomonocytic: An aggressive pediatric myelodysplastic syndrome/myeloproliferative disorder","verified":false},{"text":"While Open Targets shows a strong literature association (0.99) for KRAS‑pancreatic neoplasm, the clinical association score remains low at 0.17, suggesting limited validated clinical evidence.","source":"S3","url":"https://platform.opentargets.org/target/ENSG00000133703","sourceTitle":"Open Targets KRAS (KRas proto-oncogene, GTPase): disease associations for pancreatic neoplasm","quote":"pancreatic neoplasm (overall association score 0.41; literature 0.99, somatic_mutation 0.61, clinical 0.17)","verified":true}]}]}}
++  9632ms {"type":"metrics","metrics":{"model":"nvidia/nemotron-3-super-120b-a12b","calls":3,"promptTokens":3779,"completionTokens":2579,"reasoningTokens":885,"costUsd":0.0034548,"latencyMs":9596,"toolCalls":8,"sources":4,"claims":14,"verified":12,"droppedUnsourced":0,"usedFallbackGather":false}}
++  9632ms {"type":"done"}

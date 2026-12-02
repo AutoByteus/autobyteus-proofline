@@ -1,0 +1,16 @@
+# API-14b public URL surface re-check on final build 7eda2a2 (SD restarted 12:38 CET, node pid 34454), 2026-12-02T11:44:03Z, curl browser UA from this host, https://here-function-diploma-rankings.trycloudflare.com
+GET / -> 200 text/html; charset=utf-8 3203B ssl_verify=0
+GET /eval -> 200 text/html; charset=utf-8 2279B ssl_verify=0
+GET /api/health -> 200 application/json; charset=utf-8 119B ssl_verify=0
+GET /examples/index.json -> 200 application/json; charset=utf-8 378B ssl_verify=0
+GET /eval-results.json -> 200 application/json; charset=utf-8 6472B ssl_verify=0
+GET /app.js -> 200 text/javascript; charset=utf-8 8992B ssl_verify=0
+placeholder in /: placeholder="Gene symbol, e.g. KRAS" placeholder="pancreatic cancer" 
+GET /.env -> 404
+GET /src/agent.js -> 404
+GET /runs/x.json -> 404
+GET /% (raw) -> 400
+GET // (raw) -> 400
+{"ok":true,"model":"nvidia/nemotron-3-super-120b-a12b","configured":true,"limits":{"perIpPerHour":3,"globalPerDay":40}}
+2026-12-02T11:31:15Z server exited with code 0; restarting
+2026-12-02T11:38:53Z server exited with code 0; restarting

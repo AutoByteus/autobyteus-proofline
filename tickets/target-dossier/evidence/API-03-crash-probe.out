@@ -1,0 +1,11 @@
+# API-03 crash probe: raw request lines sent to a fresh own instance of server.js per line (probe script crash-probe.mjs kept in evidence/API-03-crash-probe.mjs); commit 85141a7 code (server.js unchanged since 934b96c); 2026-12-02T11:20:37Z; Linux arm64 Node v22.23.5; no model calls
+CRASH | malformed percent escape         | GET /% HTTP/1.1                    | reply: (no response; connection dropped) | exit 1 URIError: URI malformed
+CRASH | truncated UTF-8 escape           | GET /%E0%A4%A HTTP/1.1             | reply: (no response; connection dropped) | exit 1 URIError: URI malformed
+CRASH | bad escape after a real page     | GET /eval%zz HTTP/1.1              | reply: (no response; connection dropped) | exit 1 URIError: URI malformed
+CRASH | invalid utf-8 byte escape        | GET /examples/%ff.json HTTP/1.1    | reply: (no response; connection dropped) | exit 1 URIError: URI malformed
+CRASH | unparseable absolute URL         | GET http://[ HTTP/1.1              | reply: (no response; connection dropped) | exit 1 TypeError: Invalid URL
+CRASH | bad escape on api path           | GET /api/run%zz HTTP/1.1           | reply: (no response; connection dropped) | exit 1 URIError: URI malformed
+ok    | encoded traversal                | GET /..%2f..%2f.env HTTP/1.1       | reply: HTTP/1.1 404 Not Found
+ok    | encoded NUL                      | GET /a%00b HTTP/1.1                | reply: HTTP/1.1 404 Not Found
+CRASH | double slash                     | GET // HTTP/1.1                    | reply: (no response; connection dropped) | exit 1 TypeError: Invalid URL
+ok    | control: normal page             | GET /eval HTTP/1.1                 | reply: HTTP/1.1 200 OK

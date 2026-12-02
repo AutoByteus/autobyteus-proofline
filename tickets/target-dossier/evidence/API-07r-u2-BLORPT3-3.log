@@ -1,0 +1,80 @@
+# BLORPT3 via http://localhost:8788 as CF-Connecting-IP 198.51.100.33; 2026-12-02T11:32:13.258Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "BLORPT3",
+#  "disease": "",
+#  "http": 200,
+#  "contentType": "application/x-ndjson; charset=utf-8",
+#  "wallMs": 1471,
+#  "eventOrder": "start > step > sources > dossier > metrics > done",
+#  "stepTimes": "1027ms:uniprot_lookup:start 1080ms:uniprot_lookup:done 1080ms:uniprot_lookup:start 1080ms:opentargets_target:start 1080ms:pubmed_search:start 1080ms:trials_search:start 1107ms:opentargets_target:done 1251ms:trials_search:done 1446ms:pubmed_search:done 1471ms:uniprot_lookup:done",
+#  "firstEventMs": 41,
+#  "firstStepMs": 1027,
+#  "lastStepMs": 1471,
+#  "dossierEventMs": 1471,
+#  "doneMs": 1471,
+#  "terminal": "done",
+#  "noData": "No data found for \"BLORPT3\": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol.",
+#  "sectionTitles": [
+#   "Summary",
+#   "Biology & function",
+#   "Disease evidence",
+#   "Therapeutic landscape",
+#   "Recent literature",
+#   "Risks and open questions"
+#  ],
+#  "sixSectionsInOrder": true,
+#  "claimsPerSection": [
+#   0,
+#   0,
+#   0,
+#   0,
+#   0,
+#   0
+#  ],
+#  "sourceFamiliesInSources": [],
+#  "sourceFamiliesCited": [],
+#  "claims": 0,
+#  "flaggedVerified": 0,
+#  "independentVerified": 0,
+#  "flagDisagreements": 0,
+#  "claimsWithUnknownSource": 0,
+#  "claimsWithoutUrl": 0,
+#  "quoteWordCounts": {
+#   "min": null,
+#   "max": null
+#  },
+#  "metrics": {
+#   "model": "nvidia/nemotron-3-super-120b-a12b",
+#   "latencyMs": 1436,
+#   "costUsd": 0.00036239999999999997,
+#   "promptTokens": 857,
+#   "completionTokens": 117,
+#   "toolCalls": 1,
+#   "sources": 0,
+#   "claims": 0,
+#   "verified": 0,
+#   "usedFallbackGather": true,
+#   "calls": 1
+#  },
+#  "metricsMatchDossier": true,
+#  "sourcesEventCountMatchesMetrics": true,
+#  "stepToolCalls": 1,
+#  "runId": "36e147c8",
+#  "recordMatchesStream": true,
+#  "recordSources": 0
+# }
++    41ms {"type":"start","runId":"36e147c8","input":{"target":"BLORPT3"},"model":"nvidia/nemotron-3-super-120b-a12b"}
++  1027ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"BLORPT3"},"status":"start"}
++  1080ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"BLORPT3"},"status":"done","count":0}
++  1080ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"BLORPT3"},"status":"start","fallback":true}
++  1080ms {"type":"step","tool":"opentargets_target","args":{"symbol":"BLORPT3"},"status":"start","fallback":true}
++  1080ms {"type":"step","tool":"pubmed_search","args":{"query":"BLORPT3"},"status":"start","fallback":true}
++  1080ms {"type":"step","tool":"trials_search","args":{"term":"BLORPT3"},"status":"start","fallback":true}
++  1107ms {"type":"step","tool":"opentargets_target","args":{"symbol":"BLORPT3"},"status":"done","count":0,"fallback":true}
++  1251ms {"type":"step","tool":"trials_search","args":{"term":"BLORPT3"},"status":"done","count":0,"fallback":true}
++  1446ms {"type":"step","tool":"pubmed_search","args":{"query":"BLORPT3"},"status":"done","count":0,"fallback":true}
++  1471ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"BLORPT3"},"status":"done","count":0,"fallback":true}
++  1471ms {"type":"sources","sources":[]}
++  1471ms {"type":"dossier","dossier":{"sections":[{"title":"Summary","claims":[]},{"title":"Biology & function","claims":[]},{"title":"Disease evidence","claims":[]},{"title":"Therapeutic landscape","claims":[]},{"title":"Recent literature","claims":[]},{"title":"Risks and open questions","claims":[]}],"noData":"No data found for \"BLORPT3\": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol."}}
++  1471ms {"type":"metrics","metrics":{"model":"nvidia/nemotron-3-super-120b-a12b","calls":1,"promptTokens":857,"completionTokens":117,"reasoningTokens":86,"costUsd":0.00036239999999999997,"latencyMs":1436,"toolCalls":1,"sources":0,"claims":0,"verified":0,"droppedUnsourced":0,"usedFallbackGather":true}}
++  1471ms {"type":"done"}

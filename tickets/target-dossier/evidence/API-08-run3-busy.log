@@ -1,0 +1,13 @@
+# EGFR + non-small cell lung cancer via http://localhost:8790 as CF-Connecting-IP 198.51.100.63; 2026-12-02T11:34:48.224Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "EGFR",
+#  "disease": "non-small cell lung cancer",
+#  "http": 429,
+#  "contentType": "application/json; charset=utf-8",
+#  "wallMs": 36,
+#  "eventOrder": "",
+#  "body": "{\"error\":\"The demo is busy right now. Please try again in a minute, or open an example dossier.\"}",
+#  "stepTimes": ""
+# }
+
+# BODY {"error":"The demo is busy right now. Please try again in a minute, or open an example dossier."}

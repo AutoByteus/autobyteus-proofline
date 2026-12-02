@@ -1,0 +1,13 @@
+# XYZZY1 via http://localhost:8788 as CF-Connecting-IP 198.51.100.91; 2026-12-02T11:26:27.112Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "XYZZY1",
+#  "disease": "",
+#  "http": 429,
+#  "contentType": "application/json; charset=utf-8",
+#  "wallMs": 59,
+#  "eventOrder": "",
+#  "body": "{\"error\":\"The demo is busy right now. Please try again in a minute, or open an example dossier.\"}",
+#  "stepTimes": ""
+# }
+
+# BODY {"error":"The demo is busy right now. Please try again in a minute, or open an example dossier."}

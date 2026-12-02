@@ -1,0 +1,90 @@
+# XYZZY1 via http://localhost:8788 as CF-Connecting-IP 198.51.100.34; 2026-12-02T11:31:57.172Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "XYZZY1",
+#  "disease": "",
+#  "http": 200,
+#  "contentType": "application/x-ndjson; charset=utf-8",
+#  "wallMs": 16055,
+#  "eventOrder": "start > step > sources > dossier > metrics > done",
+#  "stepTimes": "2859ms:uniprot_lookup:start 2859ms:opentargets_target:start 2859ms:pubmed_search:start 2859ms:pubmed_search:start 2859ms:pubmed_search:start 2859ms:trials_search:start 2890ms:opentargets_target:done 2986ms:trials_search:done 4558ms:uniprot_lookup:done 12097ms:pubmed_search:done 13250ms:pubmed_search:done 13955ms:pubmed_search:done 14506ms:uniprot_lookup:start 14506ms:opentargets_target:start 14506ms:pubmed_search:start 14506ms:trials_search:start 14534ms:opentargets_target:done 14568ms:uniprot_lookup:done 14713ms:trials_search:done 16055ms:pubmed_search:done",
+#  "firstEventMs": 53,
+#  "firstStepMs": 2859,
+#  "lastStepMs": 16055,
+#  "dossierEventMs": 16055,
+#  "doneMs": 16055,
+#  "terminal": "done",
+#  "noData": "No data found for \"XYZZY1\": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol.",
+#  "sectionTitles": [
+#   "Summary",
+#   "Biology & function",
+#   "Disease evidence",
+#   "Therapeutic landscape",
+#   "Recent literature",
+#   "Risks and open questions"
+#  ],
+#  "sixSectionsInOrder": true,
+#  "claimsPerSection": [
+#   0,
+#   0,
+#   0,
+#   0,
+#   0,
+#   0
+#  ],
+#  "sourceFamiliesInSources": [],
+#  "sourceFamiliesCited": [],
+#  "claims": 0,
+#  "flaggedVerified": 0,
+#  "independentVerified": 0,
+#  "flagDisagreements": 0,
+#  "claimsWithUnknownSource": 0,
+#  "claimsWithoutUrl": 0,
+#  "quoteWordCounts": {
+#   "min": null,
+#   "max": null
+#  },
+#  "metrics": {
+#   "model": "nvidia/nemotron-3-super-120b-a12b",
+#   "latencyMs": 16007,
+#   "costUsd": 0.0013949999999999998,
+#   "promptTokens": 3693,
+#   "completionTokens": 319,
+#   "toolCalls": 6,
+#   "sources": 0,
+#   "claims": 0,
+#   "verified": 0,
+#   "usedFallbackGather": true,
+#   "calls": 2
+#  },
+#  "metricsMatchDossier": true,
+#  "sourcesEventCountMatchesMetrics": true,
+#  "stepToolCalls": 6,
+#  "runId": "d37154ae",
+#  "recordMatchesStream": true,
+#  "recordSources": 0
+# }
++    53ms {"type":"start","runId":"d37154ae","input":{"target":"XYZZY1"},"model":"nvidia/nemotron-3-super-120b-a12b"}
++  2859ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"XYZZY1"},"status":"start"}
++  2859ms {"type":"step","tool":"opentargets_target","args":{"symbol":"XYZZY1"},"status":"start"}
++  2859ms {"type":"step","tool":"pubmed_search","args":{"query":"XYZZY1 cancer therapy","recent":false},"status":"start"}
++  2859ms {"type":"step","tool":"pubmed_search","args":{"query":"XYZZY1 resistance mechanism","recent":false},"status":"start"}
++  2859ms {"type":"step","tool":"pubmed_search","args":{"query":"XYZZY1 safety adverse events","recent":true},"status":"start"}
++  2859ms {"type":"step","tool":"trials_search","args":{"term":"XYZZY1"},"status":"start"}
++  2890ms {"type":"step","tool":"opentargets_target","args":{"symbol":"XYZZY1"},"status":"done","count":0}
++  2986ms {"type":"step","tool":"trials_search","args":{"term":"XYZZY1"},"status":"done","count":0}
++  4558ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"XYZZY1"},"status":"done","count":0}
++ 12097ms {"type":"step","tool":"pubmed_search","args":{"query":"XYZZY1 cancer therapy","recent":false},"status":"done","count":5}
++ 13250ms {"type":"step","tool":"pubmed_search","args":{"query":"XYZZY1 resistance mechanism","recent":false},"status":"done","count":5}
++ 13955ms {"type":"step","tool":"pubmed_search","args":{"query":"XYZZY1 safety adverse events","recent":true},"status":"done","count":5}
++ 14506ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"XYZZY1"},"status":"start","fallback":true}
++ 14506ms {"type":"step","tool":"opentargets_target","args":{"symbol":"XYZZY1"},"status":"start","fallback":true}
++ 14506ms {"type":"step","tool":"pubmed_search","args":{"query":"XYZZY1"},"status":"start","fallback":true}
++ 14506ms {"type":"step","tool":"trials_search","args":{"term":"XYZZY1"},"status":"start","fallback":true}
++ 14534ms {"type":"step","tool":"opentargets_target","args":{"symbol":"XYZZY1"},"status":"done","count":0,"fallback":true}
++ 14568ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"XYZZY1"},"status":"done","count":0,"fallback":true}
++ 14713ms {"type":"step","tool":"trials_search","args":{"term":"XYZZY1"},"status":"done","count":0,"fallback":true}
++ 16055ms {"type":"step","tool":"pubmed_search","args":{"query":"XYZZY1"},"status":"done","count":0,"fallback":true}
++ 16055ms {"type":"sources","sources":[]}
++ 16055ms {"type":"dossier","dossier":{"sections":[{"title":"Summary","claims":[]},{"title":"Biology & function","claims":[]},{"title":"Disease evidence","claims":[]},{"title":"Therapeutic landscape","claims":[]},{"title":"Recent literature","claims":[]},{"title":"Risks and open questions","claims":[]}],"noData":"No data found for \"XYZZY1\": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol."}}
++ 16055ms {"type":"metrics","metrics":{"model":"nvidia/nemotron-3-super-120b-a12b","calls":2,"promptTokens":3693,"completionTokens":319,"reasoningTokens":106,"costUsd":0.0013949999999999998,"latencyMs":16007,"toolCalls":6,"sources":0,"claims":0,"verified":0,"droppedUnsourced":0,"usedFallbackGather":true}}
++ 16055ms {"type":"done"}

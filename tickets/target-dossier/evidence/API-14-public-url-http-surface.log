@@ -1,0 +1,34 @@
+# API-14 public URL basic surface via curl (browser UA), 2026-12-02T11:20:46Z, from this host (Linux arm64), code commit a7f9a80 server on :8787 (SD-owned), URL https://here-function-diploma-rankings.trycloudflare.com
+GET / -> 200 text/html; charset=utf-8 3185B ssl_verify=0 http=2 t=0.223777s
+GET /eval -> 200 text/html; charset=utf-8 2279B ssl_verify=0 http=2 t=0.213984s
+GET /api/health -> 200 application/json; charset=utf-8 119B ssl_verify=0 http=2 t=0.166821s
+GET /examples/index.json -> 200 application/json; charset=utf-8 378B ssl_verify=0 http=2 t=0.316780s
+GET /examples/kras-pancreatic-cancer.json -> 200 application/json; charset=utf-8 45230B ssl_verify=0 http=2 t=0.159332s
+GET /eval-results.json -> 200 application/json; charset=utf-8 6472B ssl_verify=0 http=2 t=0.217222s
+GET /eval-dossiers.json -> 200 application/json; charset=utf-8 4392B ssl_verify=0 http=2 t=0.252112s
+GET /app.js -> 200 text/javascript; charset=utf-8 8992B ssl_verify=0 http=2 t=0.198801s
+GET /style.css -> 200 text/css; charset=utf-8 14282B ssl_verify=0 http=2 t=0.253630s
+GET /logo.svg -> 200 image/svg+xml 250B ssl_verify=0 http=2 t=0.162577s
+--- 404 + non-public paths (no crash probes)
+GET /.env -> 404
+GET /server.js -> 404
+GET /src/config.js -> 404
+GET /runs/x.json -> 404
+GET /package.json -> 404
+GET /nope -> 404
+--- response headers for /
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+cf-ray: a639f1d1dc3bc671-FRA
+cache-control: no-cache
+server: cloudflare
+content-security-policy: default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+--- AI-crawler UA (expected 403 per Solution Designer)
+GET / as Claude-User -> 403
+--- health JSON body
+{"ok":true,"model":"nvidia/nemotron-3-super-120b-a12b","configured":true,"limits":{"perIpPerHour":3,"globalPerDay":40}}
+--- page title / notice text present in /
+<title>Proofline — drug-target diligence in a minute, every claim with checked proof</title>
+class="notice" role="note"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4M8 4.6v.1" stroke="currentColor" str

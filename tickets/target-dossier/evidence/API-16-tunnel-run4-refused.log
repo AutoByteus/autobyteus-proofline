@@ -1,0 +1,13 @@
+# KRAS via https://retained-auckland-norman-ntsc.trycloudflare.com; 2026-12-02T11:26:01.695Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "KRAS",
+#  "disease": "",
+#  "http": 429,
+#  "contentType": "application/json; charset=utf-8",
+#  "wallMs": 145,
+#  "eventOrder": "",
+#  "body": "{\"error\":\"Live-run limit reached (3 per hour per visitor). The example dossiers below are always available.\"}",
+#  "stepTimes": ""
+# }
+
+# BODY {"error":"Live-run limit reached (3 per hour per visitor). The example dossiers below are always available."}

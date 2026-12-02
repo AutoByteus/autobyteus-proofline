@@ -1,0 +1,92 @@
+# KRAS + pancreatic cancer via http://localhost:8791 as CF-Connecting-IP 198.51.100.72; 2026-12-02T11:38:02.595Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "KRAS",
+#  "disease": "pancreatic cancer",
+#  "http": 200,
+#  "contentType": "application/x-ndjson; charset=utf-8",
+#  "wallMs": 2592,
+#  "eventOrder": "start > step > sources > dossier > metrics > done",
+#  "stepTimes": "1449ms:uniprot_lookup:start 1449ms:opentargets_target:start 1449ms:pubmed_search:start 1449ms:pubmed_search:start 1449ms:pubmed_search:start 1449ms:trials_search:start 1449ms:trials_search:start 1449ms:trials_search:failed 1449ms:trials_search:failed 1449ms:uniprot_lookup:failed 1449ms:opentargets_target:failed 1449ms:pubmed_search:failed 1828ms:pubmed_search:failed 2213ms:pubmed_search:failed 2213ms:uniprot_lookup:start 2213ms:opentargets_target:start 2213ms:pubmed_search:start 2213ms:trials_search:start 2213ms:trials_search:failed 2213ms:uniprot_lookup:failed 2213ms:opentargets_target:failed 2592ms:pubmed_search:failed",
+#  "firstEventMs": 45,
+#  "firstStepMs": 1449,
+#  "lastStepMs": 2592,
+#  "dossierEventMs": 2592,
+#  "doneMs": 2592,
+#  "terminal": "done",
+#  "noData": "No data found for \"KRAS\": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol.",
+#  "sectionTitles": [
+#   "Summary",
+#   "Biology & function",
+#   "Disease evidence",
+#   "Therapeutic landscape",
+#   "Recent literature",
+#   "Risks and open questions"
+#  ],
+#  "sixSectionsInOrder": true,
+#  "claimsPerSection": [
+#   0,
+#   0,
+#   0,
+#   0,
+#   0,
+#   0
+#  ],
+#  "sourceFamiliesInSources": [],
+#  "sourceFamiliesCited": [],
+#  "claims": 0,
+#  "flaggedVerified": 0,
+#  "independentVerified": 0,
+#  "flagDisagreements": 0,
+#  "claimsWithUnknownSource": 0,
+#  "claimsWithoutUrl": 0,
+#  "quoteWordCounts": {
+#   "min": null,
+#   "max": null
+#  },
+#  "metrics": {
+#   "model": "nvidia/nemotron-3-super-120b-a12b",
+#   "latencyMs": 2559,
+#   "costUsd": 0.0006326999999999999,
+#   "promptTokens": 858,
+#   "completionTokens": 417,
+#   "toolCalls": 7,
+#   "sources": 0,
+#   "claims": 0,
+#   "verified": 0,
+#   "usedFallbackGather": true,
+#   "calls": 1
+#  },
+#  "metricsMatchDossier": true,
+#  "sourcesEventCountMatchesMetrics": true,
+#  "stepToolCalls": 7,
+#  "runId": "c9438e42",
+#  "recordMatchesStream": true,
+#  "recordSources": 0
+# }
++    45ms {"type":"start","runId":"c9438e42","input":{"target":"KRAS","disease":"pancreatic cancer"},"model":"nvidia/nemotron-3-super-120b-a12b"}
++  1449ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"KRAS"},"status":"start"}
++  1449ms {"type":"step","tool":"opentargets_target","args":{"symbol":"KRAS","disease":"pancreatic cancer"},"status":"start"}
++  1449ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer therapy"},"status":"start"}
++  1449ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer resistance"},"status":"start"}
++  1449ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer","recent":true},"status":"start"}
++  1449ms {"type":"step","tool":"trials_search","args":{"term":"KRAS","condition":"pancreatic cancer"},"status":"start"}
++  1449ms {"type":"step","tool":"trials_search","args":{"term":"sotorasib","condition":"pancreatic cancer"},"status":"start"}
++  1449ms {"type":"step","tool":"trials_search","args":{"term":"KRAS","condition":"pancreatic cancer"},"status":"failed","count":0,"error":"HTTP 503 from clinicaltrials.gov"}
++  1449ms {"type":"step","tool":"trials_search","args":{"term":"sotorasib","condition":"pancreatic cancer"},"status":"failed","count":0,"error":"HTTP 503 from clinicaltrials.gov"}
++  1449ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"KRAS"},"status":"failed","count":0,"error":"HTTP 503 from rest.uniprot.org"}
++  1449ms {"type":"step","tool":"opentargets_target","args":{"symbol":"KRAS","disease":"pancreatic cancer"},"status":"failed","count":0,"error":"HTTP 503 from api.platform.opentargets.org"}
++  1449ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer therapy"},"status":"failed","count":0,"error":"HTTP 503 from eutils.ncbi.nlm.nih.gov"}
++  1828ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer resistance"},"status":"failed","count":0,"error":"HTTP 503 from eutils.ncbi.nlm.nih.gov"}
++  2213ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer","recent":true},"status":"failed","count":0,"error":"HTTP 503 from eutils.ncbi.nlm.nih.gov"}
++  2213ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"KRAS"},"status":"start","fallback":true}
++  2213ms {"type":"step","tool":"opentargets_target","args":{"symbol":"KRAS","disease":"pancreatic cancer"},"status":"start","fallback":true}
++  2213ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer"},"status":"start","fallback":true}
++  2213ms {"type":"step","tool":"trials_search","args":{"term":"KRAS","condition":"pancreatic cancer"},"status":"start","fallback":true}
++  2213ms {"type":"step","tool":"trials_search","args":{"term":"KRAS","condition":"pancreatic cancer"},"status":"failed","count":0,"error":"HTTP 503 from clinicaltrials.gov","fallback":true}
++  2213ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"KRAS"},"status":"failed","count":0,"error":"HTTP 503 from rest.uniprot.org","fallback":true}
++  2213ms {"type":"step","tool":"opentargets_target","args":{"symbol":"KRAS","disease":"pancreatic cancer"},"status":"failed","count":0,"error":"HTTP 503 from api.platform.opentargets.org","fallback":true}
++  2592ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS pancreatic cancer"},"status":"failed","count":0,"error":"HTTP 503 from eutils.ncbi.nlm.nih.gov","fallback":true}
++  2592ms {"type":"sources","sources":[]}
++  2592ms {"type":"dossier","dossier":{"sections":[{"title":"Summary","claims":[]},{"title":"Biology & function","claims":[]},{"title":"Disease evidence","claims":[]},{"title":"Therapeutic landscape","claims":[]},{"title":"Recent literature","claims":[]},{"title":"Risks and open questions","claims":[]}],"noData":"No data found for \"KRAS\": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol."}}
++  2592ms {"type":"metrics","metrics":{"model":"nvidia/nemotron-3-super-120b-a12b","calls":1,"promptTokens":858,"completionTokens":417,"reasoningTokens":176,"costUsd":0.0006326999999999999,"latencyMs":2559,"toolCalls":7,"sources":0,"claims":0,"verified":0,"droppedUnsourced":0,"usedFallbackGather":true}}
++  2592ms {"type":"done"}

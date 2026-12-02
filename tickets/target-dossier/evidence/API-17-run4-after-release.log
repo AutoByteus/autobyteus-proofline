@@ -1,0 +1,78 @@
+# XYZZY1 via http://localhost:8790 as CF-Connecting-IP 198.51.100.64; 2026-12-02T11:34:55.785Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "XYZZY1",
+#  "disease": "",
+#  "http": 200,
+#  "contentType": "application/x-ndjson; charset=utf-8",
+#  "wallMs": 1842,
+#  "eventOrder": "start > step > sources > dossier > metrics > done",
+#  "stepTimes": "812ms:uniprot_lookup:start 1061ms:uniprot_lookup:done 1061ms:uniprot_lookup:start 1061ms:opentargets_target:start 1061ms:pubmed_search:start 1061ms:trials_search:start 1130ms:opentargets_target:done 1263ms:pubmed_search:done 1264ms:trials_search:done 1841ms:uniprot_lookup:done",
+#  "firstEventMs": 35,
+#  "firstStepMs": 812,
+#  "lastStepMs": 1841,
+#  "dossierEventMs": 1841,
+#  "doneMs": 1841,
+#  "terminal": "done",
+#  "noData": "No data found for \"XYZZY1\": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol.",
+#  "sectionTitles": [
+#   "Summary",
+#   "Biology & function",
+#   "Disease evidence",
+#   "Therapeutic landscape",
+#   "Recent literature",
+#   "Risks and open questions"
+#  ],
+#  "sixSectionsInOrder": true,
+#  "claimsPerSection": [
+#   0,
+#   0,
+#   0,
+#   0,
+#   0,
+#   0
+#  ],
+#  "sourceFamiliesInSources": [],
+#  "sourceFamiliesCited": [],
+#  "claims": 0,
+#  "flaggedVerified": 0,
+#  "independentVerified": 0,
+#  "flagDisagreements": 0,
+#  "claimsWithUnknownSource": 0,
+#  "claimsWithoutUrl": 0,
+#  "quoteWordCounts": {
+#   "min": null,
+#   "max": null
+#  },
+#  "metrics": {
+#   "model": "nvidia/nemotron-3-super-120b-a12b",
+#   "latencyMs": 1811,
+#   "costUsd": 0.0003606,
+#   "promptTokens": 857,
+#   "completionTokens": 115,
+#   "toolCalls": 1,
+#   "sources": 0,
+#   "claims": 0,
+#   "verified": 0,
+#   "usedFallbackGather": true,
+#   "calls": 1
+#  },
+#  "metricsMatchDossier": true,
+#  "sourcesEventCountMatchesMetrics": true,
+#  "stepToolCalls": 1,
+#  "runId": "9bd5e5f5"
+# }
++    35ms {"type":"start","runId":"9bd5e5f5","input":{"target":"XYZZY1"},"model":"nvidia/nemotron-3-super-120b-a12b"}
++   812ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"XYZZY1"},"status":"start"}
++  1061ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"XYZZY1"},"status":"done","count":0}
++  1061ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"XYZZY1"},"status":"start","fallback":true}
++  1061ms {"type":"step","tool":"opentargets_target","args":{"symbol":"XYZZY1"},"status":"start","fallback":true}
++  1061ms {"type":"step","tool":"pubmed_search","args":{"query":"XYZZY1"},"status":"start","fallback":true}
++  1061ms {"type":"step","tool":"trials_search","args":{"term":"XYZZY1"},"status":"start","fallback":true}
++  1130ms {"type":"step","tool":"opentargets_target","args":{"symbol":"XYZZY1"},"status":"done","count":0,"fallback":true}
++  1263ms {"type":"step","tool":"pubmed_search","args":{"query":"XYZZY1"},"status":"done","count":0,"fallback":true}
++  1264ms {"type":"step","tool":"trials_search","args":{"term":"XYZZY1"},"status":"done","count":0,"fallback":true}
++  1841ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"XYZZY1"},"status":"done","count":0,"fallback":true}
++  1841ms {"type":"sources","sources":[]}
++  1841ms {"type":"dossier","dossier":{"sections":[{"title":"Summary","claims":[]},{"title":"Biology & function","claims":[]},{"title":"Disease evidence","claims":[]},{"title":"Therapeutic landscape","claims":[]},{"title":"Recent literature","claims":[]},{"title":"Risks and open questions","claims":[]}],"noData":"No data found for \"XYZZY1\": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol."}}
++  1841ms {"type":"metrics","metrics":{"model":"nvidia/nemotron-3-super-120b-a12b","calls":1,"promptTokens":857,"completionTokens":115,"reasoningTokens":84,"costUsd":0.0003606,"latencyMs":1811,"toolCalls":1,"sources":0,"claims":0,"verified":0,"droppedUnsourced":0,"usedFallbackGather":true}}
++  1841ms {"type":"done"}

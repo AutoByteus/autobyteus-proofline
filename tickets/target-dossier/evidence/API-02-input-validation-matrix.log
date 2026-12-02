@@ -1,0 +1,26 @@
+# API-02 input validation matrix over HTTP on own instance A (:8788, clean archive of 1acbeb0), 2026-12-02T11:25:10Z; each request sent with curl; expected: 4xx JSON error, no run record written, no model call
+empty body                         POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+empty object                       POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+target empty string                POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+target spaces                      POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+target 41 chars                    POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+target semicolon sql               POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+target script tag                  POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+target two words                   POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+target unicode letters             POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+target path traversal              POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+target object                      POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+target null                        POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+disease 61 chars                   POST   -> 400 {"error":"The disease name may use up to 60 letters, digits and basic punctuation."}
+disease html                       POST   -> 400 {"error":"The disease name may use up to 60 letters, digits and basic punctuation."}
+disease curly braces               POST   -> 400 {"error":"The disease name may use up to 60 letters, digits and basic punctuation."}
+body not JSON                      POST   -> 400 {"error":"Send a JSON body with a target."}
+body JSON null                     POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+body JSON array                    POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+body JSON string                   POST   -> 400 {"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."}
+body 5000 bytes                    POST   -> 400 {"error":"Send a JSON body with a target."}
+GET                                GET    -> 405 {"error":"Use POST."}
+PUT                                PUT    -> 405 {"error":"Use POST."}
+DELETE                             DELETE -> 405 {"error":"Use POST."}
+OPTIONS                            OPTIONS -> 405 {"error":"Use POST."}
+run records before=7 after=7 (no model call/no record for invalid input)

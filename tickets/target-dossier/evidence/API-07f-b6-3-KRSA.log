@@ -1,0 +1,88 @@
+# KRSA via http://localhost:8788 as CF-Connecting-IP 198.51.100.164; 2026-12-02T11:42:54.782Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "KRSA",
+#  "disease": "",
+#  "http": 200,
+#  "contentType": "application/x-ndjson; charset=utf-8",
+#  "wallMs": 14476,
+#  "eventOrder": "start > step > sources > dossier > metrics > done",
+#  "stepTimes": "1187ms:uniprot_lookup:start 1526ms:uniprot_lookup:done 2371ms:opentargets_target:start 2605ms:opentargets_target:done 3831ms:pubmed_search:start 6713ms:pubmed_search:done 7486ms:pubmed_search:start 10913ms:pubmed_search:done 12335ms:trials_search:start 12536ms:trials_search:done 13420ms:uniprot_lookup:start 13420ms:opentargets_target:start 13420ms:pubmed_search:start 13420ms:trials_search:start 13581ms:trials_search:done 13732ms:opentargets_target:done 13886ms:uniprot_lookup:done 14476ms:pubmed_search:done",
+#  "firstEventMs": 39,
+#  "firstStepMs": 1187,
+#  "lastStepMs": 14476,
+#  "dossierEventMs": 14476,
+#  "doneMs": 14476,
+#  "terminal": "done",
+#  "noData": "No data found for \"KRSA\": UniProt and Open Targets know no gene or protein by that name. Enter a gene symbol such as KRAS and check the spelling.",
+#  "sectionTitles": [
+#   "Summary",
+#   "Biology & function",
+#   "Disease evidence",
+#   "Therapeutic landscape",
+#   "Recent literature",
+#   "Risks and open questions"
+#  ],
+#  "sixSectionsInOrder": true,
+#  "claimsPerSection": [
+#   0,
+#   0,
+#   0,
+#   0,
+#   0,
+#   0
+#  ],
+#  "sourceFamiliesInSources": [],
+#  "sourceFamiliesCited": [],
+#  "claims": 0,
+#  "flaggedVerified": 0,
+#  "independentVerified": 0,
+#  "flagDisagreements": 0,
+#  "claimsWithUnknownSource": 0,
+#  "claimsWithoutUrl": 0,
+#  "quoteWordCounts": {
+#   "min": null,
+#   "max": null
+#  },
+#  "metrics": {
+#   "model": "nvidia/nemotron-3-super-120b-a12b",
+#   "latencyMs": 14443,
+#   "costUsd": 0.0040866,
+#   "promptTokens": 12257,
+#   "completionTokens": 455,
+#   "toolCalls": 5,
+#   "sources": 0,
+#   "claims": 0,
+#   "verified": 0,
+#   "usedFallbackGather": true,
+#   "calls": 6
+#  },
+#  "metricsMatchDossier": true,
+#  "sourcesEventCountMatchesMetrics": true,
+#  "stepToolCalls": 5,
+#  "runId": "2c79391b",
+#  "recordMatchesStream": true,
+#  "recordSources": 0
+# }
++    39ms {"type":"start","runId":"2c79391b","input":{"target":"KRSA"},"model":"nvidia/nemotron-3-super-120b-a12b"}
++  1187ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"KRAS"},"status":"start"}
++  1526ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"KRAS"},"status":"done","count":2}
++  2371ms {"type":"step","tool":"opentargets_target","args":{"symbol":"KRAS"},"status":"start"}
++  2605ms {"type":"step","tool":"opentargets_target","args":{"symbol":"KRAS"},"status":"done","count":2}
++  3831ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS inhibitor clinical trial","recent":true},"status":"start"}
++  6713ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS inhibitor clinical trial","recent":true},"status":"done","count":5}
++  7486ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS resistance mechanism","recent":false},"status":"start"}
++ 10913ms {"type":"step","tool":"pubmed_search","args":{"query":"KRAS resistance mechanism","recent":false},"status":"done","count":5}
++ 12335ms {"type":"step","tool":"trials_search","args":{"term":"KRAS","condition":"non-small cell lung cancer"},"status":"start"}
++ 12536ms {"type":"step","tool":"trials_search","args":{"term":"KRAS","condition":"non-small cell lung cancer"},"status":"done","count":8}
++ 13420ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"KRSA"},"status":"start","fallback":true}
++ 13420ms {"type":"step","tool":"opentargets_target","args":{"symbol":"KRSA"},"status":"start","fallback":true}
++ 13420ms {"type":"step","tool":"pubmed_search","args":{"query":"KRSA"},"status":"start","fallback":true}
++ 13420ms {"type":"step","tool":"trials_search","args":{"term":"KRSA"},"status":"start","fallback":true}
++ 13581ms {"type":"step","tool":"trials_search","args":{"term":"KRSA"},"status":"done","count":0,"fallback":true}
++ 13732ms {"type":"step","tool":"opentargets_target","args":{"symbol":"KRSA"},"status":"done","count":0,"fallback":true}
++ 13886ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"KRSA"},"status":"done","count":0,"fallback":true}
++ 14476ms {"type":"step","tool":"pubmed_search","args":{"query":"KRSA"},"status":"done","count":5,"fallback":true}
++ 14476ms {"type":"sources","sources":[]}
++ 14476ms {"type":"dossier","dossier":{"sections":[{"title":"Summary","claims":[]},{"title":"Biology & function","claims":[]},{"title":"Disease evidence","claims":[]},{"title":"Therapeutic landscape","claims":[]},{"title":"Recent literature","claims":[]},{"title":"Risks and open questions","claims":[]}],"noData":"No data found for \"KRSA\": UniProt and Open Targets know no gene or protein by that name. Enter a gene symbol such as KRAS and check the spelling."}}
++ 14476ms {"type":"metrics","metrics":{"model":"nvidia/nemotron-3-super-120b-a12b","calls":6,"promptTokens":12257,"completionTokens":455,"reasoningTokens":266,"costUsd":0.0040866,"latencyMs":14443,"toolCalls":5,"sources":0,"claims":0,"verified":0,"droppedUnsourced":0,"usedFallbackGather":true}}
++ 14476ms {"type":"done"}

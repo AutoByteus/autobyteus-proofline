@@ -1,0 +1,5 @@
+# API-16b what the server saw for the 4 tunnel requests of API-15/16 (header-logging preload iplog.mjs on own instance B, commit 1acbeb0); the real client IP is masked here, it was a public non-loopback address, the socket peer was ::1 (cloudflared)
+2026-12-02T11:25:21.170Z POST cf-connecting-ip=<this host egress IP, masked> socket=::1
+2026-12-02T11:25:43.936Z POST cf-connecting-ip=<this host egress IP, masked> socket=::1
+2026-12-02T11:26:00.532Z POST cf-connecting-ip=<this host egress IP, masked> socket=::1
+2026-12-02T11:26:01.814Z POST cf-connecting-ip=<this host egress IP, masked> socket=::1

@@ -1,0 +1,90 @@
+# cancer via http://localhost:8788 as CF-Connecting-IP 198.51.100.159; 2026-12-02T11:42:26.676Z; client run-client.mjs (kept in evidence); +ms = arrival time of each NDJSON line at the client
+# SUMMARY {
+#  "target": "cancer",
+#  "disease": "",
+#  "http": 200,
+#  "contentType": "application/x-ndjson; charset=utf-8",
+#  "wallMs": 26466,
+#  "eventOrder": "start > step > sources > dossier > metrics > done",
+#  "stepTimes": "2891ms:uniprot_lookup:start 2891ms:opentargets_target:start 2891ms:pubmed_search:start 2891ms:pubmed_search:start 2891ms:pubmed_search:start 2891ms:trials_search:start 3255ms:uniprot_lookup:done 3406ms:trials_search:done 3608ms:opentargets_target:done 14390ms:pubmed_search:done 15298ms:pubmed_search:done 16002ms:pubmed_search:done 16723ms:uniprot_lookup:start 16723ms:opentargets_target:start 16723ms:pubmed_search:start 16723ms:trials_search:start 16896ms:uniprot_lookup:done 16989ms:trials_search:done 19164ms:opentargets_target:done 26465ms:pubmed_search:done",
+#  "firstEventMs": 41,
+#  "firstStepMs": 2891,
+#  "lastStepMs": 26465,
+#  "dossierEventMs": 26465,
+#  "doneMs": 26465,
+#  "terminal": "done",
+#  "noData": "No data found for \"cancer\": UniProt and Open Targets know no gene or protein by that name. Enter a gene symbol such as KRAS and check the spelling.",
+#  "sectionTitles": [
+#   "Summary",
+#   "Biology & function",
+#   "Disease evidence",
+#   "Therapeutic landscape",
+#   "Recent literature",
+#   "Risks and open questions"
+#  ],
+#  "sixSectionsInOrder": true,
+#  "claimsPerSection": [
+#   0,
+#   0,
+#   0,
+#   0,
+#   0,
+#   0
+#  ],
+#  "sourceFamiliesInSources": [],
+#  "sourceFamiliesCited": [],
+#  "claims": 0,
+#  "flaggedVerified": 0,
+#  "independentVerified": 0,
+#  "flagDisagreements": 0,
+#  "claimsWithUnknownSource": 0,
+#  "claimsWithoutUrl": 0,
+#  "quoteWordCounts": {
+#   "min": null,
+#   "max": null
+#  },
+#  "metrics": {
+#   "model": "nvidia/nemotron-3-super-120b-a12b",
+#   "latencyMs": 26428,
+#   "costUsd": 0.001818,
+#   "promptTokens": 5079,
+#   "completionTokens": 327,
+#   "toolCalls": 6,
+#   "sources": 0,
+#   "claims": 0,
+#   "verified": 0,
+#   "usedFallbackGather": true,
+#   "calls": 2
+#  },
+#  "metricsMatchDossier": true,
+#  "sourcesEventCountMatchesMetrics": true,
+#  "stepToolCalls": 6,
+#  "runId": "ebc46d9b",
+#  "recordMatchesStream": true,
+#  "recordSources": 0
+# }
++    41ms {"type":"start","runId":"ebc46d9b","input":{"target":"cancer"},"model":"nvidia/nemotron-3-super-120b-a12b"}
++  2891ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"EGFR"},"status":"start"}
++  2891ms {"type":"step","tool":"opentargets_target","args":{"symbol":"EGFR"},"status":"start"}
++  2891ms {"type":"step","tool":"pubmed_search","args":{"query":"EGFR lung cancer therapy","recent":false},"status":"start"}
++  2891ms {"type":"step","tool":"pubmed_search","args":{"query":"EGFR resistance mechanisms","recent":false},"status":"start"}
++  2891ms {"type":"step","tool":"pubmed_search","args":{"query":"EGFR inhibitor","recent":true},"status":"start"}
++  2891ms {"type":"step","tool":"trials_search","args":{"term":"EGFR","condition":"non-small cell lung cancer"},"status":"start"}
++  3255ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"EGFR"},"status":"done","count":2}
++  3406ms {"type":"step","tool":"trials_search","args":{"term":"EGFR","condition":"non-small cell lung cancer"},"status":"done","count":8}
++  3608ms {"type":"step","tool":"opentargets_target","args":{"symbol":"EGFR"},"status":"done","count":2}
++ 14390ms {"type":"step","tool":"pubmed_search","args":{"query":"EGFR lung cancer therapy","recent":false},"status":"done","count":4}
++ 15298ms {"type":"step","tool":"pubmed_search","args":{"query":"EGFR resistance mechanisms","recent":false},"status":"done","count":5}
++ 16002ms {"type":"step","tool":"pubmed_search","args":{"query":"EGFR inhibitor","recent":true},"status":"done","count":5}
++ 16723ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"cancer"},"status":"start","fallback":true}
++ 16723ms {"type":"step","tool":"opentargets_target","args":{"symbol":"cancer"},"status":"start","fallback":true}
++ 16723ms {"type":"step","tool":"pubmed_search","args":{"query":"cancer"},"status":"start","fallback":true}
++ 16723ms {"type":"step","tool":"trials_search","args":{"term":"cancer"},"status":"start","fallback":true}
++ 16896ms {"type":"step","tool":"uniprot_lookup","args":{"gene":"cancer"},"status":"done","count":2,"fallback":true}
++ 16989ms {"type":"step","tool":"trials_search","args":{"term":"cancer"},"status":"done","count":8,"fallback":true}
++ 19164ms {"type":"step","tool":"opentargets_target","args":{"symbol":"cancer"},"status":"done","count":1,"fallback":true}
++ 26465ms {"type":"step","tool":"pubmed_search","args":{"query":"cancer"},"status":"done","count":5,"fallback":true}
++ 26465ms {"type":"sources","sources":[]}
++ 26465ms {"type":"dossier","dossier":{"sections":[{"title":"Summary","claims":[]},{"title":"Biology & function","claims":[]},{"title":"Disease evidence","claims":[]},{"title":"Therapeutic landscape","claims":[]},{"title":"Recent literature","claims":[]},{"title":"Risks and open questions","claims":[]}],"noData":"No data found for \"cancer\": UniProt and Open Targets know no gene or protein by that name. Enter a gene symbol such as KRAS and check the spelling."}}
++ 26465ms {"type":"metrics","metrics":{"model":"nvidia/nemotron-3-super-120b-a12b","calls":2,"promptTokens":5079,"completionTokens":327,"reasoningTokens":113,"costUsd":0.001818,"latencyMs":26428,"toolCalls":6,"sources":0,"claims":0,"verified":0,"droppedUnsourced":0,"usedFallbackGather":true}}
++ 26465ms {"type":"done"}

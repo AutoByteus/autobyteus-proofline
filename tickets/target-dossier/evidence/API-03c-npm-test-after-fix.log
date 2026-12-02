@@ -1,0 +1,81 @@
+# API-03c npm test (8 unit + 3 http-surface) on fixed commit 1acbeb0 (git archive, temp dir) + untracked test/http-surface.test.js, 2026-12-02T11:21:50Z, Linux arm64 Node v22.23.5, cmd: npm test
+
+> proofline@0.1.0 test
+> node --test "test/*.test.js"
+
+TAP version 13
+# Subtest: malformed request URLs get a 4xx answer and the server keeps running
+ok 1 - malformed request URLs get a 4xx answer and the server keeps running
+  ---
+  duration_ms: 157.490416
+  type: 'test'
+  ...
+# Subtest: only public/ is served: source, env, run records and traversal answer 404
+ok 2 - only public/ is served: source, env, run records and traversal answer 404
+  ---
+  duration_ms: 14.900334
+  type: 'test'
+  ...
+# Subtest: /api/run: wrong method, non-JSON, oversized and invalid bodies are refused with 4xx and reserve no slot
+ok 3 - /api/run: wrong method, non-JSON, oversized and invalid bodies are refused with 4xx and reserve no slot
+  ---
+  duration_ms: 38.074667
+  type: 'test'
+  ...
+# Subtest: REQ-1: target must be letters, digits or dashes up to 40 characters
+ok 4 - REQ-1: target must be letters, digits or dashes up to 40 characters
+  ---
+  duration_ms: 1.202666
+  type: 'test'
+  ...
+# Subtest: REQ-7: the 4th live run from one IP within the hour is refused; another IP is not
+ok 5 - REQ-7: the 4th live run from one IP within the hour is refused; another IP is not
+  ---
+  duration_ms: 0.635583
+  type: 'test'
+  ...
+# Subtest: client IP comes from CF-Connecting-IP, else the socket address
+ok 6 - client IP comes from CF-Connecting-IP, else the socket address
+  ---
+  duration_ms: 0.113334
+  type: 'test'
+  ...
+# Subtest: parses id, title, year, journal and labelled abstract; decodes entities; skips articles without abstract
+ok 7 - parses id, title, year, journal and labelled abstract; decodes entities; skips articles without abstract
+  ---
+  duration_ms: 1.080625
+  type: 'test'
+  ...
+# Subtest: verbatim quote is verified, ignoring case, punctuation and whitespace
+ok 8 - verbatim quote is verified, ignoring case, punctuation and whitespace
+  ---
+  duration_ms: 1.694625
+  type: 'test'
+  ...
+# Subtest: paraphrase, wrong source text and empty quote are not verified
+ok 9 - paraphrase, wrong source text and empty quote are not verified
+  ---
+  duration_ms: 0.193458
+  type: 'test'
+  ...
+# Subtest: an ellipsis joins fragments that each occur in the source
+ok 10 - an ellipsis joins fragments that each occur in the source
+  ---
+  duration_ms: 0.194209
+  type: 'test'
+  ...
+# Subtest: verifyDossier flags each claim and counts them
+ok 11 - verifyDossier flags each claim and counts them
+  ---
+  duration_ms: 1.567208
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3218.123501
