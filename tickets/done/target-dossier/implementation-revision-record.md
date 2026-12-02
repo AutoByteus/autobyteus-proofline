@@ -10,6 +10,8 @@
 | IR-004 | Solution Designer DEC-2 (12:35 CET) on API/E2E's junk-word finding (API-07s-junk-word-*.log) | API/E2E junk-word finding | `Local Fix` (decision DEC-2, option b) | SR-005; IR-003; API-REV not assigned | 7eda2a2: the typed target must match a name of the retrieved UniProt/Open Targets record; PubMed mentions no longer count |
 | IR-005 | Solution Designer win-audit actions 2(b) and 4 (13:06 CET) | N/A | `Local Fix` (eval-only addition + static text) | SR-005; IR-004 | Nemotron 3.5 Super VL measured next to 3 Super (PubMedQA and 12 dossiers) without publishing; proof link on /eval |
 | IR-006 | Solution Designer decision (13:16 CET): publish the 3.5 Super VL row | N/A | `Local Fix` (static data + CSS) | IR-005 | 8 rows on /eval; 7 existing rows unchanged; dossier comparison stays unpublished |
+| IR-007 | Solution Designer, win-audit fairness of the headline row (13:20 CET) | N/A | `Local Fix` (eval-only rows, static data and page text) | IR-006 | Claude Opus 5.5 at default (medium) and high effort added: 80% and 82% against Nemotron's 78%; page headline compares against Claude's default effort; 10 rows published, 8 existing rows identical |
+| IR-008 | Solution Designer, product-level closed comparison (13:28 CET) | N/A | `Local Fix` (eval-only script and static data) | IR-007 | Same sources, different writer: Claude's completed dossiers better grounded (99.5% vs 92.8% like for like), 19.7x cost, 1.8x latency, 3 of 12 refused (category bio, repeated); card on /eval |
 
 ## Revision Entries
 
@@ -118,3 +120,23 @@
 - Local validation and result: per-row byte comparison 7 of 7 identical; public URL serves 8 models and a rendered /eval with 8 rows and the proof line; table fits at 1280 and 1920 px; key scan 0 hits; no restart.
 - Next recipient or routing: none; fallback documented.
 - Remaining limitations or risks: the saved example dossiers and the 12-target table remain Nemotron 3 Super outputs; the 3.5 VL dossier comparison is unpublished because it used an evaluation-only request shim.
+
+### IR-007 — Claude Opus 5.5 at default and high effort, and a fairer headline
+
+- Triggering role, report path, and round: Solution Designer, priority change of 13:20 CET (a skeptical judge compares Nemotron at default reasoning with Claude at low effort).
+- Classification: `Local Fix` (eval-only rows, static data and page text; no app code)
+- Prior authoritative result: commit 62d208d / e64b415 — 8 rows, Claude only at low effort (76%), headline "tie".
+- Current authoritative result: commit 9c4aa28 — 10 rows; Claude Opus 5.5 at default effort (medium, sent explicitly): 80% (71–87), 100% quotes, $6.18 per 1,000, 1.7 s median; at high effort: 82% (73–88), $7.01, 2.2 s; both 0 failures, max_tokens 16,000. The 8 existing rows are identical in every field (compared per row against the previously published JSON); only the closed-baseline note changed. Headline cards compare Nemotron 3 Super (default reasoning) with Claude at default effort: "12.6× cheaper", "78% vs 80%", "2.2 s vs 1.7 s", with the plain sub-line "Claude is 2–4 points ahead at default and high effort (80%, 82%) and 2 points behind at low effort (76%); at n=100 the intervals overlap, so the differences are not significant." The word "tie" is removed from the page.
+- Implementation delta: `eval/baseline.js` effort is a per-call parameter; `eval/pubmedqa.js` two new closed rows; `public/eval.js` card logic, `public/eval.html` sentence; `public/eval-results.json` republished.
+- Local validation and result: per-row identity check 8 of 8; public URL renders 10 rows and the three cards; key scan 0 hits; Claude spend about $1.3.
+- Remaining limitations or risks: the effort settings are the only knob varied; n=100.
+
+### IR-008 — Same sources, different writer (Nemotron 3 Super vs Claude Opus 5.5)
+
+- Triggering role, report path, and round: Solution Designer, win-audit action 6 (13:10 CET) and the decision of 13:28 CET to publish with refusals counted.
+- Classification: `Local Fix` (eval-only scripts and static data; no app code)
+- Prior authoritative result: commit 9c4aa28 — no product-level closed comparison.
+- Current authoritative result: commit 2987e25 — `eval/writer-compare.js` runs both writers on the saved sources of the 12 published dossier runs with the app's writer prompt (copied and checked against `src/agent.js` at start) and `src/verify.js`; `eval/writer-compare-final.js` merges the full run with the rerun of the three refused requests; `public/eval-writers.json` feeds the new /eval card. Result: Nemotron 3 Super 12 of 12 completed, 221 of 234 quotes verified (94.4%), $0.0061, median 12.1 s; on the 9 targets Claude completed 167 of 180 (92.8%), $0.0060, 11.3 s. Claude Opus 5.5 (effort low, no temperature): 9 of 12 completed, 220 of 221 verified (99.5%), $0.1178 per completed dossier ($0.1070 per attempt, refusals billed), median 20.8 s. The Anthropic API refused 3 of 12 (APOE, BRAF, CD274): stop_reason `refusal`, stop_details category `bio`; all three refused again when rerun.
+- Implementation delta: `eval/baseline.js` returns `stop_details`; the two scripts; results under `eval/results/writer-compare-*`; page card.
+- Local validation and result: the writer prompt and cleaning code match `src/agent.js` (checked by the script at start); public URL renders the card; key scan 0 hits; Claude spend about $1.6 ($1.28 + $0.26).
+- Remaining limitations or risks: one prompt, one Claude effort setting, 12 targets; the first attempt did not capture stop_details (the rerun did); latency measured with three requests in flight.
