@@ -32,3 +32,8 @@
 - Solution Designer's own public-URL check 13:00–13:03 CET (browser on this host through the tunnel): landing, live TREM2 + Alzheimer disease run 26.2 s, 28 of 28 claims verified, $0.0116, 6 tool calls, 26 sources; /eval renders 78% vs 76%, 9.4×. Evidence SD-01..SD-03.
 - DEC-3 recorded (deployed limits 10/60).
 - Result: Terminal for the engineering package. Open outside the package: Ryan's review of submission-drafts.md; Ryan's phone check (not a gate); cleanup after Ryan says done; Claude key rotation by Ryan. Follow-ups FU-001..FU-009 sent to the requester with this result.
+
+## SR-007 — 2026-12-02 13:26 CET: win audit (Ryan's request via manager)
+- Audit: /home/autobyteus/workspace/accel-ai-innovate-berlin-hackathon/win-audit.md. Decisions DEC-4 (requirements-doc).
+- Evidence added (eval-only, no app code change, no restart): Nemotron 3.5 Super VL row (70%, $1.08/1k); Claude Opus 5.5 at default (80%, $6.18/1k) and high effort (82%, $7.01/1k) beside low (76%); /eval headline now vs Claude default: 78% vs 80%, 12.6× cheaper, Claude faster; "Same sources, different writer": Claude better grounded (99.5% vs 92.8%), 19.7× cost, 1.8× slower, 3/12 refused (category bio, repeated). Commits e64b415, 9c4aa28, 2987e25.
+- Claim changed from "tie at a tenth of the cost" to "near-frontier quality at about a twelfth of the cost"; drafts and pitch facts updated. Spend: Claude ≈ $2.9 today, Nebius ≈ $0.4 for the VL rows.
