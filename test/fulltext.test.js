@@ -78,6 +78,7 @@ test('providers are tried in order and the second only gets the PMIDs the first 
     assert.deepEqual(r.papers.map((p) => p.id), ['PMC1', 'PMC2', 'PMC9', 'PMC10'], 'in priority order; the failing and the abstract-only paper are skipped');
     assert.equal(r.partial, true, 'a failing paper makes the result partial');
     assert.deepEqual(r.papers.map((p) => p.provider), ['first', 'first', 'second', 'second']);
+    assert.equal(r.passages, r.papers.reduce((t, p) => t + p.passages, 0), 'the passage total is the sum over the papers returned, from the same list');
     assert.ok(r.papers.every((p) => p.licence === 'CC BY 4.0' && p.passages > 0));
     await ft.readFullText(pmids, { providerList: [provider('first', first), provider('second', second)] });
     assert.equal(first[1].fetches, 1, 'a paper is fetched once, then served from the cache');

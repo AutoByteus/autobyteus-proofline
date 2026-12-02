@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Proofline — drug-target diligence in a minute, every claim with checked proof</title>
   <meta name="description" content="Type a gene. An NVIDIA Nemotron agent researches four public biomedical databases and writes a dossier in which every claim carries a quote checked against its source.">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -16,9 +16,10 @@
 
   <main>
     <section id="hero" class="hero">
-      <p class="eyebrow">Powered by NVIDIA Nemotron on Nebius Token Factory</p>
       <h1>Drug-target diligence<br>in a minute.</h1>
       <p class="sub">Every claim comes with a quote, checked against its source.</p>
+
+      <button type="button" id="pill" class="pill" aria-controls="form" aria-expanded="false" aria-label="Change the search"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="pill-text"></span><span class="pill-edit">Edit</span></button>
 
       <form id="form" class="search" autocomplete="off">
         <label class="field"><span>Target</span><input id="target" name="target" maxlength="40" placeholder="Gene symbol, e.g. KRAS" required spellcheck="false"></label>
@@ -27,6 +28,7 @@
       </form>
 
       <p class="try"><span>Instant examples, no wait</span><span id="examples" class="chips"></span></p>
+      <ul class="trust" aria-label="How it works"><li>NVIDIA Nemotron on Nebius Token Factory</li><li>4 public databases</li><li>Every quote checked</li></ul>
       <p class="notice" role="note"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4M8 4.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>A research aid, not medical advice. Public data only, so never enter patient data. AI can be wrong: check the quotes.</p>
     </section>
 
@@ -40,8 +42,21 @@
         </div>
         <div id="r-score" class="score"></div>
       </header>
+      <p id="legend" class="legend" hidden><span><b class="lg ok" aria-hidden="true">✓</b><span class="lg-long">the quote was found in its source text</span><span class="lg-short">quote found in its source</span></span><span><b class="lg warn" aria-hidden="true">!</b><span class="lg-long">not found: treat the claim with care</span><span class="lg-short">not found: be careful</span></span></p>
       <p id="metrics" class="meta"></p>
-      <details id="steps-box" class="steps-box" open>
+      <section id="progress" class="progress" aria-label="Research progress" hidden>
+        <div class="progress-head"><p id="progress-now" role="status" aria-live="polite">Planning the research…</p><span id="progress-time" class="progress-time" aria-hidden="true">0.0 s</span></div>
+        <ol id="stages" class="stages">
+          <li class="stage" data-stage="plan"><span class="dot"></span>Plan</li>
+          <li class="stage" data-stage="uniprot"><span class="dot"></span>UniProt</li>
+          <li class="stage" data-stage="opentargets"><span class="dot"></span>Open Targets</li>
+          <li class="stage" data-stage="pubmed"><span class="dot"></span>PubMed</li>
+          <li class="stage" data-stage="trials"><span class="dot"></span>Trials</li>
+          <li class="stage" data-stage="writing"><span class="dot"></span>Writing</li>
+          <li class="stage" data-stage="check"><span class="dot"></span>Checking quotes</li>
+        </ol>
+      </section>
+      <details id="steps-box" class="steps-box">
         <summary><span id="steps-title">Agent steps</span></summary>
         <ol id="steps"></ol>
       </details>
@@ -53,13 +68,17 @@
       <p class="r-notice">A research aid, not medical advice. Public data only; never enter patient data. AI can be wrong: check the quotes and open the sources.</p>
     </article>
 
+    <nav id="toc" class="toc" aria-label="Sections of this dossier" hidden><ol id="toc-list"></ol></nav>
+
     <aside id="ask" class="chat" aria-label="Ask about this dossier" hidden>
+      <span class="sheet-grip" aria-hidden="true"></span>
       <div class="chat-head">
         <h3>Ask about this dossier</h3>
         <button type="button" id="ask-close" aria-label="Close the chat">Close</button>
       </div>
       <div id="ft" class="chat-ft" hidden>
         <p id="ft-status"></p>
+        <div class="ft-bar" aria-hidden="true"><span></span></div>
         <details id="ft-papers" hidden><summary>Papers read, with their licences</summary><ul id="ft-list"></ul></details>
       </div>
       <div id="ask-out" class="chat-thread" aria-live="polite"></div>
@@ -69,7 +88,8 @@
       </form>
       <p class="ask-fine" id="ask-fine"></p>
     </aside>
-    <div id="ask-bar" class="chat-bar" hidden><button type="button" id="ask-open">Ask about this dossier…</button></div>
+    <div id="ask-backdrop" class="chat-backdrop" hidden></div>
+    <div id="ask-bar" class="chat-bar" hidden><button type="button" id="ask-open"><span class="bar-label">Ask about this dossier…</span><span class="bar-go" aria-hidden="true">→</span></button></div>
   </main>
 
   <footer>
