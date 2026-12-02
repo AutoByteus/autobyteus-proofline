@@ -52,4 +52,4 @@ Out of scope / non-goals: accounts/login; patient data of any kind (no input of 
 - Q2 resolved by D-5 (Cloudflare tunnel).
 - Q3 **Needs user**: public GitHub repo `ryan-zheng-teki/target-dossier` for proof link + dated commits (recommended).
 
-- DEC-1 (SD, 12:40 CET): REQ-2/REQ-7 restated: no hard per-run token cap. Measured: max 31,959 tokens (~$0.012) over 12 runs; theoretical worst case ~$0.05/run × 40/day ≈ $2/day, which meets the Task's "per-run budget or rate limit" constraint. A hard cap (~10 lines) was declined during the freeze to avoid risk.
+- DEC-1 (SD, 12:18 CET): REQ-2/REQ-7 restated: no hard per-run token cap. Measured: max 31,959 tokens (~$0.012) over 12 runs; theoretical worst case ~$0.05/run × 40/day ≈ $2/day, which meets the Task's "per-run budget or rate limit" constraint. A hard cap (~10 lines) was declined during the freeze to avoid risk.
