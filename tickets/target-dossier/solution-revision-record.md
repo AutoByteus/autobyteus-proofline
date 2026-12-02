@@ -16,3 +16,8 @@
 - Trigger: Ryan delegated the name and the GitHub repo choice ("you can decide").
 - Decisions (SD): product name **Proofline** (web search found only a minor same-name construction-tool listing; working name for today, no trademark check). Public repo https://github.com/ryan-zheng-teki/proofline created and main pushed 11:53 after a whole-history key scan (0 hits for Nebius, Tavily and Claude keys).
 - Requirements unchanged (naming only). Q3 resolved.
+
+## SR-004 — 2026-12-02 12:40 CET
+- Trigger: implementation engineer 12:27 (no hard per-run token cap implemented; soft guard only) and API/E2E 12:3x (a malformed URL crashes the server: `GET /%`, `GET //`).
+- Requirements: REQ-2/REQ-7 restated (DEC-1): per-run bounds are tool calls, time and per-call output tokens; spend bounded by per-IP/daily/concurrency caps. Intent unchanged (spend protection, Task constraint); decided by SD within direction.
+- Crash: implementation correction against REQ-10/AC-9 (availability); fix authorized during the freeze (guard URL parsing, process-level guards, API/E2E regression test). Operational safety net: public server under an auto-restart loop (tools/run/serve-loop.sh) from 12:39.

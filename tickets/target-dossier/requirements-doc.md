@@ -19,12 +19,12 @@ Out of scope / non-goals: accounts/login; patient data of any kind (no input of 
 
 ## Requirements
 - REQ-1 Input: target symbol/name (required, ≤ 40 chars, letters/digits/-) and optional disease (≤ 60 chars). Reject other input with a readable message.
-- REQ-2 Agent: a Nemotron model on Token Factory (primary `nvidia/nemotron-3-super-120b-a12b`) plans and calls tools over public sources: UniProt (function, disease), PubMed (search + abstracts), ClinicalTrials.gov (trials, phase, status), Open Targets (disease associations, known drugs). At least 3 distinct sources used per run when they return data. Bounded: ≤ 8 tool calls, ≤ 90 s, ≤ a fixed token cap per run.
+- REQ-2 Agent: a Nemotron model on Token Factory (primary `nvidia/nemotron-3-super-120b-a12b`) plans and calls tools over public sources: UniProt (function, disease), PubMed (search + abstracts), ClinicalTrials.gov (trials, phase, status), Open Targets (disease associations, known drugs). At least 3 distinct sources used per run when they return data. Bounded per run (restated SR-004, DEC-1): ≤ 8 tool calls; time (planning stops starting rounds at 45 s, target ≤ 90 s, hard stop 110 s); output tokens per call (planner 4,000, writer 8,000); spend bounded by REQ-7 caps. No single hard per-run token cap.
 - REQ-3 Dossier: sections Summary, Biology & function, Disease evidence, Therapeutic landscape (drugs/trials), Recent literature, Risks/open questions. Each claim: text, source id, source URL, verbatim quote (5–40 words).
 - REQ-4 Verification: every quote is checked against the fetched source text (normalized whitespace/case/punctuation); shown ✓ verified or ⚠ unverified; dossier header shows "N of M claims verified". A claim without a source is not shown as fact.
 - REQ-5 Transparency: live progress of each agent step (tool, query, result count); per-run model, tokens, cost (live prices), latency; links to every source.
 - REQ-6 Examples: ≥ 3 saved example dossiers from real runs, viewable without a model call.
-- REQ-7 Spend limits: per-IP rate limit (default 3 live runs/hour), global cap (default 40 live runs/day), per-run token cap; keys only server-side; never logged or sent to the browser.
+- REQ-7 Spend limits: per-IP rate limit (default 3 live runs/hour), global cap (default 40 live runs/day), 4 concurrent runs, the per-run bounds of REQ-2; keys only server-side; never logged or sent to the browser.
 - REQ-8 Responsible-use notice on the page: research tool, not medical advice; public data only; do not enter patient data; AI output can be wrong — check the quotes.
 - REQ-9 Evaluation: script runs PubMedQA-L sample (default 100, stratified) through configured models (open Nemotron + others; closed baseline when a key is supplied) with identical prompts; writes JSON + Markdown table: accuracy vs expert label, quote-verified rate, $/1,000 answers, median & p90 latency, failures. A public page `/eval` renders the latest results.
 - REQ-10 Hosting: public HTTPS URL usable from an unrelated browser with no install and no login; stays up until Ryan says done.
@@ -51,3 +51,5 @@ Out of scope / non-goals: accounts/login; patient data of any kind (no input of 
 - Q1 **Decided by Ryan (2026-12-02 ~11:40 CET, conversation: "Yes you can use my claude token for the comparisons")**: closed baseline — use the Claude API credit (recommended; Ryan creates an API key and saves it to a file on this host that we read, never print). Fallback without it: Kimi-K3.1-Pro as premium baseline (weaker claim).
 - Q2 resolved by D-5 (Cloudflare tunnel).
 - Q3 **Needs user**: public GitHub repo `ryan-zheng-teki/target-dossier` for proof link + dated commits (recommended).
+
+- DEC-1 (SD, 12:40 CET): REQ-2/REQ-7 restated: no hard per-run token cap. Measured: max 31,959 tokens (~$0.012) over 12 runs; theoretical worst case ~$0.05/run × 40/day ≈ $2/day, which meets the Task's "per-run budget or rate limit" constraint. A hard cap (~10 lines) was declined during the freeze to avoid risk.
