@@ -37,3 +37,9 @@
 - Audit: /home/autobyteus/workspace/accel-ai-innovate-berlin-hackathon/win-audit.md. Decisions DEC-4 (requirements-doc).
 - Evidence added (eval-only, no app code change, no restart): Nemotron 3.5 Super VL row (70%, $1.08/1k); Claude Opus 5.5 at default (80%, $6.18/1k) and high effort (82%, $7.01/1k) beside low (76%); /eval headline now vs Claude default: 78% vs 80%, 12.6× cheaper, Claude faster; "Same sources, different writer": Claude better grounded (99.5% vs 92.8%), 19.7× cost, 1.8× slower, 3/12 refused (category bio, repeated). Commits e64b415, 9c4aa28, 2987e25.
 - Claim changed from "tie at a tenth of the cost" to "near-frontier quality at about a twelfth of the cost"; drafts and pitch facts updated. Spend: Claude ≈ $2.9 today, Nebius ≈ $0.4 for the VL rows.
+
+## SR-008 — 2026-12-02 14:17 CET (host clock): chat and full text live
+- REQ-11 (multi-turn chat, commit 84c1552, enabled 13:59), chat placement overlay (d3eb183, 14:07) and REQ-12 full-text reading (0319ff9: NCBI PMC + Europe PMC providers, Qwen3-Embedding-8B passage ranking; enabled 14:15) are live on the same public URL. Node-only restarts by PID; tunnel untouched.
+- SD checks through the public URL: chat answer 1 of 1 verified (SD-06); full-text answer 2 of 2 verified from PMC10506456 · SAFETY, 1.7 s, $0.0034 (SD-07); regression after enabling: pages 200, /eval 10 rows, malformed URL 400, live BRAF + melanoma 18 of 18 verified in 18 s, XYZZY1 no-data, chat validation 400.
+- Submission: version B of submission-drafts.md (full text). Live app frozen from 14:17.
+- Not independently validated by API/E2E (time); covered by the engineer's tests (32 pass) and my public-URL checks. Recorded as the open risk of this round.
