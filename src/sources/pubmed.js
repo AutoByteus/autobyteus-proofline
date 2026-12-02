@@ -7,7 +7,7 @@ const gap = () => new Promise((r) => setTimeout(r, 380));
 const serialized = (fn) => { const run = queue.then(fn); queue = run.then(gap, gap); return run; };
 
 const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'" };
-const decode = (s) => s.replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot|apos);/g, (m) => ENTITIES[m]).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
+const decode = (s) => s.replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot|apos);/g, (m) => ENTITIES[m]).replace(/&#(x?)([0-9a-fA-F]+);/g, (_, hex, n) => String.fromCodePoint(Number.parseInt(n, hex ? 16 : 10)));
 
 export function parseArticles(xml) {
   return [...xml.matchAll(/<PubmedArticle>([\s\S]*?)<\/PubmedArticle>/g)].map(([, a]) => {
