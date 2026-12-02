@@ -21,7 +21,7 @@ ${block || '(no sources were retrieved)'}
 
 Write the dossier as JSON: {"sections":[{"title":"...","claims":[{"text":"one factual sentence","source":"S3","quote":"verbatim 5-40 words from S3"}]}]}
 Use exactly these six section titles in this order: ${SECTIONS.map((s) => `"${s}"`).join(', ')}.
-Aim for 2 to 4 claims per section; the Summary section holds the 2-3 most important claims. Do not repeat the same claim. Clinical-stage drugs must be described as investigational unless a source says approved.`;
+Aim for 3 to 5 claims per section, drawing on different sources and kinds of evidence (database entries, papers, trials); the Summary section holds the 3 most important claims. Do not repeat the same claim. Clinical-stage drugs must be described as investigational unless a source says approved.`;
 }
 
 function cleanDossier(json, byId) {
@@ -48,7 +48,7 @@ async function plan(input, registry, meter, emit, signal, started) {
   ];
   let toolCalls = 0;
   for (let round = 1; toolCalls < config.maxToolCalls && Date.now() - started < config.loopBudgetMs && meter.totalTokens() < config.runTokenCap / 2; round += 1) {
-    const res = await chat({ model: config.model, messages, tools: TOOLS, maxTokens: 3000, signal });
+    const res = await chat({ model: config.model, messages, tools: TOOLS, maxTokens: 3000, effort: 'low', signal });
     meter.add(res.usage);
     const calls = (res.message.tool_calls ?? []).slice(0, config.maxToolCalls - toolCalls);
     if (!calls.length) break;
@@ -84,6 +84,14 @@ async function fallbackGather(input, registry, emit, signal) {
   }));
 }
 
+function noDataResult(input, meter, prices, toolCalls, started, emit) {
+  const dossier = { sections: SECTIONS.map((title) => ({ title, claims: [] })), noData: `No data found for "${input.target}" in UniProt, Open Targets, PubMed or ClinicalTrials.gov. Check the spelling of the gene or protein symbol.` };
+  const metrics = { ...meter.snapshot(prices.get(config.model)), latencyMs: Date.now() - started, toolCalls, sources: 0, claims: 0, verified: 0, droppedUnsourced: 0, usedFallbackGather: true };
+  emit({ type: 'dossier', dossier });
+  emit({ type: 'metrics', metrics });
+  return { input, sources: [], dossier, metrics };
+}
+
 export async function runAgent(input, emit, signal) {
   const started = Date.now();
   const registry = createRegistry();
@@ -91,11 +99,12 @@ export async function runAgent(input, emit, signal) {
   const prices = await getPrices();
 
   const toolCalls = await plan(input, registry, meter, emit, signal, started);
-  if (!registry.sources.length && toolCalls === 0) await fallbackGather(input, registry, emit, signal);
+  if (!registry.sources.length) await fallbackGather(input, registry, emit, signal);
   emit({ type: 'sources', sources: registry.sources });
+  if (!registry.sources.length) return noDataResult(input, meter, prices, toolCalls, started, emit);
 
   const byId = registry.byId();
-  const written = await chatJson({ model: config.model, maxTokens: 8000, signal, timeoutMs: Math.max(20_000, config.runBudgetMs - (Date.now() - started)), messages: [{ role: 'system', content: WRITER_SYSTEM }, { role: 'user', content: writerPrompt(input, registry.sources) }] });
+  const written = await chatJson({ model: config.model, maxTokens: 8000, effort: 'low', signal, timeoutMs: Math.max(20_000, config.runBudgetMs - (Date.now() - started)), messages: [{ role: 'system', content: WRITER_SYSTEM }, { role: 'user', content: writerPrompt(input, registry.sources) }] });
   written.usages.forEach((u) => meter.add(u));
   if (!written.json) throw new Error('The model did not return a usable dossier. Please try again.');
 

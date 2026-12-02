@@ -22,10 +22,12 @@ async function request(path, init, { signal, timeoutMs = 80_000 } = {}) {
   throw new Error(`Model service returned HTTP ${lastStatus}.`);
 }
 
-// Thinking control per model family. Nemotron and the others reason by default; reasoning tokens are billed as output,
-// so max_tokens must leave room for them (>= 3000).
-export async function chat({ model, messages, tools, maxTokens = 3000, temperature = 0, signal, timeoutMs }) {
+// Thinking control: Nemotron reasons by default and, on long verbatim-copy tasks, can spend the whole token budget
+// thinking and return empty content (measured 2026-12-02: 8000 of 8000 tokens). `effort: 'low'` keeps answers
+// complete (about 50 reasoning tokens). Reasoning tokens are billed as output, so max_tokens must leave room.
+export async function chat({ model, messages, tools, maxTokens = 3000, temperature = 0, effort, signal, timeoutMs }) {
   const body = { model, messages, max_tokens: maxTokens, temperature };
+  if (effort) body.reasoning_effort = effort;
   if (tools) { body.tools = tools; body.tool_choice = 'auto'; }
   const started = Date.now();
   const data = await request('/chat/completions', { method: 'POST', body: JSON.stringify(body) }, { signal, timeoutMs });

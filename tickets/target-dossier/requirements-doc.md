@@ -46,8 +46,8 @@ Out of scope / non-goals: accounts/login; patient data of any kind (no input of 
 - D-2 (SD) Primary model Nemotron Super 120B: cheapest strong reasoning model with working tool calls (EV-5/6/8); Nemotron central for the bounty. Ultra as comparison.
 - D-3 (SD) Gold labels from PubMedQA-L (expert labels, public) instead of hand-labeling: credible and no labeling time. Ryan may spot-check; not needed.
 - D-4 (Ryan, via manager ~11:28) Standalone web app, not an AutoByteus application.
-- D-5 (SD) Hosting: Vercel primary (stable URL independent of this host; 300 s Hobby limit fits) pending Ryan's account steps (Q2); fallback this host + Cloudflare quick tunnel.
+- D-5 (Ryan, 2026-12-02 ~11:45 CET, conversation: "we don't go on Vercel ... use Cloudflare, it's the easiest"): host on this machine (`node server.js`) behind a Cloudflare quick tunnel; no Vercel. Keys stay on this host. Client IP for limits from the `CF-Connecting-IP` header.
 - D-6 (SD) Cut: no login, no chat follow-up, no PDF; stretch only after AC-1..10.
 - Q1 **Decided by Ryan (2026-12-02 ~11:40 CET, conversation: "Yes you can use my claude token for the comparisons")**: closed baseline — use the Claude API credit (recommended; Ryan creates an API key and saves it to a file on this host that we read, never print). Fallback without it: Kimi-K3.1-Pro as premium baseline (weaker claim).
-- Q2 **Needs user**: Vercel login + a new dedicated Nebius key set as Vercel env var (revoke after event). Fallback: tunnel, no action needed.
+- Q2 resolved by D-5 (Cloudflare tunnel).
 - Q3 **Needs user**: public GitHub repo `ryan-zheng-teki/target-dossier` for proof link + dated commits (recommended).

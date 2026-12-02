@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Target Dossier — evidence you can check</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Target Dossier</div>
+    <nav><a href="/eval">Evaluation</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>A first-look dossier on any drug target, with every claim checked against its source.</h1>
+      <p class="lead">Type a gene or protein. An <strong>NVIDIA Nemotron</strong> agent on Nebius Token Factory searches UniProt, Open Targets, PubMed and ClinicalTrials.gov, writes the dossier, and the app verifies each quote against the fetched source text.</p>
+      <p class="notice" role="note"><strong>Responsible use.</strong> A research aid, not medical advice. Public data only: do not enter patient data. AI output can be wrong; check the quotes and links.</p>
+      <form id="form" autocomplete="off">
+        <label>Target <input id="target" name="target" maxlength="40" placeholder="KRAS" required></label>
+        <label>Disease (optional) <input id="disease" name="disease" maxlength="60" placeholder="pancreatic cancer"></label>
+        <button id="go" type="submit">Build dossier</button>
+      </form>
+      <div class="examples"><span>Instant examples (no model call):</span> <span id="examples"></span></div>
+    </section>
+    <section id="progress" class="card" hidden>
+      <h2>Agent steps</h2>
+      <ol id="steps"></ol>
+    </section>
+    <div id="error" class="error" role="alert" hidden></div>
+    <section id="result" hidden>
+      <div id="header" class="card"></div>
+      <div id="sections"></div>
+      <div id="metrics" class="metrics"></div>
+      <details id="sources" class="card"><summary>All sources</summary><ul id="source-list"></ul></details>
+    </section>
+  </main>
+  <footer>Models: NVIDIA Nemotron 3 Super on Nebius Token Factory · Sources: UniProt, Open Targets, PubMed, ClinicalTrials.gov · <a href="/eval">Measured against baselines</a></footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

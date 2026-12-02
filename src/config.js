@@ -29,6 +29,4 @@ export const config = {
   maxToolCalls: 8,
   loopBudgetMs: 45_000,
   runBudgetMs: 90_000,
-  trustProxy: Boolean(process.env.VERCEL) || get('TD_TRUST_PROXY', '') === '1',
-  saveRuns: !process.env.VERCEL,
 };

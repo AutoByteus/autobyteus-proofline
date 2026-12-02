@@ -22,11 +22,7 @@ export function checkAndReserve(ip, now = Date.now()) {
   return { ok: true, release: () => { active -= 1; } };
 }
 
+// The only public ingress is the Cloudflare tunnel, which sets CF-Connecting-IP; direct local use falls back to the socket.
 export function clientIp(req) {
-  if (config.trustProxy) {
-    const h = req.headers;
-    const forwarded = h['cf-connecting-ip'] || h['x-real-ip'] || String(h['x-forwarded-for'] ?? '').split(',')[0].trim();
-    if (forwarded) return forwarded;
-  }
-  return req.socket?.remoteAddress ?? 'unknown';
+  return req.headers['cf-connecting-ip'] || req.socket?.remoteAddress || 'unknown';
 }
