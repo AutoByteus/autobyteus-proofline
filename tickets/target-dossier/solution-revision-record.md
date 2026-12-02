@@ -11,3 +11,8 @@
 - Trigger: Ryan's answers in conversation: Q1 yes (Claude API credit for the closed baseline; Ryan saves a key to /home/autobyteus/workspace/accel-ai-innovate-berlin-hackathon/.env.baseline); hosting = Cloudflare tunnel, not Vercel (D-5). Ryan asked about an AutoByteus SDK build: standalone host exists (docs/custom-application-development.md), but packages unpublished on npm (checked 11:34 CET) and standalone hosts read secrets as `Not set`; recommendation kept: plain web app today, SDK port after the event.
 - Design impact: drop the Vercel adapter (api/, vercel.json); add tunnel run + CF-Connecting-IP for rate limits. Requirements otherwise unchanged; REQ-10 unchanged (public HTTPS URL).
 - Open: Q3 public GitHub repo.
+
+## SR-003 — 2026-12-02 11:53 CET
+- Trigger: Ryan delegated the name and the GitHub repo choice ("you can decide").
+- Decisions (SD): product name **Proofline** (web search found only a minor same-name construction-tool listing; working name for today, no trademark check). Public repo https://github.com/ryan-zheng-teki/proofline created and main pushed 11:53 after a whole-history key scan (0 hits for Nebius, Tavily and Claude keys).
+- Requirements unchanged (naming only). Q3 resolved.
