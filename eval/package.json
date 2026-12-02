@@ -1,0 +1,7 @@
+{
+  "name": "target-dossier-eval",
+  "private": true,
+  "type": "module",
+  "description": "Evaluation-only dependencies. The app itself has none.",
+  "dependencies": { "@anthropic-ai/sdk": "^1.16.0" }
+}

@@ -1,44 +1,32 @@
-// Closed-model baseline client (Anthropic Messages API), used only by the evaluation.
-// The key is read from a file (BASELINE_ENV_FILE, default ../../.env.baseline relative to this folder) and never printed.
+// Closed-model baseline client (Claude, official SDK), used only by the evaluation (eval-only dependency).
+// The key is read from a file (BASELINE_ENV_FILE, default ../../.env.baseline) and never printed.
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import Anthropic from '@anthropic-ai/sdk';
 import { parseEnvFile } from '../src/config.js';
 
-const DEFAULT_FILE = fileURLToPath(new URL('../../.env.baseline', import.meta.url));
-const env = parseEnvFile(process.env.BASELINE_ENV_FILE || DEFAULT_FILE);
-const key = env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY || '';
+const FILE = process.env.BASELINE_ENV_FILE || fileURLToPath(new URL('../../.env.baseline', import.meta.url));
 
-export const baselineConfig = {
-  available: Boolean(key),
-  model: process.env.BASELINE_MODEL || env.BASELINE_MODEL || '',
-  // USD per 1M tokens, copied from the provider's published price page and recorded in the results.
-  price: { input: Number(process.env.BASELINE_PRICE_IN || env.BASELINE_PRICE_IN || 0), output: Number(process.env.BASELINE_PRICE_OUT || env.BASELINE_PRICE_OUT || 0) },
-};
-
-async function post(body) {
-  return fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(90_000),
-  });
+// The file holds either `ANTHROPIC_API_KEY=...` or the bare key on one line.
+function readKey() {
+  if (!existsSync(FILE)) return process.env.ANTHROPIC_API_KEY || '';
+  const named = parseEnvFile(FILE).ANTHROPIC_API_KEY;
+  if (named) return named;
+  const raw = readFileSync(FILE, 'utf8').trim();
+  return /^\S+$/.test(raw) ? raw : '';
 }
+const key = readKey();
+const client = key ? new Anthropic({ apiKey: key, maxRetries: 3, timeout: 120_000 }) : null;
 
-// Returns the same shape as src/nebius.js chat(): { message: { content }, usage: { prompt_tokens, completion_tokens }, ms }.
+// Closed baseline: Claude Opus 5.5. USD per 1M tokens from https://platform.claude.com/docs/en/models/overview (read 2026-12-02).
+// This model takes no temperature/top_p/top_k and always thinks; effort is set low for this yes/no task and recorded in the results.
+export const CLOSED_MODEL = { id: 'claude-opus-5-5', price: { input: 4, output: 20 }, effort: 'low' };
+export const closedModels = client ? [CLOSED_MODEL] : [];
+
+// Returns the same shape as src/nebius.js chat(): { message: { content }, usage, ms }. A refusal returns empty content.
 export async function baselineChat({ model, system, user, maxTokens }) {
   const started = Date.now();
-  let body = { model, max_tokens: maxTokens, temperature: 0, system, messages: [{ role: 'user', content: user }] };
-  let res;
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    res = await post(body);
-    if (res.status === 400 && 'temperature' in body) { delete body.temperature; body = { ...body }; continue; }
-    if (res.status === 429 || res.status >= 500) { await new Promise((r) => setTimeout(r, 1500 * (attempt + 1))); continue; }
-    break;
-  }
-  if (!res.ok) throw new Error(`Baseline service returned HTTP ${res.status}.`);
-  const data = await res.json();
-  return {
-    message: { content: (data.content ?? []).filter((b) => b.type === 'text').map((b) => b.text).join('') },
-    usage: { prompt_tokens: data.usage?.input_tokens ?? 0, completion_tokens: data.usage?.output_tokens ?? 0 },
-    ms: Date.now() - started,
-  };
+  const res = await client.messages.create({ model, max_tokens: maxTokens, system, messages: [{ role: 'user', content: user }], output_config: { effort: CLOSED_MODEL.effort } });
+  const text = res.stop_reason === 'refusal' ? '' : res.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
+  return { message: { content: text }, usage: { prompt_tokens: res.usage.input_tokens, completion_tokens: res.usage.output_tokens }, ms: Date.now() - started, stopReason: res.stop_reason };
 }

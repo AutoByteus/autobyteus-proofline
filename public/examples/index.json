@@ -1,1 +1,14 @@
-[]
+[
+ {
+  "file": "egfr-non-small-cell-lung-cancer.json",
+  "title": "EGFR · non-small cell lung cancer"
+ },
+ {
+  "file": "kras-pancreatic-cancer.json",
+  "title": "KRAS · pancreatic cancer"
+ },
+ {
+  "file": "pcsk9-hypercholesterolemia.json",
+  "title": "PCSK9 · hypercholesterolemia"
+ }
+]

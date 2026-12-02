@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from
 import { fileURLToPath } from 'node:url';
 import { chat, extractJson, getPrices } from '../src/nebius.js';
 import { isQuoteVerified } from '../src/verify.js';
-import { baselineChat, baselineConfig } from './baseline.js';
+import { baselineChat, closedModels, CLOSED_MODEL } from './baseline.js';
 import { loadAll, stratifiedSample } from './dataset.js';
 
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
@@ -22,9 +22,7 @@ const MODELS = [
   { key: 'deepseek-flash', id: 'deepseek-ai/DeepSeek-V4.1-Flash-1017', label: 'DeepSeek V4.1 Flash', maxTokens: 6000, open: true },
   { key: 'kimi-pro', id: 'moonshotai/Kimi-K3.1-Pro', label: 'Kimi K3.1 Pro (premium open model)', maxTokens: 8000, open: true },
 ];
-if (baselineConfig.available && baselineConfig.model) {
-  MODELS.push({ key: 'closed-baseline', id: baselineConfig.model, label: `${baselineConfig.model} (closed baseline)`, maxTokens: 1500, open: false, closed: true });
-}
+for (const m of closedModels) MODELS.push({ key: m.id, id: m.id, label: 'Claude Opus 5.5 (closed baseline, effort low)', maxTokens: 4000, open: false, closed: true, price: m.price, effort: m.effort });
 const wanted = arg('models', '');
 const selected = wanted ? MODELS.filter((m) => wanted.split(',').includes(m.key)) : MODELS;
 
@@ -41,6 +39,7 @@ async function ask(model, item) {
     const res = model.closed
       ? await baselineChat({ model: model.id, system: SYSTEM, user, maxTokens: model.maxTokens })
       : await chat({ model: model.id, messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }], maxTokens: model.maxTokens, effort: model.effort, timeoutMs: 120_000 });
+    if (model.closed && res.stopReason === 'refusal') return { id: item.id, label: item.label, answer: null, failed: true, error: 'refusal', quoteVerified: false, promptTokens: res.usage.prompt_tokens, completionTokens: res.usage.completion_tokens, ms: res.ms };
     const json = extractJson(res.message.content);
     const answer = String(json?.answer ?? '').trim().toLowerCase();
     const valid = ['yes', 'no', 'maybe'].includes(answer);
@@ -93,13 +92,13 @@ for (const model of selected) {
     writeFileSync(cacheFile, JSON.stringify(rows));
     console.log(`${model.key}: ${rows.length} answers in ${((Date.now() - t) / 1000).toFixed(0)} s`);
   }
-  const price = model.closed ? baselineConfig.price : prices.get(model.id);
+  const price = model.closed ? model.price : prices.get(model.id);
   const s = summarize(model, rows, price);
   summaries.push(s);
   console.log(`${model.key}: accuracy ${(s.accuracy * 100).toFixed(0)}%, quotes ${(s.quoteVerifiedRate * 100).toFixed(0)}%, failures ${s.failures}, $${s.costPer1000Usd?.toFixed(2)}/1k, median ${(s.medianMs / 1000).toFixed(1)} s`);
 }
 
-const report = { generatedAt: new Date().toISOString(), dataset: 'PubMedQA-L (qiaojin/PubMedQA, pqa_labeled, expert labels)', n: sample.length, seed: SEED, promptVersion: PROMPT_VERSION, labelDistribution, majorityLabel, majorityBaseline: majorityCount / sample.length, systemPrompt: SYSTEM, userPromptTemplate: userPrompt({ question: '<question>', contexts: ['<abstract>'], labels: [''] }), models: summaries };
+const report = { generatedAt: new Date().toISOString(), dataset: 'PubMedQA-L (qiaojin/PubMedQA, pqa_labeled, expert labels)', n: sample.length, seed: SEED, promptVersion: PROMPT_VERSION, labelDistribution, majorityLabel, majorityBaseline: majorityCount / sample.length, systemPrompt: SYSTEM, userPromptTemplate: userPrompt({ question: '<question>', contexts: ['<abstract>'], labels: [''] }), models: summaries, closedBaselineNote: closedModels.length ? `Closed baseline: ${CLOSED_MODEL.id} through the Anthropic API, effort ${CLOSED_MODEL.effort}, no temperature (not accepted by this model), prices $${CLOSED_MODEL.price.input}/$${CLOSED_MODEL.price.output} per 1M input/output tokens from the provider's price page.` : 'No closed baseline in this run.' };
 const stamp = report.generatedAt.replace(/[:.]/g, '-');
 writeFileSync(`${root}${stamp}.json`, JSON.stringify(report, null, 1));
 writeFileSync(`${root}${stamp}.md`, markdown(report));
