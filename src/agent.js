@@ -6,7 +6,7 @@ import { createMeter } from './cost.js';
 import { TOOLS, createRegistry, runTool, toolResultForModel } from './tools.js';
 import { verifyDossier } from './verify.js';
 
-export const SECTIONS = ['Summary', 'Biology & function', 'Disease evidence', 'Therapeutic landscape', 'Recent literature', 'Risks and open questions'];
+const SECTIONS = ['Summary', 'Biology & function', 'Disease evidence', 'Therapeutic landscape', 'Recent literature', 'Risks and open questions'];
 
 const PLANNER_SYSTEM = `You are a biomedical research agent preparing an evidence dossier on a drug target. Gather evidence by calling the tools: UniProt (biology), Open Targets (disease links, known drugs), PubMed (literature; run focused queries, and one for recent papers), ClinicalTrials.gov (trials). Call several tools at once. Use at most ${config.maxToolCalls} tool calls in total. When you have enough evidence, reply with the single word DONE.`;
 

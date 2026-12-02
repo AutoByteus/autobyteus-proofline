@@ -15,6 +15,3 @@ export function createMeter(model) {
     },
   };
 }
-
-export const costOf = (promptTokens, completionTokens, price) =>
-  price ? (promptTokens * price.input + completionTokens * price.output) / 1e6 : null;
