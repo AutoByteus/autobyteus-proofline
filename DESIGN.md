@@ -1,7 +1,7 @@
 # Proofline — Design
 
 ## Architecture
-- Node ≥ 22, no npm dependencies (`fetch`, `node:http`). `src/handlers.js` is the single request owner, served by `server.js` locally and by `api/*.js` on Vercel.
+- Node ≥ 22, no npm dependencies (`fetch`, `node:http`). `src/handlers.js` is the single request owner, served by `server.js`. The public URL is a Cloudflare quick tunnel to that one process (no serverless adapter); per-IP limits read `CF-Connecting-IP`.
 - `src/nebius.js` is the only Token Factory caller; `src/sources/*` each own one public database API; `src/agent.js` owns the tool loop and synthesis.
 - Page is static vanilla JS receiving NDJSON progress events.
 
