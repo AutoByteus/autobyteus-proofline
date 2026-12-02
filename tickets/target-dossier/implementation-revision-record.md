@@ -6,6 +6,7 @@
 | --- | --- | --- | --- | --- | --- |
 | IR-001 | Solution Designer handoff `Architecture Design Complete`, direct route (2026-12-02 11:30 CET), amended by SR-002 and SR-003 | N/A | `Initial Baseline` | SR-001, SR-002, SR-003; ARCH-REV `N/A`; CRR `N/A`; API-REV `N/A`; DR `N/A` | Work items 1–4 and 6 of the handoff complete on `main`; item 5 (Vercel adapter) dropped by SR-002 |
 | IR-002 | API/E2E crash probe; Solution Designer authorization 12:40 CET | N/A (6 request lines) | `Local Fix` | SR-001..003; API-REV not assigned | 1acbeb0: malformed URLs return 400; process guards added |
+| IR-003 | API/E2E finding #2 (AC-10 failed about half the time on unknown targets), own instance, real model | API/E2E finding #2 | `Local Fix` | SR-001..003; IR-002; API-REV not assigned | 411a0e8: unknown symbols return no-data; a guard (`targetIsGrounded`) plus deterministic lookup before giving up |
 
 ## Revision Entries
 
@@ -50,3 +51,19 @@
 - Local validation and result: IMP-15 (all 6 inputs plus `//` → 400; traversal, NUL, `/api%2Frun` → 404; normal pages 200; server alive, log without exceptions); API/E2E probe 10 of 10 ok; `test/http-surface.test.js` (API/E2E's, untracked at the time) 3 pass on the fix and 0 of 3 on 8d66fa6's server.js; `npm test` 11 pass; key scan 0 hits.
 - Next recipient or routing: Solution Designer restarts the public server on 1acbeb0; API/E2E re-validates the public URL.
 - Remaining limitations or risks: the process guards keep the process alive after an unexpected exception; the Solution Designer also runs an auto-restart loop around the server. `TD_RUN_TOKEN_CAP` remains a soft planning guard (decision recorded by the Solution Designer: no code change).
+
+### IR-003 — Unknown targets end in "no data" instead of a dossier about unrelated papers
+
+- Triggering role, report path, and round: API/E2E (`api_e2e_engineer`), finding #2, evidence `evidence/API-16-tunnel-run2-xyzzy1.log`, `API-16-tunnel-run3-xyzzy1.log`, `API-07-unknown-target-*.log`; code freeze exception for API/E2E findings.
+- Triggering finding IDs: API/E2E finding #2 (AC-10); no ID assigned in the message.
+- Classification: `Local Fix`
+- Prior authoritative result: commit 1acbeb0 (code of a2c64d1) — `runAgent` returned the no-data result only when zero sources were retrieved. For an unknown symbol, UniProt, Open Targets and ClinicalTrials.gov returned 0, but multi-angle PubMed queries such as "XYZZY1 cancer therapy" are rewritten by PubMed into about 1.3 million unrelated hits, so 3 of 6 unknown-target runs produced a six-section, "verified" dossier built from unrelated papers.
+- Current authoritative result: commit 411a0e8 — evidence counts as being about the target only when a UniProt or Open Targets source exists (both resolve aliases) or a retrieved title/text mentions the target as a whole word (`targetIsGrounded`, `src/verify.js`). Otherwise the agent runs its deterministic database lookup once, re-checks, and returns the no-data result without calling the writer; unrelated sources are not emitted.
+- Related solution revision IDs: SR-001..SR-003 (no change); architecture-review `N/A`; code-review `N/A`; API/E2E revision ID: not assigned; delivery `N/A`
+- Why this revision is recorded: AC-10 failed about half the time, and the failure breaks the product promise (a typo would give a confident, all-green dossier about something else).
+- Approved behavior or requirement IDs affected: AC-10 / SC-4. REQ-4 intent (quotes verified against a source that is about the target). Valid targets unchanged.
+- Implementation delta: `src/verify.js` adds `targetIsGrounded`; `src/agent.js` replaces "no sources → fallback + no-data" with "not grounded → fallback, re-check, no-data" and emits an empty `sources` event for the no-data case; the no-data message now reads `No data found for "X": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol.`
+- Changed files or areas: `src/verify.js`, `src/agent.js`, `test/grounding.test.js`, `test/agent-unknown-target.test.js` (stubbed-network regression test); docs: this record, the handoff Checks Run (IMP-16), `evidence/IMP-16-unknown-target-no-data.log`.
+- Local validation and result: IMP-16 — XYZZY1 x6, QWERTYU9 x4, BLORPT3: 11 of 11 no-data; KRAS, HLA-DRB1, p53, HER2, PD-L1, VEGF, TREM2 produce dossiers (no false no-data); KRSA (a real term mentioned in PubMed abstracts) produces a dossier from the 9 sources that mention it; XYZZY1 alone 3.1 s, $0.0004. `npm test` 15 pass; the regression test fails on the old agent.js and passes now; key scan 0 hits.
+- Next recipient or routing: Solution Designer restarts the public server on 411a0e8; API/E2E reruns XYZZY1/QWERTYU9 several times plus KRAS, HLA-DRB1, p53 on the tunnel.
+- Remaining limitations or risks: a literature-only token that a PubMed abstract happens to mention (such as KRSA) still yields a dossier from those abstracts, by design; a real target known only under a name that none of the four sources resolves or mentions as a whole word would get a "no data" result. The 12-target evaluation numbers were measured before this change; the guard does not alter the path for targets that UniProt or Open Targets resolve.

@@ -1,0 +1,30 @@
+# IMP-16 AC-10: unknown targets end in "no data"; known targets and aliases still get dossiers
+# command: node /tmp/ac10-check.mjs (real runAgent, real Token Factory + 4 public APIs, 19 runs in parallel) and /tmp/ac10-single.mjs; npm test (15 pass, incl. test/agent-unknown-target.test.js and test/grounding.test.js)
+# commit: 411a0e8
+# environment: Linux arm64 container, Node v22.23.5
+# date: 2026-12-02 12:31 CET
+# note: durations of the parallel run include waiting in the single PubMed queue (19 runs at once); the app itself allows 4 at a time
+
+XYZZY1    NO-DATA  37.7s
+XYZZY1    NO-DATA  46.3s
+XYZZY1    NO-DATA  19.7s
+XYZZY1    NO-DATA  29.9s
+XYZZY1    NO-DATA  18.9s
+XYZZY1    NO-DATA  50.3s
+QWERTYU9  NO-DATA  30.5s
+QWERTYU9  NO-DATA  39.2s
+QWERTYU9  NO-DATA  46.9s
+QWERTYU9  NO-DATA  42.8s
+BLORPT3   NO-DATA  34.0s
+KRSA      dossier  22/25 verified, 9 sources 77.3s
+KRAS      dossier  22/22 verified, 25 sources 68.0s
+HLA-DRB1  dossier  20/20 verified, 27 sources 44.7s
+p53       dossier  16/16 verified, 9 sources 74.4s
+HER2      dossier  22/23 verified, 9 sources 64.6s
+PD-L1     dossier  19/21 verified, 9 sources 57.8s
+VEGF      dossier  13/13 verified, 27 sources 44.0s
+TREM2     dossier  23/23 verified, 25 sources 63.9s
+
+## single unknown-target run, alone
+XYZZY1 alone: NO-DATA in 7.7 s, cost $0.0011; steps: opentargets_target(0) uniprot_lookup(0) trials_search(0) pubmed_search(0) pubmed_search(4) pubmed_search(4) uniprot_lookup(0,fallback) opentargets_target(0,fallback) trials_search(0,fallback) pubmed_search(0,fallback)
+message: No data found for "XYZZY1": UniProt, Open Targets, PubMed and ClinicalTrials.gov returned nothing that matches it. Check the spelling of the gene or protein symbol.

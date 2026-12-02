@@ -1,6 +1,6 @@
 # Implementation Handoff — target-dossier (product name: Proofline)
 
-Written 2026-12-02 12:20 CET by the implementation engineer. Code commit tested: `934b96c` on `main` (IR-001); the later crash fix is commit `1acbeb0` (IR-002, `server.js` only) (public mirror `github.com/ryan-zheng-teki/proofline`, pushed). Later commits add only this handoff, the revision record and evidence.
+Written 2026-12-02 12:20 CET by the implementation engineer. Code commit tested: `934b96c` on `main` (IR-001); the later crash fix is commit `1acbeb0` (IR-002, `server.js` only) and the unknown-target fix is commit `411a0e8` (IR-003, `src/agent.js`, `src/verify.js`) (public mirror `github.com/ryan-zheng-teki/proofline`, pushed). Later commits add only this handoff, the revision record and evidence.
 
 ## Upstream Artifact Package
 
@@ -123,6 +123,7 @@ Evidence files are in `tickets/target-dossier/evidence/`.
 | IMP-13 | `node eval/dossiers.js` (12 targets, real agent) | 1ae5f7a (code unchanged since) | same | `src/agent.js` and all sources | AC-2, AC-3, REQ-2..4 | Pass | `eval/results/dossiers-*.json`, `public/eval-dossiers.json`, `eval/results/dossier-runs/*.json` | `"claims":236,"verified":222`, `runsAtLeast80PctVerified":12`, `maxLatencyMs":27593` |
 | IMP-14 | `node eval/pubmedqa.js --n 100 --seed 7` (7 model settings) | 934b96c | same | `eval/*.js` | REQ-9, AC-8 | Pass | `eval/results/<stamp>.json` + `.md`, `eval/results/raw-*.json` | Super default reasoning `78% (69–85)`, Claude Opus 5.5 `76% (67–83)`, costs `$0.49` vs `$4.63` per 1,000 |
 | IMP-15 | raw-socket requests with malformed lines (`/%`, `/eval%zz`, `/examples/%ff.json`, `/api/run%zz`, `http://[`, `//`, traversal, NUL) against a private instance; API/E2E probe; `node --test test/http-surface.test.js` | 1acbeb0 | same | `server.js` | REQ-10, robustness (IR-002) | Pass | `IMP-15-malformed-requests.log` | six malformed lines and `//` → `HTTP/1.1 400 Bad Request`; `alive after all: HTTP/1.1 200 OK`; server log has no exception |
+| IMP-16 | real `runAgent` on unknown and known targets (19 in parallel) and one unknown target alone; `npm test` incl. a stubbed-network regression test | 411a0e8 | same | `src/verify.js targetIsGrounded`, `src/agent.js` | AC-10, SC-4 (IR-003) | Pass | `IMP-16-unknown-target-no-data.log`, `test/agent-unknown-target.test.js`, `test/grounding.test.js` | 11 lines `NO-DATA` for XYZZY1/QWERTYU9/BLORPT3; dossiers for KRAS, HLA-DRB1, p53, HER2, PD-L1, VEGF, TREM2; `# pass 15` |
 
 - Not run, and why: public URL, incognito and other-network checks (AC-9) need the tunnel set up by the Solution Designer, left to API/E2E; load or multi-visitor tests; any browser other than Chromium; live-run UI streaming screenshots exist only as an unsaved observation (a live run was watched in the browser, state read back by script: `18 of 18 claims verified`, steps collapsed after completion).
 
