@@ -1,0 +1,318 @@
+{
+ "generatedAt": "2026-12-02T12:06:49.817Z",
+ "dataset": "PubMedQA-L (qiaojin/PubMedQA, pqa_labeled, expert labels)",
+ "n": 100,
+ "seed": 7,
+ "promptVersion": "v1",
+ "labelDistribution": {
+  "maybe": 11,
+  "no": 34,
+  "yes": 55
+ },
+ "majorityLabel": "yes",
+ "majorityBaseline": 0.55,
+ "systemPrompt": "You are a careful biomedical literature expert. Answer using only the provided abstract.",
+ "userPromptTemplate": "Question: <question>\n\nAbstract:\n<abstract>\n\nAnswer the question with \"yes\", \"no\" or \"maybe\", and give one verbatim quote of 5 to 40 words copied exactly from the abstract that best supports your answer. Reply with JSON only: {\"answer\":\"yes|no|maybe\",\"quote\":\"...\"}",
+ "models": [
+  {
+   "key": "nemotron-super",
+   "id": "nvidia/nemotron-3-super-120b-a12b",
+   "label": "Nemotron 3 Super 120B · low reasoning",
+   "open": true,
+   "maxTokens": 3000,
+   "reasoningEffort": "low",
+   "n": 100,
+   "correct": 65,
+   "accuracy": 0.65,
+   "accuracyCi95": [
+    0.5525426042919797,
+    0.7363589534652198
+   ],
+   "quoteVerifiedRate": 0.96,
+   "failures": 0,
+   "costPer1000Usd": 0.26460900000000004,
+   "medianMs": 1188,
+   "p90Ms": 1923,
+   "avgPromptTokens": 444,
+   "avgCompletionTokens": 146,
+   "priceUsdPer1M": {
+    "input": 0.3,
+    "output": 0.8999999999999999
+   },
+   "confusion": {
+    "maybe->no": 5,
+    "maybe->yes": 4,
+    "maybe->maybe": 2,
+    "no->no": 27,
+    "no->maybe": 4,
+    "no->yes": 3,
+    "yes->yes": 36,
+    "yes->no": 6,
+    "yes->maybe": 13
+   }
+  },
+  {
+   "key": "nemotron-super-think",
+   "id": "nvidia/nemotron-3-super-120b-a12b",
+   "label": "Nemotron 3 Super 120B · default reasoning",
+   "open": true,
+   "maxTokens": 8000,
+   "reasoningEffort": "provider default",
+   "n": 100,
+   "correct": 78,
+   "accuracy": 0.78,
+   "accuracyCi95": [
+    0.689294652849997,
+    0.849988254963442
+   ],
+   "quoteVerifiedRate": 0.98,
+   "failures": 0,
+   "costPer1000Usd": 0.49162199999999995,
+   "medianMs": 2249,
+   "p90Ms": 3259,
+   "avgPromptTokens": 437,
+   "avgCompletionTokens": 401,
+   "priceUsdPer1M": {
+    "input": 0.3,
+    "output": 0.8999999999999999
+   },
+   "confusion": {
+    "maybe->no": 3,
+    "maybe->maybe": 4,
+    "maybe->yes": 4,
+    "no->no": 30,
+    "no->yes": 1,
+    "no->maybe": 3,
+    "yes->yes": 44,
+    "yes->no": 3,
+    "yes->maybe": 8
+   }
+  },
+  {
+   "key": "nemotron-35-super-vl",
+   "id": "nvidia/Nemotron-3.5-Super-VL",
+   "label": "Nemotron 3.5 Super VL · default reasoning",
+   "open": true,
+   "maxTokens": 8000,
+   "reasoningEffort": "provider default",
+   "n": 100,
+   "correct": 70,
+   "accuracy": 0.7,
+   "accuracyCi95": [
+    0.6041496156718804,
+    0.7810524613377188
+   ],
+   "quoteVerifiedRate": 0.98,
+   "failures": 0,
+   "costPer1000Usd": 1.077684,
+   "medianMs": 3673,
+   "p90Ms": 7077,
+   "avgPromptTokens": 437,
+   "avgCompletionTokens": 1052,
+   "priceUsdPer1M": {
+    "input": 0.3,
+    "output": 0.8999999999999999
+   },
+   "confusion": {
+    "maybe->no": 4,
+    "maybe->maybe": 3,
+    "maybe->yes": 4,
+    "no->no": 28,
+    "no->maybe": 5,
+    "no->yes": 1,
+    "yes->yes": 39,
+    "yes->no": 5,
+    "yes->maybe": 11
+   }
+  },
+  {
+   "key": "nemotron-ultra",
+   "id": "nvidia/Nemotron-3-Ultra-550b-a55b",
+   "label": "Nemotron 3 Ultra 550B · low reasoning",
+   "open": true,
+   "maxTokens": 8000,
+   "reasoningEffort": "low",
+   "n": 100,
+   "correct": 68,
+   "accuracy": 0.68,
+   "accuracyCi95": [
+    0.5833719774632082,
+    0.7633098918454312
+   ],
+   "quoteVerifiedRate": 1,
+   "failures": 2,
+   "costPer1000Usd": 4.72817,
+   "medianMs": 3619,
+   "p90Ms": 18586,
+   "avgPromptTokens": 437,
+   "avgCompletionTokens": 1431,
+   "priceUsdPer1M": {
+    "input": 1,
+    "output": 3
+   },
+   "confusion": {
+    "maybe->maybe": 7,
+    "maybe->yes": 3,
+    "maybe->no": 1,
+    "no->no": 24,
+    "no->none": 1,
+    "no->maybe": 8,
+    "no->yes": 1,
+    "yes->yes": 37,
+    "yes->no": 3,
+    "yes->maybe": 14,
+    "yes->none": 1
+   }
+  },
+  {
+   "key": "nemotron-nano",
+   "id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+   "label": "Nemotron 3 Nano 30B · low reasoning",
+   "open": true,
+   "maxTokens": 3000,
+   "reasoningEffort": "low",
+   "n": 100,
+   "correct": 63,
+   "accuracy": 0.63,
+   "accuracyCi95": [
+    0.5322034757513312,
+    0.7181778743049083
+   ],
+   "quoteVerifiedRate": 0.99,
+   "failures": 0,
+   "costPer1000Usd": 0.15153839999999993,
+   "medianMs": 2601,
+   "p90Ms": 4626,
+   "avgPromptTokens": 437,
+   "avgCompletionTokens": 522,
+   "priceUsdPer1M": {
+    "input": 0.06,
+    "output": 0.24
+   },
+   "confusion": {
+    "maybe->maybe": 7,
+    "maybe->no": 2,
+    "maybe->yes": 2,
+    "no->maybe": 10,
+    "no->no": 21,
+    "no->yes": 3,
+    "yes->yes": 35,
+    "yes->maybe": 17,
+    "yes->no": 3
+   }
+  },
+  {
+   "key": "deepseek-flash",
+   "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "label": "DeepSeek V4.1 Flash",
+   "open": true,
+   "maxTokens": 6000,
+   "reasoningEffort": "provider default",
+   "n": 100,
+   "correct": 68,
+   "accuracy": 0.68,
+   "accuracyCi95": [
+    0.5833719774632082,
+    0.7633098918454312
+   ],
+   "quoteVerifiedRate": 1,
+   "failures": 0,
+   "costPer1000Usd": 0.7019760000000003,
+   "medianMs": 3234,
+   "p90Ms": 11669,
+   "avgPromptTokens": 427,
+   "avgCompletionTokens": 478,
+   "priceUsdPer1M": {
+    "input": 0.3,
+    "output": 1.2
+   },
+   "confusion": {
+    "maybe->maybe": 8,
+    "maybe->yes": 2,
+    "maybe->no": 1,
+    "no->no": 26,
+    "no->maybe": 7,
+    "no->yes": 1,
+    "yes->yes": 34,
+    "yes->no": 3,
+    "yes->maybe": 18
+   }
+  },
+  {
+   "key": "kimi-pro",
+   "id": "moonshotai/Kimi-K3.1-Pro",
+   "label": "Kimi K3.1 Pro (premium open model)",
+   "open": true,
+   "maxTokens": 8000,
+   "reasoningEffort": "provider default",
+   "n": 100,
+   "correct": 75,
+   "accuracy": 0.75,
+   "accuracyCi95": [
+    0.6569535362992417,
+    0.8245490599627574
+   ],
+   "quoteVerifiedRate": 1,
+   "failures": 2,
+   "costPer1000Usd": 8.288240000000004,
+   "medianMs": 7021,
+   "p90Ms": 26708,
+   "avgPromptTokens": 502,
+   "avgCompletionTokens": 728,
+   "priceUsdPer1M": {
+    "input": 2,
+    "output": 10
+   },
+   "confusion": {
+    "maybe->no": 5,
+    "maybe->maybe": 2,
+    "maybe->yes": 4,
+    "no->no": 28,
+    "no->none": 2,
+    "no->yes": 1,
+    "no->maybe": 3,
+    "yes->yes": 45,
+    "yes->no": 3,
+    "yes->maybe": 7
+   }
+  },
+  {
+   "key": "claude-opus-5-5",
+   "id": "claude-opus-5-5",
+   "label": "Claude Opus 5.5 (closed baseline) · low effort",
+   "open": false,
+   "maxTokens": 4000,
+   "reasoningEffort": "low",
+   "n": 100,
+   "correct": 76,
+   "accuracy": 0.76,
+   "accuracyCi95": [
+    0.6676748127670786,
+    0.8330878873454004
+   ],
+   "quoteVerifiedRate": 1,
+   "failures": 0,
+   "costPer1000Usd": 4.63332,
+   "medianMs": 1165,
+   "p90Ms": 2430,
+   "avgPromptTokens": 663,
+   "avgCompletionTokens": 99,
+   "priceUsdPer1M": {
+    "input": 4,
+    "output": 20
+   },
+   "confusion": {
+    "maybe->no": 5,
+    "maybe->maybe": 1,
+    "maybe->yes": 5,
+    "no->no": 29,
+    "no->maybe": 3,
+    "no->yes": 2,
+    "yes->yes": 46,
+    "yes->no": 3,
+    "yes->maybe": 6
+   }
+  }
+ ],
+ "closedBaselineNote": "Closed baseline: claude-opus-5-5 through the Anthropic API, effort low, no temperature (not accepted by this model), prices $4/$20 per 1M input/output tokens from the provider's price page."
+}

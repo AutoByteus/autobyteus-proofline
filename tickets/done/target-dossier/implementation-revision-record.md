@@ -8,6 +8,7 @@
 | IR-002 | API/E2E crash probe; Solution Designer authorization 12:40 CET | N/A (6 request lines) | `Local Fix` | SR-001..003; API-REV not assigned | 1acbeb0: malformed URLs return 400; process guards added |
 | IR-003 | API/E2E finding #2 (AC-10 failed about half the time on unknown targets), own instance, real model | API/E2E finding #2 | `Local Fix` | SR-001..003; IR-002; API-REV not assigned | 411a0e8: unknown symbols return no-data; a guard (`targetIsGrounded`) plus deterministic lookup before giving up |
 | IR-004 | Solution Designer DEC-2 (12:35 CET) on API/E2E's junk-word finding (API-07s-junk-word-*.log) | API/E2E junk-word finding | `Local Fix` (decision DEC-2, option b) | SR-005; IR-003; API-REV not assigned | 7eda2a2: the typed target must match a name of the retrieved UniProt/Open Targets record; PubMed mentions no longer count |
+| IR-005 | Solution Designer win-audit actions 2(b) and 4 (13:06 CET) | N/A | `Local Fix` (eval-only addition + static text) | SR-005; IR-004 | Nemotron 3.5 Super VL measured next to 3 Super (PubMedQA and 12 dossiers) without publishing; proof link on /eval |
 
 ## Revision Entries
 
@@ -84,3 +85,19 @@
 - Local validation and result: IMP-17 — NO-DATA for test, hello, asdf, cancer, 12345, XYZZY1 (6 of 6); dossiers for KRAS 17/17, HER2 24/24, PD-L1 14/18, p53 19/19, VEGF 19/19, PD1 14/16, HLA-DRB1 18/18, insulin 21/22, TREM2 18/19 verified (no false no-data). `npm test` 17 pass; the junk-word test fails on 411a0e8 and passes on 7eda2a2; key scan 0 hits; placeholder checked at 1280x720 and 390 px.
 - Next recipient or routing: Solution Designer restarts the public server on 7eda2a2; API/E2E reruns junk words, aliases and real targets on the tunnel.
 - Remaining limitations or risks: a target known only from the literature (for example KRSA) now gets "no data" (a change from IR-003, by the decision); a real gene whose names neither database lists under what the visitor types would get a false no-data (none found in the 9 tested targets); a name shared by several genes (PD1 matches PDCD1, SNCA, SPATA2 in Open Targets) is grounded by any retrieved record that carries it, and Open Targets/UniProt rank decides which record the dossier uses; the 12-target evaluation and the saved examples predate this change and contain only genes that both databases resolve.
+
+### IR-005 — Nemotron 3.5 Super VL measured (unpublished) and the proof link on /eval
+
+- Triggering role, report path, and round: Solution Designer, `win-audit.md` actions 2(b) and 4 (13:06 CET).
+- Triggering finding IDs: N/A
+- Classification: `Local Fix` (eval-only addition and static text; no app code change)
+- Prior authoritative result: commit 973f3f8 — `/eval` and the results files cover 7 model settings and 12 dossiers on Nemotron 3 Super only.
+- Current authoritative result: new eval files only; `public/eval-results.json` and `public/eval-dossiers.json` are byte-identical to before (md5 checked). `/eval` has one added line linking to `github.com/ryan-zheng-teki/proofline/tree/main/eval/results` (served from disk by the running public server; checked without a restart).
+- Related solution revision IDs: SR-005; architecture-review `N/A`; code-review `N/A`; API/E2E revision ID: not assigned; delivery `N/A`
+- Why this revision is recorded: audit action 2(b) (a model the Nebius pack recommends) and action 4 (proof link).
+- Approved behavior or requirement IDs affected: REQ-9 / AC-8 (evaluation, proof link). No app behavior change.
+- Implementation delta: `eval/pubmedqa.js` new row `nemotron-35-super-vl` and `--no-publish`; `eval/dossiers.js` `--no-publish`, per-model output names when `TD_MODEL` is set, `model` and `notes` in the report, and an eval-only fetch shim that swaps `reasoning_effort` for `enable_thinking: false` on the writing call for 3.5 Super VL only; `public/eval.html` and `public/style.css` proof line.
+- Changed files or areas: as listed; results `eval/results/2026-12-02T12-06-49-817Z.{json,md}` (8-row combined report), `raw-nemotron-35-super-vl-n100-s7-v1.json`, `dossiers-nemotron-3-5-super-vl-*.json`, `dossier-runs-nemotron-3-5-super-vl/`, `nemotron-35-super-vl-comparison.md`.
+- Local validation and result: PubMedQA row 70% (60–78), 98% quotes verified, $1.08 per 1,000, 3.7 s median, 0 failures; 12-target dossiers 11 of 12 in the batch (BTK: provider HTTP 529) and 12 of 12 with the BTK rerun: 253 of 262 verified; measurement finding: `reasoning_effort: low` is not honored by 3.5 Super VL (empty answers), `enable_thinking: false` works. Key scan 0 hits. Spend about $0.45.
+- Next recipient or routing: Solution Designer decides what to publish; using 3.5 Super VL in the app needs a per-model thinking control (not done).
+- Remaining limitations or risks: the dossier comparison is not like for like (3 Super writes at low effort, 3.5 VL with thinking off via the shim); 3.5 VL's dossier run used a request shim, not the shipped app path.

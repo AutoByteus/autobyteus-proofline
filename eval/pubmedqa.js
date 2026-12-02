@@ -1,6 +1,6 @@
 // Evaluation harness: PubMedQA-L (yes/no/maybe vs expert labels) through several models with identical prompts.
 // Usage: node eval/pubmedqa.js [--n 100] [--seed 7] [--models id1,id2] [--fresh]
-// Writes eval/results/<stamp>.json + .md and copies the JSON to public/eval-results.json (the /eval page).
+// Writes eval/results/<stamp>.json + .md and copies the JSON to public/eval-results.json (the /eval page) unless --no-publish.
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chat, extractJson, getPrices } from '../src/nebius.js';
@@ -17,6 +17,7 @@ const PROMPT_VERSION = 'v1';
 const MODELS = [
   { key: 'nemotron-super', id: 'nvidia/nemotron-3-super-120b-a12b', label: 'Nemotron 3 Super 120B · low reasoning', effort: 'low', maxTokens: 3000, open: true },
   { key: 'nemotron-super-think', id: 'nvidia/nemotron-3-super-120b-a12b', label: 'Nemotron 3 Super 120B · default reasoning', maxTokens: 8000, open: true },
+  { key: 'nemotron-35-super-vl', id: 'nvidia/Nemotron-3.5-Super-VL', label: 'Nemotron 3.5 Super VL · default reasoning', maxTokens: 8000, open: true },
   { key: 'nemotron-ultra', id: 'nvidia/Nemotron-3-Ultra-550b-a55b', label: 'Nemotron 3 Ultra 550B · low reasoning', effort: 'low', maxTokens: 8000, open: true },
   { key: 'nemotron-nano', id: 'nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B', label: 'Nemotron 3 Nano 30B · low reasoning', effort: 'low', maxTokens: 3000, open: true },
   { key: 'deepseek-flash', id: 'deepseek-ai/DeepSeek-V4.1-Flash-1017', label: 'DeepSeek V4.1 Flash', maxTokens: 6000, open: true },
@@ -102,5 +103,5 @@ const report = { generatedAt: new Date().toISOString(), dataset: 'PubMedQA-L (qi
 const stamp = report.generatedAt.replace(/[:.]/g, '-');
 writeFileSync(`${root}${stamp}.json`, JSON.stringify(report, null, 1));
 writeFileSync(`${root}${stamp}.md`, markdown(report));
-copyFileSync(`${root}${stamp}.json`, fileURLToPath(new URL('../public/eval-results.json', import.meta.url)));
+if (!process.argv.includes('--no-publish')) copyFileSync(`${root}${stamp}.json`, fileURLToPath(new URL('../public/eval-results.json', import.meta.url)));
 console.log(markdown(report));
