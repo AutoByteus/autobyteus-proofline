@@ -41,3 +41,8 @@ Q1 closed baseline credit/key; Q2 hosting (H1 vs H2); Q3 public GitHub repo for 
 
 ## Supplement inventory
 - `probes/model-probe.mjs`, `probes/tool-probe.mjs` — feasibility probes, disposable, read key from the Lead Radar `.env` path given as an argument, never print it.
+
+## Update 11:37–11:50 CET
+- EV-12 Cloudflare quick tunnel (`tools/cloudflared` 2026.11.2, arm64) from this host: registered at fra06 (QUIC), served HTTP 200 via `*.trycloudflare.com` to a probe server; probe stopped and removed 11:50.
+- EV-13 Claude baseline key (Ryan, file `/home/autobyteus/workspace/accel-ai-innovate-berlin-hackathon/.env.baseline`, raw key, chmod 600): `GET /v1/models` 200 (claude-opus-5-5 listed); one `claude-opus-5-5` message 200 `end_turn`, 18 in / 4 out tokens. Baseline model: claude-opus-5-5 ($4/$20 per 1M).
+- AutoByteus SDK check (Ryan's question): `docs/custom-application-development.md` (autobyteus-workspace fb5ee68322) documents a standalone host; `npm view @autobyteus/application-devkit` / `-backend-sdk` fail (not published) at 11:34; "Standalone hosts have no setup page yet: ... every secret `Not set`".
