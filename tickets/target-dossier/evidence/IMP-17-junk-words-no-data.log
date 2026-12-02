@@ -1,0 +1,22 @@
+# IMP-17 DEC-2: junk words end in "no data"; real targets, aliases and protein names still get dossiers
+# command: node /tmp/ac11-check.mjs (real runAgent, real Token Factory + 4 public APIs, 15 runs in parallel); npm test (17 pass)
+# commit: 7eda2a2
+# environment: Linux arm64 container, Node v22.23.5
+# date: 2026-12-02 12:39 CET
+# note: durations include waiting in the single PubMed queue (15 runs at once); the app itself allows 4 at a time
+
+test      NO-DATA  56.7s
+hello     NO-DATA  50.4s
+asdf      NO-DATA  54.4s
+cancer    NO-DATA  55.8s
+12345     NO-DATA  57.2s
+XYZZY1    NO-DATA  53.5s
+KRAS      dossier  17/17 verified, 9 sources 61.1s
+HER2      dossier  24/24 verified, 9 sources 59.7s
+PD-L1     dossier  14/18 verified, 22 sources 53.2s
+p53       dossier  19/19 verified, 27 sources 47.4s
+VEGF      dossier  19/19 verified, 35 sources 52.9s
+PD1       dossier  14/16 verified, 9 sources 60.2s
+HLA-DRB1  dossier  18/18 verified, 26 sources 55.4s
+insulin   dossier  21/22 verified, 26 sources 44.4s
+TREM2     dossier  18/19 verified, 26 sources 41.3s
