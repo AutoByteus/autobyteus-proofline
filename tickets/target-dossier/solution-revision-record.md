@@ -21,3 +21,7 @@
 - Trigger: implementation engineer 12:27 (no hard per-run token cap implemented; soft guard only) and API/E2E ~12:15 (a malformed URL crashes the server: `GET /%`, `GET //`).
 - Requirements: REQ-2/REQ-7 restated (DEC-1): per-run bounds are tool calls, time and per-call output tokens; spend bounded by per-IP/daily/concurrency caps. Intent unchanged (spend protection, Task constraint); decided by SD within direction.
 - Crash: implementation correction against REQ-10/AC-9 (availability); fix authorized during the freeze (guard URL parsing, process-level guards, API/E2E regression test). Operational safety net: public server under an auto-restart loop (tools/run/serve-loop.sh) from 12:17 CET.
+
+## SR-005 — 2026-12-02 12:34 CET
+- Trigger: API/E2E finding #2 (AC-10 fake symbols, fixed in 411a0e8, public server restarted 12:31) and the junk-word gap (DEC-2).
+- Requirements: AC-10 intent clarified, not changed: input that does not resolve to a target must end in no-data, not a dossier about unrelated entries. Implementation correction, time-boxed.

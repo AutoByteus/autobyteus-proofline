@@ -53,3 +53,4 @@ Out of scope / non-goals: accounts/login; patient data of any kind (no input of 
 - Q3 **Needs user**: public GitHub repo `ryan-zheng-teki/target-dossier` for proof link + dated commits (recommended).
 
 - DEC-1 (SD, 12:18 CET): REQ-2/REQ-7 restated: no hard per-run token cap. Measured: max 31,959 tokens (~$0.012) over 12 runs; theoretical worst case ~$0.05/run × 40/day ≈ $2/day, which meets the Task's "per-run budget or rate limit" constraint. A hard cap (~10 lines) was declined during the freeze to avoid risk.
+- DEC-2 (SD, 12:34 CET): junk words (test, hello, asdf, cancer, 12345) produced confident dossiers (API/E2E API-07s/07r). Option (b) chosen, time-boxed to 13:10: database evidence counts only on a gene-symbol/name/synonym match; otherwise no-data. Fallback if not clean: revert to 411a0e8 behaviour and document "enter a gene symbol" as a limitation.
