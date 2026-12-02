@@ -14,9 +14,19 @@ const SECURITY_HEADERS = {
 };
 const PAGES = { '/': 'index.html', '/eval': 'eval.html' };
 
-async function serveStatic(req, res) {
-  const path = new URL(req.url, 'http://x').pathname;
-  const rel = PAGES[path] ?? normalize(decodeURIComponent(path)).replace(/^([/\\])+/, '');
+function badRequest(res) {
+  res.writeHead(400, { 'Content-Type': 'text/plain', ...SECURITY_HEADERS }).end('Bad request');
+}
+
+// The request line is untrusted input: an unparseable URL or percent escape must end in a 400, never an exception.
+function pathnameOf(req) {
+  try { return new URL(req.url, 'http://x').pathname; } catch { return null; }
+}
+
+async function serveStatic(pathname, res) {
+  let decoded;
+  try { decoded = decodeURIComponent(pathname); } catch { return badRequest(res); }
+  const rel = PAGES[pathname] ?? normalize(decoded).replace(/^([/\\])+/, '');
   const file = join(PUBLIC, rel);
   if (!file.startsWith(PUBLIC)) { res.writeHead(403).end('Forbidden'); return; }
   try {
@@ -28,12 +38,25 @@ async function serveStatic(req, res) {
   }
 }
 
+async function route(req, res) {
+  const pathname = pathnameOf(req);
+  if (pathname === null) return badRequest(res);
+  if (pathname === '/api/run') return handleRun(req, res);
+  if (pathname === '/api/health') return handleHealth(req, res);
+  return serveStatic(pathname, res);
+}
+
 const server = createServer((req, res) => {
-  const path = new URL(req.url, 'http://x').pathname;
-  if (path === '/api/run') return handleRun(req, res);
-  if (path === '/api/health') return handleHealth(req, res);
-  return serveStatic(req, res);
+  route(req, res).catch((err) => {
+    console.error(`request failed: ${err?.name ?? 'Error'}`);
+    if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'text/plain' });
+    res.end('Server error');
+  });
 });
+
+// Last-resort guards: log the message only (never request data or environment) and keep serving.
+process.on('uncaughtException', (err) => console.error(`uncaught exception: ${err?.name ?? 'Error'}: ${String(err?.message ?? '').slice(0, 200)}`));
+process.on('unhandledRejection', (reason) => console.error(`unhandled rejection: ${reason?.name ?? 'Error'}: ${String(reason?.message ?? '').slice(0, 200)}`));
 
 const port = Number(process.env.PORT) || 8787;
 server.listen(port, () => console.log(`Proofline listening on http://localhost:${port}`));

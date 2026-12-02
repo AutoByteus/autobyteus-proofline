@@ -13,7 +13,7 @@ Type a gene or protein (and optionally a disease). An **NVIDIA Nemotron** agent 
 3. `src/verify.js` normalizes case, punctuation and whitespace and checks each quote against its source text.
 4. The page streams every step (tool, query, result count) and shows model, tokens, cost (live Token Factory prices) and latency.
 
-Spend and abuse limits: 3 live runs per visitor per hour, 40 per day, 4 at a time (`src/limits.js`); per run at most 8 tool calls, a 45 s planning budget and a 110 s hard stop, and bounded model output (`src/config.js`, `src/agent.js`). `TD_RUN_TOKEN_CAP` is a soft guard on planning only, not a hard per-run token cap. API keys exist only on the server.
+Spend and abuse limits: 3 live runs per visitor per hour, 40 per day, 4 at a time (`src/limits.js`). Per run, the limits are on tool calls (8), time (45 s planning, 110 s hard stop) and output tokens per model call (4,000 planner, 8,000 writer); spend is bounded by the per-visitor, daily and concurrency caps. API keys exist only on the server.
 
 ## Measured, not claimed
 
