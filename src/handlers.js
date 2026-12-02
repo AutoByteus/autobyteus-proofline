@@ -5,6 +5,7 @@ import { config } from './config.js';
 import { runAgent } from './agent.js';
 import { checkAndReserve, checkAndReserveAsk, clientIp } from './limits.js';
 import { ASK_LIMITS, runAsk, validateAsk } from './ask.js';
+import { readFullText, MAX_PAPERS } from './fulltext/index.js';
 import { validateInput } from './input.js';
 
 export { validateInput };
@@ -65,7 +66,7 @@ function saveRun(runId, record, events) {
 }
 
 export function handleHealth(_req, res) {
-  sendJson(res, 200, { ok: true, model: config.model, configured: Boolean(config.apiKey()), ask: config.askEnabled, limits: { perIpPerHour: config.ratePerIpHour, globalPerDay: config.globalPerDay } });
+  sendJson(res, 200, { ok: true, model: config.model, configured: Boolean(config.apiKey()), ask: config.askEnabled, fulltext: config.askEnabled && config.fulltextEnabled, limits: { perIpPerHour: config.ratePerIpHour, globalPerDay: config.globalPerDay } });
 }
 
 // REQ-11: with TD_ASK off the route does not exist (404), exactly as before the feature.
@@ -85,6 +86,32 @@ export async function handleAsk(req, res) {
   } catch (err) {
     console.error(`ask failed: ${String(err.message ?? err).slice(0, 200)}`);
     if (!res.writableEnded) sendJson(res, 502, { error: controller.signal.aborted ? 'The question took too long. Please try again.' : String(err.message ?? 'The question failed.').slice(0, 200) });
+  } finally {
+    slot.release();
+  }
+}
+
+// REQ-12: open-access full text for the PubMed papers of a dossier. Off (404) unless TD_ASK=1 and TD_FULLTEXT=1; counted under the ask limits.
+export async function handleFullText(req, res) {
+  if (!(config.askEnabled && config.fulltextEnabled)) return sendJson(res, 404, { error: 'Not found.' });
+  if (req.method !== 'POST') return sendJson(res, 405, { error: 'Use POST.' });
+  let body;
+  try { body = await readBody(req, 64 * 1024); } catch { return sendJson(res, 400, { error: 'Send a JSON body with the dossier sources.' }); }
+  const sources = body?.sources;
+  if (!Array.isArray(sources) || !sources.length || sources.length > ASK_LIMITS.maxSources || sources.some((s) => typeof s?.url !== 'string' || s.url.length > 400)) return sendJson(res, 400, { error: 'Send the dossier sources (at most 40, each with its URL).' });
+  const cited = new Set(Array.isArray(body.cited) ? body.cited.filter((c) => typeof c === 'string') : []);
+  const ordered = [...sources.filter((s) => cited.has(s.id)), ...sources.filter((s) => !cited.has(s.id))];
+  const pmids = [...new Set(ordered.map((s) => s.url.match(/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d{1,9})\/?$/)?.[1]).filter(Boolean))].slice(0, MAX_PAPERS * 3);
+  if (!pmids.length) return sendJson(res, 200, { papers: [], passages: 0, partial: false, ms: 0, tokens: 0 });
+  const slot = checkAndReserveAsk(clientIp(req));
+  if (!slot.ok) return sendJson(res, 429, { error: slot.message });
+  const controller = new AbortController();
+  res.on('close', () => controller.abort());
+  try {
+    sendJson(res, 200, await readFullText(pmids, { signal: controller.signal }));
+  } catch (err) {
+    console.error(`fulltext failed: ${String(err.message ?? err).slice(0, 200)}`);
+    if (!res.writableEnded) sendJson(res, 502, { error: 'Reading the full papers failed.' });
   } finally {
     slot.release();
   }

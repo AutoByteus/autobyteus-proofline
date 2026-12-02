@@ -20,6 +20,10 @@ Spend and abuse limits (`src/limits.js`, in memory, reset on restart): by defaul
 
 With `TD_ASK=1` a chat box appears under a finished dossier (live or saved example). `POST /api/ask` sends the question, the target and the dossier's own retrieved sources, plus up to 4 earlier question and answer pairs; one Nemotron call at low reasoning answers only from those sources, every claim carries a quote that is checked against its source text (✓ / !), and "Not in the retrieved sources." is the answer when they do not contain it. Earlier turns only help to understand a follow-up; they are never evidence. No new database calls. At most 10 questions per dossier per page view (client), 20 per network per hour and 300 per day (server, separate counters from live runs). Without the flag the route answers 404, `/api/health` reports `ask:false` and the page shows no box.
 
+## Full text for the chat (optional)
+
+With `TD_ASK=1` and `TD_FULLTEXT=1` the chat also reads the open-access full text of up to 6 of the dossier's PubMed papers (NCBI PubMed Central first, Europe PMC as a fallback), splits it into passages of about 800 characters, and answers a question from the abstracts, the records and the passages closest to it. A passage quote is verified against the passage text and links to the paper in PMC; the licence of each paper is shown. Providers are small modules in `src/fulltext/providers/` (see DESIGN.md).
+
 ## Measured, not claimed
 
 `node eval/pubmedqa.js` runs 100 expert-labeled PubMedQA-L questions through six open models on Token Factory (seven settings: Nemotron 3 Super at two reasoning settings) and a closed baseline (Claude Opus 5.5) with an identical prompt, and writes accuracy with 95% intervals, the share of verified quotes, cost per 1,000 answers, latency and failures to `eval/results/` and the public `/eval` page. See the results there; the raw per-question answers are in `eval/results/raw-*.json`. `node eval/dossiers.js` runs the real agent on 12 targets and reports how many claim quotes are found in their sources.

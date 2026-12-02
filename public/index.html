@@ -58,6 +58,10 @@
         <h3>Ask about this dossier</h3>
         <button type="button" id="ask-close" aria-label="Close the chat">Close</button>
       </div>
+      <div id="ft" class="chat-ft" hidden>
+        <p id="ft-status"></p>
+        <details id="ft-papers" hidden><summary>Papers read, with their licences</summary><ul id="ft-list"></ul></details>
+      </div>
       <div id="ask-out" class="chat-thread" aria-live="polite"></div>
       <form id="ask-form" autocomplete="off">
         <input id="ask-q" name="question" minlength="3" maxlength="300" placeholder="Ask about these sources…" required>

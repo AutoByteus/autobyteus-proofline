@@ -30,6 +30,8 @@ export const config = {
   askRatePerIpHour: int('TD_ASK_PER_IP_HOUR', 20),
   askGlobalPerDay: int('TD_ASK_PER_DAY', 300),
   askMaxConcurrent: int('TD_ASK_MAX_CONCURRENT', 4),
+  // Full-text reading of open-access papers for the chat (needs TD_ASK=1): off unless TD_FULLTEXT=1.
+  fulltextEnabled: get('TD_FULLTEXT', '') === '1',
   runTokenCap: int('TD_RUN_TOKEN_CAP', 60000),
   maxToolCalls: 8,
   loopBudgetMs: 45_000,

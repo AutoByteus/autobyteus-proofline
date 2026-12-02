@@ -13,12 +13,12 @@ const TOOLS = {
   pubmed_search: 'PubMed',
   trials_search: 'ClinicalTrials.gov',
 };
-const FAMILIES = { 'www.uniprot.org': 'UniProt', 'platform.opentargets.org': 'Open Targets', 'pubmed.ncbi.nlm.nih.gov': 'PubMed', 'clinicaltrials.gov': 'ClinicalTrials.gov' };
+const FAMILIES = { 'www.uniprot.org': 'UniProt', 'platform.opentargets.org': 'Open Targets', 'pubmed.ncbi.nlm.nih.gov': 'PubMed', 'clinicaltrials.gov': 'ClinicalTrials.gov', 'pmc.ncbi.nlm.nih.gov': 'PMC full text' };
 
-const state = { steps: new Map(), note: null, askEnabled: false, view: null };
+const state = { steps: new Map(), note: null, askEnabled: false, fulltextEnabled: false, view: null };
 
 function startView(input) {
-  state.view = { input, sources: [], ready: false, thread: [], asked: 0 };
+  state.view = { input, sources: [], ready: false, thread: [], asked: 0, cited: [], example: false, ft: null, ftPromise: null };
   hideAsk();
   state.steps.clear();
   state.note = null;
@@ -82,7 +82,7 @@ function renderClaim(c) {
 function renderDossier(dossier) {
   const claims = dossier.sections.flatMap((s) => s.claims);
   const verified = claims.filter((c) => c.verified).length;
-  if (state.view) state.view.ready = !dossier.noData;
+  if (state.view) { state.view.ready = !dossier.noData; state.view.cited = [...new Set(claims.map((c) => c.source))]; }
   if (dossier.noData) {
     $('r-score').className = 'score low';
     $('r-score').textContent = 'No data found';
@@ -156,6 +156,7 @@ async function runLive(input) {
 async function showExample(file) {
   const rec = await (await fetch(`/examples/${file}`)).json();
   startView(rec.input);
+  state.view.example = true;
   for (const s of rec.steps ?? []) showStep(s);
   renderSources(rec.sources);
   renderDossier(rec.dossier);
@@ -183,6 +184,40 @@ fetch('/examples/index.json').then((r) => r.json()).then((list) => {
 const MAX_ASK_SOURCES = 40;
 const MAX_QUESTIONS = 10; // per dossier per page view
 const HISTORY_PAIRS = 4;
+function setFine() {
+  const v = state.view;
+  const n = Math.min(v.sources.length, MAX_ASK_SOURCES);
+  const papers = v.ft?.papers?.length ?? 0;
+  $('ask-fine').textContent = papers
+    ? `Answers come from the retrieved abstracts, records and ${papers} open-access full ${papers === 1 ? 'paper' : 'papers'}. Research aid, not medical advice.`
+    : `Answers come only from the ${n === v.sources.length ? n : `first ${n} of ${v.sources.length}`} sources above (abstracts and records, not full papers). Research aid, not medical advice.`;
+}
+
+// Open-access full text (REQ-12): only when /api/health says fulltext:true. Started once per dossier; a failure just leaves the chat on abstracts.
+function ensureFulltext() {
+  const v = state.view;
+  if (!state.fulltextEnabled || !v?.ready) return Promise.resolve(null);
+  if (v.ftPromise) return v.ftPromise;
+  $('ft').hidden = false;
+  $('ft-papers').hidden = true;
+  $('ft-status').textContent = 'Reading up to 6 full papers…';
+  const mine = v;
+  v.ftPromise = fetch('/api/fulltext', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sources: v.sources.slice(0, MAX_ASK_SOURCES).map(({ id, url }) => ({ id, url })), cited: v.cited }) })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error('unavailable'))))
+    .then((d) => {
+      mine.ft = d;
+      if (state.view !== mine) return d;
+      const n = d.papers.length;
+      $('ft-status').textContent = n ? `Read ${n} full ${n === 1 ? 'paper' : 'papers'} (${d.passages} passages) · licence shown per paper` : 'No open-access full text found for these papers; answers use the abstracts and records.';
+      $('ft-list').replaceChildren(...d.papers.map((p) => el('li', {}, el('a', { href: safeHref(p.url), target: '_blank', rel: 'noopener noreferrer', textContent: `${p.id} · ${p.title}` }), el('small', { textContent: `Licence: ${p.licence}` }))));
+      $('ft-papers').hidden = !n;
+      setFine();
+      return d;
+    })
+    .catch(() => { if (state.view === mine) $('ft-status').textContent = 'Full text could not be read right now; answers use the abstracts and records.'; return null; });
+  return v.ftPromise;
+}
+
 const SUGGESTIONS = ['Which drugs are approved?', 'Which trials are recruiting?', 'What are the main risks?'];
 function showEmpty() {
   $('ask-out').replaceChildren(el('div', { className: 'chat-empty', id: 'ask-empty' },
@@ -199,6 +234,8 @@ function hideAsk() {
   $('ask').hidden = true;
   $('ask-bar').hidden = true;
   document.body.classList.remove('has-chat', 'chat-open');
+  $('ft').hidden = true;
+  $('ft-papers').hidden = true;
   $('ask-out').replaceChildren();
   $('ask-q').value = '';
   if (state.view) { state.view.thread = []; state.view.asked = 0; }
@@ -215,8 +252,9 @@ function updateAsk() {
   document.body.classList.toggle('has-chat', on);
   if (!on) return;
   const n = Math.min(v.sources.length, MAX_ASK_SOURCES);
-  $('ask-fine').textContent = `Answers come only from the ${n === v.sources.length ? n : `first ${n} of ${v.sources.length}`} sources above (abstracts and records, not full papers). Research aid, not medical advice.`;
+  setFine();
   if (!$('ask-out').children.length) showEmpty();
+  if (!v.example) ensureFulltext(); // live runs: read the open-access papers right after the dossier appears; saved examples: on first use
 }
 
 async function ask(question) {
@@ -235,9 +273,10 @@ async function ask(question) {
   toEnd();
   const say = (message) => body.replaceChildren(el('p', { className: 'empty', textContent: message }));
   try {
+    await ensureFulltext();
     const sources = v.sources.slice(0, MAX_ASK_SOURCES).map(({ id, url, title, text }) => ({ id, url, title, text }));
     const history = v.thread.slice(-HISTORY_PAIRS);
-    const res = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, target: v.input.target, disease: v.input.disease ?? '', sources, history }) });
+    const res = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, target: v.input.target, disease: v.input.disease ?? '', sources, history, fulltext: (v.ft?.papers ?? []).map((p) => p.id) }) });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) { say(data.error ?? `The server answered with HTTP ${res.status}.`); return; }
     if (data.notFound) { v.thread.push({ question, answer: 'Not in the retrieved sources.' }); say('Not in the retrieved sources.'); return; }
@@ -257,7 +296,8 @@ async function ask(question) {
   }
 }
 
-$('ask-open').addEventListener('click', () => setChatOpen(true));
+$('ask-open').addEventListener('click', () => { setChatOpen(true); ensureFulltext(); });
+$('ask-q').addEventListener('focus', () => ensureFulltext());
 $('ask-close').addEventListener('click', () => setChatOpen(false));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setChatOpen(false); });
 $('ask-form').addEventListener('submit', (ev) => {
@@ -266,4 +306,4 @@ $('ask-form').addEventListener('submit', (ev) => {
   if (q.length >= 3) ask(q);
 });
 
-fetch('/api/health').then((r) => r.json()).then((h) => { state.askEnabled = h.ask === true; updateAsk(); }).catch(() => {});
+fetch('/api/health').then((r) => r.json()).then((h) => { state.askEnabled = h.ask === true; state.fulltextEnabled = h.ask === true && h.fulltext === true; updateAsk(); }).catch(() => {});

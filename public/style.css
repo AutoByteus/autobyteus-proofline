@@ -223,3 +223,7 @@ td.acc { min-width: 200px; }
   body.has-chat footer { padding-bottom: 84px; }
 }
 @media (prefers-reduced-motion: reduce) { .chat { transition: none; } }
+.chat-ft { padding: 8px 16px 9px; border-bottom: 1px solid var(--line); background: var(--wash); font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.chat-ft p { margin: 0; } .chat-ft summary { margin-top: 4px; cursor: pointer; font-weight: 600; color: var(--accent); }
+#ft-list { margin: 6px 0 0; padding: 0; list-style: none; max-height: 150px; overflow-y: auto; } #ft-list li { padding: 4px 0; border-top: 1px solid var(--line); }
+#ft-list a { color: var(--accent); text-underline-offset: 3px; } #ft-list small { display: block; color: var(--muted); }
