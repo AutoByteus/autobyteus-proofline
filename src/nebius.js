@@ -1,7 +1,7 @@
 // The only Token Factory caller: chat completions (with tools), JSON extraction with one retry, live prices.
 import { config } from './config.js';
 
-const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
+const RETRY_STATUS = new Set([429, 500, 502, 503, 504, 529]); // 529: provider overloaded (seen on 2026-12-02)
 
 function headers() {
   const key = config.apiKey();

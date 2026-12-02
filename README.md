@@ -16,6 +16,10 @@ Type a gene symbol or protein name such as `KRAS` (and optionally a disease). An
 
 Spend and abuse limits (`src/limits.js`, in memory, reset on restart): by default 3 live runs per visitor per hour, 40 per day and 4 at a time; the environment variables `TD_RATE_PER_IP_HOUR`, `TD_GLOBAL_PER_DAY` and `TD_MAX_CONCURRENT` change them, and `/api/health` shows the values in force. Per run, the limits are on tool calls (8), time (45 s planning, 110 s hard stop) and output tokens per model call (4,000 planner, 8,000 writer); spend is bounded by the per-visitor, daily and concurrency caps. API keys exist only on the server.
 
+## Ask about this dossier (optional)
+
+With `TD_ASK=1` a chat box appears under a finished dossier (live or saved example). `POST /api/ask` sends the question, the target and the dossier's own retrieved sources, plus up to 4 earlier question and answer pairs; one Nemotron call at low reasoning answers only from those sources, every claim carries a quote that is checked against its source text (✓ / !), and "Not in the retrieved sources." is the answer when they do not contain it. Earlier turns only help to understand a follow-up; they are never evidence. No new database calls. At most 10 questions per dossier per page view (client), 20 per network per hour and 300 per day (server, separate counters from live runs). Without the flag the route answers 404, `/api/health` reports `ask:false` and the page shows no box.
+
 ## Measured, not claimed
 
 `node eval/pubmedqa.js` runs 100 expert-labeled PubMedQA-L questions through six open models on Token Factory (seven settings: Nemotron 3 Super at two reasoning settings) and a closed baseline (Claude Opus 5.5) with an identical prompt, and writes accuracy with 95% intervals, the share of verified quotes, cost per 1,000 answers, latency and failures to `eval/results/` and the public `/eval` page. See the results there; the raw per-question answers are in `eval/results/raw-*.json`. `node eval/dossiers.js` runs the real agent on 12 targets and reports how many claim quotes are found in their sources.

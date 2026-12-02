@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { handleHealth, handleRun } from './src/handlers.js';
+import { handleAsk, handleHealth, handleRun } from './src/handlers.js';
 
 const PUBLIC = fileURLToPath(new URL('./public/', import.meta.url));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
@@ -43,6 +43,7 @@ async function route(req, res) {
   if (pathname === null) return badRequest(res);
   if (pathname === '/api/run') return handleRun(req, res);
   if (pathname === '/api/health') return handleHealth(req, res);
+  if (pathname === '/api/ask') return handleAsk(req, res);
   return serveStatic(pathname, res);
 }
 

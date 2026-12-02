@@ -15,9 +15,11 @@ const TOOLS = {
 };
 const FAMILIES = { 'www.uniprot.org': 'UniProt', 'platform.opentargets.org': 'Open Targets', 'pubmed.ncbi.nlm.nih.gov': 'PubMed', 'clinicaltrials.gov': 'ClinicalTrials.gov' };
 
-const state = { steps: new Map(), note: null };
+const state = { steps: new Map(), note: null, askEnabled: false, view: null };
 
 function startView(input) {
+  state.view = { input, sources: [], ready: false, thread: [], asked: 0 };
+  hideAsk();
   state.steps.clear();
   state.note = null;
   $('error').hidden = true;
@@ -80,6 +82,7 @@ function renderClaim(c) {
 function renderDossier(dossier) {
   const claims = dossier.sections.flatMap((s) => s.claims);
   const verified = claims.filter((c) => c.verified).length;
+  if (state.view) state.view.ready = !dossier.noData;
   if (dossier.noData) {
     $('r-score').className = 'score low';
     $('r-score').textContent = 'No data found';
@@ -103,6 +106,7 @@ function renderMetrics(m) {
 }
 
 function renderSources(sources) {
+  if (state.view) state.view.sources = sources;
   if (!sources.length) return;
   $('sources-title').textContent = `All ${sources.length} sources`;
   $('source-list').replaceChildren(...sources.map((s) => el('li', {}, el('b', { textContent: s.id }), el('a', { href: safeHref(s.url), target: '_blank', rel: 'noopener noreferrer', textContent: s.title }))));
@@ -138,7 +142,7 @@ async function runLive(input) {
         else if (e.type === 'step') showStep(e);
         else if (e.type === 'status') showNote(e.message);
         else if (e.type === 'sources') renderSources(e.sources);
-        else if (e.type === 'dossier') { state.note?.remove(); renderDossier(e.dossier); }
+        else if (e.type === 'dossier') { state.note?.remove(); renderDossier(e.dossier); updateAsk(); }
         else if (e.type === 'metrics') { renderMetrics(e.metrics); $('steps-box').open = false; }
         else if (e.type === 'error') { showError(e.message); if (!$('sections').children.length) $('result').hidden = true; }
       }
@@ -155,6 +159,7 @@ async function showExample(file) {
   for (const s of rec.steps ?? []) showStep(s);
   renderSources(rec.sources);
   renderDossier(rec.dossier);
+  updateAsk();
   renderMetrics(rec.metrics);
   $('steps-box').open = false;
   $('steps-title').textContent = `Agent steps (${rec.metrics.toolCalls} tool calls, saved run from ${rec.savedAt?.slice(0, 10) ?? ''})`;
@@ -173,3 +178,67 @@ fetch('/examples/index.json').then((r) => r.json()).then((list) => {
   const hit = list.find((x) => x.file === `${wanted}.json`);
   if (hit) showExample(hit.file);
 }).catch(() => {});
+
+// ---- "Ask about this dossier" (REQ-11): a chat thread under the dossier; shown only when /api/health says ask:true and the sources carry their texts ----
+const MAX_ASK_SOURCES = 40;
+const MAX_QUESTIONS = 10; // per dossier per page view
+const HISTORY_PAIRS = 4;
+function hideAsk() {
+  $('ask').hidden = true;
+  $('ask-out').replaceChildren();
+  $('ask-q').value = '';
+  if (state.view) { state.view.thread = []; state.view.asked = 0; }
+  $('ask-q').disabled = false;
+  $('ask-go').disabled = false;
+}
+
+function updateAsk() {
+  const v = state.view;
+  const usable = v?.ready && v.sources.length > 0 && v.sources.every((s) => typeof s.text === 'string' && s.text);
+  $('ask').hidden = !(state.askEnabled && usable);
+  if ($('ask').hidden) return;
+  const n = Math.min(v.sources.length, MAX_ASK_SOURCES);
+  $('ask-fine').textContent = `Answers come only from the ${n === v.sources.length ? n : `first ${n} of the ${v.sources.length}`} sources retrieved above (abstracts and database records, not full papers). Earlier turns only help to understand a follow-up question. Research aid, not medical advice.`;
+}
+
+async function ask(question) {
+  const v = state.view;
+  if (v.asked >= MAX_QUESTIONS) return;
+  v.asked += 1;
+  $('ask-go').disabled = true;
+  $('ask-go').textContent = 'Asking…';
+  $('ask-q').value = '';
+  const body = el('div', { className: 'turn-a' }, el('p', { className: 'empty', textContent: 'Reading the sources…' }));
+  const turn = el('div', { className: 'turn' }, el('p', { className: 'turn-q', textContent: question }), body);
+  $('ask-out').append(turn);
+  turn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  const say = (message) => body.replaceChildren(el('p', { className: 'empty', textContent: message }));
+  try {
+    const sources = v.sources.slice(0, MAX_ASK_SOURCES).map(({ id, url, title, text }) => ({ id, url, title, text }));
+    const history = v.thread.slice(-HISTORY_PAIRS);
+    const res = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, target: v.input.target, disease: v.input.disease ?? '', sources, history }) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { say(data.error ?? `The server answered with HTTP ${res.status}.`); return; }
+    if (data.notFound) { v.thread.push({ question, answer: 'Not in the retrieved sources.' }); say('Not in the retrieved sources.'); return; }
+    v.thread.push({ question, answer: data.answer });
+    const m = data.metrics;
+    body.replaceChildren(
+      el('p', { className: 'ask-answer', textContent: data.answer }),
+      ...data.claims.map(renderClaim),
+      el('p', { className: 'ask-meta', textContent: `${data.claims.filter((c) => c.verified).length} of ${data.claims.length} claims verified · ${(m.ms / 1000).toFixed(1)} s · ${m.costUsd == null ? '' : `$${m.costUsd.toFixed(4)} · `}${m.tokens.toLocaleString()} tokens` }));
+  } catch { say('The connection was interrupted. Please try again.'); } finally {
+    const done = v.asked >= MAX_QUESTIONS;
+    $('ask-go').disabled = done;
+    $('ask-q').disabled = done;
+    $('ask-go').textContent = 'Ask';
+    if (done) $('ask-out').append(el('p', { className: 'ask-meta', textContent: `You have asked ${MAX_QUESTIONS} questions about this dossier. Open or build another dossier to ask more.` }));
+  }
+}
+
+$('ask-form').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const q = $('ask-q').value.trim();
+  if (q.length >= 3) ask(q);
+});
+
+fetch('/api/health').then((r) => r.json()).then((h) => { state.askEnabled = h.ask === true; updateAsk(); }).catch(() => {});

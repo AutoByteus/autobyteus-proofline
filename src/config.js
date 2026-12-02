@@ -25,6 +25,11 @@ export const config = {
   ratePerIpHour: int('TD_RATE_PER_IP_HOUR', 3),
   globalPerDay: int('TD_GLOBAL_PER_DAY', 40),
   maxConcurrentRuns: int('TD_MAX_CONCURRENT', 4),
+  // REQ-11 "Ask about this dossier": off unless TD_ASK=1; its own limits, separate from live runs.
+  askEnabled: get('TD_ASK', '') === '1',
+  askRatePerIpHour: int('TD_ASK_PER_IP_HOUR', 20),
+  askGlobalPerDay: int('TD_ASK_PER_DAY', 300),
+  askMaxConcurrent: int('TD_ASK_MAX_CONCURRENT', 4),
   runTokenCap: int('TD_RUN_TOKEN_CAP', 60000),
   maxToolCalls: 8,
   loopBudgetMs: 45_000,

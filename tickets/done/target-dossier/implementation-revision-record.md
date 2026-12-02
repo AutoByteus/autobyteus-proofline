@@ -12,6 +12,7 @@
 | IR-006 | Solution Designer decision (13:16 CET): publish the 3.5 Super VL row | N/A | `Local Fix` (static data + CSS) | IR-005 | 8 rows on /eval; 7 existing rows unchanged; dossier comparison stays unpublished |
 | IR-007 | Solution Designer, win-audit fairness of the headline row (13:20 CET) | N/A | `Local Fix` (eval-only rows, static data and page text) | IR-006 | Claude Opus 5.5 at default (medium) and high effort added: 80% and 82% against Nemotron's 78%; page headline compares against Claude's default effort; 10 rows published, 8 existing rows identical |
 | IR-008 | Solution Designer, product-level closed comparison (13:28 CET) | N/A | `Local Fix` (eval-only script and static data) | IR-007 | Same sources, different writer: Claude's completed dossiers better grounded (99.5% vs 92.8% like for like), 19.7x cost, 1.8x latency, 3 of 12 refused (category bio, repeated); card on /eval |
+| IR-009 | Solution Designer REQ-11 / DEC-5 (13:52 CET), multi-turn scope addition from Ryan (13:58 CET) | N/A | `Local Fix` (additive feature behind a flag) | IR-008 | Ask about this dossier: chat thread, 4-pair history, quotes verified against sources only; off unless TD_ASK=1 |
 
 ## Revision Entries
 
@@ -140,3 +141,13 @@
 - Implementation delta: `eval/baseline.js` returns `stop_details`; the two scripts; results under `eval/results/writer-compare-*`; page card.
 - Local validation and result: the writer prompt and cleaning code match `src/agent.js` (checked by the script at start); public URL renders the card; key scan 0 hits; Claude spend about $1.6 ($1.28 + $0.26).
 - Remaining limitations or risks: one prompt, one Claude effort setting, 12 targets; the first attempt did not capture stop_details (the rerun did); latency measured with three requests in flight.
+
+### IR-009 — "Ask about this dossier" (REQ-11), multi-turn, flagged
+
+- Triggering role, report path, and round: Solution Designer, REQ-11 / DEC-5 (13:52 CET) with the multi-turn scope addition (13:58 CET).
+- Classification: `Local Fix` (additive feature behind `TD_ASK=1`; flag off is the previous behavior)
+- Prior authoritative result: commit 752e38a — no question box.
+- Current authoritative result: see the commit named in the report to the Solution Designer. `POST /api/ask` (404 unless `TD_ASK=1`): validation (question 3–300 characters, at most 40 sources with texts clipped to 2,400 characters, https URLs, ids like S3, body at most 150 KB, history at most 4 pairs each clipped to 600 characters; 400 without a model call), own limits (20 per network per hour, 300 per day, 4 at once), one Nemotron 3 Super call at low reasoning (max_tokens 3,000; low effort did not return empty), quotes verified with `src/verify.js` against the source texts only (unverified claims kept and flagged, unknown source ids dropped), `notFound` handling; `/api/health` reports `ask`. UI: thread under the dossier, last 4 pairs sent as history, at most 10 questions per dossier per page view, box shown only when health says `ask:true` and every source carries its text.
+- Implementation delta: new `src/ask.js`, `src/input.js` (validateInput moved, re-exported from handlers.js); `src/config.js`, `src/limits.js`, `src/handlers.js`, `server.js` additions; `src/nebius.js` retries HTTP 529 (provider overloaded; seen failing a live eval run and an ask request; also benefits live runs); `public/index.html`, `app.js`, `style.css`; `test/ask.test.js`; README and `.env.example`.
+- Local validation and result: 24 unit and HTTP tests pass; real-model self-check on the KRAS example (27 sources with texts): approved inhibitors 2 of 2 verified, price question and a junk question give notFound, "hi" gives 400, follow-up with history resolves "those" (2 of 2 verified; 8 claims, 7 verified without history); about $0.003 per question; real browser thread test; flag off: `ask:false`, `/api/ask` 404, section hidden.
+- Remaining limitations or risks: the endpoint verifies against the sources the client sends (no server-side session), so a caller can use it as a small text-grounded Q&A endpoint with their own text; bounded by the limits and the 300-character question; answers are only as good as the retrieved abstracts and records, not full papers.

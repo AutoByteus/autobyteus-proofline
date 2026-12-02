@@ -3,25 +3,18 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { config } from './config.js';
 import { runAgent } from './agent.js';
-import { checkAndReserve, clientIp } from './limits.js';
+import { checkAndReserve, checkAndReserveAsk, clientIp } from './limits.js';
+import { ASK_LIMITS, runAsk, validateAsk } from './ask.js';
+import { validateInput } from './input.js';
 
-const TARGET_RE = /^[A-Za-z0-9-]{1,40}$/;
-const DISEASE_RE = /^[\p{L}\p{N}\s,'()\-/.]{1,60}$/u;
+export { validateInput };
 
-export function validateInput(body) {
-  const target = String(body?.target ?? '').trim();
-  const disease = String(body?.disease ?? '').trim();
-  if (!TARGET_RE.test(target)) return { error: 'Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS).' };
-  if (disease && !DISEASE_RE.test(disease)) return { error: 'The disease name may use up to 60 letters, digits and basic punctuation.' };
-  return { input: { target, disease: disease || undefined } };
-}
-
-async function readBody(req) {
+async function readBody(req, maxBytes = 4096) {
   if (req.body !== undefined && req.body !== null) return typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body;
   let raw = '';
   for await (const chunk of req) {
     raw += chunk;
-    if (raw.length > 4096) throw new Error('Request too large.');
+    if (raw.length > maxBytes) throw new Error('Request too large.');
   }
   return JSON.parse(raw || '{}');
 }
@@ -72,5 +65,27 @@ function saveRun(runId, record, events) {
 }
 
 export function handleHealth(_req, res) {
-  sendJson(res, 200, { ok: true, model: config.model, configured: Boolean(config.apiKey()), limits: { perIpPerHour: config.ratePerIpHour, globalPerDay: config.globalPerDay } });
+  sendJson(res, 200, { ok: true, model: config.model, configured: Boolean(config.apiKey()), ask: config.askEnabled, limits: { perIpPerHour: config.ratePerIpHour, globalPerDay: config.globalPerDay } });
+}
+
+// REQ-11: with TD_ASK off the route does not exist (404), exactly as before the feature.
+export async function handleAsk(req, res) {
+  if (!config.askEnabled) return sendJson(res, 404, { error: 'Not found.' });
+  if (req.method !== 'POST') return sendJson(res, 405, { error: 'Use POST.' });
+  let body;
+  try { body = await readBody(req, ASK_LIMITS.bodyMaxBytes); } catch { return sendJson(res, 400, { error: 'Send a JSON body with a question and the dossier sources (at most 150 KB).' }); }
+  const checked = validateAsk(body);
+  if (checked.error) return sendJson(res, 400, { error: checked.error });
+  const slot = checkAndReserveAsk(clientIp(req));
+  if (!slot.ok) return sendJson(res, 429, { error: slot.message });
+  const controller = new AbortController();
+  res.on('close', () => controller.abort());
+  try {
+    sendJson(res, 200, await runAsk(checked.input, controller.signal));
+  } catch (err) {
+    console.error(`ask failed: ${String(err.message ?? err).slice(0, 200)}`);
+    if (!res.writableEnded) sendJson(res, 502, { error: controller.signal.aborted ? 'The question took too long. Please try again.' : String(err.message ?? 'The question failed.').slice(0, 200) });
+  } finally {
+    slot.release();
+  }
 }

@@ -50,6 +50,15 @@
         <summary><span id="sources-title">Sources</span></summary>
         <ul id="source-list"></ul>
       </details>
+      <section id="ask" class="sec ask" hidden>
+        <h3>Ask about this dossier</h3>
+        <form id="ask-form" autocomplete="off">
+          <input id="ask-q" name="question" minlength="3" maxlength="300" placeholder="e.g. Which inhibitors are approved?" required>
+          <button id="ask-go" type="submit">Ask</button>
+        </form>
+        <div id="ask-out" aria-live="polite"></div>
+        <p class="ask-fine" id="ask-fine"></p>
+      </section>
       <p class="r-notice">A research aid, not medical advice. Public data only; never enter patient data. AI can be wrong: check the quotes and open the sources.</p>
     </article>
   </main>
