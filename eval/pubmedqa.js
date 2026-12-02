@@ -17,7 +17,7 @@ const PROMPT_VERSION = 'v1';
 const MODELS = [
   { key: 'nemotron-super', id: 'nvidia/nemotron-3-super-120b-a12b', label: 'Nemotron 3 Super 120B (product setting: low reasoning effort)', effort: 'low', maxTokens: 3000, open: true },
   { key: 'nemotron-super-think', id: 'nvidia/nemotron-3-super-120b-a12b', label: 'Nemotron 3 Super 120B (default reasoning)', maxTokens: 8000, open: true },
-  { key: 'nemotron-ultra', id: 'nvidia/Nemotron-3-Ultra-550b-a55b', label: 'Nemotron 3 Ultra 550B', effort: 'low', maxTokens: 3000, open: true },
+  { key: 'nemotron-ultra', id: 'nvidia/Nemotron-3-Ultra-550b-a55b', label: 'Nemotron 3 Ultra 550B', effort: 'low', maxTokens: 8000, open: true },
   { key: 'nemotron-nano', id: 'nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B', label: 'Nemotron 3 Nano 30B', effort: 'low', maxTokens: 3000, open: true },
   { key: 'deepseek-flash', id: 'deepseek-ai/DeepSeek-V4.1-Flash-1017', label: 'DeepSeek V4.1 Flash', maxTokens: 6000, open: true },
   { key: 'kimi-pro', id: 'moonshotai/Kimi-K3.1-Pro', label: 'Kimi K3.1 Pro (premium open model)', maxTokens: 8000, open: true },
@@ -63,7 +63,7 @@ function summarize(model, rows, price) {
   const [lo, hi] = wilson(correct, rows.length);
   const confusion = {};
   for (const r of rows) { const k = `${r.label}->${r.answer ?? 'none'}`; confusion[k] = (confusion[k] ?? 0) + 1; }
-  return { key: model.key, id: model.id, label: model.label, open: model.open, n: rows.length, correct, accuracy: correct / rows.length, accuracyCi95: [lo, hi], quoteVerifiedRate: ok.length ? ok.filter((r) => r.quoteVerified).length / ok.length : 0, failures: rows.length - ok.length,
+  return { key: model.key, id: model.id, label: model.label, open: model.open, maxTokens: model.maxTokens, reasoningEffort: model.effort ?? 'provider default', n: rows.length, correct, accuracy: correct / rows.length, accuracyCi95: [lo, hi], quoteVerifiedRate: ok.length ? ok.filter((r) => r.quoteVerified).length / ok.length : 0, failures: rows.length - ok.length,
     costPer1000Usd: cost == null ? null : (cost / rows.length) * 1000, medianMs: median(ok.map((r) => r.ms)), p90Ms: p90(ok.map((r) => r.ms)), avgPromptTokens: Math.round(rows.reduce((t, r) => t + r.promptTokens, 0) / rows.length), avgCompletionTokens: Math.round(rows.reduce((t, r) => t + r.completionTokens, 0) / rows.length), priceUsdPer1M: price ?? null, confusion };
 }
 
