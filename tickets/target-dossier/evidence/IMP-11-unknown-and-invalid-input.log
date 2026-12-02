@@ -1,0 +1,25 @@
+# IMP-11 AC-10 / AC-1: unknown target and invalid input through the local server
+# commit: 1ae5f7a
+# date: 2026-12-02 12:13 CET
+
+## POST /api/run {"target":"XYZZY1"} (events, truncated per line)
+{"type":"start","runId":"e4e9fc03","input":{"target":"XYZZY1"},"model":"nvidia/nemotron-3-super-120b-a12b"}
+{"type":"step","tool":"uniprot_lookup","args":{"gene":"XYZZY1"},"status":"start"}
+{"type":"step","tool":"uniprot_lookup","args":{"gene":"XYZZY1"},"status":"done","count":0}
+{"type":"step","tool":"uniprot_lookup","args":{"gene":"XYZZY1"},"status":"start","fallback":true}
+{"type":"step","tool":"opentargets_target","args":{"symbol":"XYZZY1"},"status":"start","fallback":true}
+{"type":"step","tool":"pubmed_search","args":{"query":"XYZZY1"},"status":"start","fallback":true}
+{"type":"step","tool":"trials_search","args":{"term":"XYZZY1"},"status":"start","fallback":true}
+{"type":"step","tool":"opentargets_target","args":{"symbol":"XYZZY1"},"status":"done","count":0,"fallback":true}
+{"type":"step","tool":"trials_search","args":{"term":"XYZZY1"},"status":"done","count":0,"fallback":true}
+{"type":"step","tool":"pubmed_search","args":{"query":"XYZZY1"},"status":"done","count":0,"fallback":true}
+{"type":"step","tool":"uniprot_lookup","args":{"gene":"XYZZY1"},"status":"done","count":0,"fallback":true}
+{"type":"sources","sources":[]}
+{"type":"dossier","dossier":{"sections":[{"title":"Summary","claims":[]},{"title":"Biology & function","claims":[]},{"title":"Disease evidence","claims":[]},{"title":"Therapeutic landscape","claims":[]},{"title":"Recent literature","claims"
+{"type":"metrics","metrics":{"model":"nvidia/nemotron-3-super-120b-a12b","calls":1,"promptTokens":857,"completionTokens":115,"reasoningTokens":84,"costUsd":0.0003606,"latencyMs":2066,"toolCalls":1,"sources":0,"claims":0,"verified":0,"droppe
+{"type":"done"}
+
+## empty target
+{"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."} -> HTTP 400
+## injection-like target
+{"error":"Enter a gene or protein name: up to 40 letters, digits or dashes (for example KRAS)."} -> HTTP 400

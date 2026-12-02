@@ -1,0 +1,8 @@
+# IMP-12 AC-5: opening a saved example makes no model call
+# step: real browser (Chromium via browser tool), http://localhost:8787/, performance.clearResourceTimings(), click chip "EGFR · non-small cell lung cancer", read performance.getEntriesByType("resource")
+# commit: 1ae5f7a
+# date: 2026-12-02 12:14 CET
+
+resource requests after the click: ["http://localhost:8787/examples/egfr-non-small-cell-lung-cancer.json"]
+rendered: "✓ 19 of 21 claims verified", 21 claims
+(no /api/run request, so no Token Factory call)

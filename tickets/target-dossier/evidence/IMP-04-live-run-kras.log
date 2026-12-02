@@ -1,0 +1,10 @@
+# IMP-04 AC-2/AC-4: live run KRAS + pancreatic cancer through the local server (final pipeline)
+# commit: 1ae5f7a
+# date: 2026-12-02 12:13 CET
+
+streamed metrics: {"model":"nvidia/nemotron-3-super-120b-a12b","calls":3,"promptTokens":13894,"completionTokens":6647,"reasoningTokens":4554,"costUsd":0.0101505,"latencyMs":27380,"toolCalls":7,"sources":27,"claims":21,"verified":21,"droppedUnsourced":0,"usedFallbackGather":false}
+saved run record (runs/0848d88d.json) metrics identical to streamed: true
+latency 27.4 s (limit 90 s); sources 27; claims verified 21 of 21
+sections: Summary:3, Biology & function:2, Disease evidence:2, Therapeutic landscape:4, Recent literature:5, Risks and open questions:5
+steps: uniprot_lookup(2), opentargets_target(2), trials_search(2), trials_search(8), pubmed_search(5), pubmed_search(5), pubmed_search(5)
+distinct source families: www.uniprot.org, platform.opentargets.org, clinicaltrials.gov, pubmed.ncbi.nlm.nih.gov
