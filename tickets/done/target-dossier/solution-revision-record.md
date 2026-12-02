@@ -25,3 +25,10 @@
 ## SR-005 — 2026-12-02 12:34 CET
 - Trigger: API/E2E finding #2 (AC-10 fake symbols, fixed in 411a0e8, public server restarted 12:31) and the junk-word gap (DEC-2).
 - Requirements: AC-10 intent clarified, not changed: input that does not resolve to a target must end in no-data, not a dossier about unrelated entries. Implementation correction, time-boxed.
+
+## SR-006 — 2026-12-02 13:02 CET: Finalized Delivery Receipt verified
+- Receipt: Delivery Completed from delivery_engineer (commits 159a207, 4bd541d; git ls-remote origin main = 4bd541d0d56b9d47f25f5985203ecb1447c4024f; working tree clean on main).
+- Verified: same package (target-dossier / Proofline); archived folder tickets/done/target-dossier with requirements, investigation, design, SR record, implementation handoff (IR-001..), API/E2E execution report (Pass, 94%), release-deployment report with the per-AC table (AC-1..8, AC-10 Proven; AC-9 Proven for reachability and rendering incl. DEL-01: 24 of 24 probes from 21 nodes on other networks returned 200); release Not required (no versions); cleanup of worktree Not required; demo processes intentionally left running until Ryan says done.
+- Solution Designer's own public-URL check 13:00–13:03 CET (browser on this host through the tunnel): landing, live TREM2 + Alzheimer disease run 26.2 s, 28 of 28 claims verified, $0.0116, 6 tool calls, 26 sources; /eval renders 78% vs 76%, 9.4×. Evidence SD-01..SD-03.
+- DEC-3 recorded (deployed limits 10/60).
+- Result: Terminal for the engineering package. Open outside the package: Ryan's review of submission-drafts.md; Ryan's phone check (not a gate); cleanup after Ryan says done; Claude key rotation by Ryan. Follow-ups FU-001..FU-009 sent to the requester with this result.
