@@ -20,9 +20,9 @@ The latest docs sync report, handoff summary and release/deployment report remai
 - Handoff summary: `tickets/done/target-dossier/handoff-summary.md`
 - Release/publication/deployment report: `tickets/done/target-dossier/release-deployment-report.md` (release decision `No release`)
 - Integration and post-integration verification: base `origin/main` = `92b4fa2` already current (single branch, no ticket branch); `npm test` 17 of 17 and key scan clean on that state; no new base commits, no rerun needed beyond those.
-- Verification (evidence judgement or user check) and finalization state: verified from evidence (`Sufficient`), no user check; committed on `main` and pushed to `origin` (hashes in the release/deployment report); ticket archived to `tickets/done/target-dossier/`.
-- Terminal return to the Solution Designer: see the release/deployment report, Final Status
-- Terminal return message/reference: see the release/deployment report, Final Status
+- Verification (evidence judgement or user check) and finalization state: verified from evidence (`Sufficient`), no user check; committed on `main` as `159a207` and pushed to `origin` (record commit on top; the user's checkout, which is the only working tree, holds it); ticket archived to `tickets/done/target-dossier/`.
+- Terminal return to the Solution Designer: `Sent` (right after the record commit was pushed)
+- Terminal return message/reference: message to `/solution_designer`; Final Status of `release-deployment-report.md`
 - Why this baseline or delivery revision was recorded: first completed delivery result.
 - Next recipient/action: Solution Designer verifies the package and returns the result to the caller; Ryan decides the demo's end of life (cleanup of `tools/` and the node and cloudflared processes stays with the Solution Designer).
 - Remaining blockers, rollback concerns, or untested scope: no blockers. Untested: Safari/Firefox, a phone on mobile data by a person, a re-run of the $5 PubMed evaluation (numbers recomputed from raw results instead), a live refusal on the public host at the deployed 10 per hour limit. Deployed limits (10 per hour per visitor, 60 per day) differ from the REQ-7/AC-6 defaults and have no `DEC-*` (Solution Designer's call). Follow-ups FU-001 … FU-009 are open.

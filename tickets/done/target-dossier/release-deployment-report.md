@@ -6,7 +6,7 @@ Finalize the validated ticket into `main` of the public repository `https://gith
 
 ## Project Release Guide
 
-- Release guide path and revision: `Created: RELEASE.md` (repository root, first version in the delivery commit `<<C1>>`). No guide existed; `AGENTS.md` does not exist.
+- Release guide path and revision: `Created: RELEASE.md` (repository root, first version in the delivery commit `159a207`). No guide existed; `AGENTS.md` does not exist.
 - Deviations from the guide and why: `None` (the guide was written from this delivery's own steps).
 - Proposed guide fixes, and whether the user agreed: `None`. Open decision named for the user: whether the project will ever carry versions or tags (none used).
 
@@ -85,7 +85,7 @@ Not applicable: no version bump, tag or release commit (`package.json` stays `0.
 
 - Bootstrap context source: Solution Designer message 2026-12-02 ~12:55 CET ("Finalization target: main of https://github.com/ryan-zheng-teki/proofline, which is already the working branch; there is no separate integration branch. Commit only paths you own"), and the ticket `handoff.md`.
 - Ticket branch: none (work is on `main`)
-- Ticket branch commit result: `Completed` — delivery commit `<<C1>>` (explicit paths: `DESIGN.md`, `README.md`, `TESTING.md`, `RELEASE.md`, and `tickets/` (the rename of the ticket folder, the new delivery documents and `DEL-01`)); the record commit `<<C2>>` fills in hashes.
+- Ticket branch commit result: `Completed` — delivery commit `159a207` (explicit paths: `DESIGN.md`, `README.md`, `TESTING.md`, `RELEASE.md`, and `tickets/` (the rename of the ticket folder, the new delivery documents and `DEL-01`)); a record commit on top (titled "Delivery record: commit hashes and final status for target-dossier") fills in the hashes and the final status.
 - Ticket branch push result: not applicable (same branch)
 - Finalization target remote: `origin` = `https://github.com/ryan-zheng-teki/proofline`
 - Finalization target branch: `main`
@@ -94,9 +94,9 @@ Not applicable: no version bump, tag or release commit (`package.json` stays `0.
 - Re-integration before final merge result: `Not needed`
 - Target branch update result: already current
 - Merge into target result: not applicable (direct commit on `main`, fast-forward push)
-- Push target branch result: `<<PUSH>>`
-- User's checkout of the target branch (path): `/home/autobyteus/workspace/accel-ai-innovate-berlin-hackathon/biomed-agent` is the repository's only working tree and the one the demo runs from; delivery committed in it, so it holds the delivered commit: `<<CHECKOUT>>`
-- Repository finalization status: `<<STATUS>>`
+- Push target branch result: `Completed` — `git push origin main` → `92b4fa2..159a207  main -> main`; `git ls-remote origin main` = `159a207afd4a0d57c4b106336fb89f5206852199`; the repository is public
+- User's checkout of the target branch (path): `/home/autobyteus/workspace/accel-ai-innovate-berlin-hackathon/biomed-agent` is the repository's only working tree and the one the demo runs from; delivery committed in it, so it holds the delivered commit: `updated to 159a207` (HEAD = `origin/main` = `159a207`, `git status -sb` shows `## main...origin/main`). One untracked path remains that is not delivery's: `tickets/target-dossier/evidence/SD-01-public-landing.png`, a screenshot the Solution Designer wrote into the old ticket path at 13:00 CET, after the archive move; left untouched and uncommitted (the SD may move it into `tickets/done/target-dossier/evidence/`)
+- Repository finalization status: `Completed`
 - Blocker (if applicable): none
 
 ## Release / Publication / Deployment
@@ -155,10 +155,10 @@ Revert the delivery commit if a document is wrong; nothing served changes with i
 ## Final Status
 
 - Verification complete (from the evidence, or the user's check where needed): `Yes`
-- Repository finalization complete: `<<FINAL>>`
+- Repository finalization complete: `Yes`
 - Applicable release/deployment/rollout complete or not required: `Yes` (not required)
 - Applicable safe cleanup complete or not required: `Yes` (not required)
 - Unresolved blocker: `None`
-- Successful terminal package eligible for return: `<<FINAL>>`
-- Terminal package sent to the Solution Designer: `<<SENT>>`
-- Terminal message/reference: `<<SENT>>`
+- Successful terminal package eligible for return: `Yes`
+- Terminal package sent to the Solution Designer: `Yes` — sent with `send_message_to` right after this record commit was pushed
+- Terminal message/reference: the message to `/solution_designer` from the delivery engineer run (its text is the authoritative terminal completion package)
