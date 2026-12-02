@@ -4,38 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Proofline — drug-target diligence in a minute, every claim with checked proof</title>
+  <meta name="description" content="Type a gene. An NVIDIA Nemotron agent researches four public biomedical databases and writes a dossier in which every claim carries a quote checked against its source.">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header class="top">
-    <div class="brand">Proofline</div>
-    <nav><a href="/eval">Evaluation</a></nav>
+  <header class="bar">
+    <a class="logo" href="/"><img src="/logo.svg" alt="" width="26" height="26"><span>Proofline</span></a>
+    <nav><a href="/eval">How we measure</a></nav>
   </header>
+
   <main>
-    <section class="hero">
-      <h1>Drug-target diligence in a minute — every claim with checked proof.</h1>
-      <p class="lead">Type a gene or protein to get a first-look dossier. An <strong>NVIDIA Nemotron</strong> agent on Nebius Token Factory searches UniProt, Open Targets, PubMed and ClinicalTrials.gov, writes the dossier, and the app verifies each quote against the fetched source text.</p>
-      <p class="notice" role="note"><strong>Responsible use.</strong> A research aid, not medical advice. Public data only: do not enter patient data. AI output can be wrong; check the quotes and links.</p>
-      <form id="form" autocomplete="off">
-        <label>Target <input id="target" name="target" maxlength="40" placeholder="KRAS" required></label>
-        <label>Disease (optional) <input id="disease" name="disease" maxlength="60" placeholder="pancreatic cancer"></label>
+    <section id="hero" class="hero">
+      <p class="eyebrow">Powered by NVIDIA Nemotron on Nebius Token Factory</p>
+      <h1>Drug-target diligence<br>in a minute.</h1>
+      <p class="sub">Every claim comes with a quote, checked against its source.</p>
+
+      <form id="form" class="search" autocomplete="off">
+        <label class="field"><span>Target</span><input id="target" name="target" maxlength="40" placeholder="KRAS" required spellcheck="false"></label>
+        <label class="field"><span>Disease <em>optional</em></span><input id="disease" name="disease" maxlength="60" placeholder="pancreatic cancer" spellcheck="false"></label>
         <button id="go" type="submit">Build dossier</button>
       </form>
-      <div class="examples"><span>Instant examples (no model call):</span> <span id="examples"></span></div>
+
+      <p class="try"><span>Instant examples, no wait</span><span id="examples" class="chips"></span></p>
+      <p class="notice" role="note"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4M8 4.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>A research aid, not medical advice. Public data only, so never enter patient data. AI can be wrong: check the quotes.</p>
     </section>
-    <section id="progress" class="card" hidden>
-      <h2>Agent steps</h2>
-      <ol id="steps"></ol>
-    </section>
+
     <div id="error" class="error" role="alert" hidden></div>
-    <section id="result" hidden>
-      <div id="header" class="card"></div>
+
+    <article id="result" class="result" hidden>
+      <header class="r-head">
+        <div>
+          <p class="r-kicker">Dossier</p>
+          <h2 id="r-title"></h2>
+        </div>
+        <div id="r-score" class="score"></div>
+      </header>
+      <p id="metrics" class="meta"></p>
+      <details id="steps-box" class="steps-box" open>
+        <summary><span id="steps-title">Agent steps</span></summary>
+        <ol id="steps"></ol>
+      </details>
       <div id="sections"></div>
-      <div id="metrics" class="metrics"></div>
-      <details id="sources" class="card"><summary>All sources</summary><ul id="source-list"></ul></details>
-    </section>
+      <details id="sources" class="sources" hidden>
+        <summary><span id="sources-title">Sources</span></summary>
+        <ul id="source-list"></ul>
+      </details>
+      <p class="r-notice">A research aid, not medical advice. Public data only; never enter patient data. AI can be wrong: check the quotes and open the sources.</p>
+    </article>
   </main>
-  <footer>Models: NVIDIA Nemotron 3 Super on Nebius Token Factory · Sources: UniProt, Open Targets, PubMed, ClinicalTrials.gov · <a href="/eval">Measured against baselines</a></footer>
+
+  <footer>
+    <span>UniProt · Open Targets · PubMed · ClinicalTrials.gov</span>
+    <span>Nemotron 3 Super on Nebius Token Factory</span>
+    <a href="/eval">Measured against baselines →</a>
+  </footer>
   <script src="/app.js" type="module"></script>
 </body>
 </html>

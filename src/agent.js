@@ -48,7 +48,7 @@ async function plan(input, registry, meter, emit, signal, started) {
   ];
   let toolCalls = 0;
   for (let round = 1; toolCalls < config.maxToolCalls && Date.now() - started < config.loopBudgetMs && meter.totalTokens() < config.runTokenCap / 2; round += 1) {
-    const res = await chat({ model: config.model, messages, tools: TOOLS, maxTokens: 3000, effort: 'low', signal });
+    const res = await chat({ model: config.model, messages, tools: TOOLS, maxTokens: 4000, signal });
     meter.add(res.usage);
     const calls = (res.message.tool_calls ?? []).slice(0, config.maxToolCalls - toolCalls);
     if (!calls.length) break;

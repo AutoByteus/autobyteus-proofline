@@ -15,14 +15,14 @@ const CONCURRENCY = 5;
 const PROMPT_VERSION = 'v1';
 
 const MODELS = [
-  { key: 'nemotron-super', id: 'nvidia/nemotron-3-super-120b-a12b', label: 'Nemotron 3 Super 120B (product setting: low reasoning effort)', effort: 'low', maxTokens: 3000, open: true },
-  { key: 'nemotron-super-think', id: 'nvidia/nemotron-3-super-120b-a12b', label: 'Nemotron 3 Super 120B (default reasoning)', maxTokens: 8000, open: true },
-  { key: 'nemotron-ultra', id: 'nvidia/Nemotron-3-Ultra-550b-a55b', label: 'Nemotron 3 Ultra 550B', effort: 'low', maxTokens: 8000, open: true },
-  { key: 'nemotron-nano', id: 'nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B', label: 'Nemotron 3 Nano 30B', effort: 'low', maxTokens: 3000, open: true },
+  { key: 'nemotron-super', id: 'nvidia/nemotron-3-super-120b-a12b', label: 'Nemotron 3 Super 120B · low reasoning', effort: 'low', maxTokens: 3000, open: true },
+  { key: 'nemotron-super-think', id: 'nvidia/nemotron-3-super-120b-a12b', label: 'Nemotron 3 Super 120B · default reasoning', maxTokens: 8000, open: true },
+  { key: 'nemotron-ultra', id: 'nvidia/Nemotron-3-Ultra-550b-a55b', label: 'Nemotron 3 Ultra 550B · low reasoning', effort: 'low', maxTokens: 8000, open: true },
+  { key: 'nemotron-nano', id: 'nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B', label: 'Nemotron 3 Nano 30B · low reasoning', effort: 'low', maxTokens: 3000, open: true },
   { key: 'deepseek-flash', id: 'deepseek-ai/DeepSeek-V4.1-Flash-1017', label: 'DeepSeek V4.1 Flash', maxTokens: 6000, open: true },
   { key: 'kimi-pro', id: 'moonshotai/Kimi-K3.1-Pro', label: 'Kimi K3.1 Pro (premium open model)', maxTokens: 8000, open: true },
 ];
-for (const m of closedModels) MODELS.push({ key: m.id, id: m.id, label: 'Claude Opus 5.5 (closed baseline, effort low)', maxTokens: 4000, open: false, closed: true, price: m.price, effort: m.effort });
+for (const m of closedModels) MODELS.push({ key: m.id, id: m.id, label: 'Claude Opus 5.5 (closed baseline) · low effort', maxTokens: 4000, open: false, closed: true, price: m.price, effort: m.effort });
 const wanted = arg('models', '');
 const selected = wanted ? MODELS.filter((m) => wanted.split(',').includes(m.key)) : MODELS;
 
