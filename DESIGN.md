@@ -1,4 +1,4 @@
-# Target Dossier — Design
+# Proofline — Design
 
 ## Architecture
 - Node ≥ 22, no npm dependencies (`fetch`, `node:http`). `src/handlers.js` is the single request owner, served by `server.js` locally and by `api/*.js` on Vercel.

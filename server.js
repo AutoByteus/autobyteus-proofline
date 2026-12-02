@@ -36,4 +36,4 @@ const server = createServer((req, res) => {
 });
 
 const port = Number(process.env.PORT) || 8787;
-server.listen(port, () => console.log(`Target Dossier listening on http://localhost:${port}`));
+server.listen(port, () => console.log(`Proofline listening on http://localhost:${port}`));

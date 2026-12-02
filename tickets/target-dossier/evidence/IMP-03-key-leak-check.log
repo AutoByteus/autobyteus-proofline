@@ -1,0 +1,9 @@
+# IMP-03
+# command: node scripts/check-secrets.mjs --keys <nebius env file>,<baseline file> --also <page html/js, server log, API 429 body, example JSON, /api/health>
+# commit: 9a3148d
+# environment: Linux arm64 container, Node v22.23.5
+# date: 2026-12-02 11:53 CET
+
+checked 3 secret value(s) against 51 repo files, git history and 7 extra target(s)
+no secret values found
+exit 0

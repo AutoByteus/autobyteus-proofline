@@ -1,0 +1,17 @@
+# IMP-01
+# command: npm test
+# commit: 9a3148d
+# environment: Linux arm64 container, Node v22.23.5
+# date: 2026-12-02 11:53 CET
+
+ok 1 - REQ-1: target must be letters, digits or dashes up to 40 characters
+ok 2 - REQ-7: the 4th live run from one IP within the hour is refused; another IP is not
+ok 3 - client IP comes from CF-Connecting-IP, else the socket address
+ok 4 - parses id, title, year, journal and labelled abstract; decodes entities; skips articles without abstract
+ok 5 - verbatim quote is verified, ignoring case, punctuation and whitespace
+ok 6 - paraphrase, wrong source text and empty quote are not verified
+ok 7 - an ellipsis joins fragments that each occur in the source
+ok 8 - verifyDossier flags each claim and counts them
+# tests 8
+# pass 8
+# fail 0
