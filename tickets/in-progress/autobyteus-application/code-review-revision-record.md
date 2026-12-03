@@ -8,6 +8,7 @@
 | CRR-002 | `code-review-report.md` | Implementation Review, round 2, Targeted Delta Review (IR-002, `f881aed`) | Fail — Local Fix | Fail — Local Fix | CR-001 (resolved), CR-002 (new) |
 | CRR-003 | `code-review-report.md` | Implementation Review, round 3, Targeted Delta Review (IR-003, `639cc72`, `6dae555`) | Fail — Local Fix | Pass | CR-002 (resolved) |
 | CRR-004 | `api-e2e-test-review-report.md` | API/E2E test-code review, round 1 (API-REV-001, `e572efd`) | N/A (first test review) | Pass | None |
+| CRR-005 | `api-e2e-test-review-report.md` | API/E2E test-code review, round 2 (API-REV-002, `96ba7c5`; trigger delivery DR-001) | Pass | Pass | TR-001 (found by delivery, resolved) |
 
 ## Revision Entries
 
@@ -128,3 +129,38 @@ None.
 - Remaining risks or uncertainty:
   - DEC-010 residuals: the real-model owner check is required before close, and AC-008/AC-015 wait on RSK-001.
   - User-only checks: the release on a real tag, and AC-010.
+
+### CRR-005 — test-code review of API/E2E round 2: the skip is deterministic; Pass
+
+- Canonical review report updated: `tickets/in-progress/autobyteus-application/api-e2e-test-review-report.md`
+- Review entry point and round: Successful API/E2E test-code review, round 2
+- Review scope: `N/A` (test review)
+- Triggering role, report path, and finding or scenario IDs: API/E2E engineer, `api-e2e-revision-record.md` API-REV-002, after delivery DR-001
+- Relevant solution revision IDs: N/A
+- Relevant architecture-review revision IDs: N/A
+- Relevant implementation revision IDs: IR-003 (unchanged product code)
+- Relevant API/E2E revision IDs: API-REV-002
+- Relevant delivery revision IDs: DR-001
+- Prior authoritative result: CRR-004 Pass
+- Current authoritative result: Pass
+- What changed in the review result and why:
+  - CRR-004 passed a skip probe that archived the shared temp folder. That archive fails by chance, so the four step-running tests skipped intermittently with a green exit. I recorded the defect as TR-001.
+  - Round 2 decides the skip from `tar --version` / `sha256sum --version` only, through an injected runner with unit tests.
+  - A skip fails the run under `CI`.
+  - A private `mkdtemp` folder carries the loud options check.
+  - Evidence: API-17 (6 of 40 skips before, 0 of 40 after; CI guard exit 1), API-17c (16 whole-suite runs, 106/106 with `skipped 0`), and API-15 (28 of 28 mutations).
+  - The TESTING.md wording is accurate.
+- Supported product scenario / material-premise basis changes: none
+
+#### Prior Finding Resolution
+
+| Finding ID | Prior Status | Current Status | Related Revision References | Verification Evidence |
+| --- | --- | --- | --- | --- |
+| TR-001 | Not raised (missed by CRR-004; found by DR-001) | Resolved | API-REV-002, `96ba7c5` | Diff of `toolsProblem`; API-17 A/B/D/E; API-17c; API-15 M24–M28 |
+
+- New or remaining finding IDs: none
+- Material score or classification changes: N/A
+- Recommended recipient: `/delivery_engineer`
+- Remaining risks or uncertainty:
+  - Unchanged DEC-010 residuals and the user-only checks.
+  - Reviewer lesson: judge a test's skip by what it executes, not by its stated reason.
