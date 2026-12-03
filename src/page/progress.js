@@ -1,5 +1,6 @@
 // The running state of a live run: a stage timeline with the current step, the elapsed time, and a skeleton of the dossier.
 import { $, el } from './dom.js';
+import { modelName } from './model-name.js';
 
 export const TOOLS = { uniprot_lookup: 'UniProt', opentargets_target: 'Open Targets', pubmed_search: 'PubMed', trials_search: 'ClinicalTrials.gov' };
 const TOOL_STAGE = { uniprot_lookup: 'uniprot', opentargets_target: 'opentargets', pubmed_search: 'pubmed', trials_search: 'trials' };
@@ -40,7 +41,7 @@ export function stopProgress() {
 }
 
 export function progressEvent(e) {
-  if (e.type === 'start') { setStage('plan', 'is-active'); nowText('Nemotron is planning the research…'); }
+  if (e.type === 'start') { setStage('plan', 'is-active'); nowText(`${e.model ? modelName(e.model) : 'The model'} is planning the research…`); }
   else if (e.type === 'step') {
     const stage = TOOL_STAGE[e.tool];
     if (!stage) return;

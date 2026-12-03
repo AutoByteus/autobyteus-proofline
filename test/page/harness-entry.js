@@ -14,11 +14,14 @@ const SOURCES = [
   { id: 'S2', url: 'https://pubmed.ncbi.nlm.nih.gov/12345/', title: 'PubMed 12345 (2024, J): KRAS paper', text: 'KRAS inhibitors are approved.' },
 ];
 const input = { target: 'KRAS', disease: 'pancreatic cancer' };
+const DEFAULT = 'nvidia/nemotron-3-super-120b-a12b';
+const OTHER = 'meta-llama/Llama-3.3-70B-Instruct'; // scenario 'othermodel': set in the configuration, and the run is held after its start event
 const stream = {
   ok: [['start', { runId: 'abcd1234', input, model: 'nvidia/nemotron-3-super-120b-a12b' }], ['step', { tool: 'uniprot_lookup', args: { gene: 'KRAS' }, status: 'start' }], ['step', { tool: 'pubmed_search', args: { query: 'KRAS therapy' }, status: 'start' }], ['step', { tool: 'uniprot_lookup', args: { gene: 'KRAS' }, status: 'done', count: 2 }], ['step', { tool: 'pubmed_search', args: { query: 'KRAS therapy' }, status: 'failed', error: 'HTTP 429 from eutils.ncbi.nlm.nih.gov' }], ['status', { message: 'Nemotron is writing the dossier from 2 sources, then each quote is checked against its source…' }], ['sources', { sources: SOURCES }], ['dossier', { dossier: { sections } }], ['metrics', { metrics: { model: 'nvidia/nemotron-3-super-120b-a12b', latencyMs: 21000, costUsd: 0.0081, promptTokens: 12000, completionTokens: 3000, toolCalls: 2, sources: 2 } }], ['done', {}]],
   key: [['error', { code: 'KEY_NOT_SET', message: "Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to run a dossier." }]],
   timeout: [['start', { runId: 'x', input, model: 'm' }], ['step', { tool: 'uniprot_lookup', args: { gene: 'KRAS' }, status: 'start' }], ['error', { code: 'TIMEOUT', message: 'The run took too long and was stopped. Please try again.' }]],
   drop: [['start', { runId: 'x', input, model: 'm' }], ['step', { tool: 'uniprot_lookup', args: { gene: 'KRAS' }, status: 'start' }]],
+  othermodel: [['start', { runId: 'x', input, model: OTHER }]],
 };
 const papers = [{ id: 'PMC1', pmid: '12345', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1/', title: 'Sotorasib in KRAS cancer', licence: 'CC BY 4.0', provider: 'NCBI PMC', passages: 30 }];
 const answer = (found) => ({ ok: true, answer: 'KRAS inhibitors are approved.', notFound: false, claims: [claim('KRAS inhibitors are approved.', 'Signal transducer in the Ras-MAPK signaling pathway.')], fullText: { requested: 1, found }, metrics: { ms: 1500, costUsd: 0.001, tokens: 900 } });
@@ -33,6 +36,7 @@ function connect(path) {
       window.__calls.push(['ws.send', path, typeof frame === 'string' ? frame : '[binary]']);
       (async () => {
         for (const [type, body] of stream[scenario] ?? stream.ok) { await sleep(60); listeners.message.forEach((f) => f({ kind: 'text', text: JSON.stringify({ type, ...body }) })); }
+        if (scenario === 'othermodel') return; // held: the page keeps showing the run's first line
         await sleep(40);
         listeners.close.forEach((f) => f({ code: scenario === 'drop' ? 1006 : 1000, reason: '', wasClean: scenario !== 'drop' }));
       })();
@@ -41,7 +45,7 @@ function connect(path) {
 }
 
 const backend = {
-  query: async (name) => { window.__calls.push(['query', name]); return { model: 'm', keyState: scenario === 'key' ? 'NOT_SET' : 'SET', ncbiKeySet: false }; },
+  query: async (name) => { window.__calls.push(['query', name]); return { model: scenario === 'othermodel' ? OTHER : DEFAULT, keyState: scenario === 'key' ? 'NOT_SET' : 'SET', ncbiKeySet: false }; },
   command: async (name, body) => {
     window.__calls.push(['command', name, JSON.stringify(body)]);
     await sleep(120);

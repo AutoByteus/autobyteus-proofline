@@ -2,6 +2,7 @@
 // every quote is verified against the fetched source text. Emits events through `emit`.
 import { createMeter } from './cost.js';
 import { ProoflineError } from './errors.js';
+import { modelName } from './settings.js';
 import { TOOLS, createRegistry, runTool, toolResultForModel } from './tools.js';
 import { targetIsGrounded, verifyDossier } from './verify.js';
 
@@ -114,7 +115,7 @@ export async function runAgent(input, { client, emit, signal }) {
   // Neither gene database answered (they were not reached): that is not "no such gene" (FU-001).
   if (!grounded && !registry.geneDatabaseAnswered()) throw new ProoflineError('SOURCES_UNREACHABLE');
   // The event order of the route (C2): status, then sources, then the dossier.
-  if (grounded) emit({ type: 'status', message: `Nemotron is writing the dossier from ${registry.sources.length} sources, then each quote is checked against its source…` });
+  if (grounded) emit({ type: 'status', message: `${modelName(client.model)} is writing the dossier from ${registry.sources.length} sources, then each quote is checked against its source…` });
   emit({ type: 'sources', sources: grounded ? registry.sources : [] });
   if (!grounded) return noDataResult(input, { client, meter, prices, toolCalls, started, emit });
 

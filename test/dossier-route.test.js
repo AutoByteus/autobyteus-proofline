@@ -35,6 +35,7 @@ test('a run: events in the contract order, then close 1000; onMessage returns at
   assert.equal(start.model, 'nvidia/nemotron-3-super-120b-a12b');
   assert.deepEqual(start.input, { target: 'HER2', disease: 'breast cancer' });
   assert.match(start.runId, /^[0-9a-f]{8}$/);
+  assert.match(r.events().find((e) => e.type === 'status').message, /^Nemotron is writing the dossier from \d+ sources, then each quote is checked against its source…$/, 'the default model keeps the text as shipped');
   assert.equal(r.events().at(-3).type, 'dossier');
   assert.equal(r.events().find((e) => e.type === 'metrics').metrics.verified, 1);
   assert.deepEqual(r.state.closed, { code: 1000, reason: 'done' });
@@ -42,6 +43,15 @@ test('a run: events in the contract order, then close 1000; onMessage returns at
   assert.ok(r.calls.some((c) => !c.url.startsWith(BASE_URL)), 'the public databases were called, and without the key');
   assertNoSecret(assert, r.sent, FAKE_KEY);
   assertNoSecret(assert, r.calls.filter((c) => !c.url.startsWith(BASE_URL)).map((c) => ({ url: c.url, headers: c.init.headers })), FAKE_KEY);
+});
+
+test('CR-001: another configured model is named in the run status, and the start event carries its id', async () => {
+  const model = 'meta-llama/Llama-3.3-70B-Instruct';
+  const r = await viaRoute([run({ target: 'HER2', disease: 'breast cancer' })], { context: fakeContext({ values: { model } }) });
+  assert.equal(r.events()[0].model, model);
+  const message = r.events().find((e) => e.type === 'status').message;
+  assert.match(message, /^Llama-3\.3-70B-Instruct is writing the dossier from \d+ sources/);
+  assert.equal(message.includes('Nemotron'), false);
 });
 
 test('no key saved: one KEY_NOT_SET error, then close; no model or database call is made', async () => {

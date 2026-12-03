@@ -116,6 +116,20 @@ test('the rendered page', { skip, timeout: 120_000 }, async (t) => {
     assert.equal(await browser.evalJs("document.getElementById('view-app').hidden"), false);
   });
 
+  await t.test('CR-001: the default model keeps the shipped wording; another configured model is named in the trust strip, the footer and the run\'s first line', async () => {
+    const lines = "[...document.querySelectorAll('[data-model-line]')].map((l) => l.textContent)";
+    await open('ok');
+    assert.ok(await browser.waitFor("window.__calls.some((c) => c[0] === 'query' && c[1] === 'status')"));
+    await new Promise((r) => setTimeout(r, 200)); // the status answer has been applied
+    assert.deepEqual(await browser.evalJs(lines), ['NVIDIA Nemotron on Nebius Token Factory', 'Nemotron 3 Super on Nebius Token Factory'], 'default model: the markup as shipped');
+
+    await live('othermodel');
+    assert.ok(await browser.waitFor("document.getElementById('progress-now').textContent.endsWith('is planning the research…')"));
+    assert.equal(await browser.evalJs("document.getElementById('progress-now').textContent"), 'Llama-3.3-70B-Instruct is planning the research…');
+    assert.deepEqual(await browser.evalJs(lines), ['Llama-3.3-70B-Instruct on Nebius Token Factory', 'Llama-3.3-70B-Instruct on Nebius Token Factory']);
+    assert.equal(await browser.evalJs("document.getElementById('view-app').textContent.includes('Nemotron') || document.getElementById('foot-app').textContent.includes('Nemotron')"), false, 'the app view and its footer name only the configured model (the evaluation view describes its benchmark and is left as it is)');
+  });
+
   await t.test('FU-004: at 390 × 844 the notice shows together with the form, without scrolling', async () => {
     await open('ok');
     await browser.viewport(390, 844, true);
