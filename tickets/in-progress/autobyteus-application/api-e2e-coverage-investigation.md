@@ -273,3 +273,13 @@ None.
 - The helper test grew from the planned four cases to ten: a browser that opens its DevTools connection and never answers (a new `answerTimeoutMs` option makes the bound testable), a browser that ignores SIGTERM, the CI guard, and the exit hook of a launch that is never closed.
 - API-19's first mutation run had one survivor, H11 (SIGTERM and then SIGKILL at once). It changes only the grace period, not the dead browser or the removed profile, so it is an equivalent mutant; H11 is now "`close()` returns without waiting", which the test catches. The same run showed four mutants ending in "hung until the limit" because a leaked stand-in kept the test file's process alive; the test file now kills what its stand-ins recorded in an `after` hook, so a regressed helper fails its tests instead.
 - Commits: the fix is `26d9aca` for API-15 and API-18 A to E, and `a7e9df2` (only `test/browser-helper.test.js`'s `after` hook changed) for API-19 and API-18 F. API-15 and API-18 A to E exercise code that did not change between the two (`git diff --name-only 26d9aca a7e9df2` lists the helper test only), so they stand.
+
+## Round 4 — code review CRR-006 Local Fix TR-002: report a retry that recovers
+
+- Trigger: `/code_reviewer` CRR-006 (`api-e2e-test-review-report.md`, `code-review-revision-record.md`): `Fail`, one `Local Fix`, TR-002 (Low): a failed first start that the retry recovers was reported nowhere, so a GitHub run could not show how often the runner's browser starts badly. Everything else in round 3 was accepted.
+- Prior round reviewed: `API-REV-003` (Pass, 95%).
+- Test-validity decision for `test/helpers/browser.js` and `test/browser-helper.test.js`: `Needs Update` (the retry test asserted only that the second start worked).
+- Decisions: keep the retry; when a later attempt succeeds, the helper writes one stderr line (`browser helper: started on attempt N of M after: <reasons>`; `node --test` prints it as a `# ` line, checked) and exposes `retriedAfter`; the retry test asserts the reason; a new test asserts the stderr line through a child process; `TESTING.md` says where to look.
+- Planned cases: `API-19` rerun with two more mutations (H14, H15); the whole suite on a fresh clone (3 quiet, 3 churned) and in the worktree. Reused: `API-15`'s mutation run and `API-18` A to E, because `git diff --name-only a7e9df2 c84d4fa` lists only the helper and its test.
+- Durable coverage to change: `test/helpers/browser.js` (Updated), `test/browser-helper.test.js` (Updated, 11 tests), `TESTING.md`.
+

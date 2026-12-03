@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """API-19 (autobyteus-50, API/E2E round 3, delivery DR-002): mutation check of the durable test test/browser-helper.test.js.
 Each mutation removes one thing the browser helper (test/helpers/browser.js) must keep: killing a failed start, capturing stderr, the retry, the early exit,
-the exit hook, the profile removal, the process-group kill, the bounds, the SIGKILL fallback. The test file must then FAIL (or hang until the limit: a hang is a failure).
+the exit hook, the report of a recovered retry, the profile removal, the process-group kill, the bounds, the SIGKILL fallback. The test file must then FAIL (or hang until the limit: a hang is a failure).
 A first H11 (SIGTERM then at once SIGKILL, never waiting for the grace) survived and was dropped as an equivalent mutant: it changes only the grace, and every observable result (dead browser, profile removed) is the same; the H11 below changes the contract.
 Whatever a mutant leaves running (a stand-in browser, a real browser) is found by its folder, killed and counted.
 usage: api-19-helper-mutations.py <repo> <commit> <scratch dir (short)> [limit seconds per mutant, default 120]"""
@@ -69,6 +69,8 @@ mutations = [
   ('H11 close() returns without waiting for the browser to be gone', lambda s: s.replace("const close = async () => { try { ws.close(); } catch { /* closed */ } await stopBrowser(b); };", "const close = async () => { try { ws.close(); } catch { /* closed */ } stopBrowser(b); };")),
   ('H12 a browser that cannot be started is not reported as that', lambda s: s.replace("b.exited = `could not be started (${e.message})`;", "")),
   ('H13 only the last failed start is stopped: an earlier failed browser keeps running', lambda s: s.replace("catch (e) { reasons.push(`attempt ${attempt} of ${attempts}: ${e.message}`); await stopBrowser(b); }", "catch (e) { reasons.push(`attempt ${attempt} of ${attempts}: ${e.message}`); if (attempt === attempts) await stopBrowser(b); }")),
+  ('H14 a retry that recovers is not reported in the run\'s output', lambda s: s.replace("  if (reasons.length) process.stderr.write(", "  if (false) process.stderr.write(")),
+  ('H15 the reasons of a recovered retry are not on the returned object', lambda s: s.replace("retriedAfter: reasons,", "retriedAfter: [],")),
 ]
 
 # the unchanged file first: it must pass, with nothing left running
