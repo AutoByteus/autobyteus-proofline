@@ -1,0 +1,18 @@
+# command: gh run view 47175335177 --repo AutoByteus/autobyteus-proofline --json ... ; gh run view 47175335177 --repo AutoByteus/autobyteus-proofline --log  (read-only; nothing started, nothing pushed by this round)
+# commit: 39e6e52a13f26989c03a5f9bb221808c4eae7328 (head of codex/autobyteus-application on origin)
+# environment: GitHub Actions, ubuntu-latest runner, workflow ci (job verify), https://github.com/AutoByteus/autobyteus-proofline/actions/runs/47175335177
+# date: read 2026-12-03T19:25:13Z; the run was created 2026-12-03T18:34:31Z and completed success 2026-12-03T18:35:32Z   case: API-01 (the same job on the real runner)
+# what to look for: conclusion success; steps 4-8 success; "# tests 96", "# pass 96", "# fail 0"; "no secret values found"; "Using AutoByteus 1.5.15-beta.8"; "Package is valid: /home/runner/work/..." (linux-x64 engine)
+== run: status completed, conclusion success, event push, branch codex/autobyteus-application, workflow ci
+== steps (job verify, 2026-12-03T18:34:34Z -> 18:35:31Z): 1 Set up job, 2 checkout, 3 setup-node, 4 Install, 5 Tests, 6 Key scan, 7 Build the package, 8 Check the package with the AutoByteus engine: all success
+== log lines
+added 10 packages, and audited 11 packages in 964ms
+# tests 96
+# pass 96
+# fail 0
+# skipped 0
+no secret values found
+Generated importable package at /home/runner/work/autobyteus-proofline/autobyteus-proofline/dist/importable-package
+##[group]Run gh release download "${AUTOBYTEUS_RELEASE}" --repo AutoByteus/autobyteus-workspace --pattern '*linux-x64*.AppImage' --dir "${RUNNER_TEMP}/autobyteus"
+Using AutoByteus 1.5.15-beta.8 at /home/runner/work/_temp/autobyteus/squashfs-root
+Package is valid: /home/runner/work/autobyteus-proofline/autobyteus-proofline/dist/importable-package

@@ -1,0 +1,47 @@
+# command: probes/api-14-legacy-removal.sh /home/autobyteus/workspace/autobyteus-proofline 39e6e52
+# commit: 39e6e52   environment: Linux aarch64, git 2.43.0   date: 2026-12-03T19:08:38Z   case: API-14
+== 1. no tracked file named server.js, handlers.js, config.js or limits.js (any folder)
+(none)
+== 2. no import or require of those modules in src, test, scripts
+(none)
+== 3. /api/ in the product, scripts, workflows and README (only the two public source URLs are allowed)
+39e6e52:src/backend/sources/opentargets.js:5:const URL_GQL = 'https://api.platform.opentargets.org/api/v4/graphql';
+39e6e52:src/backend/sources/trials.js:9:  const data = await getJson(`https://clinicaltrials.gov/api/v2/studies?${params}`, { signal });
+   hits: 2, of which the public sources' own URLs: 2
+== 4. no NDJSON anywhere in the product, tests, scripts, workflows or README (case-insensitive)
+(none)
+== 5. process.env reads: none in src and scripts (the key and the model come from context.configuration)
+(none)
+   process.env in test (allowed: the test helper's browser path and the gated suite's own gate):
+39e6e52:test/helpers/browser.js:10:  const candidates = [process.env.CHROME_BIN, 'chromium', 'chromium-browser', 'google-chrome', 'google-chrome-stable'].filter
+39e6e52:test/live/dossier.live.test.js:9:const url = process.env.PROOFLINE_LIVE_URL;
+39e6e52:test/live/dossier.live.test.js:10:const skip = process.env.PROOFLINE_LIVE !== '1' ? 'set PROOFLINE_LIVE=1 to run the live checks'
+== 6. the page calls only the application's own commands, no fetch to a local /api route
+(none)
+== 7. the removed pieces' tests are gone too: no test file imports a removed module (2.), and the test folder lists
+   test/agent-unknown-target.test.js
+   test/ask.test.js
+   test/check-secrets.test.js
+   test/commands.test.js
+   test/dossier-route.test.js
+   test/errors.test.js
+   test/event-sender.test.js
+   test/fulltext-summary.test.js
+   test/fulltext.test.js
+   test/grounding.test.js
+   test/helpers/browser.js
+   test/helpers/fetch.js
+   test/input.test.js
+   test/isolation.test.js
+   test/live/dossier.live.test.js
+   test/lru.test.js
+   test/manifest.test.js
+   test/model-client.test.js
+   test/model-name.test.js
+   test/ncbi.test.js
+   test/page.test.js
+   test/page/harness-entry.js
+   test/pubmed.test.js
+   test/settings.test.js
+   test/verify.test.js
+RESULT Pass: no legacy piece remains

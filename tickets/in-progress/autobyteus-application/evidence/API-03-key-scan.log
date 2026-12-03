@@ -1,0 +1,56 @@
+# command: probes/api-03-key-scan.sh /home/autobyteus/workspace/autobyteus-proofline 39e6e52 /root/.autobyteus-e2e/a50/artifact/proofline-0.2.0.tar.gz <scratch>
+# commit: 39e6e52   environment: Linux aarch64, node v22.23.5, gitleaks 8.30.1   date: 2026-12-03T19:12:41Z   case: API-03
+== 1. node scripts/check-secrets.mjs --tree on the clean clone (what CI runs)
+   checked 373 repo files for key-shaped values
+   no secret values found
+== 2. positive control: a key-shaped value (a generated fake, 'v1.' + 60 characters) planted in an untracked file: --tree must fail and name the file, never print the value
+   checked 374 repo files for key-shaped values
+   LEAK in: planted-control.txt
+   -> exit 1, file named, value not printed
+== 3. --keys: a key file holding a fresh fake (never in this repository): clean tree, history and the unpacked package files give no hit
+   checked 1 secret value(s) against 373 repo files, git history and 16 extra target(s)
+   no secret values found
+   (the package holds 16 files, all passed as --also targets)
+== 4. controls for --keys: the fake planted (a) in a repository file, (b) in a commit that is then removed (git history), (c) in an extra target, (d) in one file of the unpacked package
+   (a) checked 1 secret value(s) against 374 repo files, git history and 0 extra target(s)
+   (a) LEAK in: planted-a.txt
+   (b) checked 1 secret value(s) against 373 repo files, git history and 0 extra target(s)
+   (b) LEAK in: (git history)
+   (c) checked 1 secret value(s) against 373 repo files, git history and 1 extra target(s)
+   (c) LEAK in: /root/.autobyteus-e2e/a50/api03/extra.log
+   (d) checked 1 secret value(s) against 373 repo files, git history and 16 extra target(s)
+   (d) LEAK in: <pkg>/applications/proofline/backend/dist/entry.mjs
+== 5. gitleaks (an independent scanner, redacted) over the branch's own commits origin/main..HEAD, the whole history and the unpacked package. Each finding is listed (rule, file, line, commit) and its line read: a finding is accepted only when the line is one of the known model-name false positives, anything else fails
+   branch: 7:12PM INF 16 commits scanned.
+   branch: generic-api-key test/page.test.js L129 f881aed  line: "assert.deepEqual(await browser.evalJs(lines), ['Llama-3.3-70B-Instruct on Nebius Token Factory', 'Llama-3.3-70"  -> known false positive (a model name)
+   branch: generic-api-key tickets/in-progress/autobyteus-application/evidence/IMP-05-scripted-client-home-othermodel.log L8 7c322a8  line: '["Llama-3.3-70B-Instruct on Nebius Token Factory","Llama-3.3-70B-Instruct on Nebius Token Factory"]'  -> known false positive (a model name)
+   branch: generic-api-key tickets/in-progress/autobyteus-application/evidence/IMP-05-scripted-client-page.log L68 7c322a8  line: '"Llama-3.3-70B-Instruct on Nebius Token Factory",'  -> known false positive (a model name)
+   branch: 3 finding(s), 0 unexpected
+   whole history: 7:12PM INF 69 commits scanned.
+   whole history: generic-api-key tickets/in-progress/autobyteus-application/evidence/IMP-05-scripted-client-home-othermodel.log L8 7c322a8  line: '["Llama-3.3-70B-Instruct on Nebius Token Factory","Llama-3.3-70B-Instruct on Nebius Token Factory"]'  -> known false positive (a model name)
+   whole history: generic-api-key test/page.test.js L129 f881aed  line: "assert.deepEqual(await browser.evalJs(lines), ['Llama-3.3-70B-Instruct on Nebius Token Factory', 'Llama-3.3-70"  -> known false positive (a model name)
+   whole history: generic-api-key tickets/in-progress/autobyteus-application/evidence/IMP-05-scripted-client-page.log L68 7c322a8  line: '"Llama-3.3-70B-Instruct on Nebius Token Factory",'  -> known false positive (a model name)
+   whole history: generic-api-key public/eval-results.json L317 9c4aa28  line: '"key": "claude-opus-5-5-medium",'  -> known false positive (a model name)
+   whole history: generic-api-key eval/results/2026-12-02T12-22-38-628Z.json L317 9c4aa28  line: '"key": "claude-opus-5-5-medium",'  -> known false positive (a model name)
+   whole history: 5 finding(s), 0 unexpected
+   package: 7:12PM INF scanned ~403140 bytes (403.14 KB) in 425ms
+   package: generic-api-key pkg/applications/proofline/ui/eval-results.json L317   line: '"key": "claude-opus-5-5-medium",'  -> known false positive (a model name)
+   package: 1 finding(s), 0 unexpected
+   control: gitleaks must flag a GitHub-token-shaped fake planted in a commit (the scanner can fail), with the value redacted
+   control: exit 7, rule(s) github-pat, value not in the output or report
+== 6. notices (AC-009 / REQ-012): the README sections and the notices the user sees
+   README has: ## Install
+   README has: ## Set it up
+   README has: ## Use it
+   README has: ## Run it standalone
+   README has: ## Develop
+   README has: ## History
+   README keeps the notice 'not medical advice'
+   page (src/frontend/index.html) carries the notice, occurrences: 3
+   application.json description carries the notice
+   LICENSE present (202 lines)
+   DESIGN.md present (62 lines)
+   TESTING.md present (50 lines)
+   RELEASE.md present (53 lines)
+   mentions the hackathon in: RELEASE.md
+RESULT Pass

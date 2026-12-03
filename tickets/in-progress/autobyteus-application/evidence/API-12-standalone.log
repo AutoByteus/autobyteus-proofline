@@ -1,0 +1,32 @@
+# command: node api-12-standalone.mjs 39e6e52 /root/.autobyteus-e2e/a50/api12 <engine> <out-dir>   (README "Run it standalone", literally, in a fresh clone; then the page; then the gated suite)
+# commit: 39e6e52   host: linux-arm64, Node v22.23.5   engine: AutoByteus v1.5.15-beta.8 linux-arm64 (extracted AppImage)
+# date: 2026-12-03T19:20:28.486Z   case: API-12, API-16
+clone head: 39e6e52 autobyteus-application: evidence decision DEC-010 for the real-model criteria (autobyteus-50)
+== npm ci --include=dev: exit 0; added 10 packages, and audited 11 packages in 1s
+== npm run build: exit 0; Generated importable package at /root/.autobyteus-e2e/a50/api12/work/dist/importable-package | Generated application root at /root/.autobyteus-e2e/a50/api12/work/dist/importable-package/applications/proofline
+== npm start: prints the page's URL: http://127.0.0.1:43124
+PASS API-12a: AUTOBYTEUS_INSTALLATION=<engine> npm start prints the page URL
+PASS API-12b: the page loads and its form starts (standalone: not isolated, no key can be configured)
+PASS API-12c: the status query reports no key: the setup note is shown ("Enter your Nebius Token Factory API key in Proofline's settings (the setup page)…") and the 4 saved examples are listed
+PASS API-12d: a run without a key is refused with the message naming the setup page, and the button is usable again: "Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to run a dossier."
+PASS API-12e: a saved example opens without a key, and a question is refused with the setup message and no answer: "What does this target do?!Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to run a dossier."
+PASS API-12f: no console error or exception in the page (0 log entries)
+== npm run test:live with PROOFLINE_LIVE=1 PROOFLINE_LIVE_URL=<this instance>: exit 1
+       not ok 1 - KRAS in pancreatic cancer: a dossier with at least one verified quote, and a chat answer
+           no error shown
+           + actual - expected
+         name: 'AssertionError'
+         expected: ''
+       not ok 2 - an alias (HER2) still finds its gene
+           Expected values to be strictly equal:
+           + actual - expected
+         name: 'AssertionError'
+         expected: ''
+       not ok 3 - a junk word ends in "No data found", not in a dossier
+           Expected values to be strictly equal:
+           + actual - expected
+         name: 'AssertionError'
+PASS API-16a: with the gate on against an instance that holds no key the live suite FAILS (it does not pass vacuously and does not skip)
+== npm run test:live with the gate off: exit 0; ok 1 - live Proofline, through its page # SKIP set PROOFLINE_LIVE=1 to run the live checks
+PASS API-16b: off by default: the suite is skipped with its reason (ok 1 - live Proofline, through its page # SKIP set PROOFLINE_LIVE=1 to run the live checks)
+RESULT Pass: {"API-12a":true,"API-12b":true,"API-12c":true,"API-12d":true,"API-12e":true,"API-12f":true,"API-16a":true,"API-16b":true}

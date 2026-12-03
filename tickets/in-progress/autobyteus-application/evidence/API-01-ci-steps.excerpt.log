@@ -1,0 +1,39 @@
+# command: api-01-ci-steps.sh 39e6e52 /root/.autobyteus-e2e/a50/api01 <beta.8 arm64 AppImage>   (workflow: .github/workflows/ci.yml, job verify)
+# commit: 39e6e52   host: Linux aarch64, Node v22.23.5, npm 10.9.9   engine: AutoByteus v1.5.15-beta.8 linux-arm64 (sha256 a58b067ea5e490cd...)
+# date: 2026-12-03T18:44:22Z   case: API-01   (the steps run under env -i: no NODE_ENV, no npm config of this host)
+clone head: 39e6e52 autobyteus-application: evidence decision DEC-010 for the real-model criteria (autobyteus-50); untracked or ignored build output present: 0 entries
+== STEP 2: Install (with the devkit, which is a dev dependency)
+== STEP 2 exit=0 after 1 s
+== STEP 3: Tests (no network, fake keys, no cost)
+# tests 96
+# pass 96
+# fail 0
+# skipped 0
+== STEP 3 exit=0 after 10 s
+== STEP 4: Key scan
+no secret values found
+== STEP 4 exit=0 after 0 s
+== STEP 5: Build the package
+== STEP 5 exit=0 after 1 s
+== STEP 6: Check the package with the AutoByteus engine
+Using AutoByteus 1.5.15-beta.8 at /root/.autobyteus-e2e/a50/api01/runner-temp/autobyteus/squashfs-root
+Package is valid: /root/.autobyteus-e2e/a50/api01/work/dist/importable-package
+== STEP 6 exit=0 after 7 s
+-- npm ls, run in a clean environment (parent NODE_ENV=[production] is not passed on); only registry packages, UNMET OPTIONAL lines are other platforms' esbuild binaries:
++-- @autobyteus/application-backend-sdk@0.1.1
+| `-- @autobyteus/application-sdk-contracts@0.1.1
++-- @autobyteus/application-devkit@0.1.1
+| +-- @autobyteus/application-sdk-contracts@0.1.1 deduped
+| +-- chokidar@4.0.3
+| +-- esbuild@0.27.7
+| +-- playwright-core@1.65.2
+| `-- semver@7.8.6
+`-- @autobyteus/application-frontend-sdk@0.1.1
+  `-- @autobyteus/application-sdk-contracts@0.1.1 deduped
+-- lockfile: resolved hosts:
+     35 https://registry.npmjs.org
+-- lockfile: workspace:/file:/link: sources: 0
+gh release download v1.5.15-beta.8 --repo AutoByteus/autobyteus-workspace --pattern *linux-x64*.AppImage --dir /root/.autobyteus-e2e/a50/api01/runner-temp/autobyteus
+   assets matching *linux-x64*.AppImage: 1
+ALL_CI_STEPS_PASSED
+exit=0

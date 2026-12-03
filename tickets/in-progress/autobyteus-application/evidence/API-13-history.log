@@ -1,0 +1,24 @@
+# command: probes/api-13-history.sh /home/autobyteus/workspace/autobyteus-proofline 39e6e52
+# commit: 39e6e52   environment: Linux aarch64, git 2.43.0   date: 2026-12-03T19:10:54Z   case: API-13 (read-only)
+== remotes: hackathon = https://github.com/ryan-zheng-teki/proofline.git, origin = https://github.com/AutoByteus/autobyteus-proofline.git
+== 1. both tags: the commit each names in the hackathon repository (ls-remote), in the AutoByteus repository (ls-remote) and here
+   live-pre-ui-polish: hackathon 1274b22923c02ff82fdaaf55ef0c6be7bb83328a  origin 1274b22923c02ff82fdaaf55ef0c6be7bb83328a  local 1274b22923c02ff82fdaaf55ef0c6be7bb83328a
+   live-pre-ui-polish's commit is an ancestor of 39e6e52
+   live-at-cutoff: hackathon 4e9d6f463a58a397fe1e7afe1a1b15cdf2eb9b70  origin 4e9d6f463a58a397fe1e7afe1a1b15cdf2eb9b70  local 4e9d6f463a58a397fe1e7afe1a1b15cdf2eb9b70
+   live-at-cutoff's commit is an ancestor of 39e6e52
+== 2. the hackathon repository's main (ls-remote) and every commit on it is an ancestor of the commit under test
+   hackathon main: 22e161bd24cbca5ace122ef77ebd3e6f1dfdc708; local remote-tracking hackathon/main: 22e161bd24cbca5ace122ef77ebd3e6f1dfdc708
+   hackathon main is an ancestor of 39e6e52
+   commits on hackathon main not in the history of the commit under test: 0 of 57
+== 3. nothing rewritten: the same root commit, and (section 2) no commit of hackathon main is missing from this branch
+   roots hackathon main: 696978bea5fd83b0feb377bec4b27595b1c9cbc3   roots under test: 696978bea5fd83b0feb377bec4b27595b1c9cbc3 
+== 4. the slides PDF and eval/results/* at the same paths with the same contents as the hackathon repository's main
+   PDF(s) on hackathon main: slides/Proofline-Pitch-2026-12-02.pdf
+   files under eval/results on hackathon main: 73; under the commit under test: 73
+   git diff hackathon-main..39e6e52 over those paths: empty (same names, same blobs)
+   slides/Proofline-Pitch-2026-12-02.pdf blob: hackathon 4132ac3080c5143c80fd48846d2c710cced4b087  under test 4132ac3080c5143c80fd48846d2c710cced4b087
+== 5. nothing of this ticket is pushed to the hackathon repository (its main is where it was). The AutoByteus repository (origin) already lists this branch at the commit under test: pushed before this round, not by it
+   ls-remote hackathon heads: 22e161bd24cbca5ace122ef77ebd3e6f1dfdc708 refs/heads/main;
+   ls-remote origin heads: 39e6e52a13f26989c03a5f9bb221808c4eae7328 refs/heads/codex/autobyteus-application;22e161bd24cbca5ace122ef77ebd3e6f1dfdc708 refs/heads/main;
+   push url of the hackathon remote: DISABLED-do-not-push-to-the-hackathon-repository
+RESULT Pass: the history is kept

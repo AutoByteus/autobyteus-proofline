@@ -1,0 +1,28 @@
+# command: probes/api-15-mutations.py /home/autobyteus/workspace/autobyteus-proofline 39e6e52 /home/autobyteus/workspace/autobyteus-proofline/test/release-workflow.test.js <scratch>
+# commit: 39e6e52 (+ the uncommitted test file)   environment: Linux aarch64, node v22.23.5   date: 2026-12-03T19:14:14Z   case: API-15
+baseline (unchanged workflows): exit 0, tests 6, pass 6, fail 0, skipped 0
+  M1 the package-entry check is removed: caught (exit 1; failing tests: 1) the package step refuses a package that is not exactly the application
+  M2 a hyphenated version is no longer a pre-release: caught (exit 1; failing tests: 1) the publish step creates the release for the tag with both assets, and
+  M3 the release job no longer needs verify: caught (exit 1; failing tests: 1) a tag v* starts the release; its job needs the verify job, which is ci
+  M4 the package step runs after the publish step: caught (exit 1; failing tests: 1) a tag v* starts the release; its job needs the verify job, which is ci
+  M5 the tag check lets a wrong tag through: caught (exit 1; failing tests: 1) the tag check passes for the package version and records it; any other
+  M6 the tag check no longer records VERSION: caught (exit 1; failing tests: 1) the tag check passes for the package version and records it; any other
+  M7 the archive is no longer owned by 0/0: caught (exit 1; failing tests: 1) the package step makes proofline-<version>.tar.gz with only the applic
+  M8 no checksum file is made: caught (exit 1; failing tests: 1) the package step makes proofline-<version>.tar.gz with only the applic
+  M9 the checksum is not attached to the release: caught (exit 1; failing tests: 1) the publish step creates the release for the tag with both assets, and
+  M10 --generate-notes is dropped from the publish call: caught (exit 1; failing tests: 1) the publish step creates the release for the tag with both assets, and
+  M11 the manifest-in-the-archive check is removed: caught (exit 1; failing tests: 1) the package step refuses a package that is not exactly the application
+  M12 the workflow starts on a branch push instead of a tag: caught (exit 1; failing tests: 1) a tag v* starts the release; its job needs the verify job, which is ci
+  M13 the whole workflow may write: caught (exit 1; failing tests: 1) a tag v* starts the release; its job needs the verify job, which is ci
+  M14 the release is created for a fixed tag, not the pushed one: caught (exit 1; failing tests: 1) the publish step creates the release for the tag with both assets, and
+  M15 ci.yml no longer runs the key scan: caught (exit 1; failing tests: 1) ci.yml: install with the dev dependencies, test, scan, build, validate
+  M16 ci.yml installs without the dev dependencies: caught (exit 1; failing tests: 1) ci.yml: install with the dev dependencies, test, scan, build, validate
+  M17 ci.yml checks the package before it builds it: caught (exit 1; failing tests: 1) ci.yml: install with the dev dependencies, test, scan, build, validate
+  M21 ci.yml scans for keys after the build: caught (exit 1; failing tests: 1) ci.yml: install with the dev dependencies, test, scan, build, validate
+  M22 ci.yml no longer runs the tests: caught (exit 1; failing tests: 1) ci.yml: install with the dev dependencies, test, scan, build, validate
+  M23 ci.yml no longer checks the package with the engine: caught (exit 1; failing tests: 1) ci.yml: install with the dev dependencies, test, scan, build, validate
+  M18 ci.yml takes the latest release, not a named one: caught (exit 1; failing tests: 1) ci.yml: install with the dev dependencies, test, scan, build, validate
+  M19 ci.yml cannot be called by release.yml: caught (exit 1; failing tests: 1) a tag v* starts the release; its job needs the verify job, which is ci
+  M20 the engine asset is the wrong platform: caught (exit 1; failing tests: 1) ci.yml: install with the dev dependencies, test, scan, build, validate
+restored: exit 0, pass 6, fail 0; tree clean: True
+RESULT Pass: 23 of 23 mutations caught
