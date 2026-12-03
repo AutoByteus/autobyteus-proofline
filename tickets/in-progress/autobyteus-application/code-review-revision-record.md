@@ -5,6 +5,7 @@
 | Revision ID | Canonical Review Report | Entry Point / Trigger | Prior Result | Current Result | Affected Finding IDs |
 | --- | --- | --- | --- | --- | --- |
 | CRR-001 | `code-review-report.md` | Implementation Review, round 1 (IR-001, `5ccf526`) | N/A | Fail — Local Fix | CR-001 |
+| CRR-002 | `code-review-report.md` | Implementation Review, round 2, Targeted Delta Review (IR-002, `f881aed`) | Fail — Local Fix | Fail — Local Fix | CR-001 (resolved), CR-002 (new) |
 
 ## Revision Entries
 
@@ -35,3 +36,34 @@ None.
 - Material score or classification changes: category 8 at 8.8; all others ≥ 9.4
 - Recommended recipient: `/implementation_engineer`
 - Remaining risks or uncertainty: workflows not yet run on GitHub; no real-key run; Chromium only.
+
+### CRR-002 — CR-001 resolved; CR-002: the model-naming rule has two owners
+
+- Canonical review report updated: `tickets/in-progress/autobyteus-application/code-review-report.md`
+- Review entry point and round: Implementation Review, round 2
+- Review scope: `Targeted Delta Review`. All 11 files in `f881aed` belong to CR-001; there is no spine, contract or workflow change.
+- Triggering role, report path, and finding or scenario IDs: implementation engineer, `implementation-handoff.md` (IR-002), CR-001
+- Relevant solution revision IDs: SR-004
+- Relevant architecture-review revision IDs: ARCH-REV-002
+- Relevant implementation revision IDs: IR-002
+- Relevant API/E2E revision IDs: N/A
+- Relevant delivery revision IDs: N/A
+- Prior authoritative result: Fail — Local Fix (CR-001)
+- Current authoritative result: Fail — Local Fix (CR-002)
+- What changed in the review result and why:
+  - CR-001 is verified resolved.
+  - The fix added `modelName` and the default id twice, in `settings.js` and `src/page/model-name.js`, kept equal only by a test.
+  - It also made `agent.js` import `settings.js`, against the DESIGN.md one-way rule.
+  - The implementer's reason (the page cannot import the backend) does not cover a pure shared module, because both sides are esbuild bundles.
+- Supported product scenario / material-premise basis changes: none. C-10 and C-11 were added to the candidate gate.
+
+#### Prior Finding Resolution
+
+| Finding ID | Prior Status | Current Status | Related Revision References | Verification Evidence |
+| --- | --- | --- | --- | --- |
+| CR-001 | Open (Local Fix) | Resolved | IR-002, `f881aed` | Diff of `progress.js` l.44, `agent.js` l.118, `index.html` `[data-model-line]`, `main.js` `showStatus`. Route test with another model plus the exact default text. Page subtest `othermodel`. Screenshots `IMP-05-scripted-run-othermodel.png` and `IMP-05-scripted-home-othermodel.png` opened. The implementer's revert check made both tests fail. |
+
+- New or remaining finding IDs: CR-002 (Low)
+- Material score or classification changes: category 8 rose from 8.8 to 9.5; categories 2 and 5 fell to 9.1 (CR-002); the average is 9.4.
+- Recommended recipient: `/implementation_engineer`
+- Remaining risks or uncertainty: workflows not yet run on GitHub; no real-key run; a real node with a non-default model not exercised (scripted client and backend tests cover it).
