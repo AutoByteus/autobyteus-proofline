@@ -1,11 +1,12 @@
 // The commands the page calls (C3 `ask`, C4 `readFullText`) and the C5 `status` query. A command never throws: it returns
 // { ok: true, ...result } or { ok: false, code, message } (the same codes and messages as the dossier route).
+import { DEFAULT_MODEL } from '../shared/model-name.js';
 import { ASK_DEADLINE_MS, runAsk, validateAsk } from './ask.js';
 import { ASK_TIMEOUT_MESSAGE, ProoflineError, toProoflineError } from './errors.js';
 import { readFullText } from './fulltext/index.js';
 import { parseFullTextRequest } from './fulltext/request.js';
 import { createModelClient } from './model-client.js';
-import { DEFAULT_MODEL, readSettings, TOKEN_FACTORY_URL } from './settings.js';
+import { readSettings, TOKEN_FACTORY_URL } from './settings.js';
 
 async function modelClient(settings) {
   return createModelClient({ apiKey: await settings.resolveKey(), baseUrl: TOKEN_FACTORY_URL, model: settings.model });

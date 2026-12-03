@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import app from '../src/backend/index.js';
-import { DEFAULT_MODEL } from '../src/backend/settings.js';
+import { DEFAULT_MODEL } from '../src/shared/model-name.js';
 
 const manifest = JSON.parse(readFileSync(new URL('../application.json', import.meta.url), 'utf8'));
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));

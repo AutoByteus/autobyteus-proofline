@@ -73,6 +73,7 @@ src/backend/fulltext/*        open-access full text: providers, passages, the pa
 src/backend/verify.js         quote verification and the target grounding rule
 src/frontend/                 the page's HTML, style, logo, 4 saved example dossiers from real runs, the evaluation data
 src/page/*.js                 the page's logic, bundled into the page by the devkit
+src/shared/model-name.js      the default model id and how a text names the model; bundled into both the backend and the page
 eval/                         PubMedQA harness, 12-target dossier evaluation, closed-baseline client, results
 test/                         unit, backend-contract and rendered-page tests (node:test); test/live/ is gated
 scripts/                      check-secrets.mjs (key-leak scan)

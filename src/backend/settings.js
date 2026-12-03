@@ -1,13 +1,9 @@
 // Proofline's configuration (C1): the model id, and the two keys. The platform keeps the keys in its vault; they are resolved here at the
 // moment of use and handed on to the one function that needs them. This is the only place that reads `context.configuration`.
+import { DEFAULT_MODEL } from '../shared/model-name.js';
 import { ProoflineError } from './errors.js';
 
 export const TOKEN_FACTORY_URL = 'https://api.tokenfactory.nebius.com/v1';
-export const DEFAULT_MODEL = 'nvidia/nemotron-3-super-120b-a12b';
-
-// How a status text names the model that runs: the default keeps the name the page shipped with, another model is named by its id
-// without the vendor prefix. src/page/model-name.js says the same on the page (test/model-name.test.js keeps the two equal).
-export const modelName = (model) => (model === DEFAULT_MODEL ? 'Nemotron' : String(model).split('/').filter(Boolean).pop() || String(model));
 
 const isNotSet = (err) => err?.name === 'ApplicationConfigurationError' && err.code === 'NOT_SET';
 

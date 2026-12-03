@@ -6,7 +6,7 @@ import { loadExamples } from './examples.js';
 import { loadEval } from './eval-view.js';
 import { copyButton } from './links.js';
 import { runLive } from './live-run.js';
-import { DEFAULT_MODEL, modelName } from './model-name.js';
+import { DEFAULT_MODEL, modelName } from '../shared/model-name.js';
 import { state } from './state.js';
 
 let evalLoaded = false;

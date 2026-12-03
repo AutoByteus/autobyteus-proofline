@@ -2,7 +2,7 @@
 // every quote is verified against the fetched source text. Emits events through `emit`.
 import { createMeter } from './cost.js';
 import { ProoflineError } from './errors.js';
-import { modelName } from './settings.js';
+import { modelName } from '../shared/model-name.js';
 import { TOOLS, createRegistry, runTool, toolResultForModel } from './tools.js';
 import { targetIsGrounded, verifyDossier } from './verify.js';
 

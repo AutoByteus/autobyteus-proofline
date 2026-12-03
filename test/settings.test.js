@@ -1,7 +1,8 @@
 // C1 and C5: reading the configuration, resolving secrets at use, mapping configuration errors to KEY_NOT_SET / KEY_UNAVAILABLE.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_MODEL, readSettings } from '../src/backend/settings.js';
+import { DEFAULT_MODEL } from '../src/shared/model-name.js';
+import { readSettings } from '../src/backend/settings.js';
 import { statusQuery } from '../src/backend/commands.js';
 import { FAKE_KEY, FAKE_NCBI_KEY, assertNoSecret, fakeContext } from './helpers/fetch.js';
 

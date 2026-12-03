@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
-const pageFiles = [...readdirSync(new URL('src/page/', root)).map((f) => `src/page/${f}`), 'src/frontend/app.js', 'src/frontend/index.html', 'src/frontend/style.css'];
+const pageFiles = [...readdirSync(new URL('src/page/', root)).map((f) => `src/page/${f}`), ...readdirSync(new URL('src/shared/', root)).map((f) => `src/shared/${f}`), 'src/frontend/app.js', 'src/frontend/index.html', 'src/frontend/style.css'];
 const text = Object.fromEntries(pageFiles.map((f) => [f, readFileSync(new URL(f, root), 'utf8')]));
 const scan = (pattern) => pageFiles.filter((f) => pattern.test(text[f]));
 
