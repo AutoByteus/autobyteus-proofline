@@ -2,15 +2,15 @@
 
 ## Document Status
 
-- Status: `Ready for Approval` (DEC-001..DEC-004 need Ryan)
-- Current solution revision ID: `SR-001`
+- Status: `Approved`
+- Current solution revision ID: `SR-002`
 - Package identifier: `autobyteus-application` (Proofline repository)
 - Request / ticket: Project Task `autobyteus-50` (Project `project_f34a9537-07d7-449a-b78f-16368f1aa619`)
 - Requested by: `/project_task_manager` (run `project_task_manager_5def73d0ea524e15bf96b1b228286a1b`), at Ryan's direction (2026-12-03)
 - Requirements owner: Solution Designer
 - Date: 2026-12-03
-- Approved by and reference: pending
-- Exact approved requirements baseline / solution revision: pending
+- Approved by and reference: `Solution Designer`, on Ryan's delegation. Ryan, 2026-12-03, after the four questions: "So yeah I think you understand the better than me you were to sight" … "You will decide". DEC-001..DEC-004 decided with the recommended options; Ryan informed in this conversation
+- Exact approved requirements baseline / solution revision: this document at SR-002 (REQ-001..REQ-019, AC-001..AC-015)
 - Behavior-defining supplements and their approved versions: none
 
 ## Problem And Desired Outcome
@@ -59,10 +59,12 @@
 - Changes to the AutoByteus framework, SDK, devkit or listing. Gaps found are recorded as follow-ups for autobyteus-36, -46, -48, -49.
 - New product features: new databases, new dossier sections, accounts, sharing, run history UI, new claims.
 - Rerunning or extending the evaluation.
+- Hackathon follow-ups not carried (Task comment): FU-006, FU-007, FU-008, FU-013 (demo host only); FU-010 (licence policy) is autobyteus-52.
+- Resolved without work: FU-005, whose limit wording goes away with the limits (REQ-009). FU-002: quotes are a "short verbatim quote", checked whatever their length; the 5–40 words stays a writer instruction. FU-011: covered by this ticket's API/E2E round on chat and full text (AC-005, AC-014).
 
 ### Non-Goals
 
-- Running the dossier on the AutoByteus platform agent runtime, if Ryan accepts the recommendation of DEC-002. It would then be a possible later Task.
+- Running the dossier on the AutoByteus platform agent runtime (DEC-002). It is a possible later Task.
 - Public-demo limits on a private node.
 
 ### Preserved Behavior Boundary
@@ -98,6 +100,11 @@ None. Standalone configuration is a dependency already in progress (autobyteus-3
 | REQ-011 | The repository's tests (the existing unit tests, ported) and the package checks (`pack`, `validate` with a released AutoByteus) pass in CI on every push. A tag `v<version>` builds, checks and releases the package file. | — | Must | Done-when | Devkit CI recipe (docs l.197-221) | DEC-007 |
 | REQ-012 | The README says what Proofline is and how to install it (from the file now, from the list once listed), set it up, use it standalone, and where the key lives. It keeps the notices. The repository's DESIGN.md, TESTING.md and RELEASE.md describe the application, not the hackathon demo. | — | Must | Done-when | — | — |
 | REQ-013 | After the first release, a listing entry `autobyteus/proofline` is proposed to `AutoByteus/autobyteus-applications`. | BEH-006 | Should | Direction (a) | The listing has had a first release (autobyteus-46) | DEC-001 (a public repository is needed for a download without sign-in) |
+| REQ-015 | Hackathon FU-001: when the gene databases cannot be reached, the run says that the sources could not be reached. It does not use the "no data … check the spelling" text, which stays for a name the databases do not know. | BEH-001 | Must | Carried follow-up (Task comment) | Evidence API-10b-G1/G2 of the hackathon | Task comment |
+| REQ-016 | Hackathon FU-003: an unreachable model service is reported as "The model service could not be reached.", not as `fetch failed`. | BEH-001, BEH-002 | Must | Carried follow-up | API-10-F5 | Task comment |
+| REQ-017 | Hackathon FU-004: at 390×844 the "research aid, not medical advice" notice shows together with the form, without scrolling. | BEH-001 | Should | Carried follow-up | API-13 screenshot | Task comment |
+| REQ-018 | Hackathon FU-012: full-text reading uses the NCBI key when it is set (REQ-003). It caches the PubMed→PMC link per PMID, and retries HTTP 429 with backoff. When only some papers could be read, it says "read N of M papers". | BEH-003 | Must | Carried follow-up: one venue read got 1 of 6 papers | Hackathon SD re-runs 6 of 6 ×3 without load | Task comment |
+| REQ-019 | Hackathon FU-009: a gated live test suite (off by default) runs real dossiers on a few targets, including an alias and a junk word. It reads the key from the test vault. | BEH-001 | Should | Carried follow-up | — | Task comment; DEC-003 |
 | REQ-014 | The hackathon history is kept: no force-push and no history rewrite. What the hackathon entry points to stays reachable at its current place and tags: the slides PDF, `eval/results/*`, `live-pre-ui-polish`, `live-at-cutoff`. Nothing is pushed before Ryan decides where the application lives. | — | Must | Task constraint (relaxed 2026-12-03, judging over) | Clone with the push URL disabled | DEC-001 |
 
 ## Acceptance Criteria
@@ -114,6 +121,10 @@ None. Standalone configuration is a dependency already in progress (autobyteus-3
 | AC-008 | REQ-010 | SCN-005 | Repository checkout, released AutoByteus | `autobyteus-app start` serves the app; with the key set through the standalone configuration, a dossier runs | Without a key: the same refusal as AC-003 | Log and screenshot |
 | AC-009 | REQ-012 | — | — | README and project documents as required; notices present | — | Review |
 | AC-010 | REQ-013 | — | After the first release | Listing entry pull request opened, with its checks green | Maintainer signing is outside this ticket | PR link |
+| AC-012 | REQ-015, REQ-016 | SCN-002 | Gene databases or model service unreachable (simulated) | The outage message, not the spelling message; "The model service could not be reached." | — | Unit tests with failing fetch |
+| AC-013 | REQ-017 | SCN-002 | 390×844 viewport | The notice and the form are both visible above the fold | — | Screenshot |
+| AC-014 | REQ-018 | SCN-003 | NCBI key set; and a 429 from NCBI (simulated) | Papers read with the key; the elink result is cached (a second read makes no elink call); a 429 is retried; a partial read shows "read N of M papers" | Without the key: works at 3 requests/s as today | Unit tests; one live read |
+| AC-015 | REQ-019 | — | Gate on, test-vault key | The live suite runs and reports; off by default, it is skipped with its reason | — | Suite log |
 | AC-011 | REQ-014 | — | Throughout | Both hackathon tags point at their original commits; the slides PDF and `eval/results/*` are reachable at the same paths; no rewritten history (every original commit is still an ancestor) | — | `git ls-remote`, `git merge-base --is-ancestor`, path checks |
 
 ## Relevant Scenarios And Journeys
@@ -170,10 +181,10 @@ None.
 
 | Decision ID | Question | Why It Matters | Options / Evidence | Reasoning And Recommendation | Decision Owner | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| DEC-001 | Where does the application live? | Releases, listing, history | (a) a new repository `AutoByteus/autobyteus-proofline`, public; (b) continue in `ryan-zheng-teki/proofline`, now possible because judging is over, without rewriting history; (c) another account or name | A new repository keeps the hackathon entry exactly as submitted, puts the app next to Lead Radar's `AutoByteus/autobyteus-lead-radar` under the AutoByteus organization, and keeps all history. Public, because the listing needs a download without sign-in. The local clone already carries the dated history and is ready to push. **Recommend (a), public, default branch `main`.** | Ryan | Needs user |
-| DEC-002 | Does the dossier agent stay in the application's backend calling Token Factory (as today), or run on the AutoByteus platform agent runtime? | Behavior, speed, cost, what the evaluation claims mean, model choice, visibility of runs | (a) Keep the pipeline in the backend. Measured on 21 real runs: median 21 s, about $0.01, median 100 % quotes verified, and the evaluation numbers describe this pipeline. The model stays changeable (a setting: any Token Factory model). Runs are not platform runs. (b) Platform runtime, as Lead Radar did. The user picks Codex, Claude or a native provider, and runs show in AutoByteus. But: runs take minutes on Codex/Claude; Nemotron tool use on the native runtime is unproven (Lead Radar proved single calls on three other Nebius models); the backend cannot see Codex/Claude internal tool calls (Lead Radar FW-005), so database calls must be app tools; the evaluation claims no longer describe what users run; it is a rewrite of the planner and writer | **Recommend (a)**: it keeps what Proofline is known for, a fast and cheap dossier whose quotes are checked, and the honest evaluation. A model setting gives model choice inside Token Factory. (b) can be a later Task if Ryan wants runs visible in AutoByteus | Ryan (the Task names it a question for him) | Needs user |
-| DEC-003 | Which Token Factory key do the tests use? | Live acceptance runs (AC-004, AC-005, AC-008) | Ryan's account, about $100 balance; the old Lead Radar key is excluded | Ryan creates a separate key "proofline-autobyteus-tests" and stores it himself in the AutoByteus test vault (`AUTOBYTEUS_TEST_VAULT`). Validation reads it from there and types it into the setup page of a test node without printing it. A full test cycle needs about 20 dossiers and 20 questions, under $1. **Recommend this.** | Ryan | Needs user |
-| DEC-004 | Licence of the new repository | Released and listed package | The hackathon repository has none; the SDK is Apache-2.0 | **Recommend Apache-2.0**, like the SDK packages | Ryan | Needs user |
+| DEC-001 | Where does the application live? | Releases, listing, history | (a) a new repository `AutoByteus/autobyteus-proofline`, public; (b) continue in `ryan-zheng-teki/proofline`, now possible because judging is over, without rewriting history; (c) another account or name | A new repository keeps the hackathon entry exactly as submitted, puts the app next to Lead Radar's `AutoByteus/autobyteus-lead-radar` under the AutoByteus organization, and keeps all history. Public, because the listing needs a download without sign-in. The local clone already carries the dated history and is ready to push. **Recommend (a), public, default branch `main`.** | Solution Designer (Ryan delegated: "You will decide") | Decided: (a). `AutoByteus/autobyteus-proofline` was created public on 2026-12-03 17:40 CET. `main` = hackathon `22e161b`, and both tags were pushed unchanged |
+| DEC-002 | Does the dossier agent stay in the application's backend calling Token Factory (as today), or run on the AutoByteus platform agent runtime? | Behavior, speed, cost, what the evaluation claims mean, model choice, visibility of runs | (a) Keep the pipeline in the backend. Measured on 21 real runs: median 21 s, about $0.01, median 100 % quotes verified, and the evaluation numbers describe this pipeline. The model stays changeable (a setting: any Token Factory model). Runs are not platform runs. (b) Platform runtime, as Lead Radar did. The user picks Codex, Claude or a native provider, and runs show in AutoByteus. But: runs take minutes on Codex/Claude; Nemotron tool use on the native runtime is unproven (Lead Radar proved single calls on three other Nebius models); the backend cannot see Codex/Claude internal tool calls (Lead Radar FW-005), so database calls must be app tools; the evaluation claims no longer describe what users run; it is a rewrite of the planner and writer | **Recommend (a)**: it keeps what Proofline is known for, a fast and cheap dossier whose quotes are checked, and the honest evaluation. A model setting gives model choice inside Token Factory. (b) can be a later Task if Ryan wants runs visible in AutoByteus | Solution Designer (Ryan delegated) | Decided: (a) |
+| DEC-003 | Which Token Factory key do the tests use? | Live acceptance runs (AC-004, AC-005, AC-008) | Ryan's account, about $100 balance; the old Lead Radar key is excluded | Ryan creates a separate key "proofline-autobyteus-tests" and stores it himself in the AutoByteus test vault (`AUTOBYTEUS_TEST_VAULT`). Validation reads it from there and types it into the setup page of a test node without printing it. A full test cycle needs about 20 dossiers and 20 questions, under $1. **Recommend this.** | Solution Designer (Ryan delegated) | Decided. Remaining owner action: Ryan creates the key and stores it in the test vault before API/E2E validation (asked when needed) |
+| DEC-004 | Licence of the new repository | Released and listed package | The hackathon repository has none; the SDK is Apache-2.0 | **Recommend Apache-2.0**, like the SDK packages | Solution Designer (Ryan delegated) | Decided: Apache-2.0 |
 | DEC-005 | Settings and limits on a node | Cost and simplicity | Keep the demo's flags and limits, or not | A private node's owner pays with his own key, so per-visitor and per-day limits only get in the way. Per-run budgets bound a single run. Chat and full text are core behavior, so they are always on. Settings: key (secret, required), model (text, default Nemotron), NCBI key (secret, optional) | Solution Designer | Decided |
 | DEC-006 | Where the evaluation page and its data live | REQ-007 | In the package, or only in the repository | The page and its three JSON files (312 KB with the rest of `public/`) ship in the frontend. The raw results (`eval/results`, 1.8 MB) and the evaluation scripts stay in the repository, cited by the page as today | Solution Designer | Decided |
 | DEC-007 | Versioning and release | REQ-002, REQ-011 | — | Semantic versions in `application.json` and `package.json`, starting at `0.2.0` (the hackathon state was `0.1.0`). Tag `v<version>` → GitHub Actions: tests, `pack`, `validate` against a released AutoByteus AppImage, package file and SHA-256 as release assets | Solution Designer | Decided |
@@ -197,6 +208,10 @@ None.
 | REQ-012 | — | — | AC-009 | — | — |
 | REQ-013 | UC-006 | BEH-006 | AC-010 | SCN-006 | — |
 | REQ-014 | — | — | AC-011 | — | — |
+| REQ-015, REQ-016 | UC-002, UC-003 | BEH-001, BEH-002 | AC-012 | SCN-002 | Hackathon FU-001, FU-003 |
+| REQ-017 | UC-002 | BEH-001 | AC-013 | SCN-002 | Hackathon FU-004 |
+| REQ-018 | UC-003 | BEH-003 | AC-014 | SCN-003 | Hackathon FU-012 |
+| REQ-019 | UC-002 | BEH-001 | AC-015 | — | Hackathon FU-009 |
 
 ## Architecture Phase Input
 
@@ -227,11 +242,11 @@ None.
 - Applicable UI/UX approval and final visual-reference basis are recorded: `N/A`
 - Material assumptions and decisions are visible, each decision with reasoning and recommendation: `Yes`
 - Content ready for approval: `Yes`
-- Remaining content blocker: Ryan's answers to DEC-001..DEC-004
+- Remaining content blocker: none
 
 ### Approved Basis Ready For Design
 
-- Approval recorded: `No`
-- Exact requirements and supplement approval basis recorded: `No`
-- Approved requirements package ready for architecture design: `No`
-- Remaining blocker: Ryan's approval
+- Approval recorded: `Yes` (SR-002)
+- Exact requirements and supplement approval basis recorded: `Yes`
+- Approved requirements package ready for architecture design: `Yes`
+- Remaining blocker: none (RSK-001, RSK-003 are delivery dependencies)

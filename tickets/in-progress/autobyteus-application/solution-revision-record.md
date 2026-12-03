@@ -30,3 +30,24 @@
   - RSK-001: standalone configuration depends on autobyteus-39;
   - ASM-001, ASM-002: architecture probes.
 - Next action: ask Ryan in this conversation; after his answers, approve and design
+
+### SR-002 — Approved on Ryan's delegation; repository created; hackathon follow-ups carried
+
+- Phase and classification: Requirements, `Refinement`
+- Trigger:
+  - Ryan's answer to DEC-001..DEC-004 (2026-12-03): "So yeah I think you understand the better than me you were to sight" … "You will decide".
+  - Task updates from `/project_task_manager`: judging is over (about 16:40); the demo is shut down (17:39); the hackathon follow-ups were added as a Task comment.
+- Prior status: Ready for Approval (SR-001)
+- Current status: requirements `Approved`
+- IDs affected:
+  - DEC-001..DEC-004 decided with the recommended options;
+  - REQ-014 and AC-011 relaxed to "keep the history and what the entry points to";
+  - new REQ-015..REQ-019 and AC-012..AC-015 from hackathon FU-001, FU-003, FU-004, FU-012, FU-009;
+  - Out Of Scope lists the follow-ups not carried, and those resolved without work (FU-002, FU-005, FU-011).
+- Repository (DEC-001): `AutoByteus/autobyteus-proofline` created public at 17:40 CET. Pushed: `main` = `22e161b`, the tags `live-pre-ui-polish` and `live-at-cutoff` (unchanged commits), and the ticket branch `codex/autobyteus-application`.
+- Intended behavior changed: Yes, refined within the direction (carried follow-ups). Approved by the Solution Designer on Ryan's delegation; Ryan informed.
+- Remaining:
+  - RSK-001: standalone configuration (autobyteus-39);
+  - RSK-003: no AutoByteus release with install-from-a-file;
+  - DEC-003 owner action: the test key, asked before validation.
+- Next action: architecture design
