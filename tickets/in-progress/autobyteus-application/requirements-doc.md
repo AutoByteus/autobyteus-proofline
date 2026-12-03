@@ -38,7 +38,7 @@
 | Node owner | Install and use Proofline | Install from a file (later from the list), enter a key, run dossiers | Key stays in the vault |
 | Developer / operator | Run it standalone | `autobyteus-app start` with configuration | Needs the standalone configuration command (autobyteus-39) |
 | Ryan (publisher) | Own the repository and releases | Repository, licence, release | Hackathon repository and demo unchanged |
-| Hackathon judges | Judge the submission | Submitted repository, slides, results, tags, demo unchanged | Until Ryan says judging is over |
+| Hackathon entry | What the entry points to keeps working | Slides PDF, `eval/results/*`, tags `live-pre-ui-polish` and `live-at-cutoff`, the dated commits | Judging is over (Ryan, 2026-12-03 about 16:40); no force-push or history rewrite |
 
 ## Scope Guardrail (Mandatory)
 
@@ -55,7 +55,7 @@
 
 ### Out Of Scope
 
-- Changes to the hackathon repository `ryan-zheng-teki/proofline`, its tags, slides or results, or to the live demo process and its working tree.
+- A force-push or history rewrite of the hackathon repository `ryan-zheng-teki/proofline`, or anything that breaks what the hackathon entry points to (slides PDF, `eval/results/*`, both tags, the dated commits). The demo host shutdown is the build team's Task. The demo's working tree is only copied from.
 - Changes to the AutoByteus framework, SDK, devkit or listing. Gaps found are recorded as follow-ups for autobyteus-36, -46, -48, -49.
 - New product features: new databases, new dossier sections, accounts, sharing, run history UI, new claims.
 - Rerunning or extending the evaluation.
@@ -98,7 +98,7 @@ None. Standalone configuration is a dependency already in progress (autobyteus-3
 | REQ-011 | The repository's tests (the existing unit tests, ported) and the package checks (`pack`, `validate` with a released AutoByteus) pass in CI on every push. A tag `v<version>` builds, checks and releases the package file. | — | Must | Done-when | Devkit CI recipe (docs l.197-221) | DEC-007 |
 | REQ-012 | The README says what Proofline is and how to install it (from the file now, from the list once listed), set it up, use it standalone, and where the key lives. It keeps the notices. The repository's DESIGN.md, TESTING.md and RELEASE.md describe the application, not the hackathon demo. | — | Must | Done-when | — | — |
 | REQ-013 | After the first release, a listing entry `autobyteus/proofline` is proposed to `AutoByteus/autobyteus-applications`. | BEH-006 | Should | Direction (a) | The listing has had a first release (autobyteus-46) | DEC-001 (a public repository is needed for a download without sign-in) |
-| REQ-014 | Nothing in the hackathon repository, its tags or the live demo changes. | — | Must | Task constraint | Clone with the push URL disabled | — |
+| REQ-014 | The hackathon history is kept: no force-push and no history rewrite. What the hackathon entry points to stays reachable at its current place and tags: the slides PDF, `eval/results/*`, `live-pre-ui-polish`, `live-at-cutoff`. Nothing is pushed before Ryan decides where the application lives. | — | Must | Task constraint (relaxed 2026-12-03, judging over) | Clone with the push URL disabled | DEC-001 |
 
 ## Acceptance Criteria
 
@@ -114,7 +114,7 @@ None. Standalone configuration is a dependency already in progress (autobyteus-3
 | AC-008 | REQ-010 | SCN-005 | Repository checkout, released AutoByteus | `autobyteus-app start` serves the app; with the key set through the standalone configuration, a dossier runs | Without a key: the same refusal as AC-003 | Log and screenshot |
 | AC-009 | REQ-012 | — | — | README and project documents as required; notices present | — | Review |
 | AC-010 | REQ-013 | — | After the first release | Listing entry pull request opened, with its checks green | Maintainer signing is outside this ticket | PR link |
-| AC-011 | REQ-014 | — | Throughout | `git ls-remote` of the hackathon repository is unchanged (main `22e161b`, both tags); the demo process and its working tree are untouched | — | Before/after comparison |
+| AC-011 | REQ-014 | — | Throughout | Both hackathon tags point at their original commits; the slides PDF and `eval/results/*` are reachable at the same paths; no rewritten history (every original commit is still an ancestor) | — | `git ls-remote`, `git merge-base --is-ancestor`, path checks |
 
 ## Relevant Scenarios And Journeys
 
@@ -170,7 +170,7 @@ None.
 
 | Decision ID | Question | Why It Matters | Options / Evidence | Reasoning And Recommendation | Decision Owner | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| DEC-001 | Where does the application live? | Releases, listing, history | (a) new `AutoByteus/autobyteus-proofline`, public; (b) under `ryan-zheng-teki`; (c) a branch of the hackathon repository | A new repository keeps the submission untouched and matches Lead Radar's `AutoByteus/autobyteus-lead-radar`. Public, because the listing needs a download without sign-in. The local clone already carries the dated history and is ready to push. **Recommend (a), public, default branch `main`.** | Ryan | Needs user |
+| DEC-001 | Where does the application live? | Releases, listing, history | (a) a new repository `AutoByteus/autobyteus-proofline`, public; (b) continue in `ryan-zheng-teki/proofline`, now possible because judging is over, without rewriting history; (c) another account or name | A new repository keeps the hackathon entry exactly as submitted, puts the app next to Lead Radar's `AutoByteus/autobyteus-lead-radar` under the AutoByteus organization, and keeps all history. Public, because the listing needs a download without sign-in. The local clone already carries the dated history and is ready to push. **Recommend (a), public, default branch `main`.** | Ryan | Needs user |
 | DEC-002 | Does the dossier agent stay in the application's backend calling Token Factory (as today), or run on the AutoByteus platform agent runtime? | Behavior, speed, cost, what the evaluation claims mean, model choice, visibility of runs | (a) Keep the pipeline in the backend. Measured on 21 real runs: median 21 s, about $0.01, median 100 % quotes verified, and the evaluation numbers describe this pipeline. The model stays changeable (a setting: any Token Factory model). Runs are not platform runs. (b) Platform runtime, as Lead Radar did. The user picks Codex, Claude or a native provider, and runs show in AutoByteus. But: runs take minutes on Codex/Claude; Nemotron tool use on the native runtime is unproven (Lead Radar proved single calls on three other Nebius models); the backend cannot see Codex/Claude internal tool calls (Lead Radar FW-005), so database calls must be app tools; the evaluation claims no longer describe what users run; it is a rewrite of the planner and writer | **Recommend (a)**: it keeps what Proofline is known for, a fast and cheap dossier whose quotes are checked, and the honest evaluation. A model setting gives model choice inside Token Factory. (b) can be a later Task if Ryan wants runs visible in AutoByteus | Ryan (the Task names it a question for him) | Needs user |
 | DEC-003 | Which Token Factory key do the tests use? | Live acceptance runs (AC-004, AC-005, AC-008) | Ryan's account, about $100 balance; the old Lead Radar key is excluded | Ryan creates a separate key "proofline-autobyteus-tests" and stores it himself in the AutoByteus test vault (`AUTOBYTEUS_TEST_VAULT`). Validation reads it from there and types it into the setup page of a test node without printing it. A full test cycle needs about 20 dossiers and 20 questions, under $1. **Recommend this.** | Ryan | Needs user |
 | DEC-004 | Licence of the new repository | Released and listed package | The hackathon repository has none; the SDK is Apache-2.0 | **Recommend Apache-2.0**, like the SDK packages | Ryan | Needs user |
@@ -209,7 +209,10 @@ None.
   - the frontend build (vanilla JS through the devkit);
   - CI with the AppImage.
 - Technical facts to verify: ASM-001, ASM-002; `resolveSecret` in a WebSocket handler; secret redaction in worker logs.
-- Known risks: RSK-001 (standalone configuration), provider outages.
+- Known risks:
+  - RSK-001: standalone configuration;
+  - RSK-003: no AutoByteus release has install-from-a-file yet;
+  - provider outages.
 
 ## Readiness Check
 
