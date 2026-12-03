@@ -1,0 +1,22 @@
+# command: probes/api-18c-suite-runs.sh /home/autobyteus/workspace/autobyteus-proofline a7e9df2 <scratch> 8
+# commit: a7e9df2   environment: Linux aarch64, node v22.23.5, npm 10.9.9, Chromium Chromium 156.0.8078.73 b, 10 CPUs   date: 2026-12-03T21:36:15Z   case: API-18 (part F)
+== npm ci --include=dev in the fresh clone: ok
+== kind 1: quiet TMPDIR (/root/.autobyteus-e2e/a50e/tmp), 8 runs
+   run 1: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+   run 2: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+   run 3: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+   run 4: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+   run 5: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+   run 6: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+   run 7: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+   run 8: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+== kind 2: while four processes (nice 19) create and remove folders in the run's TMPDIR (/root/.autobyteus-e2e/a50e/c), 8 runs
+   run 1: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+   run 2: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+   run 3: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+   run 4: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+   run 5: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+   run 6: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+   run 7: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+   run 8: tests 117 pass 117 fail 0 skipped 0 ; browser processes left: 0
+RESULT Pass: every run ended with pass = tests, fail 0, skipped 0, and no browser process left

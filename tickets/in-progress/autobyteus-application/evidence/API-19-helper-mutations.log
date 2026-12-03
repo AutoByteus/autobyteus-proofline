@@ -1,0 +1,18 @@
+# command: probes/api-19-helper-mutations.py /home/autobyteus/workspace/autobyteus-proofline a7e9df2 <scratch> 120
+# commit: a7e9df2   environment: Linux aarch64, node v22.23.5, Chromium 156.0.8078.73 b   date: 2026-12-03T21:29:12Z   case: API-19
+baseline (the fixed helper): exit 0, tests 10, pass 10, fail 0, skipped 0, left running 0
+  H1 a failed start leaves its browser running: caught (exit 1; failing tests: 6); a browser that starts and never opens its DevTools port: the launch fails with the reason,; left running afterwards (killed): 0
+  H2 the browser's stderr is not kept: caught (exit 1; failing tests: 5); a browser that starts and never opens its DevTools port: the launch fails with the reason,; left running afterwards (killed): 0
+  H3 no retry: caught (exit 1; failing tests: 3); a browser that starts and never opens its DevTools port: the launch fails with the reason,; left running afterwards (killed): 0
+  H4 a browser that exited is not noticed (the launch waits out its limit): caught (exit 1; failing tests: 1); a browser that exits at once with a status and a message: both are in the Error, and the l; left running afterwards (killed): 0
+  H5 no exit hook: a browser left open outlives its process: caught (exit 1; failing tests: 1); a launch that is never closed cannot outlive its test process: the browser is killed and i; left running afterwards (killed): 11
+  H6 the profile is kept after a failed start or close(): caught (exit 1; failing tests: 7); a browser that starts and never opens its DevTools port: the launch fails with the reason,; left running afterwards (killed): 0
+  H7 only the main process is killed, not its group: caught (exit 1; failing tests: 4); a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left; left running afterwards (killed): 0
+  H8 the setup calls are not bounded by answerTimeoutMs: caught (exit 1; failing tests: 1); a browser that opens its DevTools connection and never answers: the launch fails with the ; left running afterwards (killed): 0
+  H9 the launch limit is ignored: caught (hung until the limit); left running afterwards (killed): 1
+  H10 no SIGKILL after SIGTERM: caught (exit 1; failing tests: 1); a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left; left running afterwards (killed): 0
+  H11 close() returns without waiting for the browser to be gone: caught (exit 1; failing tests: 3); a browser that opens its DevTools connection and never answers: the launch fails with the ; left running afterwards (killed): 0
+  H12 a browser that cannot be started is not reported as that: caught (exit 1; failing tests: 1); a browser that cannot be started at all is reported as that; left running afterwards (killed): 0
+  H13 only the last failed start is stopped: an earlier failed browser keeps running: caught (exit 1; failing tests: 3); a browser that starts and never opens its DevTools port: the launch fails with the reason,; left running afterwards (killed): 0
+restored: exit 0, pass 10, fail 0, left running 0; tree clean: True
+RESULT Pass: 13 of 13 mutations caught

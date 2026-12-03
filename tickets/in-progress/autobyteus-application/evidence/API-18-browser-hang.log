@@ -1,0 +1,33 @@
+# command: probes/api-18-browser-hang.sh /home/autobyteus/workspace/autobyteus-proofline 10c86a1 26d9aca <scratch> 100
+# commit: old 10c86a1, fixed 26d9aca   environment: Linux aarch64, node v22.23.5, npm 10.9.9, Chromium 156.0.8078.73 b, 10 CPUs   date: 2026-12-03T20:56:33Z   case: API-18
+== npm ci --include=dev in both fresh clones: ok
+
+== A. a browser that starts and never opens its DevTools port: CHROME_BIN=<stand-in> node --test test/page.test.js under 'timeout 100' (old and fixed run side by side)
+   old: exit 124 after 100s (124 = still running at the limit); not ok 1 - the rendered page; 5 s after that line the run was still running: yes; stand-in browsers still alive then: 89394
+          error: "Cannot read properties of undefined (reading 'find')" code: 'ERR_TEST_FAILURE' name: 'TypeError' stack: |- 
+   new: exit 1 after 61s (124 = still running at the limit); not ok 1 - the rendered page; 5 s after that line the run was still running: no; stand-in browsers still alive then: none
+          error: Chromium did not start (/root/.autobyteus-e2e/a50d/standin/hang.sh): attempt 1 of 2: no DevTools answer on port 43251 in 30 s; the browser was still running; its stderr: stand-in browser: started, will never open a DevTools port attempt 2 of 2: no DevTools answer on port 44471 in 30 s; the browser was still running; its stderr: stand-in browser: started, will never open a DevTools port 
+   -> old: the TypeError, the run still going 5 s after the failure and until the limit, the stand-in browser left alive: the hang reproduced from a fresh start
+   -> fixed: a failed test (exit 1) after 61s with the reason (the port, the 30 s, the browser's own stderr) and no stand-in browser left
+
+== B. a browser that exits at once with status 3 and a stderr line
+   old: exit 124 after 100s; not ok 1 - the rendered page; 5 s after that line the run was still running: yes
+          error: "Cannot read properties of undefined (reading 'find')" code: 'ERR_TEST_FAILURE' name: 'TypeError' stack: |- 
+   new: exit 1 after 1s; not ok 1 - the rendered page; 5 s after that line the run was still running: no
+          error: Chromium did not start (/root/.autobyteus-e2e/a50d/standin/crash.sh): attempt 1 of 2: the browser stopped before it answered on DevTools port 38909; the browser exited with status 3; its stderr: stand-in browser: cannot open display attempt 2 of 2: the browser stopped before it answered on DevTools port 34531; the browser exited with status 3; its stderr: stand-in browser: cannot open display 
+   -> fixed: the Error names the exit status and the browser's own message
+   -> old: neither the status nor the message is reported (a TypeError)
+   -> old: even a browser that has already exited hung the run (exit 124): the page test had not yet registered the cleanup of its own server, which stayed listening
+
+== C. the real browser: the page test, then what is still running (processes whose command line holds the run's own TMPDIR)
+   old: tests 9 pass 9 fail 0 skipped 0 ; browser processes still running afterwards: 0
+   new: tests 9 pass 9 fail 0 skipped 0 ; browser processes still running afterwards: 0
+   -> fixed: the page test leaves no browser process
+
+== E. the real browser with a 4 KB read-only /dev/shm (private mount namespace): the page test of each
+   old: tests 9 pass 9 fail 0 skipped 0   (/dev/shm: tmpfs 4.0K 0)
+   new: tests 9 pass 9 fail 0 skipped 0   (/dev/shm: tmpfs 4.0K 0)
+   -> a small /dev/shm does not stop the headless browser here: the cause on the runner is not shown by this; the fix captures the browser's stderr so the next failure says why
+
+RESULT Pass
+PROBE-ENDED rc=0
