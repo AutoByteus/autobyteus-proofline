@@ -25,8 +25,9 @@ Proofline, a drug-target diligence tool that began as a hackathon server with a 
 
 See "Release / Publication / Deployment" in `release-deployment-report.md`; this section is updated after each step.
 
-- Finalization into `origin/main`: `DR-002` merged the ticket branch (`0f320f9`) as `76af755`; `DR-003` merges the rest (to be updated after the step).
-- Release `v0.2.0`: not cut at the time of writing (to be updated after each step).
+- Finalization into `origin/main`: done. `DR-002` merged the ticket branch (`0f320f9`) as `76af755`; `DR-003` merged the rest as `b3a8f5e` (`ci` green on both, 118 tests, 0 skipped on the last). The user's checkout is on `main`, equal to `origin/main`.
+- **Release `v0.2.0` is published** (2026-12-03 22:12 UTC): tag on `b3a8f5e`, `release` run `47214783751` green, release page https://github.com/AutoByteus/autobyteus-proofline/releases/tag/v0.2.0 with `proofline-0.2.0.tar.gz` (SHA-256 `e0865d616f255f16d0985e378c9d7e043135c9161a011cc0ecf0a74b8e3641a9`) and its `.sha256`. Checked: `sha256sum -c` OK; only `./README.md` and `./applications/proofline/…` inside; the unpacked `applications/` is byte-identical to a rebuild from the tag and to the package API/E2E tested.
+- **Listing:** a draft pull request, https://github.com/AutoByteus/autobyteus-applications/pull/1 (entry `autobyteus/proofline` 0.2.0; the listing repository's own check passes). It is a draft on purpose: merging it and running "Release the listing" would offer the application to every AutoByteus user before the owner's real-model check. Maintainer review and signing are the maintainers' and outside the ticket.
 
 ## Open items and follow-ups
 

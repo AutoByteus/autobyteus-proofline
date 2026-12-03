@@ -1,0 +1,61 @@
+# Delivery check DEL-08: the published release v0.2.0, checked against what the release should produce (autobyteus-50, DR-003)
+# Commands: gh run view / gh release view; gh release download into an empty folder; sha256sum -c; tar -tzf; diff -r of the unpacked asset against a rebuild from the tag (fresh clone, npm ci --include=dev, npm run build) and against API/E2E's tested package
+# Commit: b3a8f5e (the tag v0.2.0 = the merge commit on main); run 47214783751
+# environment: Linux aarch64, Node v22.23.5, npm 10.9.9, GNU tar 1.35
+# Date: 2026-12-03T22:13-22:16Z
+# ----
+== the release workflow run
+event push, ref v0.2.0, head b3a8f5e, completed success, 2026-12-03T22:11:50Z to 2026-12-03T22:12:56Z
+  job verify / verify: completed success
+  job release: completed success
+== the release page
+{"assets":[{"name":"proofline-0.2.0.tar.gz","size":107386},{"name":"proofline-0.2.0.tar.gz.sha256","size":89}],"isDraft":false,"isPrerelease":false,"name":"Proofline 0.2.0","publishedAt":"2026-12-03T22:12:52Z","tagName":"v0.2.0","targetCommitish":"main","url":"https://github.com/AutoByteus/autobyteus-proofline/releases/tag/v0.2.0"}
+== the tag points at the merge commit on main
+local tag v0.2.0 -> commit b3a8f5e (= the merge commit b3a8f5e on main)
+origin's v0.2.0 -> b3a8f5ecdd
+== downloaded assets (an empty folder)
+-rw-r--r-- 1 root root 107386 Dec  3 22:13 proofline-0.2.0.tar.gz
+-rw-r--r-- 1 root root     89 Dec  3 22:13 proofline-0.2.0.tar.gz.sha256
+== sha256sum -c proofline-0.2.0.tar.gz.sha256
+proofline-0.2.0.tar.gz: OK
+sha256 file: e0865d616f255f16d0985e378c9d7e043135c9161a011cc0ecf0a74b8e3641a9  proofline-0.2.0.tar.gz
+== tar -tzf (23 entries)
+./
+./README.md
+./applications/
+./applications/proofline/
+./applications/proofline/application.json
+./applications/proofline/backend/
+./applications/proofline/backend/bundle.json
+./applications/proofline/backend/dist/
+./applications/proofline/backend/dist/entry.mjs
+./applications/proofline/ui/
+./applications/proofline/ui/app.js
+./applications/proofline/ui/eval-dossiers.json
+./applications/proofline/ui/eval-results.json
+./applications/proofline/ui/eval-writers.json
+./applications/proofline/ui/examples/
+./applications/proofline/ui/examples/egfr-non-small-cell-lung-cancer.json
+./applications/proofline/ui/examples/index.json
+./applications/proofline/ui/examples/kras-pancreatic-cancer.json
+./applications/proofline/ui/examples/lrrk2-parkinson-disease.json
+./applications/proofline/ui/examples/pcsk9-hypercholesterolemia.json
+./applications/proofline/ui/index.html
+./applications/proofline/ui/logo.svg
+./applications/proofline/ui/style.css
+== entries other than ./README.md, ./applications/ and ./applications/proofline/...: 19
+== release asset vs a rebuild from the tag (diff -r of the unpacked trees)
+diff -r /root/.autobyteus-e2e/ab50-dr003/release-check/tag/dist/importable-package/README.md /root/.autobyteus-e2e/ab50-dr003/release-check/rel-extract/README.md
+5c5
+< - /root/.autobyteus-e2e/ab50-dr003/release-check/tag/dist/importable-package
+---
+> - /home/runner/work/autobyteus-proofline/autobyteus-proofline/dist/importable-package
+diff exit 1 (the only expected difference is the build path in the generated README.md, line 5)
+== release asset vs the package API/E2E tested (sha256 f4bb282c24d1405b…, built from 39e6e52)
+diff -r /root/.autobyteus-e2e/ab50-dr003/release-check/a50-extract/README.md /root/.autobyteus-e2e/ab50-dr003/release-check/rel-extract/README.md
+5c5
+< - /root/.autobyteus-e2e/a50/api02/S1/work/dist/importable-package
+---
+> - /home/runner/work/autobyteus-proofline/autobyteus-proofline/dist/importable-package
+diff exit 1 (applications/ identical; the same README.md line)
+== RESULT Pass: both assets, checksum OK, only the application and the README, applications/ byte-identical to the rebuild from the tag and to the tested package

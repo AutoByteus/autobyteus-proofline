@@ -1,0 +1,36 @@
+# Delivery check DEL-09: the listing entry autobyteus/proofline 0.2.0 and its pull request (autobyteus-50, DR-003)
+# Commands: node --test tests/*.test.mjs; node scripts/check-listing.mjs --listing applications-listing.json (it downloads the released package from the packageUrl); a wrong-checksum control on a temporary copy; gh pr view / gh pr checks
+# Repository: AutoByteus/autobyteus-applications, branch codex/autobyteus-50-proofline-listing, commit a210c07, pull request #1 (draft)
+# environment: Linux aarch64, Node v22.23.5
+# Date: 2026-12-03T22:17-22:20Z
+# ----
+== entry (icon shortened)
+{
+  "id": "autobyteus/proofline",
+  "name": "Proofline",
+  "description": "Drug-target diligence in a minute. An agent researches UniProt, Open Targets, PubMed and ClinicalTrials.gov and writes a dossier in which every claim carries a quote, checked against its source. A research aid, not medical advice.",
+  "publisher": "AutoByteus",
+  "version": "0.2.0",
+  "icon": "data:image/svg+xml;base64,PHN2ZyB4… (362 chars)",
+  "requires": {
+    "manifestVersion": "5",
+    "frontendSdkContractVersion": "6",
+    "backendDefinitionContractVersion": "7"
+  },
+  "packageUrl": "https://github.com/AutoByteus/autobyteus-proofline/releases/download/v0.2.0/proofline-0.2.0.tar.gz",
+  "sha256": "e0865d616f255f16d0985e378c9d7e043135c9161a011cc0ecf0a74b8e3641a9"
+}
+== node --test tests
+# tests 15
+# pass 15
+# fail 0
+# skipped 0
+== check-listing
+OK: applications-listing.json lists 1 application; every package checks out.
+== control: a copy with a wrong sha256
+exit 1 |   - autobyteus/proofline: its sha256 is 0000000000000000000000000000000000000000000000000000000000000000, but the package file at its packageUrl hashes to e0865d616f255f1
+== the pull request on GitHub
+https://github.com/AutoByteus/autobyteus-applications/pull/1 draft=true state=OPEN mergeable=MERGEABLE head=a210c07
+release	skipping	0
+check	pass	6s
+== RESULT Pass: the entry passes the repository's own check locally and on the pull request; maintainer review, signing and 'Release the listing' are not done and are not part of this ticket
