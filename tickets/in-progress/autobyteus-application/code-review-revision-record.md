@@ -7,6 +7,7 @@
 | CRR-001 | `code-review-report.md` | Implementation Review, round 1 (IR-001, `5ccf526`) | N/A | Fail — Local Fix | CR-001 |
 | CRR-002 | `code-review-report.md` | Implementation Review, round 2, Targeted Delta Review (IR-002, `f881aed`) | Fail — Local Fix | Fail — Local Fix | CR-001 (resolved), CR-002 (new) |
 | CRR-003 | `code-review-report.md` | Implementation Review, round 3, Targeted Delta Review (IR-003, `639cc72`, `6dae555`) | Fail — Local Fix | Pass | CR-002 (resolved) |
+| CRR-004 | `api-e2e-test-review-report.md` | API/E2E test-code review, round 1 (API-REV-001, `e572efd`) | N/A (first test review) | Pass | None |
 
 ## Revision Entries
 
@@ -97,3 +98,33 @@ None.
 - Material score or classification changes: categories 2 and 5 rose from 9.1 to 9.5; average 9.5; Pass
 - Recommended recipient: `/api_e2e_engineer`, then an informational note to `/implementation_engineer`
 - Remaining risks or uncertainty: workflows not run on GitHub; no real-key run; non-default model not seen on a real node; Chromium only; FU-005.
+
+### CRR-004 — test-code review of API/E2E round 1: Pass
+
+- Canonical review report updated: `tickets/in-progress/autobyteus-application/api-e2e-test-review-report.md`
+- Review entry point and round: Successful API/E2E test-code review, round 1
+- Review scope: `N/A` (test review)
+- Triggering role, report path, and finding or scenario IDs: API/E2E engineer, `api-e2e-execution-coverage-report.md` (API-REV-001); the durable test `test/release-workflow.test.js`
+- Relevant solution revision IDs: N/A
+- Relevant architecture-review revision IDs: N/A
+- Relevant implementation revision IDs: IR-003
+- Relevant API/E2E revision IDs: API-REV-001
+- Relevant delivery revision IDs: N/A
+- Prior authoritative result: CRR-003 Pass (implementation review)
+- Current authoritative result: Pass (test review)
+- What changed in the review result and why:
+  - One added test file, six tests. Four run the real `release.yml` steps on a fake package with a recording `gh`; two check the workflow structure as text.
+  - All 23 workflow mutations were caught, and `npm test` is 102/102.
+  - There are no findings.
+- Supported product scenario / material-premise basis changes: none
+
+#### Prior Finding Resolution
+
+None.
+
+- New or remaining finding IDs: none
+- Material score or classification changes: N/A
+- Recommended recipient: `/delivery_engineer`
+- Remaining risks or uncertainty:
+  - DEC-010 residuals: the real-model owner check is required before close, and AC-008/AC-015 wait on RSK-001.
+  - User-only checks: the release on a real tag, and AC-010.
