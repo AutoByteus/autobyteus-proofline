@@ -166,9 +166,29 @@ test('a first start that fails is retried and the second start is used', { skip:
     const browser = await launchBrowser({ browser: flaky.file, startTimeoutMs: 20000, attempts: 2 });
     try {
       assert.equal(flaky.pids().length, 2, 'the first start failed and the second one started the browser');
+      assert.equal(browser.retriedAfter.length, 1, 'the recovered retry is reported on the returned object');
+      assert.match(browser.retriedAfter[0], /^attempt 1 of 2: the browser stopped before it answered on DevTools port \d+; the browser exited with status 9; its stderr: stand-in browser: the first start fails/);
       assert.equal(await browser.evalJs('1 + 1'), 2, 'the browser from the second start works');
     } finally { await browser.close(); }
     assert.deepEqual(groupMembers(browser.pid), [], 'nothing of the browser is left after close()');
+    assert.deepEqual(profiles(tmp), []);
+  });
+});
+
+test('a retry that recovers is reported in the run\'s output, with the reason the first start failed', { skip: skipReal }, async () => {
+  const flaky = standIn('flaky-report', `if [ ! -e "$0.second" ]; then touch "$0.second"; echo "stand-in browser: the first start fails" >&2; exit 9; fi\nexec "${real}" "$@"`);
+  await inPrivateTmp(async (tmp) => {
+    const script = join(work, 'recovered-retry.mjs');
+    writeFileSync(script, `import { launchBrowser } from ${JSON.stringify(HELPER)};
+const b = await launchBrowser({ browser: ${JSON.stringify(flaky.file)}, startTimeoutMs: 20000, attempts: 2 });
+console.log('STARTED ' + (await b.evalJs('1 + 1')));
+await b.close();
+`);
+    const r = spawnSync(process.execPath, [script], { encoding: 'utf8', timeout: 60000, env: { ...process.env, TMPDIR: tmp } });
+    assert.equal(r.error, undefined, `the script ended by itself: ${r.error?.code}`);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /^STARTED 2$/m);
+    assert.match(r.stderr, /^browser helper: started on attempt 2 of 2 after: attempt 1 of 2: .*exited with status 9; its stderr: stand-in browser: the first start fails$/m);
     assert.deepEqual(profiles(tmp), []);
   });
 });

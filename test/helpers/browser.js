@@ -4,7 +4,8 @@
 // Every path that starts a browser also ends it:
 //  - a launch that fails (the browser exits, or does not answer on its DevTools port in time) kills the browser's whole process group, removes
 //    the profile and throws an Error that says what happened: the browser, each attempt's reason, its exit status and the last of its stderr;
-//  - a launch gets one retry, and a time limit longer than a slow runner needs; every wait after it is bounded too;
+//  - a launch gets one retry, and a time limit longer than a slow runner needs; a retry that recovers says why the first start failed (one stderr line, and
+//    `retriedAfter` on the returned object); every wait after it is bounded too;
 //  - a launch that is never closed cannot outlive its test process (an exit hook kills the browser and removes the profile);
 //  - `close()` returns a promise that ends when the browser is gone.
 import { spawn, spawnSync } from 'node:child_process';
@@ -87,12 +88,14 @@ async function connect(b, ms) {
 export async function launchBrowser({ width = 1280, height = 900, mobile = false, browser = findBrowser(), startTimeoutMs = 30000, attempts = 2, answerTimeoutMs = 30000 } = {}) {
   if (!browser) throw new Error('no Chromium or Chrome found (set CHROME_BIN)');
   const reasons = [];
-  let b; let ws;
+  let b; let ws; let started = 0;
   for (let attempt = 1; attempt <= attempts && !ws; attempt += 1) {
     b = startBrowser(browser, await freePort());
-    try { ws = await connect(b, startTimeoutMs); } catch (e) { reasons.push(`attempt ${attempt} of ${attempts}: ${e.message}`); await stopBrowser(b); }
+    try { ws = await connect(b, startTimeoutMs); started = attempt; } catch (e) { reasons.push(`attempt ${attempt} of ${attempts}: ${e.message}`); await stopBrowser(b); }
   }
   if (!ws) throw new Error(`Chromium did not start (${browser}):\n  ${reasons.join('\n  ')}`);
+  // a retry that recovers must not hide why the first start failed: one line in the run's output (node --test shows it as a `# ` line), and the reasons on the returned object
+  if (reasons.length) process.stderr.write(`browser helper: started on attempt ${started} of ${attempts} after: ${reasons.join(' / ')}\n`);
 
   let id = 0;
   const pending = new Map();
@@ -128,7 +131,7 @@ export async function launchBrowser({ width = 1280, height = 900, mobile = false
     return false;
   };
   return {
-    logs, viewport, evalJs, waitFor, close, pid: b.chrome.pid, port: b.port,
+    logs, viewport, evalJs, waitFor, close, pid: b.chrome.pid, port: b.port, retriedAfter: reasons,
     navigate: (url) => call('Page.navigate', { url }),
     screenshot: async (file) => {
       const r = await call('Page.captureScreenshot', { format: 'png' });
