@@ -1,0 +1,61 @@
+# IMP-07
+# command: node --test --test-reporter=spec test/dossier-route.test.js test/ncbi.test.js test/commands.test.js test/agent-unknown-target.test.js test/ask.test.js test/fulltext.test.js test/settings.test.js test/event-sender.test.js   (the tests of the review findings AR-001 to AR-007 and follow-ups FU-001, FU-003, FU-012)
+# commit: 5ccf526ad1eac5497b90a58fa4644cbffdac221c (clean copy: git archive 5ccf526, npm ci --include=dev)
+# environment: Linux 6.12.54-linuxkit; node v22.23.5; npm 10.9.9
+# date: 2026-12-03T18:02:22Z
+
+✔ unknown symbol plus unrelated PubMed hits ends in "no data" and never calls the writer (1167.90725ms)
+✔ a junk word that both databases still answer with a closest hit ("cancer") ends in "no data" (1527.467792ms)
+✔ an alias still works: HER2 resolves through the UniProt entry for ERBB2 and a dossier is written (1527.383293ms)
+✔ FU-001: when UniProt and Open Targets both cannot be reached, the run fails with SOURCES_UNREACHABLE, not "no data" (1524.871043ms)
+✔ FU-001: one gene database answering is enough to say "no data" for an unknown name (1526.800709ms)
+✔ a stopped run is not reported as an outage: the signal is rethrown (762.793458ms)
+✔ validation: a good body passes; question length, sources and target are enforced (3.552125ms)
+✔ validation of the conversation history: at most 4 pairs, each turn clipped to 600 characters (0.39975ms)
+✔ paperIds replace the old `fulltext` field; the whole body is bounded (150 KB) (0.833333ms)
+✔ answer path: verified claims, an unverified claim is kept and flagged, an unknown source id is dropped (26.438416ms)
+✔ notFound path: the model says so, or answers without any usable claim (3.176875ms)
+✔ follow-up: earlier turns go to the model as context, but quotes are verified against the SOURCES only (2.083792ms)
+✔ ask: a valid question is answered with its claims verified, and the result says how much full text it had (28.428542ms)
+✔ AR-005: paper ids that are not in the backend cache are skipped, and the result says so (found < requested) while the answer comes from the abstracts (0.951625ms)
+✔ ask: invalid input, no key, an unreachable model and a model error are results with a code, never an exception (2.290375ms)
+✔ AR-006: a question that stalls ends at its own deadline with TIMEOUT and the question message; the default deadline is 75 s (151.752125ms)
+✔ readFullText: reads the dossier's PubMed papers into the cache (C4), then ask finds them by id; read and of are reported (FU-012) (226.96625ms)
+✔ readFullText: a dossier without PubMed papers is answered at once; invalid bodies, no key and a lost model service are results with a code (0.524708ms)
+✔ the BASE_URL the commands call is the Token Factory API (0.566417ms)
+✔ a run: events in the contract order, then close 1000; onMessage returns at once; the key goes to the model only (1179.8885ms)
+✔ no key saved: one KEY_NOT_SET error, then close; no model or database call is made (11.452375ms)
+✔ a vault that cannot be read: KEY_UNAVAILABLE (10.880417ms)
+✔ AR-003: a first frame that is binary, not JSON, not a run or not a valid target ends in INVALID_INPUT, with no model call (79.770916ms)
+✔ AR-003: only the first frame counts; later text or binary frames are ignored and start nothing (1418.076334ms)
+✔ FU-001: both gene databases down is the error SOURCES_UNREACHABLE; FU-003: an unreachable model; a model error with its status (1545.895084ms)
+✔ AR-001: the page closes while a tool call is in flight: no error event, no rejection escapes, the process stays up (792.965501ms)
+✔ AR-002: the hard stop ends a stalled run with TIMEOUT and closes; a page close ends the same stall with no event (182.373083ms)
+✔ a run needs no cleanup between sessions: two routes in a row do not share state (2823.822084ms)
+✔ events go out in order as JSON text, and flush waits for them (20.399333ms)
+✔ a failed send closes the channel: later events are dropped, nothing throws, nothing rejects (21.413ms)
+✔ a send that throws at once (not a promise) and an event that cannot be serialized are both contained (0.324625ms)
+✔ passages are cut at sentence ends, about 800 characters, and tiny fragments are dropped (1.10575ms)
+✔ JATS: title, licence, sections as passage labels; figures and references are not read (1.354417ms)
+✔ topK returns the nearest items first (0.187041ms)
+✔ providers are tried in order and the second only gets the PMIDs the first did not resolve; failures and abstract-only papers are skipped; results are cached (19.961ms)
+✔ at most 6 papers per dossier, and no second provider once the cap is reached (4.548333ms)
+✔ the question picks the closest passages; they become citable sources F1.. and quotes verify against the PASSAGE text only (3.344167ms)
+✔ the NCBI key is sent as api_key only when there is one, and an error never contains it (510.821167ms)
+✔ HTTP 429 is retried with backoff and then succeeds; any other status is not retried (1496.886334ms)
+✔ calls from concurrent runs share one queue with a gap (faster with a key) (1639.911834ms)
+✔ an aborted run makes no NCBI request (110.553542ms)
+✔ FU-012: the PubMed -> PMC link of a PMID is asked for once; misses are remembered too; only unknown PMIDs are sent (494.690834ms)
+✔ AR-007: the link cache is bounded: the least recently used PMIDs go first, and a request larger than the bound is still answered whole (502.117251ms)
+✔ a saved key: state SET, the key resolves to its value, the model default applies (4.404959ms)
+✔ a chosen model and an NCBI key are read (0.144625ms)
+✔ no key: resolveKey throws KEY_NOT_SET; a vault that cannot be read: KEY_UNAVAILABLE; an unreadable configuration: KEY_UNAVAILABLE (0.571625ms)
+✔ C5 status: model, key state and whether an NCBI key is set; never a key value (1.462833ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8482.953004

@@ -1,0 +1,67 @@
+# IMP-03
+# command: node scripts/check-secrets.mjs --tree; file-name checks of RELEASE.md; sha256 of the moved data files and eval/results against the parent commit 7b6ccdb; notice wording comparison
+# commit: 5ccf526ad1eac5497b90a58fa4644cbffdac221c (repository working tree: HEAD, with only the untracked evidence folder added; the package scan runs on the build of the clean copy)
+# environment: Linux 6.12.54-linuxkit; node v22.23.5; npm 10.9.9
+# date: 2026-12-03T18:00:38Z
+
+== key scan (the repository working tree at 5ccf526 plus the untracked evidence folder: the script lists files with git, so it cannot run in a git-archive copy)
+checked 351 repo files for key-shaped values
+no secret values found
+exit 0
+
+== key scan of the built package (backend bundle and page files)
+checked 16 package files; key-shaped values: 0
+
+== file names (must print nothing between the markers)
+-- begin
+-- end
+
+== moved data files: sha256 in 7b6ccdb (public/) vs 5ccf526 (src/frontend/)
+same  8a0df2ce6657a619625e0408  eval-dossiers.json
+same  64e6f8532bf585ff28a7d93c  eval-results.json
+same  83164c05df3775e79d8ed60a  eval-writers.json
+same  8b3a1fb850ffbb5f8a327830  examples/index.json
+same  dc0a9b96db7ab40e353590b6  examples/egfr-non-small-cell-lung-cancer.json
+same  550fbe84da399db70d38032c  examples/kras-pancreatic-cancer.json
+same  f446e2a8010772cf9c08cee2  examples/lrrk2-parkinson-disease.json
+same  05259ea32101a770f97e0f5d  examples/pcsk9-hypercholesterolemia.json
+same  842e3df46953b4ba1efa8514  logo.svg
+
+== eval/results/* and slides/: files changed between 7b6ccdb and 5ccf526
+(nothing above = unchanged)
+
+== tags kept
+live-at-cutoff live-pre-ui-polish 
+
+== notice wording: lines containing the notice phrases, old (public/, 7b6ccdb) vs new (src/, 5ccf526), after removing the leading file name and line number
+[A research aid, not medical advice]
+   old:  1 A research aid, not medical advice.| 1 A research aid, not medical advice. Public data only; never enter patient data. AI can be wrong: check the quotes and open the sources.| 1 A research aid, not medical advice. Public data only, so never enter patient data. AI can be wrong: check the quotes.|
+   new:  1 A research aid, not medical advice.| 1 A research aid, not medical advice. Public data only; never enter patient data. AI can be wrong: check the quotes and open the sources.| 1 A research aid, not medical advice. Public data only, so never enter patient data. AI can be wrong: check the quotes.|
+[Research aid, not medical advice]
+   old:  2 Research aid, not medical advice.|
+   new:  2 Research aid, not medical advice.|
+[licence shown per paper]
+   old:  1 licence shown per paper|
+   new:  1 licence shown per paper|
+
+== evaluation view code: diff of public/eval.js (old) against src/page/eval-view.js (new), changed lines only
+< // Renders eval-results.json. Every value goes through textContent.
+< const $ = (id) => document.getElementById(id);
+< const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k !== null && k !== undefined && 
+> // The evaluation view: renders eval-results.json, eval-dossiers.json and eval-writers.json (static files of the page). Every value goes through textContent.
+> import { $, el } from './dom.js';
+> 
+<   const res = await fetch('/eval-results.json');
+>   const res = await fetch('./eval-results.json');
+<   const res = await fetch('/eval-dossiers.json');
+>   const res = await fetch('./eval-dossiers.json');
+<   const res = await fetch('/eval-writers.json');
+>   const res = await fetch('./eval-writers.json');
+< dossiers().catch(() => {});
+< writers().catch(() => {});
+< main().catch(() => { $('intro').textContent = 'Results could not be loaded.'; });
+> export function loadEval() {
+>   dossiers().catch(() => {});
+>   writers().catch(() => {});
+>   main().catch(() => { $('intro').textContent = 'Results could not be loaded.'; });
+> }

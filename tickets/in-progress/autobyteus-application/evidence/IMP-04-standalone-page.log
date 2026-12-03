@@ -1,0 +1,45 @@
+# IMP-04
+# command: standalone host from the clean copy: node node_modules/@autobyteus/application-devkit/dist/cli.js start --port 18932 --data-dir <empty folder>  (AUTOBYTEUS_INSTALLATION = AutoByteus 1.5.15-beta.8, extracted AppImage), then headless Chromium over CDP: page1.mjs (home, 390x844 layout) and page2.mjs (example, chat, evaluation view, live run); NO key is configured
+# commit: 5ccf526ad1eac5497b90a58fa4644cbffdac221c (clean copy: git archive 5ccf526, npm ci --include=dev)
+# environment: Linux 6.12.54-linuxkit; node v22.23.5; npm 10.9.9
+# date: 2026-12-03T18:01:18Z
+
+== page1: home, setup hint, mobile layout
+form ready true
+{"chips":4,"setupNote":true,"hasTemplateRoot":5,"evalHidden":true,"title":"Drug-target diligencein a minute."}
+{"noticeBottom":588.078125,"formBottom":511.578125,"innerHeight":844,"scrollHeight":1204}
+logs []
+
+== page2: example, chat, evaluation, live run
+{
+ "exampleShown": true,
+ "example": {
+  "title": "EGFR · non-small cell lung cancer",
+  "score": "✓ 19 of 21 claims verified",
+  "claims": 21,
+  "urlLines": 21,
+  "copyButtons": 21,
+  "sourcesListed": 22,
+  "srcItemUrls": 22,
+  "askBar": true,
+  "firstUrl": "https://www.uniprot.org/uniprotkb/P00533/entry"
+ },
+ "chatNote": "!Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to run a dossier.",
+ "eval": {
+  "appHidden": true,
+  "evalHidden": false,
+  "intro": "100 expert-labeled biomedical questions (PubMedQA-L), the same prompt for every ",
+  "rows": 10,
+  "dossierRows": 12,
+  "writerRows": 3,
+  "takeaways": 3,
+  "copyBtn": 1,
+  "nav": "← Back to the app"
+ },
+ "liveError": "Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to run a dossier.",
+ "liveAfter": {
+  "go": "Build dossier",
+  "goDisabled": false
+ },
+ "logs": []
+}

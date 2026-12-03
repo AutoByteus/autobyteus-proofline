@@ -1,0 +1,20 @@
+# IMP-08
+# command: npm run test:live   (gate off: no PROOFLINE_LIVE, no PROOFLINE_LIVE_URL); then with the gate on but no instance URL
+# commit: 5ccf526ad1eac5497b90a58fa4644cbffdac221c (clean copy: git archive 5ccf526, npm ci --include=dev)
+# environment: Linux 6.12.54-linuxkit; node v22.23.5; npm 10.9.9
+# date: 2026-12-03T18:03:18Z
+
+== gate off
+> proofline@0.2.0 test:live
+ok 1 - live Proofline, through its page # SKIP set PROOFLINE_LIVE=1 to run the live checks
+# tests 1
+# pass 0
+# fail 0
+# skipped 1
+
+== PROOFLINE_LIVE=1, no URL
+ok 1 - live Proofline, through its page # SKIP set PROOFLINE_LIVE_URL to the page of a configured Proofline (its configuration must already hold the key)
+# tests 1
+# pass 0
+# fail 0
+# skipped 1
