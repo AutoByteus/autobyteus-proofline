@@ -7,6 +7,7 @@
 | SR-001 | Requirements | Initial coherent baseline (Task autobyteus-50) | N/A | N/A | Ready for Approval | BEH-001..BEH-006, REQ-001..REQ-014, AC-001..AC-011 | Waiting for Ryan: DEC-001..DEC-004 |
 | SR-002 | Requirements | Ryan's delegation; Task updates | N/A | Ready for Approval | Approved | DEC-001..DEC-004, REQ-014, REQ-015..REQ-019, AC-011..AC-015 | Approved; repository created |
 | SR-003 | Design (+ requirement refinements) | Architecture design and probes on v1.5.15-beta.8 | N/A | Approved | Design Ready | DEC-003, DEC-007, REQ-009, REQ-019, AC-004, AC-015; design D-02..D-09 | Ready for architecture review |
+| SR-004 | Design (revision) | ARCH-REV-001 Fail | AR-001..AR-006 | Design Ready (SR-003) | Design Ready | DS-001, C2, C3, C4, interface table, REQ-002/AC-002 wording | Ready for architecture review round 2 |
 
 ## Revision Entries
 
@@ -81,3 +82,22 @@
   - RSK-003: a beta with install-from-a-file.
   - Owner actions: the test key (DEC-003) and the beta.
 - Next action: architecture review
+
+### SR-004 — Design revised for ARCH-REV-001 (AR-001..AR-006)
+
+- Phase and classification: Design, `Revision` (all findings Design Impact; no requirement gap)
+- Trigger: ARCH-REV-001 Fail on SR-003 (`ba71365`); design-review-report.md
+- Each finding was verified against the hackathon code before the revision:
+  - `agent.js` emits without awaiting;
+  - the hard stop and the `TIMEOUT` mapping were in `handlers.js` l.42/51;
+  - the full-text cache is module memory (`fulltext/index.js` l.13);
+  - `request` retries 3 times per attempt, and `chatJson` makes 2 attempts.
+- Resolutions:
+  - AR-001: a route-owned event sender that never throws or rejects (`event-sender.js`), used by `runAgent` unchanged; the close is guarded; a "page closes during a tool call, the process stays up" test.
+  - AR-002: the route owns the hard stop. The signal is `AbortSignal.any([session.signal, hardStop])`, and `TIMEOUT` comes only from `hardStop`. A page close sends no event.
+  - AR-003: the first frame starts the run without blocking the inbound chain, and later frames (text or binary) are ignored. C2 is reworded.
+  - AR-004: REQ-002/AC-002 wording aligned with C6 (root `README.md` allowed). This is a wording-only requirement refinement by the Solution Designer.
+  - AR-005: C3/C4 state the cache owner, its lifetime (the worker process, LRU 120) and the eviction or restart behavior. The answer comes from the abstracts with `fullText: {requested, found}`, and the page re-reads the full text. The option is renamed `paperIds`. The table of module-level state is added.
+  - AR-006: commands get no platform signal. `ask` makes its own 75 s deadline (`TIMEOUT`); `readFullText`'s 20 s budget is its bound.
+- Task size/risk: unchanged, Large / High → architecture review round 2
+- Next action: architecture review of the SR-004 delta

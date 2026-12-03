@@ -2,7 +2,7 @@
 
 - Result: `Architecture Design Complete`. Classified `task_size=Large`, `architectural_risk=High`, so the route is independent architecture review.
 - Package: Project Task `autobyteus-50` (Project `project_f34a9537-07d7-449a-b78f-16368f1aa619`), "Make Proofline an installable AutoByteus application that also runs standalone, built outside the AutoByteus repository with the published SDK and devkit". Requested by `/project_task_manager` (run `project_task_manager_5def73d0ea524e15bf96b1b228286a1b`) at Ryan's direction.
-- Current solution revision: `SR-003`
+- Current solution revision: `SR-004` (revised for ARCH-REV-001 AR-001..AR-006; see solution-revision-record.md SR-004)
 - Repository: `/home/autobyteus/workspace/autobyteus-proofline`
   - remote `origin` = https://github.com/AutoByteus/autobyteus-proofline (public);
   - remote `hackathon` has push disabled.
@@ -66,8 +66,9 @@ Not provable standalone: the node's page isolation (RSK-003). Details are in inv
 - RSK-003: no AutoByteus release has install-from-a-file (autobyteus-46). The acceptance install waits for Ryan's beta.
 - DEC-003 owner action: Ryan creates the key "proofline-autobyteus-tests" and enters it on the test node's setup page himself, before API/E2E.
 - Follow-ups FU-001..FU-003 are in follow-ups.md.
-- Next: architecture review of design-spec.md at SR-003; on Pass, implementation.
+- Next: architecture review of the SR-004 delta; on Pass, implementation.
 
 ## Route record
 
 - 2026-12-03: `get_handoff_rules` → Large/High rule → `/architecture_reviewer`.
+- 2026-12-03: ARCH-REV-001 Fail (AR-001..AR-006, Design Impact) received and verified; design revised (SR-004); `get_handoff_rules` → Large/High rule → `/architecture_reviewer` (round 2).

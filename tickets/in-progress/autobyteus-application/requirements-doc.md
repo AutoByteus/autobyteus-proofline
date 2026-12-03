@@ -3,14 +3,14 @@
 ## Document Status
 
 - Status: `Approved`
-- Current solution revision ID: `SR-003`
+- Current solution revision ID: `SR-004`
 - Package identifier: `autobyteus-application` (Proofline repository)
 - Request / ticket: Project Task `autobyteus-50` (Project `project_f34a9537-07d7-449a-b78f-16368f1aa619`)
 - Requested by: `/project_task_manager` (run `project_task_manager_5def73d0ea524e15bf96b1b228286a1b`), at Ryan's direction (2026-12-03)
 - Requirements owner: Solution Designer
 - Date: 2026-12-03
 - Approved by and reference: `Solution Designer`, on Ryan's delegation. Ryan, 2026-12-03, after the four questions: "So yeah I think you understand the better than me you were to sight" … "You will decide". DEC-001..DEC-004 decided with the recommended options; Ryan informed in this conversation
-- Exact approved requirements baseline / solution revision: this document at SR-003 (REQ-001..REQ-019, AC-001..AC-015)
+- Exact approved requirements baseline / solution revision: this document at SR-004 (REQ-001..REQ-019, AC-001..AC-015)
 - Behavior-defining supplements and their approved versions: none
 
 ## Problem And Desired Outcome
@@ -88,7 +88,7 @@ None. Standalone configuration is a dependency already in progress (autobyteus-3
 | Requirement ID | Requirement | Related Behavior IDs | Priority | Rationale | Feasibility Evidence | Source / Decision Reference |
 | --- | --- | --- | --- | --- | --- | --- |
 | REQ-001 | Proofline lives in its own repository (DEC-001). The repository keeps the hackathon commit history, and new work comes on top. It depends on the AutoByteus framework only through the published `@autobyteus/application-*` packages (0.1.1 or later). | BEH-006 | Must | Task direction (a), constraint | npm 0.1.1 published (autobyteus-45) | Task; DEC-001 |
-| REQ-002 | A release of the repository publishes one package file, `proofline-<version>.tar.gz`, holding exactly `applications/proofline/`, with its SHA-256. It installs on a clean AutoByteus node (≥ the devkit's minimum) through **Settings → Applications → From a file**. The app then appears in Applications and opens its setup page. | BEH-006 | Must | Done-when | Install from a file exists (docs l.132-135) | DEC-007 |
+| REQ-002 | A release of the repository publishes one package file, `proofline-<version>.tar.gz`, holding `applications/proofline/` and the devkit's package `README.md` at its root, nothing else (the docs allow a top-level README, l.129-130), with its SHA-256. It installs on a clean AutoByteus node (≥ the devkit's minimum) through **Settings → Applications → From a file**. The app then appears in Applications and opens its setup page. | BEH-006 | Must | Done-when | Install from a file exists (docs l.132-135) | DEC-007 |
 | REQ-003 | The setup page asks for: the **Nebius Token Factory API key** (secret, required); the **model** (text, default `nvidia/nemotron-3-super-120b-a12b`); and an optional **NCBI API key** (secret). Until the key is set, a dossier run or a question is refused with a message that says where to enter it. Examples and the evaluation page still work. | BEH-006 | Must | Direction (b) | Configuration fields and `secret` kind (autobyteus-37) | DEC-005 |
 | REQ-004 | No key value reaches the page, a model prompt, a log line, a saved run, the package file or the repository. | BEH-006 | Must | Task constraint | `resolveSecret`, worker redaction of exact values (docs l.396-424) | — |
 | REQ-005 | A dossier run in the application behaves as today (BEH-001 preserved), with progress steps shown while it runs. | BEH-001 | Must | Direction (c), (e) | Today: 21 runs, median 21 s, median 100 % verified | — |
@@ -112,7 +112,7 @@ None. Standalone configuration is a dependency already in progress (autobyteus-3
 | Acceptance-Criteria ID | Related Requirement IDs | Related Behavior / Scenario IDs | Preconditions / Trigger | Observable Expected Outcome | Important Alternate Or Failure Outcome | Verification Intent |
 | --- | --- | --- | --- | --- | --- | --- |
 | AC-001 | REQ-001, REQ-011 | SCN-006 | Fresh clone of the repository | `npm ci` installs only public packages (`@autobyteus/application-*` from npm, no `workspace:` and no file links); tests and `pack` pass; `validate` passes with a released AutoByteus | — | CI run log; `npm ls` |
-| AC-002 | REQ-002, REQ-011 | SCN-006 | Tag `v<version>` | Release with `proofline-<version>.tar.gz` and its SHA-256; the file holds exactly `applications/proofline/` | A failing check releases nothing | Release page, `tar -tzf`, `sha256sum` |
+| AC-002 | REQ-002, REQ-011 | SCN-006 | Tag `v<version>` | Release with `proofline-<version>.tar.gz` and its SHA-256; the file holds `applications/proofline/` and the root `README.md`, nothing else | A failing check releases nothing | Release page, `tar -tzf`, `sha256sum` |
 | AC-003 | REQ-002, REQ-003 | SCN-001 | Clean node at or above the devkit's minimum | Install from the file: Proofline in the Applications list; its setup page shows the three fields; the key is stored; the setup page then shows it only as set | Before the key is set: a run is refused with a message naming the setup page | Screenshots; vault entry exists (name only) |
 | AC-004 | REQ-005, REQ-008, REQ-009 | SCN-002 | Configured app | A real dossier (for example KRAS, pancreatic cancer): progress steps appear while it runs; six sections; at least one claim with a verified quote; metrics with cost | Unknown target → "no data" dossier; Token Factory error → a clear error, no hang | Screenshots; the received events saved by the validation (Proofline keeps no run log: D-09) |
 | AC-005 | REQ-006 | SCN-003 | Finished dossier | A question gets an answer whose claims carry checked quotes; full text loads papers and their licence | A question the sources cannot answer → `notFound` | Screenshot; response record |

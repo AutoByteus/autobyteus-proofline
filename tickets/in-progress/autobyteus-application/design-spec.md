@@ -2,8 +2,8 @@
 
 ## Solution And Approval Basis
 
-- Current solution revision ID: `SR-003`
-- Approved requirements baseline: requirements-doc.md at SR-002, approved by the Solution Designer on Ryan's delegation ("You will decide", 2026-12-03); Ryan informed
+- Current solution revision ID: `SR-004` (ARCH-REV-001 AR-001..AR-006 resolved; delta in DS-001, C2..C4, the interface table, the example and tests)
+- Approved requirements baseline: requirements-doc.md at SR-004 (AR-004 wording), approved by the Solution Designer on Ryan's delegation ("You will decide", 2026-12-03); Ryan informed
 - Behavior-defining supplements: none
 - User approval of the design: `Not required` (the Task does not ask for it)
 - Design status: `Ready`
@@ -152,19 +152,26 @@ There is no compatibility path, and no second "server mode".
   | `MODEL_UNREACHABLE` | the model service cannot be reached | "The model service could not be reached." (FU-003) |
   | `MODEL_ERROR` | the model service answers with an error | "Model service returned HTTP <n>." |
   | `SOURCES_UNREACHABLE` | both gene databases failed (FU-001) | "UniProt and Open Targets could not be reached. Please try again in a minute." |
-  | `TIMEOUT` | the run took too long (hard stop 110 s) | today's text |
+  | `TIMEOUT` | the hard-stop signal fired (110 s); derived only from that signal, never from the page's close | "The run took too long and was stopped. Please try again." (today's text) |
   | `FAILED` | any other failure | the error message, at most 200 characters |
 
-- Frames are the SDK's `{kind: 'text', text}`; a binary frame or a second `run` frame on the same connection is answered with `error` code `INVALID_INPUT`.
-- Page closes the socket → `session.signal` aborts the run.
+- Frames are the SDK's `{kind: 'text', text}`. Only the **first** frame counts: a binary first frame, or a text frame that is not a valid run, ends with `error` code `INVALID_INPUT` and close. Every later frame, text or binary, is ignored (AR-003). The first frame starts the run without blocking the inbound frame chain.
+- Page closes the socket → the run's signal aborts; no `error` event is sent, because nobody is listening, and nothing is thrown out of the route (AR-001).
+- Hard stop (REQ-009): 110 s after the run starts (`HARD_STOP_MS = RUN_BUDGET_MS + 20_000`, exported by `agent.js`), the run is aborted and ends with `error` `TIMEOUT` and close (AR-002).
 - The `dossier` event's `noData` keeps its spelling text only when a gene database answered. When both gene databases failed, the run ends with `error` code `SOURCES_UNREACHABLE`: "UniProt and Open Targets could not be reached. Please try again in a minute." (FU-001)
 
 **C3 — Command `ask`**:
-- Input: today's `/api/ask` body `{question, target, disease?, sources, history?, fulltext?}`, with today's limits (`ASK_LIMITS`, ≤ 150 KB).
-- Output `{ok: true, answer, claims, notFound, metrics}`, or `{ok: false, code, message}` with codes `INVALID_INPUT`, `KEY_NOT_SET`, `KEY_UNAVAILABLE`, `MODEL_UNREACHABLE`, `MODEL_ERROR`, `FAILED`.
+- Input: `{question, target, disease?, sources, history?, paperIds?}`, with today's limits (`ASK_LIMITS`, ≤ 150 KB). `paperIds` (was `fulltext`) are paper ids returned by C4's `papers[].id`. They are **references into the backend's full-text cache**, not content (AR-005).
+- Output `{ok: true, answer, claims, notFound, metrics, fullText: {requested, found}}`, or `{ok: false, code, message}` with codes `INVALID_INPUT`, `KEY_NOT_SET`, `KEY_UNAVAILABLE`, `MODEL_UNREACHABLE`, `MODEL_ERROR`, `TIMEOUT`, `FAILED`.
+- Ids that are not in the cache (evicted, or the worker restarted) are skipped. The answer then comes from the abstracts, as today, but no longer silently: `fullText.found < fullText.requested`. The page then shows "answered from abstracts; full text is being reloaded" and calls C4 again for the dossier, so the next question has the passages.
+- Bound (AR-006): commands get no abort signal from the platform (`ApplicationHandlerContext` has none, and the gateway sets no timeout). `ask` therefore makes its own deadline, `AbortSignal.timeout(ASK_DEADLINE_MS = 75_000)`, and passes it to the passage embedding and to `chatJson`. The model call keeps today's 60 s per-request timeout inside it. Expiry → `TIMEOUT` "The question took too long. Please try again." Without this deadline, the model client's retries (3 requests × 2 JSON attempts) could run for minutes.
 
 **C4 — Command `readFullText`**:
 - Input: today's `/api/fulltext` body `{sources, cited?}`.
+- Effect: fills the full-text cache (owner `fulltext/index.js`) with the papers it reads; C3 reads it by `paperIds`.
+  - The cache is in memory of the application worker, LRU, at most 120 papers. It lives as long as that worker process, and no longer.
+  - It holds open-access paper text and embedding vectors, no key and no user data beyond the paper ids.
+- Bound (AR-006): today's 20 s budget (`readFullText`'s own `AbortSignal.timeout`) is the only bound. It ends with `partial: true`, not an error.
 - Output `{ok: true, papers, passages, partial, read, of, ms, tokens}`. `read` and `of` count the papers read and the open-access papers found (capped at 6); the page shows "Read N of M papers" when `read < of` (FU-012).
 - Failure: `{ok: false, code, message}`.
 
@@ -179,8 +186,9 @@ There is no compatibility path, and no second "server mode".
 | UC-001 / SCN-001 | setup page shows three fields; key stored | C1 | vault | Yes (`configurationFields` kinds per docs; probe read the declared default and `NOT_SET`) |
 | UC-002 / SCN-002 | run, steps stream, dossier | C2 | — | Yes (probe: frames stream incrementally; event sizes ≤ 50 KB ≪ 1 MiB) |
 | UC-002 | no key | C5, C2 `KEY_NOT_SET` | — | Yes (probe: `resolveSecret` → `NOT_SET`) |
-| UC-002 | page closed mid-run | C2 `session.signal` | — | Yes (contract field `signal`; checked in implementation) |
-| UC-003 / SCN-003 | ask, full text | C3, C4 | — | Yes (bodies ≤ 150 KB; the gateway's JSON body limit is Fastify's 1 MiB default, to confirm in implementation) |
+| UC-002 | page closed mid-run | C2 run signal, event sender | — | Yes: the run aborts, the sender drops events after the failed send, and no rejection escapes (AR-001; route test) |
+| UC-002 | run exceeds 110 s | C2 `TIMEOUT` from the hard-stop signal | — | Yes (AR-002; route test) |
+| UC-003 / SCN-003 | ask, full text | C3, C4 | — | Yes (bodies ≤ 150 KB; the gateway's JSON body limit is Fastify's 1 MiB default with no override, confirmed by ARCH-REV-001). Cache dependency and deadlines stated in C3/C4 |
 | UC-004 / SCN-004 | examples, evaluation view | static files | — | Yes (no backend) |
 | UC-005 / SCN-005 | standalone start | C1 through the standalone configuration command | standalone vault | Pending autobyteus-39 (RSK-001); without it, C2 `KEY_NOT_SET` (probed) |
 | UC-006 / SCN-006 | release | C6 | release assets | Yes (listing docs) |
@@ -202,13 +210,25 @@ There is no compatibility path, and no second "server mode".
 
 ## Spine Narratives
 
-- DS-001: The route handler owns one run per connection.
-  1. It validates the first frame and reads the settings once; a missing key ends the run with `KEY_NOT_SET` before any network call.
-  2. It creates a model client with the resolved key. The key is held only inside that client, for that run.
-  3. It runs `runAgent(input, {client, emit, signal})`, where `emit` sends a frame.
-  4. It maps thrown errors to C2 codes, closes the connection, and drops the client.
-  The per-run budgets are unchanged and become constants in `agent.js`: 8 tool calls, a 45 s loop, a 90 s run plus 20 s grace, and a 60 000-token cap.
-- DS-002 / DS-003: commands follow the same pattern: settings → client → existing function → `{ok, …}`.
+- DS-001: The route handler owns one run per connection, its signal, its hard stop and its event channel.
+  1. On the first frame it starts the run (`startRun`, not awaited by `onMessage`; the run's promise ends in its own `catch`, so it never rejects). It ignores later frames.
+  2. It builds the run's signal once: `AbortSignal.any([session.signal, hardStop])`, with `hardStop = AbortSignal.timeout(HARD_STOP_MS)`. Both are kept by name, so the end reason is known (AR-002).
+  3. It creates **one route-owned event sender** (`createEventSender(session)`, AR-001). Its contract:
+     - `emit(event)` is synchronous, returns nothing, and **never throws or rejects**;
+     - sends go out in order on one promise chain;
+     - a failed `session.send` marks the sender closed (the page is gone);
+     - after close, events are dropped;
+     - `flush()` resolves when the chain is drained and never rejects.
+     `runAgent` calls `emit` without awaiting it, as today, so this contract is what keeps a closed page from crashing the worker.
+  4. It validates the frame and reads the settings once; a missing key ends with `KEY_NOT_SET` before any network call.
+  5. It creates a model client with the resolved key. The key is held only inside that client, for that run.
+  6. It runs `runAgent(input, {client, emit, signal})`.
+  7. At the end:
+     - success: `done`;
+     - failure: `toProoflineError(err, {hardStop, pageClosed})`, where `hardStop.aborted` → `TIMEOUT`, page closed → nothing is sent, anything else → the error mapping.
+     It then awaits `flush()`, and calls `session.close(1000)` inside its own try/catch, so closing an already-closed session is harmless.
+  The per-run budgets are unchanged and become constants exported from `agent.js`: 8 tool calls, a 45 s loop, `RUN_BUDGET_MS = 90_000`, `HARD_STOP_MS = RUN_BUDGET_MS + 20_000`, and a 60 000-token cap.
+- DS-002 / DS-003: commands follow the same pattern: settings → client → their own deadline (C3: 75 s; C4: 20 s inside `readFullText`) → existing function → `{ok, …}`. A command never throws to the platform: every error becomes `{ok: false, code, message}`.
 
 ## Ownership Map
 
@@ -216,9 +236,10 @@ There is no compatibility path, and no second "server mode".
 | --- | --- |
 | `src/backend/index.js` | composition: `defineApplication` with `queries.status`, `commands.ask`, `commands.readFullText`, `webSocketRoutes['/dossier']` |
 | `src/backend/settings.js` | reading C1 from `context.configuration`, resolving secrets at use, mapping configuration errors to `KEY_NOT_SET`/`KEY_UNAVAILABLE` |
-| `src/backend/dossier-route.js` | DS-001 session lifecycle and the C2 event and error contract |
+| `src/backend/dossier-route.js` | DS-001 session lifecycle: first-frame rule, the run's signal and the hard stop, and the C2 event and error contract |
+| `src/backend/event-sender.js` | the never-throwing, ordered event channel over a session (AR-001) |
 | `src/backend/commands.js` | C3, C4 handlers and the C5 query |
-| `src/backend/errors.js` | the one mapping from thrown errors to C2/C3 codes and messages |
+| `src/backend/errors.js` | the one mapping from thrown errors to C2/C3 codes and messages. `TIMEOUT` comes only from a named deadline signal, never from a guess |
 | `src/backend/model-client.js` (was `src/nebius.js`) | Token Factory chat, JSON extraction with retry, prices, embeddings; created per request from `{apiKey, baseUrl, model}`; network error → `MODEL_UNREACHABLE` |
 | `src/backend/agent.js`, `tools.js`, `verify.js`, `ask.js`, `input.js`, `cost.js`, `sources/*`, `fulltext/*` | today's domain logic, unchanged except: explicit `client` and settings parameters; FU-001 outage result; FU-012 (NCBI key parameter, elink cache, 429 retry, `read`/`of`) |
 | `src/page/*.js` | page logic (today's `public/app.js` split by concern: run view, dossier rendering, chat, full text, evaluation view), bundled into `ui/app.js` |
@@ -248,9 +269,21 @@ As in the Legacy Removal Policy. `public/` moves to `src/frontend/` (static) and
 | --- | --- |
 | `readSettings(context)` | `{model, keyState, ncbiKeySet, resolveKey(): Promise<string>, resolveNcbiKey(): Promise<string|null>}`. `resolveKey` throws `ProoflineError(KEY_NOT_SET|KEY_UNAVAILABLE)` |
 | `createModelClient({apiKey, baseUrl, model})` | `{model, chat, chatJson, prices, embed}` |
-| `runAgent(input, {client, emit, signal})` | as today, plus `client` |
-| `runAsk(input, {client, fulltext, signal})` | as today |
-| `readFullText(pmids, {client, ncbiKey, signal})` | `{papers, passages, partial, read, of, ms, tokens}` |
+| `createEventSender(session)` | `{emit(event): void, flush(): Promise<void>, closed: boolean}`. `emit` never throws or rejects; it sends in order and drops events after the first failed send. `flush` never rejects |
+| `runAgent(input, {client, emit, signal})` | as today, plus `client`. `emit` may be called without `await` |
+| `runAsk(input, {client, signal})` | `input.paperIds` names cached papers (C3). `signal` is the command's own 75 s deadline. Returns today's result plus `fullText: {requested, found}` |
+| `readFullText(pmids, {client, ncbiKey, signal?})` | `{papers, passages, partial, read, of, ms, tokens}`; fills the cache. There is no platform signal; its 20 s budget is the bound |
+| `passageSources(question, paperIds, {client, signal})` | `{sources, tokens, found}` from the cache |
+
+### Module-level state (AR-005)
+
+Three pieces of state are shared by all runs and commands in one application worker, and live as long as it does. None holds a key.
+
+| State | Owner | Shared because | Restart effect |
+| --- | --- | --- | --- |
+| Full-text cache (LRU, 120 papers) | `fulltext/index.js` | C4 fills it, C3 reads it | Reported through C3 `fullText.found`; the page re-reads (above) |
+| Price table | `model-client.js` (keyed by `baseUrl`; prices only) | One `/models` call per worker | Fetched again on the next run |
+| NCBI request pacing (one queue) and, with FU-012, the elink result cache | `sources/pubmed.js`, `fulltext/providers/ncbi-pmc.js` | NCBI limits requests per IP or key, so the pacing must span all runs | Pacing and cache restart empty |
 
 ## Existing Capability / Subsystem Reuse Check
 
@@ -279,7 +312,7 @@ As in the Legacy Removal Policy. `public/` moves to `src/frontend/` (static) and
 | `src/page/*.js` | Move + Modify (from `public/app.js`, `eval.js`, `fulltext-summary.js`) | transport calls; split under 300 lines each |
 | `src/frontend/{style.css,logo.svg,icon.svg,examples/*,eval-*.json}` | Move | unchanged content (style: FU-004) |
 | `public/eval.html` | Remove | replaced by the evaluation view (same content and wording) |
-| `test/*.test.js` | Modify | import paths; settings and error mapping; dossier-route with a fake session and a fake model client; commands; FU-001, FU-003, FU-012 cases; `http-surface` and limits tests removed |
+| `test/*.test.js` | Modify | import paths; settings and error mapping; dossier-route with a fake session and a fake model client; commands; FU-001, FU-003, FU-012 cases; `http-surface` and limits tests removed. Route tests:<br>- **page closes during a tool call**: the fake session's `send` rejects after close, and the test process records no `unhandledRejection` and stays up (AR-001);<br>- **hard stop**: with a short injected `HARD_STOP_MS`, a stalled fake client ends in `TIMEOUT`, while a page close ends with no event (AR-002);<br>- **later frames ignored**, and a binary first frame → `INVALID_INPUT` (AR-003).<br>Command tests: `ask` with paper ids not in the cache returns `fullText.found = 0` with an answer; `ask` deadline → `TIMEOUT` (AR-005, AR-006) |
 | `test/live/dossier.live.test.js` | Add | gated by `PROOFLINE_LIVE=1` and `PROOFLINE_LIVE_URL` (a running standalone instance whose configuration holds the key, D-08). It opens the app page in headless Chromium (CDP, no npm dependency, as the probe's driver) and runs KRAS, an alias, and a junk word, collecting the events the page shows. It never reads, holds or prints the key; skipped with its reason when the gate or URL is missing |
 | `eval/*.js`, `eval/env.js` | Modify / Add | imports follow the move; the env-file reader moves to `eval/env.js` for the offline harness only |
 | `.github/workflows/ci.yml` | Add | push and PR: `npm ci --include=dev`, `npm test`, key scan, `npm run build`, download a released AutoByteus Linux x64 AppImage (pinned tag `v1.5.15-beta.8` or later, `GH_TOKEN`), extract, `validate` |
@@ -292,26 +325,52 @@ As in the Legacy Removal Policy. `public/` moves to `src/frontend/` (static) and
 ## Concrete Examples / Shape Guidance
 
 ```js
+// src/backend/event-sender.js (shape) — the one channel the run writes to; never throws, never rejects (AR-001)
+export function createEventSender(session) {
+  let chain = Promise.resolve();
+  const state = { closed: false };
+  const emit = (event) => {
+    if (state.closed) return;
+    const text = JSON.stringify(event);
+    chain = chain.then(() => (state.closed ? undefined : session.send(text))).catch(() => { state.closed = true; });
+  };
+  return { emit, flush: () => chain, get closed() { return state.closed; } };
+}
+
 // src/backend/dossier-route.js (shape)
 export const dossierRoute = {
   path: '/dossier',
-  open: (_request, session, context) => ({
-    onMessage: once(async (frame) => {                       // frame = {kind:'text', text}
-      const send = (event) => session.send(JSON.stringify(event));
-      try {
-        const input = parseRunFrame(frame);                  // INVALID_INPUT unless kind 'text' with a valid run
-        const settings = await readSettings(context);
-        const client = createModelClient({ apiKey: await settings.resolveKey(), baseUrl: TOKEN_FACTORY_URL, model: settings.model });
-        await runAgent(input, { client, emit: send, signal: session.signal });
-        await send({ type: 'done' });
-      } catch (err) {
-        await send({ type: 'error', ...toProoflineError(err, session.signal) });
-      } finally {
-        await session.close(1000, 'done');
-      }
-    }),
-  }),
+  open: (_request, session, context) => {
+    let started = false;
+    return {
+      onMessage: (frame) => {                       // frame = {kind:'text', text} | {kind:'binary', data}
+        if (started) return;                        // later frames are ignored (AR-003)
+        started = true;
+        runSession(frame, session, context).catch(() => {}); // not awaited: the inbound chain stays free; last-resort guard, runSession is built not to reject
+      },
+    };
+  },
 };
+
+async function runSession(frame, session, context, hardStopMs = HARD_STOP_MS) {
+  const hardStop = AbortSignal.timeout(hardStopMs);                     // AR-002: the one hard-stop owner
+  const signal = AbortSignal.any([session.signal, hardStop]);
+  const events = createEventSender(session);
+  try {
+    const input = parseRunFrame(frame);                                 // INVALID_INPUT
+    const settings = await readSettings(context);
+    const client = createModelClient({ apiKey: await settings.resolveKey(), baseUrl: TOKEN_FACTORY_URL, model: settings.model });
+    events.emit({ type: 'start', runId: newRunId(), input, model: client.model });
+    await runAgent(input, { client, emit: events.emit, signal });
+    events.emit({ type: 'done' });
+  } catch (err) {
+    const failure = toProoflineError(err, { hardStop, pageClosed: session.signal.aborted || events.closed });
+    if (failure) events.emit({ type: 'error', ...failure });          // null when the page is gone
+  } finally {
+    await events.flush();
+    try { await session.close(1000, 'done'); } catch { /* already closed */ }
+  }
+}
 ```
 
 ## Backward-Compatibility Rejection Log (Mandatory)
