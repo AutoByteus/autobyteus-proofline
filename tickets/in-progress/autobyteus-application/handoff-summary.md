@@ -1,6 +1,6 @@
 # Handoff Summary — autobyteus-application (autobyteus-50)
 
-Delivery round `DR-002` (rerouted before the tag). Read with `release-deployment-report.md` (the integration, verification, release decision and release record), `docs-sync-report.md` and `delivery-revision-record.md`.
+Delivery round `DR-003`. Read with `release-deployment-report.md` (the integration, verification, release decision and release record), `docs-sync-report.md` and `delivery-revision-record.md`.
 
 ## What this ticket delivers
 
@@ -13,19 +13,20 @@ Proofline, a drug-target diligence tool that began as a hackathon server with a 
 ## Verified
 
 - Judged from the evidence in `release-deployment-report.md` (Verification table): every acceptance criterion is `Proven` or covered by an explicit decision. Accepted unverified risk (`DEC-010`, this round only): `AC-004`, `AC-005`, `AC-014` (the live model and the NCBI key paths), the real-key half of `AC-007`, the keyed standalone run of `AC-008`, and `AC-015` against a configured instance. The loopback model stand-in is the one mock; the real public sources, worker, vault, isolation frame and WebSocket route were real.
-- The release's own checks, rerun by delivery on `9299a70` from fresh clones (`DEL-04`): the `ci.yml` steps with the real tools (106 tests, 0 skipped; key scan; build; `validate` with AutoByteus `1.5.15-beta.8`), the `release.yml` steps (a good tag, a wrong tag, a stray file, a missing README, a pre-release), file names, tree scan, gitleaks (11 findings, all model names or file names), and the kept hackathon history.
+- The release's own checks, rerun by delivery on `5ad04ef` from fresh clones (`DEL-07`): the `ci.yml` steps with the real tools (118 tests, 0 skipped; key scan; build; `validate` with AutoByteus `1.5.15-beta.8`), the `release.yml` steps (a good tag, a wrong tag, a stray file, a missing README, a pre-release), file names, tree scan, gitleaks (1 finding in the 7 new commits, a list of file names), and the kept hackathon history (also rerun on `9299a70`, `DEL-04`).
 - **Round `DR-001`'s finding, resolved:** the durable pipeline test (`test/release-workflow.test.js`) skipped four of its tests now and then while `npm test` exited 0, because it archived the shared temporary folder to decide whether `tar` worked. API/E2E fixed it (the skip is decided from the tools' names; on CI a skip fails), and delivery confirmed it from a fresh clone: 8 of 8 whole-suite runs with `skipped 0`, and 0 of 30 runs under churn (the old file: 3 of 8 and 3 of 30) (`DEL-03`).
+- **Round `DR-002`'s finding, resolved:** the first `ci` run on `main` hung: the page test's browser did not answer in 15 s, the test helper left it running and threw an unclear `TypeError`, and `npm test` never ended (the job had no time limit). API/E2E fixed it (the helper kills what it starts on every path, bounds every wait, captures the browser's stderr, retries once and reports a recovered start; the CI job ends after 20 minutes and the test step after 10), and delivery confirmed it from a fresh clone: a browser that never opens its port fails in 60 s with the reasons and leaves nothing running, one that exits at once fails in 1 s, and 6 of 6 whole-suite runs give 118/118 (`DEL-06`). Why the runner's Chrome did not answer stays unexplained; the next time, the log says why.
 
 ## Docs updated by delivery
 
-`TESTING.md`: one sentence of the pipeline-test bullet now states the rule and its reason instead of one incident's frequency. `README.md`, `DESIGN.md` and `RELEASE.md` were read against the final behavior: no change needed. Details in `docs-sync-report.md`.
+`TESTING.md`: one sentence of the pipeline-test bullet now states the rule and its reason instead of one incident's frequency (`DR-002`), and the page-tests bullet says that the line `# browser helper: started on attempt 2 of 2 after: …` is printed in every run by the helper's own test, so only lines with another reason are real recovered starts (`DR-003`). `RELEASE.md`: the Workflow Reference states the `ci.yml` job's time limits (`DR-003`). `README.md` and `DESIGN.md` were read against the final behavior: no change needed. Details in `docs-sync-report.md`.
 
 ## Where the release stands
 
 See "Release / Publication / Deployment" in `release-deployment-report.md`; this section is updated after each step.
 
-- Finalization into `origin/main`: done. The ticket branch (`0f320f9`) was merged with `--no-ff` into `main` as `76af755` and pushed; `ci` is green on the branch (run `47191649284`). On `main` the first `ci` run hung in the page test when Chrome did not answer in 15 s (run `47191938938`, attempt 1; attempt 2 passed): the test helper leaves the browser running after a failed start and the job has no timeout (`DEL-05`). Rerouted to API/E2E (`DR-002`).
-- Release `v0.2.0`: not cut. The tag waits for that fix, because `release.yml` runs `ci.yml` first and the same hang on the tag would stall the release job for up to six hours.
+- Finalization into `origin/main`: `DR-002` merged the ticket branch (`0f320f9`) as `76af755`; `DR-003` merges the rest (to be updated after the step).
+- Release `v0.2.0`: not cut at the time of writing (to be updated after each step).
 
 ## Open items and follow-ups
 

@@ -1,0 +1,84 @@
+# Delivery check DEL-06: the reproduction of DEL-05 (the page test's browser start-up hang) repeated on the fixed head (autobyteus-50, DR-003)
+# Command: bash DEL-06-fix-confirmation.script.sh <fresh clone with node_modules at 5ad04ef> <scratch> <log>
+# Commit: 5ad04ef
+# environment: Linux aarch64 (linuxkit 6.12), root, Node v22.23.5, npm 10.9.9, GNU tar 1.35, gitleaks 8.30.1, Chromium 156; fresh clones under env -i; engine AutoByteus v1.5.15-beta.8 linux-arm64 AppImage (sha256 a58b067ea5e490cd…, the value of its release record)
+# Date: 2026-12-03T22:05-22:08Z
+# ----
+# commit: 5ad04ef   host: Linux aarch64, Node v22.23.5, 10 CPUs   date: 2026-12-03T22:05:12Z
+
+== A. DEL-05 part B on the fixed head: a browser that starts and never opens its DevTools port (stand-in: exec sleep 300), CHROME_BIN=<stand-in>, node --test test/page.test.js under 'timeout 150'; the old helper: exit 124 (still running), the TypeError, the stand-in left alive
+   exit=1 after 60 s (124 = still running at the limit)
+TAP version 13
+# Subtest: the rendered page
+not ok 1 - the rendered page
+  ---
+  duration_ms: 60377.686111
+  type: 'test'
+  location: '/root/.autobyteus-e2e/ab50-dr003/ci/work/test/page.test.js:32:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Chromium did not start (/root/.autobyteus-e2e/ab50-dr003/skip/standin/hang.sh):
+      attempt 1 of 2: no DevTools answer on port 42751 in 30 s; the browser was still running; its stderr: stand-in browser: started, will never open a DevTools port
+      attempt 2 of 2: no DevTools answer on port 36171 in 30 s; the browser was still running; its stderr: stand-in browser: started, will never open a DevTools port
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    launchBrowser (file:///root/.autobyteus-e2e/ab50-dr003/ci/work/test/helpers/browser.js:96:18)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///root/.autobyteus-e2e/ab50-dr003/ci/work/test/page.test.js:35:19)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60481.026444
+   stand-in browsers still running afterwards: 0
+
+== B. a browser that exits at once with status 3 (stand-in), same command
+   exit=1 after 1 s
+TAP version 13
+# Subtest: the rendered page
+not ok 1 - the rendered page
+  ---
+  duration_ms: 545.677834
+  type: 'test'
+  location: '/root/.autobyteus-e2e/ab50-dr003/ci/work/test/page.test.js:32:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Chromium did not start (/root/.autobyteus-e2e/ab50-dr003/skip/standin/crash.sh):
+      attempt 1 of 2: the browser stopped before it answered on DevTools port 42105; the browser exited with status 3; its stderr: stand-in browser: cannot open display
+      attempt 2 of 2: the browser stopped before it answered on DevTools port 42177; the browser exited with status 3; its stderr: stand-in browser: cannot open display
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    launchBrowser (file:///root/.autobyteus-e2e/ab50-dr003/ci/work/test/helpers/browser.js:96:18)
+    async TestContext.<anonymous> (file:///root/.autobyteus-e2e/ab50-dr003/ci/work/test/page.test.js:35:19)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 620.935501
+
+== C. the whole suite (npm test) 6 times with the real browser, env -i, os.tmpdir() = /tmp; DEL-05: the old helper left a hung run in 1 of 4 GitHub runs
+   run 1: # browser helper: started on attempt 2 of 2 after: attempt 1 of 2: the browser stopped before it answered on DevTools port 36315; the browser exited with status 9; its stderr: stand-in browser: the first start fails # tests 118 # pass 118 # fail 0 # skipped 0  ; browser processes with the test profile name still running: 0
+   run 2: # browser helper: started on attempt 2 of 2 after: attempt 1 of 2: the browser stopped before it answered on DevTools port 33077; the browser exited with status 9; its stderr: stand-in browser: the first start fails # tests 118 # pass 118 # fail 0 # skipped 0  ; browser processes with the test profile name still running: 0
+   run 3: # browser helper: started on attempt 2 of 2 after: attempt 1 of 2: the browser stopped before it answered on DevTools port 46879; the browser exited with status 9; its stderr: stand-in browser: the first start fails # tests 118 # pass 118 # fail 0 # skipped 0  ; browser processes with the test profile name still running: 0
+   run 4: # browser helper: started on attempt 2 of 2 after: attempt 1 of 2: the browser stopped before it answered on DevTools port 34287; the browser exited with status 9; its stderr: stand-in browser: the first start fails # tests 118 # pass 118 # fail 0 # skipped 0  ; browser processes with the test profile name still running: 0
+   run 5: # browser helper: started on attempt 2 of 2 after: attempt 1 of 2: the browser stopped before it answered on DevTools port 45611; the browser exited with status 9; its stderr: stand-in browser: the first start fails # tests 118 # pass 118 # fail 0 # skipped 0  ; browser processes with the test profile name still running: 0
+   run 6: # browser helper: started on attempt 2 of 2 after: attempt 1 of 2: the browser stopped before it answered on DevTools port 36619; the browser exited with status 9; its stderr: stand-in browser: the first start fails # tests 118 # pass 118 # fail 0 # skipped 0  ; browser processes with the test profile name still running: 0
+
+== RESULT Pass:
+   A: a browser that starts and never opens its DevTools port: the page test fails with exit 1 after 60 s (two starts of 30 s) with 'Chromium did not start', each attempt's reason and the browser's own stderr; 0 stand-in browsers left (the old helper: exit 124 after the limit, a TypeError, the browser left running; DEL-05).
+   B: a browser that exits at once with status 3: exit 1 after 1 s, the Error names the exit status and its message.
+   C: 6 of 6 whole-suite runs '# tests 118 # pass 118 # fail 0 # skipped 0', 0 browser processes left. Each run prints exactly one '# browser helper: started on attempt 2 of 2 after: … stand-in browser: the first start fails': the helper's own test fails a stand-in's first start on purpose, so that line is expected in every run (TESTING.md says so since DR-003); a line with another reason is a real recovered start.

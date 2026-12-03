@@ -49,5 +49,5 @@ How a verified change in this repository is finalized and released. Read it befo
 
 ## Workflow Reference
 
-- `.github/workflows/ci.yml`: push, pull request and the release workflow: `npm ci --include=dev`, `npm test`, the key scan, `npm run build`, and `validate` with the engine of the AutoByteus release named in the workflow (`AUTOBYTEUS_RELEASE`).
+- `.github/workflows/ci.yml`: push, pull request and the release workflow: `npm ci --include=dev`, `npm test`, the key scan, `npm run build`, and `validate` with the engine of the AutoByteus release named in the workflow (`AUTOBYTEUS_RELEASE`). The job ends after 20 minutes and its `npm test` step after 10, so a hung check fails the run (and the release job that waits for it) instead of stalling it.
 - `.github/workflows/release.yml`: tag `v*`: `ci.yml`, the tag check, the package file and its SHA-256, the GitHub release.
