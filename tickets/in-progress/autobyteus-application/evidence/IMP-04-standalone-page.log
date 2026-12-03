@@ -1,9 +1,9 @@
 # IMP-04
 # command: standalone host from the clean copy: node node_modules/@autobyteus/application-devkit/dist/cli.js start --port 18932 --data-dir <empty folder>  (AUTOBYTEUS_INSTALLATION = AutoByteus 1.5.15-beta.8, extracted AppImage), then headless Chromium over CDP: page1.mjs (home, 390x844 layout), page1b.mjs (the two model lines), page2.mjs (example, chat, evaluation view, live run); NO key is configured, the model is the default
-# commit: f881aed303f394716a1a7dcfdf4dcd1a6459120e (clean copy: git archive f881aed, npm ci --include=dev)
+# commit: 639cc7251af0bdcfcabacdcee99c0c5b2ff881b8 (clean copy: git archive 639cc72, npm ci --include=dev)
 # environment: Linux 6.12.54-linuxkit; node v22.23.5; npm 10.9.9
-# date: 2026-12-03T18:16:42Z
-# note: rerun after the CR-001 fix; the first run on 5ccf526 is in the history of this file (commit c299753)
+# date: 2026-12-03T18:23:18Z
+# note: rerun after the CR-002 fix; earlier runs (5ccf526, f881aed) are in the history of this file
 
 == page1: home, setup hint, mobile layout
 form ready true

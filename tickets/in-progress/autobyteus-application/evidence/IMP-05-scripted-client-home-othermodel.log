@@ -1,8 +1,8 @@
 # IMP-05
 # command: page4.mjs: the home view of the same scripted page with another model configured (?s=othermodel), the two model lines
-# commit: f881aed303f394716a1a7dcfdf4dcd1a6459120e (clean copy: git archive f881aed, npm ci --include=dev)
+# commit: 639cc7251af0bdcfcabacdcee99c0c5b2ff881b8 (clean copy: git archive 639cc72, npm ci --include=dev)
 # environment: Linux 6.12.54-linuxkit; node v22.23.5; npm 10.9.9
-# date: 2026-12-03T18:17:24Z
-# note: rerun after the CR-001 fix; the first run on 5ccf526 is in the history of this file (commit c299753)
+# date: 2026-12-03T18:23:53Z
+# note: rerun after the CR-002 fix; earlier runs (5ccf526, f881aed) are in the history of this file
 
 ["Llama-3.3-70B-Instruct on Nebius Token Factory","Llama-3.3-70B-Instruct on Nebius Token Factory"]

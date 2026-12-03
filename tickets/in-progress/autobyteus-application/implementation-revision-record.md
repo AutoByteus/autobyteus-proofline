@@ -8,6 +8,7 @@ The current code and `implementation-handoff.md` remain authoritative. This reco
 | --- | --- | --- | --- | --- | --- |
 | IR-001 | Architecture reviewer, ARCH-REV-002 on SR-004 (Pass, 9.9/10), round 2: "implement the design" | N/A (AR-007 carried, Low) | `Initial Baseline` | `SR-004`, `ARCH-REV-001`, `ARCH-REV-002`; `CRR-*` `N/A`; `API-REV-*` `N/A`; `DR-*` `N/A` | Initial implementation complete at `5ccf526`; 92 tests pass; build and `validate` pass on beta.8; ready for source review |
 | IR-002 | Code reviewer, CRR-001 (Fail, 8.8 on category 8; average 9.5), round 1: "Local Fix" | CR-001 | `Local Fix` | `CRR-001`; `SR-*` `N/A`; `ARCH-REV-*` `N/A`; `API-REV-*` `N/A`; `DR-*` `N/A` | Fixed at `f881aed`; 96 tests pass; checks IMP-01..IMP-07 rerun; ready for the targeted delta review |
+| IR-003 | Code reviewer, CRR-002 (Fail; CR-001 resolved, one new Low finding), targeted delta on IR-002 | CR-002 | `Local Fix` | `CRR-002`; `SR-*` `N/A`; `ARCH-REV-*` `N/A`; `API-REV-*` `N/A`; `DR-*` `N/A` | Fixed at `639cc72`; 96 tests pass; IMP-01..IMP-07 rerun; ready for the targeted delta review |
 
 ## Revision Entries
 
@@ -62,3 +63,29 @@ The current code and `implementation-handoff.md` remain authoritative. This reco
 - Local validation and result: IMP-01 (96/96), IMP-02, IMP-03, IMP-04, IMP-05 (with `othermodel` and two new screenshots), IMP-06, IMP-07 (50/50) rerun on `f881aed` and `Pass`; IMP-08 stands from `5ccf526` (nothing it exercises changed). The new tests fail with the old behavior put back (checked by temporary revert, then restored).
 - Next recipient or routing: `/code_reviewer` for the targeted delta review (the rule for an implementation-owned Local Fix on a Large / High package).
 - Remaining limitations or risks: as in IR-001, except FU-004 is closed. The trust strip and footer switch from the default wording to the configured model when the `status` query answers (a short moment), and keep the default wording if the status cannot be read. A real node with a non-default model was not exercised (no key and no way to set the model in the standalone host before autobyteus-39); the scripted client and the backend tests cover it.
+
+### IR-003 — One owner for the default model and its name (CR-002, Local Fix)
+
+- Triggering role, report path, and round: `/code_reviewer`, `/home/autobyteus/workspace/autobyteus-proofline/tickets/in-progress/autobyteus-application/code-review-report.md` (CRR-002, targeted delta on IR-002 at `f881aed`).
+- Triggering finding IDs: `CR-002` (Low, categories 2 and 5): `DEFAULT_MODEL` and `modelName` had two owners (`settings.js` and `src/page/model-name.js`), held equal only by a test, and `agent.js` imported `settings.js`, the configuration owner, against the one-way rule of DESIGN.md.
+- Classification: `Local Fix`
+- Prior authoritative result: IR-002, code commit `f881aed` (CR-001 resolved by CRR-002).
+- Current authoritative result: code commit `639cc7251af0bdcfcabacdcee99c0c5b2ff881b8` (on `b79616b`, the review commit); the documents and evidence of this round are in the commit above it.
+- Related solution revision IDs: `N/A`
+- Related architecture-review revision IDs: `N/A`
+- Related code-review revision IDs: `CRR-001`, `CRR-002`
+- Related API/E2E revision IDs: `N/A`
+- Related delivery revision IDs: `N/A`
+- Why this baseline or implementation revision is recorded: one rule should have one owner. The two copies could drift (a test was the only guard), and the run pipeline reached into the configuration owner for a pure naming function.
+- Approved behavior or requirement IDs affected: none changed. Behavior is the same as IR-002 (BEH-001 run status; REQ-003 model setting); only where the rule lives changed.
+- Implementation delta:
+  - **New** `src/shared/model-name.js`: `DEFAULT_MODEL` and `modelName`, pure, no imports (bundled into both sides by the devkit's esbuild; the built bundles each hold one copy and no import of it).
+  - **Deleted**: `src/page/model-name.js`; the `DEFAULT_MODEL` and `modelName` definitions in `src/backend/settings.js` (it no longer exports them).
+  - **Imports changed** to `../shared/model-name.js`: `src/backend/settings.js`, `src/backend/commands.js`, `src/backend/agent.js`, `src/page/main.js`, `src/page/progress.js`. After the change no domain module imports `settings.js`.
+  - **Tests**: `test/model-name.test.js` narrowed to the naming cases once; the manifest-default check stays in `test/manifest.test.js` (import path changed, so it is not written twice); `test/settings.test.js` import path; `test/isolation.test.js` also scans `src/shared/*`.
+  - **Docs**: `DESIGN.md` (one-owner list, one-way rule, "Naming the model"), `README.md` (layout).
+- Changed files or areas: `git show --stat 639cc72` (13 files, 28 insertions, 36 deletions).
+- Also found and recorded (not part of CR-002): the devkit's `dev` does not watch `src/page` or `src/shared` (FU-005). `README.md` corrected in commit `6dae555` (documentation only).
+- Local validation and result: IMP-01 (96/96), IMP-02 (build; both bundles contain the module once; `validate` on beta.8 "Package is valid"), IMP-03, IMP-04 (the real page in a standalone host), IMP-05 (scripted client, `othermodel`), IMP-06, IMP-07 (58/58 and the import grep) rerun on `639cc72` and `Pass`; IMP-08 stands from `5ccf526`.
+- Next recipient or routing: `/code_reviewer` for the targeted delta review.
+- Remaining limitations or risks: as in IR-002. Unchanged: a real node with a non-default model was not exercised (no key, and the model cannot be set in the standalone host before autobyteus-39). `autobyteus-app dev` itself was not run; its watch list was checked with the devkit's own watcher: `src/page` and `src/shared` are not watched (FU-005, README states the workaround).

@@ -1,9 +1,9 @@
 # IMP-01
 # command: npm test   (excerpt: every 'ok'/'not ok' result line and the summary; the full log is IMP-01-npm-test.log)
-# commit: f881aed303f394716a1a7dcfdf4dcd1a6459120e (clean copy: git archive f881aed, npm ci --include=dev)
+# commit: 639cc7251af0bdcfcabacdcee99c0c5b2ff881b8 (clean copy: git archive 639cc72, npm ci --include=dev)
 # environment: Linux 6.12.54-linuxkit; node v22.23.5; npm 10.9.9
-# date: 2026-12-03T18:16:12Z
-# note: rerun after the CR-001 fix; the first run on 5ccf526 is in the history of this file (commit c299753)
+# date: 2026-12-03T18:22:50Z
+# note: rerun after the CR-002 fix; earlier runs (5ccf526, f881aed) are in the history of this file
 
 ok 1 - unknown symbol plus unrelated PubMed hits ends in "no data" and never calls the writer
 ok 2 - a junk word that both databases still answer with a closest hit ("cancer") ends in "no data"
@@ -75,8 +75,8 @@ ok 67 - a request that times out by itself is MODEL_UNREACHABLE
 ok 68 - chatJson asks once more with a correction when the answer is not JSON
 ok 69 - embeddings: ordered by index, batched, token count summed; an HTTP error is not retried
 ok 70 - prices are read once per base URL and then served from the table (prices only, no key)
-ok 71 - the default model is the same in the manifest, the backend and the page, and keeps the name the page shipped with
-ok 72 - another model is named by its id without the vendor prefix; the page and the backend agree on every shape
+ok 71 - the default model keeps the name the page shipped with
+ok 72 - another model is named by its id without the vendor prefix
 ok 73 - the NCBI key is sent as api_key only when there is one, and an error never contains it
 ok 74 - HTTP 429 is retried with backoff and then succeeds; any other status is not retried
 ok 75 - calls from concurrent runs share one queue with a gap (faster with a key)
