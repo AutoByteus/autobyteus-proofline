@@ -1,7 +1,8 @@
 // The release pipeline's own steps, run for real (REQ-002, REQ-011, AC-002): the tag check, the package file and its checksum, the entry check and the
 // publish flags, taken from the very `run:` blocks of .github/workflows/release.yml, on a small fake package in a temporary folder. No network: `gh` is a
-// recording stand-in. When a step is renamed or edited so that it no longer does this, the test says which. Skips without GNU tar and sha256sum, which the
-// release runner has.
+// recording stand-in. When a step is renamed or edited so that it no longer does this, the test says which. The four tests that run the steps skip only where
+// the tools are not the release runner's: `tar --version` does not say GNU tar, or there is no `sha256sum` (the reason is printed). Where they are there the tests
+// run, and a tar that rejects the options fails a test; on CI (the `CI` variable) a skip is itself a failure.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -17,8 +18,20 @@ const TAG_STEP = 'The tag must equal the package version';
 const PACKAGE_STEP = 'Make the package file and its checksum';
 const PUBLISH_STEP = 'Publish the GitHub release';
 
-const probe = spawnSync('tar', ['--sort=name', '--owner=0', '--group=0', '--numeric-owner', '-cf', '/dev/null', '-C', tmpdir(), '--no-recursion', '.']);
-const skip = probe.status === 0 && spawnSync('sha256sum', ['--version']).status === 0 ? false : 'needs GNU tar (--sort, --owner) and sha256sum, as on the release runner';
+// Why the step-running tests cannot run here, or false. It reads each tool's identity (`--version`) and archives nothing: an archive of a shared folder, the
+// system's temporary folder for one, exits 1 with "file changed as we read it" whenever another process writes there, and a check that turned the tests off on
+// that exit skipped them now and then while `npm test` still exited 0. `run` is injectable, so the decision is tested without the tools.
+function toolsProblem(run = (cmd, args) => spawnSync(cmd, args, { encoding: 'utf8' })) {
+  const tar = run('tar', ['--version']);
+  if (tar.error || tar.status !== 0) return 'tar was not found';
+  const tarName = String(tar.stdout).split('\n')[0];
+  if (!/GNU tar/.test(tarName)) return `tar is not GNU tar (${tarName})`;
+  const sum = run('sha256sum', ['--version']);
+  if (sum.error || sum.status !== 0) return 'sha256sum was not found';
+  return false;
+}
+const problem = toolsProblem();
+const skip = problem ? `needs GNU tar and sha256sum, as on the release runner: ${problem}` : false;
 
 // The `run:` block of the step with this name: the lines under `run: |`, de-indented.
 function stepRun(text, name) {
@@ -77,6 +90,36 @@ test('ci.yml: install with the dev dependencies, test, scan, build, validate wit
   assert.ok(steps.every((i, k) => i >= 0 && (k === 0 || i > steps[k - 1])), `ci.yml does not run install, tests, key scan, build and validate in that order: ${steps}`);
   assert.match(ci, /^  AUTOBYTEUS_RELEASE: v\d+\.\d+\.\d+(-beta\.\d+)?$/m);
   assert.match(ci, /gh release download "\$\{AUTOBYTEUS_RELEASE\}" --repo AutoByteus\/autobyteus-workspace --pattern '\*linux-x64\*\.AppImage'/);
+});
+
+test('the tools check reads each tool\'s identity and archives nothing, so a busy folder cannot turn the step-running tests off', () => {
+  const calls = [];
+  const busy = (cmd, args) => {
+    calls.push([cmd, ...args]);
+    if (args.join(' ') !== '--version') return { status: 1, stdout: '', stderr: 'tar: .: file changed as we read it' };
+    return { status: 0, stdout: cmd === 'tar' ? 'tar (GNU tar) 1.35\nCopyright (C) 2023 Free Software Foundation, Inc.\n' : 'sha256sum (GNU coreutils) 9.4\n' };
+  };
+  assert.equal(toolsProblem(busy), false);
+  assert.deepEqual(calls, [['tar', '--version'], ['sha256sum', '--version']]);
+});
+
+test('the tools check names what is missing: no tar, a tar that is not GNU (macOS), no sha256sum', () => {
+  const gnu = (cmd) => ({ status: 0, stdout: cmd === 'tar' ? 'tar (GNU tar) 1.35\n' : 'sha256sum (GNU coreutils) 9.4\n' });
+  assert.match(toolsProblem(() => ({ error: new Error('spawn tar ENOENT'), status: null })), /^tar was not found$/);
+  assert.match(toolsProblem((cmd) => (cmd === 'tar' ? { status: 0, stdout: 'bsdtar 3.5.3 - libarchive 3.5.3\n' } : gnu(cmd))), /^tar is not GNU tar \(bsdtar 3\.5\.3/);
+  assert.match(toolsProblem((cmd) => (cmd === 'sha256sum' ? { error: new Error('spawn sha256sum ENOENT'), status: null } : gnu(cmd))), /^sha256sum was not found$/);
+});
+
+test('on CI the step-running tests cannot be skipped: a missing tool fails here', () => {
+  if (process.env.CI) assert.equal(skip, false, `the step-running tests would be skipped on CI: ${skip}`);
+});
+
+test('the GNU tar here accepts the options the package step uses (a failure is loud, never a skip)', { skip }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'proofline-tar-'));
+  try {
+    const r = spawnSync('tar', ['--sort=name', '--owner=0', '--group=0', '--numeric-owner', '-cf', '/dev/null', '-C', dir, '--no-recursion', '.'], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `tar rejects the package step's options: ${r.stderr}`);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('the tag check passes for the package version and records it; any other tag fails with a message and records nothing', { skip }, () => {

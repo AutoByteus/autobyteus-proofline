@@ -1,0 +1,31 @@
+# command: probes/api-17-skip-churn.sh /home/autobyteus/workspace/autobyteus-proofline 8a6da86 /home/autobyteus/workspace/autobyteus-proofline/test/release-workflow.test.js <scratch> 40
+# commit: old file at 8a6da86; fixed file = /home/autobyteus/workspace/autobyteus-proofline/test/release-workflow.test.js   environment: Linux aarch64, node v22.23.5, tar (GNU tar) 1.35, 10 CPUs   date: 2026-12-03T19:49:05Z   case: API-17
+
+== A. deterministic: tar fails like GNU tar on a folder that changes, only when asked to archive the shared TMPDIR itself (/root/.autobyteus-e2e/a50b/shared)
+   old file: tests 6 pass 2 fail 0 skipped 4  (exit 0)
+   new file: tests 10 pass 10 fail 0 skipped 0  (exit 0)
+   -> the old file skips its four step-running tests while exiting 0: the defect reproduced from a fresh start
+   -> the fixed file runs all its tests (skipped 0, fail 0)
+
+== B. real churn: four processes (nice 19) create and remove folders in the test's TMPDIR (/root/.autobyteus-e2e/a50b/shared) while each file runs 40 times
+   old file: runs with skipped tests: 6 of 40; runs that exited non-zero: 0 ( run 15: tests 6 pass 2 fail 0 skipped 4 ; run 17: tests 6 pass 2 fail 0 skipped 4 ; run 20: tests 6 pass 2 fail 0 skipped 4 ; run 22: tests 6 pass 2 fail 0 skipped 4 ; run 23: tests 6 pass 2 fail 0 skipped 4 ; run 24: tests 6 pass 2 fail 0 skipped 4 ;)
+   new file: runs with skipped tests: 0 of 40; runs that exited non-zero: 0 
+   -> the old file skipped in 6 of 40 runs (it still exited 0): reproduced under real churn
+   -> the fixed file: 0 of 40 runs skipped, 0 failed
+
+== D. CI=true and sha256sum missing (a PATH with node and tar only): the fixed file must fail, not skip silently
+   fixed file, CI=true: tests 10 pass 4 fail 1 skipped 5  (exit 1)
+       the step-running tests would be skipped on CI: needs GNU tar and sha256sum, as on the release runner: sha256sum was not found
+       + 'needs GNU tar and sha256sum, as on the release runner: sha256sum was not found'
+   -> exit 1: on CI a missing tool fails the run
+   fixed file, no CI variable: tests 10 pass 5 fail 0 skipped 5  (exit 0)
+   ok 6 - the GNU tar here accepts the options the package step uses (a failure is loud, never a skip) # SKIP needs GNU tar and sha256sum, as on the release runner: sha256sum was not found
+   -> off CI the tests skip with the reason naming sha256sum, exit 0
+
+== E. a tar that is not GNU tar (a bsdtar-like stand-in, as on macOS): skipped with its reason, exit 0
+   fixed file: tests 10 pass 5 fail 0 skipped 5  (exit 0)
+   ok 6 - the GNU tar here accepts the options the package step uses (a failure is loud, never a skip) # SKIP needs GNU tar and sha256sum, as on the release runner: tar is not GNU tar (bsdtar 3.5.3 - libarchive 3.5.3 zlib/1.2.12)
+   -> skipped with the reason, exit 0
+
+RESULT Pass
+exit=0

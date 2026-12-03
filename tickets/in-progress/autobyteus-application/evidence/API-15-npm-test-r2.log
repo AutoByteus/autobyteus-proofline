@@ -1,0 +1,22 @@
+# command: npm test   (cwd: the Proofline worktree with the fixed test file, under env -i with only PATH and a scratch HOME)
+# commit: 8a6da86 + the fixed test/release-workflow.test.js (uncommitted at run time)
+# environment: Linux aarch64, node v22.23.5, tar (GNU tar) 1.35, Chromium Chromium 156.0.8078.73 b
+# date: 2026-12-03T19:52:58Z   case: API-15 (round 2: the fixed test file inside the whole npm test run)
+# what to look for: "# tests 106", "# pass 106", "# fail 0", "# skipped 0"; the 10 tests of release-workflow.test.js are listed
+# Subtest: the package: version 0.2.0, Apache-2.0, only the SDKs as runtime dependencies, the devkit as a dev dependency
+# Subtest: a tag v* starts the release; its job needs the verify job, which is ci.yml called as a workflow; the steps run in order
+# Subtest: ci.yml: install with the dev dependencies, test, scan, build, validate with the engine of the named release
+# Subtest: the tools check reads each tool's identity and archives nothing, so a busy folder cannot turn the step-running tests off
+# Subtest: the tools check names what is missing: no tar, a tar that is not GNU (macOS), no sha256sum
+# Subtest: on CI the step-running tests cannot be skipped: a missing tool fails here
+# Subtest: the GNU tar here accepts the options the package step uses (a failure is loud, never a skip)
+# Subtest: the tag check passes for the package version and records it; any other tag fails with a message and records nothing
+# Subtest: the package step makes proofline-<version>.tar.gz with only the application and the README, owned by 0/0, and a checksum that verifies
+# Subtest: the package step refuses a package that is not exactly the application and the README: a stray file, no README, no manifest
+# Subtest: the publish step creates the release for the tag with both assets, and marks a hyphenated version a pre-release
+# tests 106
+# suites 0
+# pass 106
+# fail 0
+# cancelled 0
+# skipped 0

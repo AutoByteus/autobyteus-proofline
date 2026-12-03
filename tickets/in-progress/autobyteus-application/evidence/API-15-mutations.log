@@ -1,6 +1,6 @@
-# command: probes/api-15-mutations.py /home/autobyteus/workspace/autobyteus-proofline 39e6e52 /home/autobyteus/workspace/autobyteus-proofline/test/release-workflow.test.js <scratch>
-# commit: 39e6e52 (+ the uncommitted test file)   environment: Linux aarch64, node v22.23.5   date: 2026-12-03T19:14:14Z   case: API-15
-baseline (unchanged workflows): exit 0, tests 6, pass 6, fail 0, skipped 0
+# command: probes/api-15-mutations.py /home/autobyteus/workspace/autobyteus-proofline 8a6da86 /home/autobyteus/workspace/autobyteus-proofline/test/release-workflow.test.js <scratch>
+# commit: 8a6da86 (+ the uncommitted test file)   environment: Linux aarch64, node v22.23.5   date: 2026-12-03T19:52:44Z   case: API-15
+baseline (unchanged workflows): exit 0, tests 10, pass 10, fail 0, skipped 0
   M1 the package-entry check is removed: caught (exit 1; failing tests: 1) the package step refuses a package that is not exactly the application
   M2 a hyphenated version is no longer a pre-release: caught (exit 1; failing tests: 1) the publish step creates the release for the tag with both assets, and
   M3 the release job no longer needs verify: caught (exit 1; failing tests: 1) a tag v* starts the release; its job needs the verify job, which is ci
@@ -24,5 +24,10 @@ baseline (unchanged workflows): exit 0, tests 6, pass 6, fail 0, skipped 0
   M18 ci.yml takes the latest release, not a named one: caught (exit 1; failing tests: 1) ci.yml: install with the dev dependencies, test, scan, build, validate
   M19 ci.yml cannot be called by release.yml: caught (exit 1; failing tests: 1) a tag v* starts the release; its job needs the verify job, which is ci
   M20 the engine asset is the wrong platform: caught (exit 1; failing tests: 1) ci.yml: install with the dev dependencies, test, scan, build, validate
-restored: exit 0, pass 6, fail 0; tree clean: True
-RESULT Pass: 23 of 23 mutations caught
+  M24 the tools check archives a folder again and turns the tests off when that fails: caught (exit 1; failing tests: 1) the tools check reads each tool's identity and archives nothing, so a 
+  M25 the tools check no longer asks for GNU tar: caught (exit 1; failing tests: 1) the tools check names what is missing: no tar, a tar that is not GNU (
+  M26 the tools check no longer asks for sha256sum: caught (exit 1; failing tests: 1) the tools check names what is missing: no tar, a tar that is not GNU (
+  M27 a missing tool is no longer reported as missing: caught (exit 1; failing tests: 1) the tools check names what is missing: no tar, a tar that is not GNU (
+  M28 the CI guard is removed (judged with CI=true and no sha256sum): caught (exit 0, the unchanged file exits 1 here; failing tests: 0) 
+restored: exit 0, pass 10, fail 0; tree clean: True
+RESULT Pass: 28 of 28 mutations caught

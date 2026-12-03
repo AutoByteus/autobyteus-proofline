@@ -2,6 +2,9 @@
 """API-15 (autobyteus-50, API/E2E): mutation check of the durable test test/release-workflow.test.js.
 Each mutation breaks one thing the pipeline must keep (a check, a flag, an order, a permission) in a scratch clone's workflow files;
 the test file must then FAIL. A mutation the test does not catch is a gap, reported as SURVIVED.
+Round 2 (delivery DR-001) added mutations of the test's own tools check (the check that decides whether the step-running tests skip): one re-introduces an archive
+probe, one drops the GNU-tar check, one drops the sha256sum check, and one removes the CI guard (judged under CI=true with no sha256sum, where the guard is the
+only thing that fails the run). The baseline must end with `skipped 0`.
 usage: api-15-mutations.py <repo> <commit> <test file> <scratch dir>"""
 import os, re, shutil, subprocess, sys, datetime
 
@@ -15,8 +18,8 @@ shutil.copy(test_file, os.path.join(clone, 'test', 'release-workflow.test.js'))
 print(f"# command: probes/api-15-mutations.py {repo} {commit} {test_file} <scratch>")
 print(f"# commit: {commit} (+ the uncommitted test file)   environment: {os.uname().sysname} {os.uname().machine}, node {subprocess.run(['node','--version'],capture_output=True,text=True).stdout.strip()}   date: {datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}   case: API-15")
 
-def run_test():
-    r = subprocess.run(['node', '--test', 'test/release-workflow.test.js'], cwd=clone, capture_output=True, text=True, env={'PATH': os.environ['PATH'], 'HOME': scratch})
+def run_test(env=None):
+    r = subprocess.run(['node', '--test', 'test/release-workflow.test.js'], cwd=clone, capture_output=True, text=True, env=env or {'PATH': os.environ['PATH'], 'HOME': scratch})
     out = r.stdout + r.stderr
     failing = re.findall(r'^not ok \d+ - (.+?)(?: #.*)?$', out, re.M)
     summary = {k: (re.search(rf'^# {k} (\d+)', out, re.M) or [None, '?'])[1] for k in ('tests', 'pass', 'fail', 'skipped')}
@@ -35,6 +38,13 @@ def swap_blocks(s, first, second):
     nxt = s.find('\n      - ', b + 1)
     end = len(s) if nxt < 0 else nxt + 1
     return s[:a] + s[b:end] + s[a:b] + s[end:]
+
+F = 'test/release-workflow.test.js'
+bin_only = os.path.join(scratch, 'bin-only')  # a PATH with node and tar only: no sha256sum, so the step-running tests cannot run
+os.makedirs(bin_only)
+for tool in ('node', 'tar'):
+    os.symlink(shutil.which(tool), os.path.join(bin_only, tool))
+ci_no_sha = {'PATH': bin_only, 'HOME': scratch, 'CI': 'true'}
 
 R, C = '.github/workflows/release.yml', '.github/workflows/ci.yml'
 mutations = [
@@ -61,21 +71,31 @@ mutations = [
   ('M18 ci.yml takes the latest release, not a named one', C, lambda s: re.sub(r'AUTOBYTEUS_RELEASE: v[\d.]+(-beta\.\d+)?', 'AUTOBYTEUS_RELEASE: latest', s)),
   ('M19 ci.yml cannot be called by release.yml', C, lambda s: s.replace('  workflow_call:\n', '')),
   ('M20 the engine asset is the wrong platform', C, lambda s: s.replace("'*linux-x64*.AppImage'", "'*darwin*.dmg'")),
+  ('M24 the tools check archives a folder again and turns the tests off when that fails', F, lambda s: s.replace("  if (sum.error || sum.status !== 0) return 'sha256sum was not found';\n  return false;", "  if (sum.error || sum.status !== 0) return 'sha256sum was not found';\n  const probe = run('tar', ['--sort=name', '-cf', '/dev/null', '-C', tmpdir(), '--no-recursion', '.']);\n  if (probe.status !== 0) return 'tar rejects the options';\n  return false;")),
+  ('M25 the tools check no longer asks for GNU tar', F, lambda s: s.replace('if (!/GNU tar/.test(tarName))', 'if (false)')),
+  ('M26 the tools check no longer asks for sha256sum', F, lambda s: s.replace("  if (sum.error || sum.status !== 0) return 'sha256sum was not found';\n", '')),
+  ('M27 a missing tool is no longer reported as missing', F, lambda s: s.replace("if (tar.error || tar.status !== 0) return 'tar was not found';", "if (tar.error || tar.status !== 0) return false;")),
+  ('M28 the CI guard is removed (judged with CI=true and no sha256sum)', F, lambda s: s.replace("if (process.env.CI) assert.equal(skip, false,", "if (false) assert.equal(skip, false,"), ci_no_sha),
 ]
 code, failing, summary = run_test()
 print(f"baseline (unchanged workflows): exit {code}, tests {summary['tests']}, pass {summary['pass']}, fail {summary['fail']}, skipped {summary['skipped']}")
 ok = code == 0 and summary['skipped'] == '0'
 survived = []
-for label, f, fn in mutations:
+for entry in mutations:
+    label, f, fn = entry[:3]
+    env = entry[3] if len(entry) > 3 else None
     original = read(f)
     mutated = fn(original)
     if mutated == original:
         print(f"  {label}: NOT APPLIED (the text to change was not found)"); ok = False; continue
+    base_code = run_test(env)[0] if env else 0  # in a special environment the unchanged file is expected to fail; the mutation is caught when the outcome changes
+    if env and base_code == 0:
+        print(f"  {label}: INVALID (the unchanged file does not fail in that environment)"); ok = False; continue
     write(f, mutated)
-    code, failing, summary = run_test()
+    code, failing, summary = run_test(env)
     write(f, original)
-    caught = code != 0
-    print(f"  {label}: {'caught' if caught else 'SURVIVED'} (exit {code}; failing tests: {len(failing)}) {'; '.join(t[:70] for t in failing[:3])}")
+    caught = (code != base_code) if env else (code != 0)
+    print(f"  {label}: {'caught' if caught else 'SURVIVED'} (exit {code}{f', the unchanged file exits {base_code} here' if env else ''}; failing tests: {len(failing)}) {'; '.join(t[:70] for t in failing[:3])}")
     if not caught: survived.append(label)
 code, failing, summary = run_test()
 print(f"restored: exit {code}, pass {summary['pass']}, fail {summary['fail']}; tree clean: {subprocess.run(['git','status','--short','--','.github'],cwd=clone,capture_output=True,text=True).stdout.strip() == ''}")
