@@ -1,0 +1,39 @@
+# Delivery check DEL-05: the ci run on main hung in the page test (autobyteus-50, DR-002)
+# Run: https://github.com/AutoByteus/autobyteus-proofline/actions/runs/47191938938 (workflow ci, event push to main, head 76af755 = the merge of codex/autobyteus-application), job verify (ID 144559514330), attempt 1 cancelled by delivery, attempt 2 success
+# Commit: 76af755 (tree identical to 0f320f9, on which ci run 47191649284 passed in 43 s; and to 9299a70's tree plus the DR-002 records)
+# Date: 2026-12-03 20:04-20:23 UTC
+# ----
+== A. the GitHub log of attempt 1 (prefixes cut): the tests before and after, the failure, the 15 minutes, the cancel, the orphan processes
+622:20:04:56.4600756 ok 78 - AR-007: the link cache is bounded: the least recently used PMIDs go first, and a request larger than the bound is still answered whole
+627:20:05:08.5325981 # Subtest: the rendered page
+628:20:05:08.5328100 not ok 79 - the rendered page
+630:20:05:08.5328954   duration_ms: 15104.7441
+633:20:05:08.5330316   failureType: 'testCodeFailure'
+634:20:05:08.5330691   error: "Cannot read properties of undefined (reading 'find')"
+636:20:05:08.5331240   name: 'TypeError'
+638:20:05:08.5331984     launchBrowser (file:///home/runner/work/autobyteus-proofline/autobyteus-proofline/test/helpers/browser.js:26:36)
+639:20:05:08.5332884     async TestContext.<anonymous> (file:///home/runner/work/autobyteus-proofline/autobyteus-proofline/test/page.test.js:34:19)
+643:20:20:37.5843452 ##[error]The operation was canceled.
+659:20:20:37.7624073 Terminate orphan process: pid (2424) (npm test)
+660:20:20:37.7649163 Terminate orphan process: pid (2435) (sh)
+661:20:20:37.7672127 Terminate orphan process: pid (2436) (node)
+662:20:20:37.7699945 Terminate orphan process: pid (2603) (node)
+663:20:20:37.7729155 Terminate orphan process: pid (2612) (esbuild)
+664:20:20:37.7757548 Terminate orphan process: pid (2620) (chrome)
+665:20:20:37.7805063 Terminate orphan process: pid (2625) (cat)
+666:20:20:37.7980307 Terminate orphan process: pid (2626) (cat)
+667:20:20:37.8001972 Terminate orphan process: pid (2757) (chrome_crashpad_handler)
+668:20:20:37.8022426 Terminate orphan process: pid (2759) (chrome_crashpad_handler)
+
+   the test took 15104 ms = the helper's 60 polls x 250 ms of http://127.0.0.1:<port>/json, none answered, so `targets` stayed undefined (what kept Chrome from answering on the runner is not in the log: the helper starts it with stdio ignored, so a crash and a slow start look the same); test/helpers/browser.js line 26 'targets.find(...)' threw. Nothing killed the browser (chrome.kill() is only in close(), which is never reached), so the runner reported 'Terminate orphan process: pid (2620) (chrome)' when the job was cancelled at 20:20:37, 15 minutes after the failure at 20:05:08.
+   The step has no timeout-minutes (ci.yml), so GitHub's default of 360 minutes applied.
+
+== B. local reproduction (no network, no key): a stand-in browser that starts and never opens its DevTools port (DEL-05-fake-chrome.sh), CHROME_BIN pointing at it, node --test test/page.test.js under timeout 45:
+not ok 1 - the rendered page
+  duration_ms: 15254.879799
+  error: "Cannot read properties of undefined (reading 'find')"
+  name: 'TypeError'
+node --test exit=124 (124 = still running at 45 s)
+   the same TypeError at 15.25 s; the run is still running at 45 s because the stand-in browser, a child of the test, is still alive (killed by delivery afterwards, by pid)
+
+== C. attempt 2 of the same run (re-run by delivery, 20:21:24-20:22:14): '# tests 106 # pass 106 # fail 0 # skipped 0', 'Package is valid' -> the browser start-up failure is intermittent on the runner (1 failed run of 4 so far: 39e6e52 ok, 0f320f9 ok, 76af755 failed, 76af755 attempt 2 ok)

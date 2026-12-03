@@ -104,36 +104,38 @@ Current delivery revision: `DR-002`. `DR-001` verified the package from the evid
 - Bootstrap context source: the Solution Designer's handoff (`handoff.md`): repository `/home/autobyteus/workspace/autobyteus-proofline` (the only working tree), branch `codex/autobyteus-application` from `main` (`22e161b`), finalization target `origin/main` (DEC-001); the remote `hackathon` has its push disabled
 - Ticket branch: `codex/autobyteus-application` (`DR-001` found it at `6e6cce1`; `DR-002` checked `9299a70`; the commits after `39e6e52` were local until the `DR-002` push)
 - Ticket branch commit result: the `DR-002` records and evidence are committed on the branch with the docs-sync change (see "Release record" below for the commit)
-- Ticket branch push result: pending at the time of writing
+- Ticket branch push result: `Completed`: `origin/codex/autobyteus-application` `39e6e52..0f320f9` (2026-12-03 20:03 UTC), after `node scripts/check-secrets.mjs --tree` (458 files clean) and the file-name checks (0 matches). `ci` run `47191649284` on `0f320f9`: success in 43 s (106 tests, 0 skipped, key scan clean, `validate` with `1.5.15-beta.8` valid).
 - Finalization target remote: `origin` (`https://github.com/AutoByteus/autobyteus-proofline`, public; `main` unprotected; delivery has admin)
 - Finalization target branch: `main`
 - Target advanced after verification / acceptance: `No` (`22e161bd24`, checked 2026-12-03 19:30 UTC)
 - Delivery-owned edits protected before re-integration: `Not needed`
 - Re-integration before final merge result: `Not needed`
-- Target branch update result: not done
-- Merge into target result: not done (planned: `git merge --no-ff`, so that one revert undoes the ticket; the hackathon history stays reachable either way)
-- Push target branch result: not done
-- User's checkout of the target branch (path): not applicable yet. The repository's only working tree, `/home/autobyteus/workspace/autobyteus-proofline`, is on the ticket branch; it is brought to `main` at the end
-- Repository finalization status: `In progress` (`DR-002`)
-- Blocker (if applicable): none
+- Target branch update result: `Completed` (`git fetch origin`; local `main` and `origin/main` both `22e161bd24`, an ancestor of the ticket branch)
+- Merge into target result: `Completed`: `git merge --no-ff codex/autobyteus-application` into `main` gives `76af755` (so that one revert undoes the ticket); its tree equals the pushed ticket head `0f320f9`
+- Push target branch result: `Completed`: `origin/main` `22e161b..76af755` (2026-12-03 20:04 UTC), a fast-forward, after the tree scan (458 files clean). The first `ci` run on `main` (`47191938938`) hung and was cancelled; see the table below. Nothing is tagged.
+- User's checkout of the target branch (path): not updated yet. The repository's only working tree, `/home/autobyteus/workspace/autobyteus-proofline`, is the ticket worktree and stays on the ticket branch while the team works in it; local `main` equals `origin/main` (`76af755`). It is brought to `main` at the end
+- Repository finalization status: `Completed` for the merge and the push of `main`; the release is not cut (below)
+- Blocker (if applicable): the second failed check (`DR-002`, below)
 
 ## Release / Publication / Deployment
 
 - Applicable: `Yes`
 - Method: `Project Release Guide` (`RELEASE.md` "Cutting The Release": the tag `v0.2.0` on `main`, then `.github/workflows/release.yml`)
 - Method reference / command: `git tag v0.2.0` on the merge commit, `git push origin v0.2.0`, `gh run watch --exit-status`, then "Watching The Rollout"
-- Pipelines triggered and their results: none triggered. The `ci` workflow ran on GitHub for `39e6e52` (run `47175335177`, success); the `release` workflow has never run on GitHub (only `ci` is registered until `release.yml` is on `main`).
+- Pipelines triggered and their results: `ci` on GitHub: `39e6e52` run `47175335177` success; `0f320f9` run `47191649284` success; `76af755` (push to `main`) run `47191938938` attempt 1 hung in the page test and was cancelled by delivery after 16 minutes, attempt 2 success (106 tests, 0 skipped). The `release` workflow has not run (no tag; `release.yml` is on `main` since `76af755`).
 
 | Failed Run And Job | Classification (`Platform`/`Ours`) | Log Lines That Show The Cause | Action (rerun, or handed to whom) | Result |
 | --- | --- | --- | --- | --- |
 | `DR-001`: a check before tagging, delivery's rerun of `ci.yml`'s `npm test` step (`DEL-01a`) and then the full suite alone (`DEL-02`): `test/release-workflow.test.js`, tests 83 to 86 | `Ours` (our test's probe; the same commit gives `# skipped 4` in 3 of 8 full-suite runs and `# skipped 0` in the others) | `ok 83 - the tag check passes for the package version and records it; … # SKIP needs GNU tar (--sort, --owner) and sha256sum, as on the release runner` (tests 83 to 86); `# tests 102 # pass 98 # fail 0 # skipped 4`; and from the probe command alone under a changing folder: `tar: .: file changed as we read it` (14 of 200 runs exit non-zero; 0 of 200 on a quiet folder) | Handed to `api_e2e_engineer` (`DR-001`'s result) | `Resolved`: `API-REV-002` (`96ba7c5`: the skip is decided from `tar --version` and `sha256sum --version`, archives nothing; on CI a skip fails; four tests added), `CRR-005` Pass, `DEL-03` (8 of 8 whole-suite runs and 0 of 30 churned runs `skipped 0`) |
 
-- What the defect is: the test decides whether to skip by running `tar --sort=name … -cf /dev/null -C <os.tmpdir()> --no-recursion .`. GNU tar exits 1 with `file changed as we read it` when the folder it archives changes while it reads. `os.tmpdir()` is the shared `/tmp`, which the other test files create folders in at the same moment, so the probe fails now and then, and any non-zero exit skips the four tests that run the release steps for real. The run still exits 0, so nothing says that the pipeline test did not run. On the test file alone with a private temporary folder and four processes creating folders in it, 3 of 30 runs skipped exactly those four tests (`DEL-02` part E).
+| `DR-002`: `ci` run `47191938938`, job `verify` (ID 144559514330), step `Tests`, attempt 1, on `76af755` | `Ours` for the hang and the unclear failure; why Chrome did not answer for 15 s on the runner is not in the log (the helper starts it with stdio ignored), and attempt 2 of the same commit passed | `not ok 79 - the rendered page … duration_ms: 15104 … error: "Cannot read properties of undefined (reading 'find')" … launchBrowser (test/helpers/browser.js:26:36)`; then nothing for 15 minutes until `The operation was canceled` and `Terminate orphan process: pid (2620) (chrome)`; `ci.yml` has no `timeout-minutes`. Reproduced locally with a browser stand-in that never opens its DevTools port: the same `TypeError` at 15.25 s and the run still going at 45 s (`DEL-05`) | Cancelled and re-run once (attempt 2: success); handed to `api_e2e_engineer` (the failing path is in the ticket's page-test helper and in `ci.yml`) | Pending |
+
+- What the `DR-001` defect is: the test decides whether to skip by running `tar --sort=name … -cf /dev/null -C <os.tmpdir()> --no-recursion .`. GNU tar exits 1 with `file changed as we read it` when the folder it archives changes while it reads. `os.tmpdir()` is the shared `/tmp`, which the other test files create folders in at the same moment, so the probe fails now and then, and any non-zero exit skips the four tests that run the release steps for real. The run still exits 0, so nothing says that the pipeline test did not run. On the test file alone with a private temporary folder and four processes creating folders in it, 3 of 30 runs skipped exactly those four tests (`DEL-02` part E).
 - Why it matters: the four skipped tests are the ones that run the real tag check, package step and publish step (REQ-011, AC-002, `TESTING.md` "Pipeline"); a pipeline edit that breaks one would pass on such a run. It does not touch the released file: the release job runs those steps for real on the tag. `API-15` (6 of 6, 23 of 23 mutations, `# skipped 0`) ran the file alone and could not meet it.
 - Published artifacts checked against what the release should produce: not applicable yet
-- Release/publication/deployment result: not started at the time of writing (updated after each step below)
+- Release/publication/deployment result: `Blocked` before tagging (the check above); nothing is tagged or released
 - Release notes handoff result: `Not required` (the workflow generates the release notes with `--generate-notes`; the guide asks for no curated notes)
-- Blocker (if applicable): none
+- Blocker (if applicable): the hang of the page test's browser start-up (`DR-002`, `DEL-05`)
 
 ## Post-Finalization Cleanup
 
@@ -148,9 +150,15 @@ Current delivery revision: `DR-002`. `DR-001` verified the package from the evid
 
 `DR-001` (resolved in `DR-002`; the record is kept):
 
-- Classification: `Local Fix` (a defect in the ticket's new durable test, `test/release-workflow.test.js`; no requirement or design question)
+- Classification (`DR-001`): `Local Fix` (a defect in the ticket's new durable test, `test/release-workflow.test.js`; no requirement or design question)
 - Recommended recipient: `api_e2e_engineer` (a check before tagging that fails because of our own code goes to API/E2E to reproduce it from a fresh start and turn it into a durable check; the defect follows API/E2E's failure route)
-- Why final handoff could not complete: the test that guards the release steps is unreliable, and the guide says the check goes into the stage that let it through. The release is not urgent (Ryan's check cannot start before an AutoByteus beta with autobyteus-46 exists), so the fix comes first.
+- Why final handoff could not complete (`DR-001`): the test that guards the release steps is unreliable, and the guide says the check goes into the stage that let it through. The release is not urgent (Ryan's check cannot start before an AutoByteus beta with autobyteus-46 exists), so the fix comes first.
+
+`DR-002`:
+
+- Classification: `Local Fix` (test code and the CI job: `test/helpers/browser.js` `launchBrowser`, which on a failed start leaves the browser running and throws an unclear `TypeError`, so `npm test` hangs; `.github/workflows/ci.yml` has no job or step timeout). No requirement or design question.
+- Recommended recipient: `api_e2e_engineer` (a check before tagging that fails because of our own code: reproduce locally and make it a durable check; the defect follows API/E2E's failure route, which may include the workflow edit).
+- Why the release cannot be cut now: `release.yml` runs `ci.yml` as its first job; the same hang on the tag's run would stall the release job for up to six hours and show nothing. One run of four failed (`DEL-05`). The merge is on `origin/main` and is not undone: it carries no release; the tag waits for the fix.
 
 ## Release Notes Summary
 
@@ -172,6 +180,7 @@ Not applicable (a GitHub release of a package file; nothing is deployed). Planne
 
 - `DEL-01` (rerun plan and script), `DEL-01a` (`ci.yml` job steps), `DEL-01b` (`release.yml` job steps), `DEL-01c` (file names, tree scan, gitleaks with the triage), `DEL-01d` (history): all pass on `6e6cce1`, apart from the skip noted in `DEL-01a`.
 - `DEL-02` (`DEL-02-pipeline-test-intermittent-skip.log`, with its two scripts): the cause of the skip, reproduced.
+- `DEL-05` (`DEL-05-main-ci-hang-47191938938.log`, with `DEL-05-fake-chrome.sh` and `DEL-05-hang-repro.script.sh`): the run that hung, its log lines, the local reproduction.
 - `DEL-04` (rerun plan and result lines), `DEL-04a` to `DEL-04d` (the same checks on `9299a70`: all pass, `# skipped 0`) and `DEL-03` (the reproduction on the fixed head, with its script): the fix confirmed.
 
 ## Rollback Criteria
@@ -180,11 +189,11 @@ Not applicable (a GitHub release of a package file; nothing is deployed). Planne
 
 ## Final Status
 
-- Verification complete (from the evidence, or the user's check where needed): `No` (the evidence is sufficient apart from the DEC-010 and user-only parts, but the round found a defect in a durable test, and Ryan's real-model check is outstanding)
-- Repository finalization complete: `No`
+- Verification complete (from the evidence, or the user's check where needed): `No` (the evidence is sufficient apart from the DEC-010 and user-only parts, and Ryan's real-model check is outstanding)
+- Repository finalization complete: `Yes` for the merge and the push of `main` (`76af755`); the checkout update and the ticket's archive come with the last round
 - Applicable release/deployment/rollout complete or not required: `No`
 - Applicable safe cleanup complete or not required: `Not required` this round
-- Unresolved blocker: the intermittent skip of the pipeline tests (`Ours`), then Ryan's real-model check (DEC-010)
+- Unresolved blocker: the hang of the page test's browser start-up (`Ours`, `DEL-05`), then Ryan's real-model check (DEC-010)
 - Successful terminal package eligible for return: `No`
 - Terminal package sent to the Solution Designer: `No`
-- Terminal message/reference: this round's one result is sent to `api_e2e_engineer` (Rerouted)
+- Terminal message/reference: `DR-001`'s result went to `api_e2e_engineer` (Rerouted); `DR-002`'s result goes to `api_e2e_engineer` (Rerouted, second time, after the merge)

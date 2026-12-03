@@ -1,6 +1,6 @@
 # Handoff Summary — autobyteus-application (autobyteus-50)
 
-Delivery round `DR-002`. Read with `release-deployment-report.md` (the integration, verification, release decision and release record), `docs-sync-report.md` and `delivery-revision-record.md`.
+Delivery round `DR-002` (rerouted before the tag). Read with `release-deployment-report.md` (the integration, verification, release decision and release record), `docs-sync-report.md` and `delivery-revision-record.md`.
 
 ## What this ticket delivers
 
@@ -24,8 +24,8 @@ Proofline, a drug-target diligence tool that began as a hackathon server with a 
 
 See "Release / Publication / Deployment" in `release-deployment-report.md`; this section is updated after each step.
 
-- Finalization into `origin/main`: pending at the time of writing.
-- Release `v0.2.0`: pending at the time of writing.
+- Finalization into `origin/main`: done. The ticket branch (`0f320f9`) was merged with `--no-ff` into `main` as `76af755` and pushed; `ci` is green on the branch (run `47191649284`). On `main` the first `ci` run hung in the page test when Chrome did not answer in 15 s (run `47191938938`, attempt 1; attempt 2 passed): the test helper leaves the browser running after a failed start and the job has no timeout (`DEL-05`). Rerouted to API/E2E (`DR-002`).
+- Release `v0.2.0`: not cut. The tag waits for that fix, because `release.yml` runs `ci.yml` first and the same hang on the tag would stall the release job for up to six hours.
 
 ## Open items and follow-ups
 
