@@ -10,6 +10,7 @@
 | CRR-004 | `api-e2e-test-review-report.md` | API/E2E test-code review, round 1 (API-REV-001, `e572efd`) | N/A (first test review) | Pass | None |
 | CRR-005 | `api-e2e-test-review-report.md` | API/E2E test-code review, round 2 (API-REV-002, `96ba7c5`; trigger delivery DR-001) | Pass | Pass | TR-001 (found by delivery, resolved) |
 | CRR-006 | `api-e2e-test-review-report.md` | API/E2E test-code review, round 3 (API-REV-003, `a7e9df2`; trigger delivery DR-002) | Pass | Fail — Local Fix | TR-002 (new) |
+| CRR-007 | `api-e2e-test-review-report.md` | API/E2E test-code review, round 4 (API-REV-004, `c84d4fa`) | Fail — Local Fix | Pass | TR-002 (resolved) |
 
 ## Revision Entries
 
@@ -197,3 +198,37 @@ None.
 - Material score or classification changes: N/A
 - Recommended recipient: `/api_e2e_engineer`
 - Remaining risks or uncertainty: the cause of the runner's silent Chrome is unknown; DR-003 is the observation (after TR-002 makes recoveries visible).
+
+### CRR-007 — test-code review of API/E2E round 4: TR-002 resolved; Pass
+
+- Canonical review report updated: `tickets/in-progress/autobyteus-application/api-e2e-test-review-report.md`
+- Review entry point and round: Successful API/E2E test-code review, round 4 (focused recheck)
+- Review scope: `N/A` (test review)
+- Triggering role, report path, and finding or scenario IDs: API/E2E engineer, API-REV-004, TR-002
+- Relevant solution revision IDs: N/A
+- Relevant architecture-review revision IDs: N/A
+- Relevant implementation revision IDs: IR-003 (unchanged product code)
+- Relevant API/E2E revision IDs: API-REV-004
+- Relevant delivery revision IDs: N/A
+- Prior authoritative result: CRR-006 Fail — Local Fix (TR-002)
+- Current authoritative result: Pass
+- What changed in the review result and why:
+  - A recovered retry now writes one stderr line and returns the reasons as `retriedAfter`.
+  - Two tests pin it, and the H14 and H15 mutations are caught.
+  - `npm test` gives 118/118 and the line shows in the TAP output.
+- Supported product scenario / material-premise basis changes: none
+
+#### Prior Finding Resolution
+
+| Finding ID | Prior Status | Current Status | Related Revision References | Verification Evidence |
+| --- | --- | --- | --- | --- |
+| TR-002 | Open (Local Fix) | Resolved | API-REV-004, `c84d4fa` | Diff of `launchBrowser` (`started`, the stderr line on `reasons.length`, `retriedAfter`); two tests; API-19 r4 (15 of 15); API-15 r4 (118/118 with the `# browser helper:` line); API-18c r4 (6 × 118/118) |
+
+- New or remaining finding IDs: none
+- Material score or classification changes: N/A
+- Recommended recipient: `/delivery_engineer`
+- Remaining risks or uncertainty:
+  - The DEC-010 owner check is required before close.
+  - AC-008 and AC-015 wait on RSK-001.
+  - AC-001, AC-002 and AC-010 are checked on GitHub after the tag.
+  - The runner's silent Chrome is not yet explained, but it is now visible in the log.

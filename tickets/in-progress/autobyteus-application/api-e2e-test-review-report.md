@@ -2,7 +2,8 @@
 
 ## Review Meta
 
-- Review Round: 3
+- Review Round: 4 (round 3 content kept below; round 4 is a focused recheck of TR-002)
+- Round 4 trigger: API/E2E round 4 (API-REV-004). Code `c84d4fa` (only `test/helpers/browser.js` and `test/browser-helper.test.js` changed since `054df2e`); `TESTING.md`, reports and evidence in `bb539f4`. Pass, 95%.
 - Trigger:
   - The delivery engineer's DR-002 found that the `ci` run on main (run 47191938938, attempt 1) printed `not ok 79 - the rendered page` (`TypeError … reading 'find'`, `test/helpers/browser.js`) and then hung for 15 minutes until it was cancelled.
   - API/E2E round 3 (API-REV-003): code `a7e9df2`, reports and evidence `050cfc0`, on `10c86a1`. Pass, 95%.
@@ -15,7 +16,7 @@
 - Implementation Revision Record Reviewed As Context: IR-003 (product code unchanged since `639cc72`)
 - Original Code Review Report: `code-review-report.md` (CRR-003, Pass)
 - Code Review Revision Record: `code-review-revision-record.md`
-- Current Code Review Revision ID: `CRR-006`
+- Current Code Review Revision ID: `CRR-007`
 - Coverage Investigation: `api-e2e-coverage-investigation.md` (Round 3)
 - Execution Coverage Report: `api-e2e-execution-coverage-report.md` (ENV-6, API-15, API-18, API-19, residual risk 8)
 - API/E2E Revision Record Reviewed As Context: API-REV-001..API-REV-003
@@ -63,7 +64,7 @@ Ownership note on `ci.yml`: the two `timeout-minutes` lines guard the test step 
 | Finding ID | Test Path / Scenario | Evidence | Required Action | Classification / Owner |
 | --- | --- | --- | --- | --- |
 | TR-001 | `test/release-workflow.test.js` skip decision (round 1) | See CRR-005 | — | Resolved in `96ba7c5` |
-| TR-002 | `test/helpers/browser.js` `launchBrowser`: a failed first start that the retry recovers is reported nowhere | Lines 91–95: `reasons` is used only when every attempt fails. Your own residual (execution report, residual 8) says only a GitHub run of the new `ci.yml` (DR-003) can show how often the runner's browser stays silent. With a silent retry, that run shows nothing unless both starts fail. So the one check meant to measure the open runner problem cannot see it. You asked whether to print it | When a later attempt succeeds, print the earlier attempts' reasons in the run's output. Either write one line to stderr (e.g. `browser helper: started on attempt 2 of 2 after: <reason>`), or expose the reasons on the returned object and have `page.test.js` put them in `t.diagnostic`; the choice is yours. In `a first start that fails is retried…`, assert that the first attempt's reason (`exited with status 9`, `the first start fails`) is reported. Keep the retry | `Local Fix` / `api_e2e_engineer`, Low |
+| TR-002 | `test/helpers/browser.js` `launchBrowser`: a failed first start that the retry recovers was reported nowhere (round 3) | Lines 91–95: `reasons` is used only when every attempt fails. Your own residual (execution report, residual 8) says only a GitHub run of the new `ci.yml` (DR-003) can show how often the runner's browser stays silent. With a silent retry, that run shows nothing unless both starts fail. So the one check meant to measure the open runner problem cannot see it. You asked whether to print it | When a later attempt succeeds, print the earlier attempts' reasons in the run's output. Either write one line to stderr (e.g. `browser helper: started on attempt 2 of 2 after: <reason>`), or expose the reasons on the returned object and have `page.test.js` put them in `t.diagnostic`; the choice is yours. In `a first start that fails is retried…`, assert that the first attempt's reason (`exited with status 9`, `the first start fails`) is reported. Keep the retry | `Local Fix` / `api_e2e_engineer`, Low. **Resolved** in `c84d4fa` (round 4). The helper writes one stderr line, `browser helper: started on attempt N of M after: <reasons>`, only when a start failed, and returns `retriedAfter`. The test `a first start that fails is retried…` asserts `retriedAfter[0]`. A new child-process test asserts the stderr line, the exit and no profile left. Evidence: H14 and H15 caught (API-19 r4: 15 of 15); `npm test` 118/118 with the `# browser helper:` line in the TAP output (API-15 r4); 6 fresh-clone runs of 118/118 (API-18c r4). The `TESTING.md` Setup bullet tells readers to look for the line in a CI log |
 
 ## Follow-ups
 
@@ -71,11 +72,10 @@ Ownership note on `ci.yml`: the two `timeout-minutes` lines guard the test step 
 
 ## Latest Authoritative Result
 
-- Result: `Fail`
-- Changed durable test paths reviewed: `test/helpers/browser.js`, `test/browser-helper.test.js`, `test/page.test.js`, `test/release-workflow.test.js`; also `.github/workflows/ci.yml` (2 lines) and the `TESTING.md` wording
-- Unresolved finding IDs: TR-002
-- Recommended Recipient: `api_e2e_engineer`
+- Result: `Pass`
+- Changed durable test paths reviewed: `test/helpers/browser.js`, `test/browser-helper.test.js` (rounds 3 and 4), `test/page.test.js`, `test/release-workflow.test.js`; also `.github/workflows/ci.yml` (2 lines) and the `TESTING.md` wording
+- Unresolved finding IDs: none (TR-001 and TR-002 are resolved)
+- Recommended Recipient: `delivery_engineer`
 - Notes:
-  - Everything else in round 3 is sound and well proven: the hang is reproduced, bounded and explained; cleanup holds on every failed path; the limits are pinned.
-  - TR-002 is a small change. After it, a focused rerun of `test/browser-helper.test.js` plus `npm test` is enough. Nothing broader needs to run again.
-  - Not rerun by me: the diff and API-18/18c/19/15 are enough.
+  - A recovered browser start now shows in a CI log as `# browser helper: started on attempt 2 of 2 after: …`. Delivery's DR-003 `ci` run on main is where the runner's silent-Chrome rate can be seen.
+  - Not rerun by me: the diff and the r4 evidence are enough.
