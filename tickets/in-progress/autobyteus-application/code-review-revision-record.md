@@ -9,6 +9,7 @@
 | CRR-003 | `code-review-report.md` | Implementation Review, round 3, Targeted Delta Review (IR-003, `639cc72`, `6dae555`) | Fail — Local Fix | Pass | CR-002 (resolved) |
 | CRR-004 | `api-e2e-test-review-report.md` | API/E2E test-code review, round 1 (API-REV-001, `e572efd`) | N/A (first test review) | Pass | None |
 | CRR-005 | `api-e2e-test-review-report.md` | API/E2E test-code review, round 2 (API-REV-002, `96ba7c5`; trigger delivery DR-001) | Pass | Pass | TR-001 (found by delivery, resolved) |
+| CRR-006 | `api-e2e-test-review-report.md` | API/E2E test-code review, round 3 (API-REV-003, `a7e9df2`; trigger delivery DR-002) | Pass | Fail — Local Fix | TR-002 (new) |
 
 ## Revision Entries
 
@@ -164,3 +165,35 @@ None.
 - Remaining risks or uncertainty:
   - Unchanged DEC-010 residuals and the user-only checks.
   - Reviewer lesson: judge a test's skip by what it executes, not by its stated reason.
+
+### CRR-006 — test-code review of API/E2E round 3: the browser hang is fixed; Local Fix TR-002 (a recovered retry is silent)
+
+- Canonical review report updated: `tickets/in-progress/autobyteus-application/api-e2e-test-review-report.md`
+- Review entry point and round: Successful API/E2E test-code review, round 3
+- Review scope: `N/A` (test review)
+- Triggering role, report path, and finding or scenario IDs: API/E2E engineer, API-REV-003, after delivery DR-002 (`ci` run 47191938938 hung in the page test)
+- Relevant solution revision IDs: N/A
+- Relevant architecture-review revision IDs: N/A
+- Relevant implementation revision IDs: IR-003 (unchanged product code)
+- Relevant API/E2E revision IDs: API-REV-003
+- Relevant delivery revision IDs: DR-002
+- Prior authoritative result: CRR-005 Pass
+- Current authoritative result: Fail — `Local Fix` (TR-002, Low, `api_e2e_engineer`)
+- What changed in the review result and why:
+  - Round 3 is reviewed: the helper's process-group kill, bounded waits, one retry, the exit hook and the descriptive Error; 10 stand-in and real-browser tests; the server cleanup moved before the launch; the ci.yml job and step limits, pinned by a test.
+  - The evidence is strong: API-18 shows the hang on the old code and the fix; API-18c gives 16 × 117/117; API-19 caught 13 of 13 mutations and API-15 32 of 32.
+  - TR-002: a recovered retry is reported nowhere. DR-003's `ci` run is meant to show how often the runner's browser stays silent, and it cannot do that.
+  - The two `ci.yml` lines are accepted in the API/E2E route.
+  - My own miss: the browser helper's failure paths (no kill, no bound) were never reviewed. CRR-001 read the helper as a fixture only.
+- Supported product scenario / material-premise basis changes: none
+
+#### Prior Finding Resolution
+
+| Finding ID | Prior Status | Current Status | Related Revision References | Verification Evidence |
+| --- | --- | --- | --- | --- |
+| TR-001 | Resolved | Resolved | API-REV-002 | Unchanged (`toolsProblem`) |
+
+- New or remaining finding IDs: TR-002
+- Material score or classification changes: N/A
+- Recommended recipient: `/api_e2e_engineer`
+- Remaining risks or uncertainty: the cause of the runner's silent Chrome is unknown; DR-003 is the observation (after TR-002 makes recoveries visible).
