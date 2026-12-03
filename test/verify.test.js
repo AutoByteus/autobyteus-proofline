@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isQuoteVerified, verifyDossier } from '../src/verify.js';
+import { isQuoteVerified, verifyDossier } from '../src/backend/verify.js';
 
 const SOURCE = 'Ras proteins bind GDP/GTP and possess intrinsic GTPase activity (PubMed:20949621). Signal transducer in the Ras-MAPK pathway.';
 

@@ -1,0 +1,61 @@
+# command: session.sh node probes/api-node-probe.mjs --app=<unpacked AutoByteus desktop app> --data-root=<fresh dir> --output-dir=<dir> --package=proofline-0.2.0.tar.gz --stand-in=probes/token-factory-stand-in.mjs --preload=probes/redirect-preload.mjs  (run 6 of 6; the final, passing run)
+# commit: 39e6e52 (Proofline package built from this commit); AutoByteus desktop app built from the workspace main 4a8c53c0f4 (carries autobyteus-46, install from a file)
+# environment: Linux aarch64, Node v22.23.5, UID 20391 in its own Xvnc :187, Electron AutoByteus unpacked app, fresh data root, model service = the loopback stand-in (DEC-010), public sources real
+# date: 2026-12-03T19:15Z
+# case: API-05..API-11
+# what to look for: every line starts PASS (41 checks), OBS (observations) or the result line; the last lines are "Pass: <result.json>" and exit=0
+OBS  stand-in: {"port":44843}
+OBS  shell: {"hasElectronApi":true,"origin":"file://"}
+PASS API-05a: the file handed to the node has the SHA-256 its release asset lists (f4bb282c24d1405b…)
+PASS API-05b: the warning names the file and nothing is installed before the owner agrees: "AutoByteus has not checked this application proofline-0.2.0.tar.gz is not from the list of applications. An application runs on this node an"
+PASS API-05c: Install puts Proofline in Applications (packageId application-file:proofline); the row names the file: "proofline File From proofline-0.2.0.tar.gz Remove"
+PASS API-05d: the Applications list shows the Proofline card with its description (screenshot API-05-applications-list.png)
+PASS API-06a: the setup page shows the three fields: the key (required, not set), the model (default nvidia/nemotron-3-super-120b-a12b), the NCBI key (optional, not set)
+PASS API-06b: before the key is set the host refuses to open the application and names the key: "Confirm launch setup before opening the app Nebius Token Factory API key is not set. Enter application"
+PASS API-06c: after Save the setup page shows the key only as "Set" (no input, the value is not in the page)
+PASS API-06d: with the key saved, the host lets the owner enter the application
+PASS API-06c2: the vault (secret_entries of the node's database) holds 1 entry after the key was saved: ["app-config.<uuid>"]
+(node:90806) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+OBS  API-07-isolation: {"iframeAttrs":{"sandbox":"allow-scripts allow-forms allow-modals","src":"http://127.0.0.1:33217/rest/application-pages/…/…/assets/ui/index.html?…=4&…=…&…=…%3A%3Aiframe-launch-1&…=file%3A%2F%2F"},"isolation":{"windowOrigin":"null","locationOrigin":"http://127.0.0.1:33217","localStorage":"SecurityErr
+PASS API-07a: the host frame is sandboxed: sandbox="allow-scripts allow-forms allow-modals" (no same-origin, no popups)
+PASS API-07b: inside the frame the security origin is opaque (window.origin is "null"; location.origin only echoes the URL), storage/cookie/top access are refused (SecurityError, SecurityError, SecurityError, SecurityError), window.open is blocked (null), and the page still works
+PASS API-07c: a saved example opens with 21 claims in 6 sections and makes no model call
+PASS API-07d: the evaluation view opens in the frame (6697 characters of text)
+PASS API-08a: while the run is in progress the page shows 4 research steps (UniProt, Open Targets, PubMed, ClinicalTrials.gov) and the button is disabled
+PASS API-08b: six sections, 19 claims of which 18 verified against real source text and 1 flagged (the stand-in wrote one invented quote): "✓ 18 of 19 claims verified"
+PASS API-08c: the metrics line shows time, cost and sources (sources = what the writer received: 17): "nemotron-3-super-120b-a12b/1.4 s/$0.0014/7,430 in · 1,271 out tokens/4 tool calls/17 sources"
+PASS API-08d: the default model id is the one sent on every model request
+OBS  API-08-worker-log: {"stderrLines":1,"preloadMarker":true}
+PASS API-08e: an unknown word ends in "No data found" and the writer is not called: "No data foundNo data found for \"XYZZY1\": UniProt and Open Targets know no gene or protein "
+PASS API-08f: a model-service HTTP 500 (after the client's retries) ends in a clear error: "Model service returned HTTP 500."
+PASS API-08g: the next run works after the error (19 claims)
+PASS API-08h: with the model service stopped: "The model service could not be reached."
+PASS API-08i: closing the page during a run leaves the worker healthy: the next run gives 19 claims and the worker's stderr shows no unhandled error
+PASS API-09a: full text of open-access papers (real PMC) was read and embedded by the stand-in: "Read 4 full papers (226 passages) · licence shown per paper"; 4 papers listed with their licences; over the journey the stand-in received 4 passage-embedding requests holding 226 inputs for the 226 passages shown (0 of them in this dossier's own window: the worker reuses the papers it already embedded)
+PASS API-09b: the answer carries a checked quote (1 claim mark, 0 unverified) and the writer was given 8 full-text passages besides the abstracts: "[stand-in] S13 answers: Targeting KRAS in pancreatic cancer.. Pancreatic cancer has a dismal… 1✓[stand-in] PubMed 38686056 (2024, Oncology research): Targeting KRAS in“Targeting KRAS in pancreatic cancer.. Pancreatic cancer has a dismal prognosis due”1PubMedTargeting KRAS in pancreatic cancer.https:"
+PASS API-09c: a question the sources cannot answer shows "Not in the retrieved sources" (the stand-in says notFound; the page, the command and the node carry it)
+OBS  API-10-status-delay-ms: {"afterFrameReady":2}
+PASS API-10a: after the owner sets stand-in/other-model, the page names that model where the hackathon page named Nemotron: ["other-model on Nebius Token Factory","other-model on Nebius Token Factory"]
+PASS API-10b: the model sent on every request is stand-in/other-model (3 requests) and the run's text names it: notes [], metrics "other-model/1.4 s/$0.0025/7,568 in · 1,271 out tokens/4 tool calls/17 sources"
+PASS API-10c: with the default model set again the shipped Nemotron wording returns: ["NVIDIA Nemotron on Nebius Token Factory","Nemotron 3 Super on Nebius Token Factory"]
+OBS  API-06e-state: {"stateText":"Not set","issue":"Nebius Token Factory API key is not set.","reloadEnabled":false}
+PASS API-06e: Remove on the setup panel removes the vault entry (1 -> 0) and the panel says: state "Not set", "Nebius Token Factory API key is not set."
+PASS API-06f: with the key removed a run is refused with the message naming the setup page, no model request is made, the page does not hang: "Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to run a dossier." (setup note shown after the refusal: false)
+PASS API-07e: without a key the saved examples still work (21 claims)
+PASS API-07f: without a key the evaluation view still works (6697 characters of text)
+PASS API-06g: the key is entered again (the fake value): the panel shows Set and the vault holds one entry
+PASS API-06h: after a node restart the application is still installed and the key still shows as set
+PASS API-06i: the first run after the restart works on a new worker (worker pids before 91290, after 91290,92077): 19 claims
+PASS API-11a: the stand-in received 37 requests and the Authorization header carried exactly the fake key on every one
+PASS API-11b: the key was in no request body, no URL and no other header of any request that reached the stand-in
+OBS  API-11-renderer-key-hits: {"requestsSeen":165,"frameRequests":58,"wsFrames":152,"hits":["PUT /rest/applications/…/configuration"]}
+PASS API-11c: in everything the renderer sent to the node (165 requests, 152 WebSocket frames) the fake key is only in the owner's own configuration saves, PUT /rest/applications/<id>/configuration (2 request(s): the first entry and the re-entry): ["PUT /rest/applications/…/configuration"]
+OBS  API-11-logs: {"scannedFiles":90,"filesWithKey":[]}
+PASS API-11d: the fake key is in none of the 90 files of the node's logs, the application's worker logs and the launcher's log
+PASS API-11e: the fake key is not in the package file (as a compressed archive; the unpacked package is searched by the key scan of API-03)
+OBS  API-11-data-root: {"scannedFiles":186,"filesHoldingTheKeyBytes":[]}
+PASS API-11f: the fake key's bytes appear in 0 of 186 files under the data root: [] (the vault's own store is the only place allowed)
+OBS  API-11-env-keys: ["APP_ENV","LOG_LEVEL","AUTOBYTEUS_SERVER_HOST","ENABLE_APPLICATIONS","NODE_OPTIONS","PROOFLINE_STAND_IN_URL","AUTOBYTEUS_APPLICATION_PACKAGE_ROOTS"]
+Pass: /tmp/a50-own/out/run6/result.json
+exit=0

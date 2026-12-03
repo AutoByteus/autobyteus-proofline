@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { targetIsGrounded } from '../src/verify.js';
-import { compact, compactAll } from '../src/sources/match.js';
-import { createRegistry } from '../src/tools.js';
+import { targetIsGrounded } from '../src/backend/verify.js';
+import { compact, compactAll } from '../src/backend/sources/match.js';
+import { createRegistry } from '../src/backend/tools.js';
 
 test('names are compared ignoring case, dashes, spaces and punctuation', () => {
   assert.equal(compact('PD-L1'), compact('pdl1'));

@@ -1,0 +1,74 @@
+# IMP-05
+# command: page modules in headless Chromium with the scripted application client (test/page/harness-entry.js bundled with esbuild, served on 127.0.0.1:18942): page3.mjs; scenarios ok, chat, key, timeout, drop, evicted, asktimeout, othermodel (CR-001)
+# commit: 639cc7251af0bdcfcabacdcee99c0c5b2ff881b8 (clean copy: git archive 639cc72, npm ci --include=dev)
+# environment: Linux 6.12.54-linuxkit; node v22.23.5; npm 10.9.9
+# date: 2026-12-03T18:23:45Z
+# note: rerun after the CR-002 fix; earlier runs (5ccf526, f881aed) are in the history of this file
+
+{
+ "ok": {
+  "score": "! 2 of 4 claims verified",
+  "claims": 4,
+  "unverified": 2,
+  "metrics": "nemotron-3-super-120b-a12b/21.0 s/$0.0081/12,000 in · 3,000 out tokens/2 tool calls/2 sources21.0 s · $0.008 · 2 sources",
+  "steps": 2,
+  "stepFailed": 1,
+  "progressHidden": true,
+  "sources": 2,
+  "error": true,
+  "go": "Build dossier",
+  "askBar": true,
+  "ft": "Read 1 of 3 full papers (30 passages) · licence shown per paper",
+  "calls": [
+   "query:status",
+   "ws.send:/dossier",
+   "command:readFullText"
+  ],
+  "modelLines": [
+   "NVIDIA Nemotron on Nebius Token Factory",
+   "Nemotron 3 Super on Nebius Token Factory"
+  ]
+ },
+ "chat": {
+  "answer": "KRAS inhibitors are approved. 1",
+  "verified": "1 of 1 claims verified · 1.5 s · $0.0010 · 900 tokens",
+  "askCall": [
+   "{\"question\":\"What are the main risks?\",\"target\":\"KRAS\",\"disease\":\"pancreatic cancer\",\"sources\":[{\"id\":\"S1\",\"url\":\"https://www.uniprot.org/uniprotkb/P01116/entry\",\"title\":\"UniProt P01116 (GTPase KRas): function\",\"text\":\"Signal transducer in the Ras-MAPK signaling pathway.\"},{\"id\":\"S2\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/12345/\",\"title\":\"PubMed 12345 (2024, J): KRAS paper\",\"text\":\"KRAS inhibitors are approved.\"}],\"history\":[],\"paperIds\":[\"PMC1\"]}"
+  ],
+  "ftList": "Read 1 of 3 full papers (30 passages) · licence shown per paper",
+  "papers": 1,
+  "ftUrl": 1
+ },
+ "key": {
+  "error": "Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to run a dossier.",
+  "resultHidden": true,
+  "go": "Build dossier"
+ },
+ "timeout": {
+  "error": "The run took too long and was stopped. Please try again.",
+  "resultHidden": true,
+  "go": "Build dossier"
+ },
+ "drop": {
+  "error": "The connection was interrupted. Please try again.",
+  "resultHidden": true,
+  "go": "Build dossier"
+ },
+ "evicted": {
+  "metas": [
+   "1 of 1 claims verified · 1.5 s · $0.0010 · 900 tokens",
+   "Answered from abstracts; full text is being reloaded."
+  ],
+  "readCalls": 2
+ },
+ "asktimeout": "!The question took too long. Please try again.",
+ "othermodel": {
+  "progress": "Llama-3.3-70B-Instruct is planning the research…",
+  "lines": [
+   "Llama-3.3-70B-Instruct on Nebius Token Factory",
+   "Llama-3.3-70B-Instruct on Nebius Token Factory"
+  ],
+  "appViewNamesNemotron": false
+ },
+ "logs": []
+}

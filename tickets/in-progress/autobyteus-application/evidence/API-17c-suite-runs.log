@@ -1,0 +1,23 @@
+# command: probes/api-17c-suite-runs.sh /home/autobyteus/workspace/autobyteus-proofline 8a6da86 /home/autobyteus/workspace/autobyteus-proofline/test/release-workflow.test.js <scratch> 8
+# commit: 8a6da86 + the fixed test file   environment: Linux aarch64, node v22.23.5, npm 10.9.9, tar (GNU tar) 1.35, Chromium Chromium 156.0.8078.   date: 2026-12-03T19:49:41Z   case: API-17 (part C)
+== npm ci --include=dev in the fresh clone: ok
+== kind 1: quiet (the shell's TMPDIR, the shared /tmp as in delivery's runs), 8 runs
+   run 1: tests 106 pass 106 fail 0 skipped 0 
+   run 2: tests 106 pass 106 fail 0 skipped 0 
+   run 3: tests 106 pass 106 fail 0 skipped 0 
+   run 4: tests 106 pass 106 fail 0 skipped 0 
+   run 5: tests 106 pass 106 fail 0 skipped 0 
+   run 6: tests 106 pass 106 fail 0 skipped 0 
+   run 7: tests 106 pass 106 fail 0 skipped 0 
+   run 8: tests 106 pass 106 fail 0 skipped 0 
+== kind 2: while four processes (nice 19) create and remove folders in the run's TMPDIR (/root/.autobyteus-e2e/a50b-suite/churn), 8 runs
+   run 1: tests 106 pass 106 fail 0 skipped 0 
+   run 2: tests 106 pass 106 fail 0 skipped 0 
+   run 3: tests 106 pass 106 fail 0 skipped 0 
+   run 4: tests 106 pass 106 fail 0 skipped 0 
+   run 5: tests 106 pass 106 fail 0 skipped 0 
+   run 6: tests 106 pass 106 fail 0 skipped 0 
+   run 7: tests 106 pass 106 fail 0 skipped 0 
+   run 8: tests 106 pass 106 fail 0 skipped 0 
+RESULT Pass: every run ended with skipped 0 and fail 0
+exit=0

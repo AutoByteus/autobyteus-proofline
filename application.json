@@ -1,0 +1,40 @@
+{
+  "manifestVersion": "5",
+  "id": "proofline",
+  "name": "Proofline",
+  "description": "Drug-target diligence in a minute. An agent researches UniProt, Open Targets, PubMed and ClinicalTrials.gov and writes a dossier in which every claim carries a quote, checked against its source. A research aid, not medical advice.",
+  "icon": "ui/logo.svg",
+  "ui": {
+    "entryHtml": "ui/index.html",
+    "frontendSdkContractVersion": "6"
+  },
+  "backend": {
+    "bundleManifest": "backend/bundle.json"
+  },
+  "executionResourceSlots": [],
+  "agentTools": [],
+  "configurationFields": [
+    {
+      "key": "nebiusApiKey",
+      "label": "Nebius Token Factory API key",
+      "description": "Create one at tokenfactory.nebius.com. It is kept in your node's vault and used only to call the model.",
+      "kind": "secret",
+      "required": true
+    },
+    {
+      "key": "model",
+      "label": "Model",
+      "description": "A Token Factory model id.",
+      "kind": "text",
+      "default": "nvidia/nemotron-3-super-120b-a12b",
+      "maxLength": 120,
+      "pattern": "[A-Za-z0-9._/:-]+"
+    },
+    {
+      "key": "ncbiApiKey",
+      "label": "NCBI API key (optional)",
+      "description": "Optional. Lets full-text reading fetch 10 papers per second instead of 3.",
+      "kind": "secret"
+    }
+  ]
+}

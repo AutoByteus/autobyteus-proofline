@@ -1,0 +1,53 @@
+name: release
+
+# A tag `v<version>` releases that version: the same checks as ci.yml, then proofline-<version>.tar.gz and its SHA-256 on a GitHub release.
+# The tag must equal package.json's version. How to cut a release: RELEASE.md.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --include=dev
+      - name: The tag must equal the package version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "The tag ${GITHUB_REF_NAME} is not package.json's version v${version}." >&2
+            exit 1
+          fi
+          echo "VERSION=${version}" >> "${GITHUB_ENV}"
+      - run: npm run build
+      - name: Make the package file and its checksum
+        run: |
+          file="proofline-${VERSION}.tar.gz"
+          tar --sort=name --owner=0 --group=0 --numeric-owner -C dist/importable-package -czf "${file}" .
+          sha256sum "${file}" > "${file}.sha256"
+          # exactly the application and the devkit's README
+          entries="$(tar -tzf "${file}" | cut -d/ -f2 | LC_ALL=C sort -u | grep -v '^$' | tr '\n' ' ')"
+          test "${entries}" = "README.md applications " || { echo "Unexpected package content: ${entries}" >&2; exit 1; }
+          tar -tzf "${file}" | grep -q '^./applications/proofline/application.json$'
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=""
+          case "${VERSION}" in *-*) flags="--prerelease" ;; esac
+          gh release create "${GITHUB_REF_NAME}" "proofline-${VERSION}.tar.gz" "proofline-${VERSION}.tar.gz.sha256" \
+            --title "Proofline ${VERSION}" --generate-notes ${flags}

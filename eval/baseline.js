@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import Anthropic from '@anthropic-ai/sdk';
-import { parseEnvFile } from '../src/config.js';
+import { parseEnvFile } from './env.js';
 
 const FILE = process.env.BASELINE_ENV_FILE || fileURLToPath(new URL('../../.env.baseline', import.meta.url));
 
@@ -24,7 +24,7 @@ const client = key ? new Anthropic({ apiKey: key, maxRetries: 3, timeout: 120_00
 export const CLOSED_MODEL = { id: 'claude-opus-5-5', price: { input: 4, output: 20 }, effort: 'low' };
 export const closedModels = client ? [CLOSED_MODEL] : [];
 
-// Returns the same shape as src/nebius.js chat(): { message: { content }, usage, ms }. A refusal returns empty content.
+// Returns the same shape as src/backend/model-client.js chat(): { message: { content }, usage, ms }. A refusal returns empty content.
 export async function baselineChat({ model, system, user, messages, maxTokens, effort = CLOSED_MODEL.effort }) {
   const started = Date.now();
   const res = await client.messages.create({ model, max_tokens: maxTokens, system, messages: messages ?? [{ role: 'user', content: user }], output_config: { effort } });

@@ -1,0 +1,20 @@
+# IMP-09
+# command: node watchcheck.mjs: the devkit's own project watcher (watchApplicationProject, dist/development/application-project-watch.js) on the clean copy; each listed file gets a new modification time, then 1.5 s for a rebuild trigger. Also the paths the watcher resolves (resolveApplicationProjectWatchPaths)
+# commit: 639cc7251af0bdcfcabacdcee99c0c5b2ff881b8 (clean copy: git archive 639cc72, npm ci --include=dev)
+# environment: Linux 6.12.54-linuxkit; node v22.23.5; npm 10.9.9
+# date: 2026-12-03T18:26:25Z
+# note: rerun after the CR-002 fix; earlier runs (5ccf526, f881aed) are in the history of this file
+
+== watched paths
+./application.json
+./autobyteus-app.config.mjs
+./src/agent-teams
+./src/agents
+./src/backend
+./src/frontend
+
+== touch and see
+touch src/page/main.js             -> rebuild triggered: no
+touch src/shared/model-name.js     -> rebuild triggered: no
+touch src/frontend/app.js          -> rebuild triggered: yes (./src/frontend/app.js)
+touch src/backend/agent.js         -> rebuild triggered: yes (./src/backend/agent.js)

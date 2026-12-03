@@ -1,0 +1,24 @@
+# Delivery check DEL-01c: file names (RELEASE.md), the key scan --tree, gitleaks over what will be pushed (autobyteus-50, DR-001)
+# Commands: git ls-files | grep -Ei <forbidden> ; git ls-files | tr A-Z a-z | sort | uniq -d ; node scripts/check-secrets.mjs --tree ; gitleaks git --redact --log-opts='origin/main..HEAD'   (fresh clone at the commit)
+# Commit: 6e6cce1
+# environment: Linux aarch64 (linuxkit 6.12), root, Node v22.23.5, npm 10.9.9, GNU tar 1.35, gitleaks 8.30.1; fresh clones under env -i; engine AutoByteus v1.5.15-beta.8 linux-arm64 AppImage (sha256 a58b067ea5e490cd…, the value of its release record)
+# Date: 2026-12-03T19:36Z
+# ----
+== 03a-filenames-bad
+matches: 0
+== 03b-filenames-case
+case-duplicates: 0
+tracked files: 433; longest path: 116
+== 03c-tree-scan
+checked 433 repo files for key-shaped values
+no secret values found
+== 03d-gitleaks-branch
+7:36PM INF Unknown SCM platform. Use --platform to include links in findings. host=
+7:36PM INF 18 commits scanned.
+7:36PM INF scanned ~924016 bytes (924.02 KB) in 223ms
+7:36PM WRN leaks found: 10
+exit=1
+== gitleaks triage: each of the 10 findings (rule generic-api-key, value redacted in the report) read at its own commit and line. None is a key:
+   - 4 are the model name 'Llama-3.3-70B-Instruct on Nebius Token Factory' in test/page.test.js L129 (commit f881aed) and in two IMP-05 evidence logs (commit 7c322a8): the rule reads 'Factory","Llama-…' as a key
+   - 6 quote the other known false positive, the evaluation data's model label 'claude-opus-5-5-medium' (a JSON key/value line), inside TESTING.md L59, api-e2e-execution-coverage-report.md L43 and API-03-key-scan.log L26/L30/L33/L34/L37 (commit e572efd): documents that describe the false positives
+   Same triage as API-03 (3 findings on the branch at 39e6e52, all model names); the count grew because later documents quote them. 0 unexpected.

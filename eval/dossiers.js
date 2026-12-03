@@ -1,10 +1,10 @@
 // Product-level evaluation: run the real agent on a fixed list of targets and record how well it grounds its claims.
-// Usage: node eval/dossiers.js [--no-publish]   (needs NEBIUS_API_KEY like the app; TD_MODEL picks another model).
-// Writes eval/results/dossiers-<stamp>.json and (unless --no-publish) public/eval-dossiers.json, and the full run records to eval/results/dossier-runs/.
+// Usage: node eval/dossiers.js [--no-publish]   (needs NEBIUS_API_KEY in the environment or the env file; TD_MODEL picks another model).
+// Writes eval/results/dossiers-<stamp>.json and (unless --no-publish) src/frontend/eval-dossiers.json, and the full run records to eval/results/dossier-runs/.
 import { mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { runAgent } from '../src/agent.js';
-import { config } from '../src/config.js';
+import { evalClient, evalConfig as config } from './env.js';
 
 const TARGETS = [
   ['KRAS', 'pancreatic cancer'], ['EGFR', 'non-small cell lung cancer'], ['PCSK9', 'hypercholesterolemia'], ['BRAF', 'melanoma'],
@@ -12,6 +12,7 @@ const TARGETS = [
   ['APOE', 'Alzheimer disease'], ['IDH1', 'glioma'], ['CD274', 'lung cancer'], ['TREM2', undefined],
 ];
 const CONCURRENCY = 3;
+const client = evalClient();
 
 // Nemotron 3.5 Super VL does not honor `reasoning_effort: low` (measured 2026-12-02: all 8,000 tokens spent reasoning, empty answer),
 // which the app's writing step sends. For this model only, the evaluation swaps that parameter for `enable_thinking: false` on the
@@ -44,7 +45,7 @@ const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s[Math.
 async function one([target, disease]) {
   const steps = [];
   try {
-    const rec = await runAgent({ target, disease }, (e) => { if (e.type === 'step' && e.status !== 'start') steps.push(e); });
+    const rec = await runAgent({ target, disease }, { client, emit: (e) => { if (e.type === 'step' && e.status !== 'start') steps.push(e); } });
     const m = rec.metrics;
     writeFileSync(`${runsDir}${target}.json`, JSON.stringify({ savedAt: new Date().toISOString(), ...rec, steps }));
     return { target, disease: disease ?? null, ok: true, claims: m.claims, verified: m.verified, verifiedShare: m.claims ? m.verified / m.claims : 0, sections: rec.dossier.sections.filter((s) => s.claims.length).length, sources: m.sources, sourceFamilies: FAMILIES(rec.sources), toolCalls: m.toolCalls, latencyMs: m.latencyMs, costUsd: m.costUsd, promptTokens: m.promptTokens, completionTokens: m.completionTokens };
@@ -72,5 +73,5 @@ const report = {
 };
 const stamp = report.generatedAt.replace(/[:.]/g, '-');
 writeFileSync(`${dir}dossiers${tag}-${stamp}.json`, JSON.stringify(report, null, 1));
-if (!process.argv.includes('--no-publish')) copyFileSync(`${dir}dossiers${tag}-${stamp}.json`, fileURLToPath(new URL('../public/eval-dossiers.json', import.meta.url)));
+if (!process.argv.includes('--no-publish')) copyFileSync(`${dir}dossiers${tag}-${stamp}.json`, fileURLToPath(new URL('../src/frontend/eval-dossiers.json', import.meta.url)));
 console.log(JSON.stringify(report.summary));

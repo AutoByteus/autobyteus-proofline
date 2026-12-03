@@ -1,7 +1,7 @@
 // The full-text status line and the fine print must take every number from ONE list: the papers the "Papers read" list shows.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fullTextFine, statusLine, summarize } from '../public/fulltext-summary.js';
+import { fullTextFine, statusLine, summarize } from '../src/page/fulltext-summary.js';
 
 const paper = (id, passages) => ({ id, url: `https://pmc.ncbi.nlm.nih.gov/articles/${id}/`, title: `Paper ${id}`, licence: 'CC BY 4.0', passages });
 const SIX = [paper('PMC1', 28), paper('PMC2', 52), paper('PMC3', 149), paper('PMC4', 32), paper('PMC5', 63), paper('PMC6', 83)];

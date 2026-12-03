@@ -1,13 +1,13 @@
-// REQ-11 "Ask about this dossier": validation, the grounded/notFound/verified paths with a stubbed model, and the HTTP behaviour
-// with the flag off and on. No network, no key, no model spend.
+// REQ-11 "Ask about this dossier": validation, and the grounded/notFound/verified paths with a stubbed model.
+// No network, a fake key, no model spend.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
+import { validateAsk, runAsk, ASK_LIMITS } from '../src/backend/ask.js';
+import { createModelClient } from '../src/backend/model-client.js';
+import { BASE_URL, FAKE_KEY } from './helpers/fetch.js';
 
-process.env.NEBIUS_API_KEY = 'unit-test-not-a-real-key';
-const { validateAsk, runAsk, ASK_LIMITS } = await import('../src/ask.js');
-const { handleAsk, handleHealth } = await import('../src/handlers.js');
-const { config } = await import('../src/config.js');
+const MODEL = 'nvidia/nemotron-3-super-120b-a12b';
+const client = () => createModelClient({ apiKey: FAKE_KEY, baseUrl: BASE_URL, model: MODEL });
 
 const SRC = [
   { id: 'S1', url: 'https://www.uniprot.org/uniprotkb/P01116/entry', title: 'UniProt P01116 (GTPase KRas): function', text: 'Signal transducer in the Ras-MAPK signaling pathway that regulates cell proliferation and survival.' },
@@ -43,6 +43,15 @@ test('validation of the conversation history: at most 4 pairs, each turn clipped
   assert.equal(clipped.answer.length, ASK_LIMITS.historyTurnMax);
 });
 
+test('paperIds replace the old `fulltext` field; the whole body is bounded (150 KB)', () => {
+  assert.deepEqual(validateAsk(BODY({ paperIds: ['PMC1', 'PMC2', 'PMC1'] })).input.paperIds, ['PMC1', 'PMC2']);
+  assert.deepEqual(validateAsk(BODY()).input.paperIds, []);
+  assert.ok(validateAsk(BODY({ paperIds: ['nonsense'] })).error);
+  assert.ok(validateAsk(BODY({ paperIds: Array.from({ length: 7 }, (_, i) => `PMC${i}`) })).error);
+  assert.equal(validateAsk(BODY({ fulltext: ['PMC1'] })).input.paperIds.length, 0, 'the old field name is not read');
+  assert.ok(validateAsk({ ...BODY(), padding: 'x'.repeat(ASK_LIMITS.bodyMaxBytes + 10) }).error, 'body over the cap');
+});
+
 const json = (body) => new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
 function stubModel(content) {
   const realFetch = globalThis.fetch;
@@ -57,7 +66,7 @@ function stubModel(content) {
       seen.lastMaxTokens = body.max_tokens;
       return json({ choices: [{ message: { content: typeof content === 'function' ? content(body) : content }, finish_reason: 'stop' }], usage: { prompt_tokens: 1000, completion_tokens: 100 } });
     }
-    if (u.includes('/models')) return json({ data: [{ id: config.model, pricing: { prompt: 0.0000003, completion: 0.0000009 } }] });
+    if (u.includes('/models')) return json({ data: [{ id: MODEL, pricing: { prompt: 0.0000003, completion: 0.0000009 } }] });
     return realFetch(url, init);
   };
   return { seen, restore: () => { globalThis.fetch = realFetch; } };
@@ -71,7 +80,7 @@ test('answer path: verified claims, an unverified claim is kept and flagged, an 
   ] });
   const { seen, restore } = stubModel(model);
   try {
-    const r = await runAsk(validateAsk(BODY()).input);
+    const r = await runAsk(validateAsk(BODY()).input, { client: client() });
     assert.equal(r.notFound, false);
     assert.deepEqual(r.claims.map((c) => [c.source, c.verified]), [['S2', true], ['S2', false]]);
     assert.equal(r.claims[0].url, SRC[1].url);
@@ -87,7 +96,7 @@ test('notFound path: the model says so, or answers without any usable claim', as
   for (const content of ['{"notFound": true}', '{"answer":"Probably yes.","notFound":false,"claims":[]}', '{"answer":"x","claims":[{"text":"t","source":"S7","quote":"unknown source id here for sure"}]}']) {
     const { restore } = stubModel(content);
     try {
-      const r = await runAsk(validateAsk(BODY({ question: 'What is the price of sotorasib in Germany?' })).input);
+      const r = await runAsk(validateAsk(BODY({ question: 'What is the price of sotorasib in Germany?' })).input, { client: client() });
       assert.equal(r.notFound, true, content);
       assert.deepEqual(r.claims, []);
     } finally { restore(); }
@@ -102,52 +111,9 @@ test('follow-up: earlier turns go to the model as context, but quotes are verifi
   ] });
   const { seen, restore } = stubModel(model);
   try {
-    const r = await runAsk(validateAsk(BODY({ question: 'and which of those are in pancreatic cancer trials?', history })).input);
+    const r = await runAsk(validateAsk(BODY({ question: 'and which of those are in pancreatic cancer trials?', history })).input, { client: client() });
     assert.match(seen.lastPrompt, /CONVERSATION SO FAR/);
     assert.match(seen.lastPrompt, /Which KRAS inhibitors are approved\?/);
     assert.deepEqual(r.claims.map((c) => c.verified), [true, false], 'a quote copied from an earlier answer is not evidence');
   } finally { restore(); }
-});
-
-// ---- HTTP behaviour -------------------------------------------------------------------------------------------------------------
-async function withServer(fn) {
-  const server = createServer((req, res) => (req.url === '/api/health' ? handleHealth(req, res) : handleAsk(req, res)));
-  await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  const base = `http://127.0.0.1:${server.address().port}`;
-  const post = (body, ip) => fetch(`${base}/api/ask`, { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip }, body: typeof body === 'string' ? body : JSON.stringify(body) });
-  try { await fn({ base, post }); } finally { server.close(); }
-}
-
-test('flag off: /api/ask answers 404 and /api/health reports ask:false', async () => {
-  const before = config.askEnabled; config.askEnabled = false;
-  try {
-    await withServer(async ({ base, post }) => {
-      assert.equal((await post(BODY(), '10.1.0.1')).status, 404);
-      assert.equal((await (await fetch(`${base}/api/health`)).json()).ask, false);
-    });
-  } finally { config.askEnabled = before; }
-});
-
-test('flag on: invalid input is a 400 with no model call; a valid question is answered; the per-network limit answers 429', async () => {
-  const before = { on: config.askEnabled, rate: config.askRatePerIpHour }; config.askEnabled = true; config.askRatePerIpHour = 2;
-  const { seen, restore } = stubModel(JSON.stringify({ answer: 'Sotorasib is approved.', claims: [{ text: 'Sotorasib is approved.', source: 'S2', quote: 'SOTORASIB (max clinical stage APPROVAL' }] }));
-  try {
-    await withServer(async ({ base, post }) => {
-      assert.equal((await (await fetch(`${base}/api/health`)).json()).ask, true);
-      for (const bad of [BODY({ question: 'hi' }), BODY({ sources: [] }), BODY({ history: new Array(5).fill({ question: 'q', answer: 'a' }) }), 'not json', BODY({ target: '<x>' })]) {
-        assert.equal((await post(bad, '10.1.0.2')).status, 400);
-      }
-      assert.equal(seen.modelCalls, 0, 'no model call for invalid input');
-      const big = await post({ ...BODY(), padding: 'x'.repeat(ASK_LIMITS.bodyMaxBytes + 10) }, '10.1.0.2');
-      assert.equal(big.status, 400, 'body over the cap');
-      const first = await post(BODY(), '10.1.0.3');
-      assert.equal(first.status, 200);
-      const data = await first.json();
-      assert.equal(data.claims.length, 1);
-      assert.equal(data.claims[0].verified, true);
-      assert.equal((await post(BODY(), '10.1.0.3')).status, 200);
-      assert.equal((await post(BODY(), '10.1.0.3')).status, 429, 'third question from one network in the hour');
-      assert.equal((await post(BODY(), '10.1.0.4')).status, 200, 'another network is not affected');
-    });
-  } finally { restore(); config.askEnabled = before.on; config.askRatePerIpHour = before.rate; }
 });

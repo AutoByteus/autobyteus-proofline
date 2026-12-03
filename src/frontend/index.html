@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Proofline — drug-target diligence in a minute, every claim with checked proof</title>
+  <meta name="description" content="Type a gene. An NVIDIA Nemotron agent researches four public biomedical databases and writes a dossier in which every claim carries a quote checked against its source.">
+  <link rel="icon" href="./logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <!-- The page's markup. The SDK shows its start screen in #app-root while the application starts; src/page/main.js then puts this in. -->
+  <template id="page-template">
+    <header class="bar">
+      <a class="logo" href="#" data-view="app"><img src="./logo.svg" alt="" width="26" height="26"><span>Proofline</span></a>
+      <nav><a id="nav-view" href="#eval" data-view="eval">How we measure</a></nav>
+    </header>
+
+    <main id="view-app">
+    <section id="hero" class="hero">
+      <h1>Drug-target diligence<br>in a minute.</h1>
+      <p class="sub">Every claim comes with a quote, checked against its source.</p>
+
+      <button type="button" id="pill" class="pill" aria-controls="form" aria-expanded="false" aria-label="Change the search"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="pill-text"></span><span class="pill-edit">Edit</span></button>
+
+      <form id="form" class="search" autocomplete="off">
+        <label class="field"><span>Target</span><input id="target" name="target" maxlength="40" placeholder="Gene symbol, e.g. KRAS" required spellcheck="false"></label>
+        <label class="field"><span>Disease <em>optional</em></span><input id="disease" name="disease" maxlength="60" placeholder="pancreatic cancer" spellcheck="false"></label>
+        <button id="go" type="submit">Build dossier</button>
+      </form>
+
+      <p class="notice" role="note"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4M8 4.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>A research aid, not medical advice. Public data only, so never enter patient data. AI can be wrong: check the quotes.</p>
+
+      <p id="setup-note" class="setup-note" role="status" hidden>Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to run a dossier. The saved examples work without a key.</p>
+
+      <p class="try"><span>Instant examples, no wait</span><span id="examples" class="chips"></span></p>
+      <ul class="trust" aria-label="How it works"><li data-model-line>NVIDIA Nemotron on Nebius Token Factory</li><li>4 public databases</li><li>Every quote checked</li></ul>
+    </section>
+
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <article id="result" class="result" hidden>
+      <header class="r-head">
+        <div>
+          <p class="r-kicker">Dossier</p>
+          <h2 id="r-title"></h2>
+        </div>
+        <div id="r-score" class="score"></div>
+      </header>
+      <p id="legend" class="legend" hidden><span><b class="lg ok" aria-hidden="true">✓</b><span class="lg-long">the quote was found in its source text</span><span class="lg-short">quote found in its source</span></span><span><b class="lg warn" aria-hidden="true">!</b><span class="lg-long">not found: treat the claim with care</span><span class="lg-short">not found: be careful</span></span></p>
+      <p id="metrics" class="meta"></p>
+      <section id="progress" class="progress" aria-label="Research progress" hidden>
+        <div class="progress-head"><p id="progress-now" role="status" aria-live="polite">Planning the research…</p><span id="progress-time" class="progress-time" aria-hidden="true">0.0 s</span></div>
+        <ol id="stages" class="stages">
+          <li class="stage" data-stage="plan"><span class="dot"></span>Plan</li>
+          <li class="stage" data-stage="uniprot"><span class="dot"></span>UniProt</li>
+          <li class="stage" data-stage="opentargets"><span class="dot"></span>Open Targets</li>
+          <li class="stage" data-stage="pubmed"><span class="dot"></span>PubMed</li>
+          <li class="stage" data-stage="trials"><span class="dot"></span>Trials</li>
+          <li class="stage" data-stage="writing"><span class="dot"></span>Writing</li>
+          <li class="stage" data-stage="check"><span class="dot"></span>Checking quotes</li>
+        </ol>
+      </section>
+      <details id="steps-box" class="steps-box">
+        <summary><span id="steps-title">Agent steps</span></summary>
+        <ol id="steps"></ol>
+      </details>
+      <div id="sections"></div>
+      <details id="sources" class="sources" hidden>
+        <summary><span id="sources-title">Sources</span></summary>
+        <ul id="source-list"></ul>
+      </details>
+      <p class="r-notice">A research aid, not medical advice. Public data only; never enter patient data. AI can be wrong: check the quotes and open the sources.</p>
+    </article>
+
+    <nav id="toc" class="toc" aria-label="Sections of this dossier" hidden><ol id="toc-list"></ol></nav>
+
+    <aside id="ask" class="chat" aria-label="Ask about this dossier" hidden>
+      <span class="sheet-grip" aria-hidden="true"></span>
+      <div class="chat-head">
+        <h3>Ask about this dossier</h3>
+        <button type="button" id="ask-close" aria-label="Close the chat">Close</button>
+      </div>
+      <div id="ft" class="chat-ft" hidden>
+        <p id="ft-status"></p>
+        <div class="ft-bar" aria-hidden="true"><span></span></div>
+        <details id="ft-papers" hidden><summary>Papers read, with their licences</summary><ul id="ft-list"></ul></details>
+      </div>
+      <div id="ask-out" class="chat-thread" aria-live="polite"></div>
+      <form id="ask-form" autocomplete="off">
+        <input id="ask-q" name="question" minlength="3" maxlength="300" placeholder="Ask about these sources…" required>
+        <button id="ask-go" type="submit">Ask</button>
+      </form>
+      <p class="ask-fine" id="ask-fine"></p>
+    </aside>
+    <div id="ask-backdrop" class="chat-backdrop" hidden></div>
+    <div id="ask-bar" class="chat-bar" hidden><button type="button" id="ask-open"><span class="bar-label">Ask about this dossier…</span><span class="bar-go" aria-hidden="true">→</span></button></div>
+  </main>
+
+    <main id="view-eval" class="wide" hidden>
+    <section class="e-hero">
+      <p class="eyebrow">Evaluation</p>
+      <h1>Measured, not claimed.</h1>
+      <p class="sub" id="intro">Loading results…</p>
+    </section>
+    <div id="takeaways" class="takeaways"></div>
+
+    <section class="e-card">
+      <h2>Answer accuracy, grounding, cost and speed</h2>
+      <p class="e-sub" id="table-sub"></p>
+      <div class="tablewrap">
+        <table id="table">
+          <thead><tr><th>Model</th><th>Accuracy <small>95% interval</small></th><th>Quotes in source</th><th>Cost <small>per 1,000 answers</small></th><th>Latency <small>median · p90</small></th><th>Failed</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="e-foot">Each model is shown at the setting we would ship and at alternatives: Nemotron at low and default reasoning, Claude at low, default (medium) and high effort, each with its cost and latency.</p>
+      <p class="e-foot" id="notes"></p>
+      <p class="e-foot proof">All prompts and every raw answer: <a href="https://github.com/ryan-zheng-teki/proofline/tree/main/eval/results" target="_blank" rel="noopener noreferrer" data-copy>github.com/ryan-zheng-teki/proofline/tree/main/eval/results</a></p>
+    </section>
+
+    <section class="e-card" id="dossier-card" hidden>
+      <h2>Dossier quality on real targets</h2>
+      <p class="e-sub" id="dossier-sub"></p>
+      <div class="tablewrap">
+        <table id="dossier-table">
+          <thead><tr><th>Target</th><th>Claims verified</th><th>Sources</th><th>Tool calls</th><th>Time</th><th>Cost</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="e-card" id="writers-card" hidden>
+      <h2 id="writers-title">Same sources, different writer</h2>
+      <p class="e-sub" id="writers-sub"></p>
+      <div class="tablewrap">
+        <table id="writers-table">
+          <thead><tr><th>Writer</th><th>Dossiers completed</th><th>Claims verified</th><th>Writer cost <small>per dossier</small></th><th>Writer latency <small>median</small></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="e-foot" id="writers-foot"></p>
+    </section>
+
+    <section class="e-card">
+      <h2>How this was measured</h2>
+      <ul id="method" class="method"></ul>
+    </section>
+    <p class="e-foot">Raw per-question answers are in the repository (<code>eval/results/</code>). Summary: <code>eval-results.json</code>. Reproduce with <code>node eval/pubmedqa.js</code>.</p>
+  </main>
+
+    <footer id="foot-app">
+    <span>UniProt · Open Targets · PubMed · ClinicalTrials.gov</span>
+    <span data-model-line>Nemotron 3 Super on Nebius Token Factory</span>
+    <a href="#eval" data-view="eval">Measured against baselines →</a>
+  </footer>
+    <footer id="foot-eval" hidden>
+    <span>A research aid, not medical advice.</span>
+    <span>Public benchmarks may overlap with every model's training data alike.</span>
+  </footer>
+  </template>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

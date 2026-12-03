@@ -1,0 +1,246 @@
+{
+  "_header": {
+    "command": "session.sh node probes/api-node-probe.mjs --app=<unpacked AutoByteus desktop app> --data-root=<fresh dir> --output-dir=<dir> --package=proofline-0.2.0.tar.gz --stand-in=probes/token-factory-stand-in.mjs --preload=probes/redirect-preload.mjs  (run 6 of 6; the final, passing run)",
+    "commit": "39e6e52 (Proofline package built from this commit); AutoByteus desktop app built from the workspace main 4a8c53c0f4 (carries autobyteus-46, install from a file)",
+    "environment": "Linux aarch64, Node v22.23.5, UID 20391 in its own Xvnc :187, Electron AutoByteus unpacked app, fresh data root, model service = the loopback stand-in (DEC-010), public sources real",
+    "date": "2026-12-03T19:15Z",
+    "case": "API-05..API-11"
+  },
+  "startedAt": "2026-12-03T19:15:52.031Z",
+  "result": "Pass",
+  "platform": "linux-arm64",
+  "node": "v22.23.5",
+  "uid": 20391,
+  "checks": {
+    "API-05a": {
+      "result": "Pass",
+      "detail": "the file handed to the node has the SHA-256 its release asset lists (f4bb282c24d1405b…)"
+    },
+    "API-05b": {
+      "result": "Pass",
+      "detail": "the warning names the file and nothing is installed before the owner agrees: \"AutoByteus has not checked this application proofline-0.2.0.tar.gz is not from the list of applications. An application runs on this node an\""
+    },
+    "API-05c": {
+      "result": "Pass",
+      "detail": "Install puts Proofline in Applications (packageId application-file:proofline); the row names the file: \"proofline File From proofline-0.2.0.tar.gz Remove\""
+    },
+    "API-05d": {
+      "result": "Pass",
+      "detail": "the Applications list shows the Proofline card with its description (screenshot API-05-applications-list.png)"
+    },
+    "API-06a": {
+      "result": "Pass",
+      "detail": "the setup page shows the three fields: the key (required, not set), the model (default nvidia/nemotron-3-super-120b-a12b), the NCBI key (optional, not set)"
+    },
+    "API-06b": {
+      "result": "Pass",
+      "detail": "before the key is set the host refuses to open the application and names the key: \"Confirm launch setup before opening the app Nebius Token Factory API key is not set. Enter application\""
+    },
+    "API-06c": {
+      "result": "Pass",
+      "detail": "after Save the setup page shows the key only as \"Set\" (no input, the value is not in the page)"
+    },
+    "API-06d": {
+      "result": "Pass",
+      "detail": "with the key saved, the host lets the owner enter the application"
+    },
+    "API-06c2": {
+      "result": "Pass",
+      "detail": "the vault (secret_entries of the node's database) holds 1 entry after the key was saved: [\"app-config.<uuid>\"]"
+    },
+    "API-07a": {
+      "result": "Pass",
+      "detail": "the host frame is sandboxed: sandbox=\"allow-scripts allow-forms allow-modals\" (no same-origin, no popups)"
+    },
+    "API-07b": {
+      "result": "Pass",
+      "detail": "inside the frame the security origin is opaque (window.origin is \"null\"; location.origin only echoes the URL), storage/cookie/top access are refused (SecurityError, SecurityError, SecurityError, SecurityError), window.open is blocked (null), and the page still works"
+    },
+    "API-07c": {
+      "result": "Pass",
+      "detail": "a saved example opens with 21 claims in 6 sections and makes no model call"
+    },
+    "API-07d": {
+      "result": "Pass",
+      "detail": "the evaluation view opens in the frame (6697 characters of text)"
+    },
+    "API-08a": {
+      "result": "Pass",
+      "detail": "while the run is in progress the page shows 4 research steps (UniProt, Open Targets, PubMed, ClinicalTrials.gov) and the button is disabled"
+    },
+    "API-08b": {
+      "result": "Pass",
+      "detail": "six sections, 19 claims of which 18 verified against real source text and 1 flagged (the stand-in wrote one invented quote): \"✓ 18 of 19 claims verified\""
+    },
+    "API-08c": {
+      "result": "Pass",
+      "detail": "the metrics line shows time, cost and sources (sources = what the writer received: 17): \"nemotron-3-super-120b-a12b/1.4 s/$0.0014/7,430 in · 1,271 out tokens/4 tool calls/17 sources\""
+    },
+    "API-08d": {
+      "result": "Pass",
+      "detail": "the default model id is the one sent on every model request"
+    },
+    "API-08e": {
+      "result": "Pass",
+      "detail": "an unknown word ends in \"No data found\" and the writer is not called: \"No data foundNo data found for \\\"XYZZY1\\\": UniProt and Open Targets know no gene or protein \""
+    },
+    "API-08f": {
+      "result": "Pass",
+      "detail": "a model-service HTTP 500 (after the client's retries) ends in a clear error: \"Model service returned HTTP 500.\""
+    },
+    "API-08g": {
+      "result": "Pass",
+      "detail": "the next run works after the error (19 claims)"
+    },
+    "API-08h": {
+      "result": "Pass",
+      "detail": "with the model service stopped: \"The model service could not be reached.\""
+    },
+    "API-08i": {
+      "result": "Pass",
+      "detail": "closing the page during a run leaves the worker healthy: the next run gives 19 claims and the worker's stderr shows no unhandled error"
+    },
+    "API-09a": {
+      "result": "Pass",
+      "detail": "full text of open-access papers (real PMC) was read and embedded by the stand-in: \"Read 4 full papers (226 passages) · licence shown per paper\"; 4 papers listed with their licences; over the journey the stand-in received 4 passage-embedding requests holding 226 inputs for the 226 passages shown (0 of them in this dossier's own window: the worker reuses the papers it already embedded)"
+    },
+    "API-09b": {
+      "result": "Pass",
+      "detail": "the answer carries a checked quote (1 claim mark, 0 unverified) and the writer was given 8 full-text passages besides the abstracts: \"[stand-in] S13 answers: Targeting KRAS in pancreatic cancer.. Pancreatic cancer has a dismal… 1✓[stand-in] PubMed 38686056 (2024, Oncology research): Targeting KRAS in“Targeting KRAS in pancreatic cancer.. Pancreatic cancer has a dismal prognosis due”1PubMedTargeting KRAS in pancreatic cancer.https:\""
+    },
+    "API-09c": {
+      "result": "Pass",
+      "detail": "a question the sources cannot answer shows \"Not in the retrieved sources\" (the stand-in says notFound; the page, the command and the node carry it)"
+    },
+    "API-10a": {
+      "result": "Pass",
+      "detail": "after the owner sets stand-in/other-model, the page names that model where the hackathon page named Nemotron: [\"other-model on Nebius Token Factory\",\"other-model on Nebius Token Factory\"]"
+    },
+    "API-10b": {
+      "result": "Pass",
+      "detail": "the model sent on every request is stand-in/other-model (3 requests) and the run's text names it: notes [], metrics \"other-model/1.4 s/$0.0025/7,568 in · 1,271 out tokens/4 tool calls/17 sources\""
+    },
+    "API-10c": {
+      "result": "Pass",
+      "detail": "with the default model set again the shipped Nemotron wording returns: [\"NVIDIA Nemotron on Nebius Token Factory\",\"Nemotron 3 Super on Nebius Token Factory\"]"
+    },
+    "API-06e": {
+      "result": "Pass",
+      "detail": "Remove on the setup panel removes the vault entry (1 -> 0) and the panel says: state \"Not set\", \"Nebius Token Factory API key is not set.\""
+    },
+    "API-06f": {
+      "result": "Pass",
+      "detail": "with the key removed a run is refused with the message naming the setup page, no model request is made, the page does not hang: \"Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to run a dossier.\" (setup note shown after the refusal: false)"
+    },
+    "API-07e": {
+      "result": "Pass",
+      "detail": "without a key the saved examples still work (21 claims)"
+    },
+    "API-07f": {
+      "result": "Pass",
+      "detail": "without a key the evaluation view still works (6697 characters of text)"
+    },
+    "API-06g": {
+      "result": "Pass",
+      "detail": "the key is entered again (the fake value): the panel shows Set and the vault holds one entry"
+    },
+    "API-06h": {
+      "result": "Pass",
+      "detail": "after a node restart the application is still installed and the key still shows as set"
+    },
+    "API-06i": {
+      "result": "Pass",
+      "detail": "the first run after the restart works on a new worker (worker pids before 91290, after 91290,92077): 19 claims"
+    },
+    "API-11a": {
+      "result": "Pass",
+      "detail": "the stand-in received 37 requests and the Authorization header carried exactly the fake key on every one"
+    },
+    "API-11b": {
+      "result": "Pass",
+      "detail": "the key was in no request body, no URL and no other header of any request that reached the stand-in"
+    },
+    "API-11c": {
+      "result": "Pass",
+      "detail": "in everything the renderer sent to the node (165 requests, 152 WebSocket frames) the fake key is only in the owner's own configuration saves, PUT /rest/applications/<id>/configuration (2 request(s): the first entry and the re-entry): [\"PUT /rest/applications/…/configuration\"]"
+    },
+    "API-11d": {
+      "result": "Pass",
+      "detail": "the fake key is in none of the 90 files of the node's logs, the application's worker logs and the launcher's log"
+    },
+    "API-11e": {
+      "result": "Pass",
+      "detail": "the fake key is not in the package file (as a compressed archive; the unpacked package is searched by the key scan of API-03)"
+    },
+    "API-11f": {
+      "result": "Pass",
+      "detail": "the fake key's bytes appear in 0 of 186 files under the data root: [] (the vault's own store is the only place allowed)"
+    }
+  },
+  "observations": {
+    "stand-in": {
+      "port": 44843
+    },
+    "shell": {
+      "hasElectronApi": true,
+      "origin": "file://"
+    },
+    "API-07-isolation": {
+      "iframeAttrs": {
+        "sandbox": "allow-scripts allow-forms allow-modals",
+        "src": "http://127.0.0.1:33217/rest/application-pages/…/…/assets/ui/index.html?…=4&…=…&…=…%3A%3Aiframe-launch-1&…=file%3A%2F%2F"
+      },
+      "isolation": {
+        "windowOrigin": "null",
+        "locationOrigin": "http://127.0.0.1:33217",
+        "localStorage": "SecurityError",
+        "sessionStorage": "SecurityError",
+        "cookie": "SecurityError",
+        "topLocation": "SecurityError",
+        "popup": "blocked (null)",
+        "pageWorks": true
+      }
+    },
+    "API-08-worker-log": {
+      "stderrLines": 1,
+      "preloadMarker": true
+    },
+    "API-10-status-delay-ms": {
+      "afterFrameReady": 2
+    },
+    "API-06e-state": {
+      "stateText": "Not set",
+      "issue": "Nebius Token Factory API key is not set.",
+      "reloadEnabled": false
+    },
+    "API-11-renderer-key-hits": {
+      "requestsSeen": 165,
+      "frameRequests": 58,
+      "wsFrames": 152,
+      "hits": [
+        "PUT /rest/applications/…/configuration"
+      ]
+    },
+    "API-11-logs": {
+      "scannedFiles": 90,
+      "filesWithKey": []
+    },
+    "API-11-data-root": {
+      "scannedFiles": 186,
+      "filesHoldingTheKeyBytes": []
+    },
+    "API-11-env-keys": [
+      "APP_ENV",
+      "LOG_LEVEL",
+      "AUTOBYTEUS_SERVER_HOST",
+      "ENABLE_APPLICATIONS",
+      "NODE_OPTIONS",
+      "PROOFLINE_STAND_IN_URL",
+      "AUTOBYTEUS_APPLICATION_PACKAGE_ROOTS"
+    ]
+  },
+  "softFailures": [],
+  "error": null,
+  "stop": true,
+  "finishedAt": "2026-12-03T19:17:54.674Z"
+}

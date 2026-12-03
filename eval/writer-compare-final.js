@@ -48,7 +48,7 @@ const summary = {
 const report = { ...summary, setup: full.setup, details: { nemotronAll: nemAll, nemotronSameTargets: nemSame, claude }, rows: rows, sources: { fullRun: fullPath.split('/').pop(), rerun: rerunPath.split('/').pop(), note: 'stop_details of the first attempt were not captured; the three refused requests were rerun once with stop_details recorded and refused again with the categories listed in `refused`' } };
 const stamp = summary.generatedAt.replace(/[:.]/g, '-');
 writeFileSync(`${OUT}writer-compare-final-${stamp}.json`, JSON.stringify(report, null, 1));
-writeFileSync(fileURLToPath(new URL('../public/eval-writers.json', import.meta.url)), JSON.stringify(summary, null, 1));
+writeFileSync(fileURLToPath(new URL('../src/frontend/eval-writers.json', import.meta.url)), JSON.stringify(summary, null, 1));
 const md = `# Same sources, different writer (${summary.generatedAt.slice(0, 10)})
 
 ${summary.basis}

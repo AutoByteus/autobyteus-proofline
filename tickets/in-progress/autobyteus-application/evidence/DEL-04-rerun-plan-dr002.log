@@ -1,0 +1,28 @@
+# Delivery check DEL-04: the release's own checks on the exact branch head, from fresh clones (autobyteus-50, DR-002)
+# Script: DEL-01-rerun.script.sh (the same script as DR-001), run as: rerun.sh 9299a70 /root/.autobyteus-e2e/ab50-dr002 /tmp/ab50-dr002/logs <beta.8 arm64 AppImage>
+# Commit: 9299a70 (head of codex/autobyteus-application after CRR-005; origin/main 22e161bd24 is its ancestor: the base had not advanced, so no merge and no incoming-file rerun plan). Between 6e6cce1 and 9299a70 only test/release-workflow.test.js, TESTING.md and ticket documents changed; the product and the workflows are those of 639cc72.
+# environment: Linux aarch64 (linuxkit 6.12), root, Node v22.23.5, npm 10.9.9, GNU tar 1.35, gitleaks 8.30.1; fresh clones under env -i; engine AutoByteus v1.5.15-beta.8 linux-arm64 AppImage (sha256 a58b067ea5e490cd…, the value of its release record)
+# Date: 2026-12-03 19:57-20:06 UTC
+# ----
+# DEL-01 rerun on 9299a70, 2026-12-03T19:57:55Z
+=== STEP 01-ci-steps (19:57:55): bash /home/autobyteus/workspace/autobyteus-proofline/tickets/in-progress/autobyteus-application/probes/api-01-ci-steps.sh 9299a70 /root/.autobyteus-e2e/ab50-dr002/ci /root/.autobyteus-e2e/a50/engine/dl/AutoByteus_personal_linux
+=== STEP 01-ci-steps exit=0 (19:58:18)
+=== STEP 02-release-steps (19:58:18): bash /home/autobyteus/workspace/autobyteus-proofline/tickets/in-progress/autobyteus-application/probes/api-02-release-steps.sh 9299a70 /root/.autobyteus-e2e/ab50-dr002/rel /root/.autobyteus-e2e/ab50-dr002/artifact
+=== STEP 02-release-steps exit=0 (19:58:31)
+=== STEP 03a-filenames-bad (19:58:32): bash -c cd '/root/.autobyteus-e2e/ab50-dr002/names' && git ls-files | grep -Ei '[<>:"|?*\\]|[ .]$|(^|/)(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|/|$)'; echo "matches: $(git ls-files | grep -Eic '[<>:"|?*\\]|[ .]$|(^|/)(con|p
+=== STEP 03a-filenames-bad exit=0 (19:58:32)
+=== STEP 03b-filenames-case (19:58:32): bash -c cd '/root/.autobyteus-e2e/ab50-dr002/names' && git ls-files | tr 'A-Z' 'a-z' | sort | uniq -d; echo "case-duplicates: $(git ls-files | tr 'A-Z' 'a-z' | sort | uniq -d | wc -l)"; echo "tracked files: $(git ls-file
+=== STEP 03b-filenames-case exit=0 (19:58:32)
+=== STEP 03c-tree-scan (19:58:32): bash -c cd '/root/.autobyteus-e2e/ab50-dr002/names' && node scripts/check-secrets.mjs --tree
+=== STEP 03c-tree-scan exit=0 (19:58:32)
+=== STEP 03d-gitleaks-branch (19:58:32): bash -c cd '/root/.autobyteus-e2e/ab50-dr002/names' && git fetch -q origin main 2>/dev/null; gitleaks git --redact --no-banner --log-opts='origin/main..HEAD' --report-format json --report-path '/tmp/ab50-dr002/logs/gitl
+=== STEP 03d-gitleaks-branch exit=0 (19:58:33)
+=== STEP 04-history (19:58:33): bash /home/autobyteus/workspace/autobyteus-proofline/tickets/in-progress/autobyteus-application/probes/api-13-history.sh /home/autobyteus/workspace/autobyteus-proofline 9299a70
+=== STEP 04-history exit=0 (19:58:36)
+
+== result lines (the full step logs are DEL-04a to DEL-04d; the reproduction is DEL-03)
+-- DEL-04a (ci.yml job verify, every run: block, real tools): npm test '# tests 106 / # pass 106 / # fail 0 / # skipped 0' (DR-001: 102 tests, 4 skipped); key scan 'no secret values found' (449 files); build exit 0; validate 'Using AutoByteus 1.5.15-beta.8' + 'Package is valid'; lockfile 35 packages from registry.npmjs.org, 0 workspace:/file:/link: sources; ALL_CI_STEPS_PASSED
+-- DEL-04b (release.yml job release, every run: block, gh recording): S1 v0.2.0 passes, 1 gh call, tarball sha256 OK; S2 wrong tag, S3 stray file, S4 no README fail with no gh call; S5 0.3.0-beta.1 passes with --prerelease (gh calls 1/0/0/0/1, --prerelease only in S5)
+-- DEL-04c: file names: 0 matches of the forbidden-character/device-name pattern, 0 case-only duplicates (449 tracked files, longest path 116 characters); node scripts/check-secrets.mjs --tree: 449 files, 'no secret values found'; gitleaks over origin/main..HEAD: 22 commits, 11 findings, all triaged as model names or file names, 0 unexpected
+-- DEL-04d: both hackathon tags and hackathon main reachable, 0 of 57 commits missing, same root commit, slides PDF and the 73 eval/results files unchanged, nothing pushed to the hackathon remote: RESULT Pass
+-- DEL-03: the reproduction of DEL-02 on the fixed head: 8 of 8 whole-suite runs '# skipped 0', 0 of 30 churned runs skipped or failed: RESULT Pass

@@ -1,7 +1,7 @@
 node_modules/
+dist/
+.autobyteus/
 .env
 .env.*
 !.env.example
-runs/
-.vercel/
 eval/data/
