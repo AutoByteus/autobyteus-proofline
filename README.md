@@ -42,7 +42,7 @@ npm run build                             # autobyteus-app pack → dist/importa
 AUTOBYTEUS_INSTALLATION=<path> npm start  # prints the page's URL
 ```
 
-`npm run dev` rebuilds on change. A standalone host has no setup page yet: its configuration is saved with the devkit's configuration command once it is released (autobyteus-39). Until then a standalone run answers that no key is set, and the saved examples and the evaluation view work.
+`npm run dev` rebuilds when a file under `src/frontend` or `src/backend`, `application.json` or the config changes. It does not watch `src/page` or `src/shared`, which the page and the backend import: after editing them, save any file under `src/frontend` (for example `touch src/frontend/app.js`) and it rebuilds everything. A standalone host has no setup page yet: its configuration is saved with the devkit's configuration command once it is released (autobyteus-39). Until then a standalone run answers that no key is set, and the saved examples and the evaluation view work.
 
 ## Measured, not claimed
 
