@@ -72,6 +72,13 @@
 | Method / Command | Scenario | Observation | Established | Requirement Implication | Artifact |
 | --- | --- | --- | --- | --- | --- |
 | `node -e` summary over the demo's `runs/*.json` (21 runs with claims, 2026-12-02) | Today's pipeline on real targets | Latency p10 16.9 s, median 21.2 s, p90 28.7 s. Cost median $0.0097, p90 $0.0125 per dossier. Median share of verified quotes 100 %. Model always `nvidia/nemotron-3-super-120b-a12b` | Measured (recorded data, not rerun) | Keeping the pipeline keeps a ~20 s, ~1-cent dossier with checked quotes. The evaluation page's claims describe exactly this pipeline | Command in this row; data stays in the demo tree |
+| Probe app from the published devkit 0.1.1 starter, `autobyteus-app start --autobyteus <extracted v1.5.15-beta.8 arm64 AppImage>`, page driven by headless Chromium over CDP (scratch `/tmp/proofline-probe/`, 2026-12-03) | WebSocket route streaming (ASM-002) | Six frames arrived 400 ms apart, as the backend sent them | Measured | RSK-002 resolved: live progress over a WebSocket route `/dossier` | design-spec.md, Architecture Investigation Evidence |
+| Same probe | Outbound HTTPS from the worker (ASM-001) | `fetch` to `rest.uniprot.org`: HTTP 200 in 248 ms | Measured | The pipeline can run in the backend (DEC-002) | same |
+| Same probe | Configuration on a standalone host | `read()`: declared default for `model`, `NOT_SET` for the secret; `resolveSecret` throws `ApplicationConfigurationError` `NOT_SET` | Measured | The no-key refusal path works standalone today | same |
+| Same probe | Worker runtime and storage | Node v24.19.0; `runtimePath` writable | Measured | — | same |
+| Same probe | Page origin on a standalone host | `localStorage` works there: the standalone page is not isolated like a node's | Measured | Isolation is followed by construction and checked on a node | same |
+| `npm install` in the starter on this machine | Dev dependencies | `NODE_ENV=production` skips devDependencies (no `autobyteus-app` bin); `npm install --include=dev` works | Reproduced | TESTING.md names the flag; follow-up FU-001 | follow-ups.md |
+| Read `autobyteus-server-ts/docs/modules/secret_management.md` l.129-136, 407-441 | Can the test vault hold Proofline's key? | Application configuration secrets are `app-config.<uuid>` entries written only through the configuration; the test vault accepts provider and test-only fixed IDs. A Nebius Token Factory key has no ID there | Read | DEC-003 revised: Ryan enters the key into Proofline's configuration himself; follow-up FU-003 | requirements-doc.md DEC-003 |
 
 ## Stakeholder And User Evidence
 
@@ -92,7 +99,7 @@
 
 ## Persisted Data And State Facts
 
-- Today a run is written to `runs/<id>.json` in the process's working directory, and that directory is git-ignored. The app has no database.
+- Today a run is written to `runs/<id>.json` in the process's working directory, and that directory is git-ignored. The app has no database. As an application it keeps no run log (D-09): nothing reads it, and it would hold the user's research topics.
 - As an application, the host gives storage paths (`appDatabasePath`, `runtimePath`); a package is read-only. No existing user data needs to move: the hackathon demo's runs stay with the demo.
 
 ## Supplemental Artifact Inventory
@@ -104,9 +111,9 @@ None yet.
 | ID | Type | Description | Why It Matters | Resolution / Owner | Status |
 | --- | --- | --- | --- | --- | --- |
 | RSK-001 | Risk | Standalone configuration depends on autobyteus-39 Round B reaching a released SDK version | Done-when needs "a standalone start with its configuration" | Track; the standalone outcome waits for it, or is delivered with what the released devkit supports | Open |
-| RSK-002 | Risk | Page isolation: NDJSON streaming over a route is not possible (whole-body route responses) | Live progress is part of today's experience | Design: a WebSocket route or notifications | Open (design) |
+| RSK-002 | Risk | Page isolation: NDJSON streaming over a route is not possible (whole-body route responses) | Live progress is part of today's experience | Design: a WebSocket route (probed: frames stream incrementally) | Resolved (SR-003) |
 | RSK-003 | Risk | Installing from a file on a clean node (AC-003) needs an AutoByteus release that carries autobyteus-46. None does yet; the beta is Ryan's decision | Done-when's install evidence | Ask Ryan; until then, validation can use a node built from `origin/personal` for development only, while the acceptance evidence waits for the beta | Open |
-| UNK-001 | Unknown | Which Token Factory key the tests use | Live acceptance runs need one | Ryan (DEC-003) | Open |
+| UNK-001 | Unknown | Which Token Factory key the tests use | Live acceptance runs need one | Ryan (DEC-003): his own key, entered into Proofline's configuration by him | Resolved (decided); owner action pending |
 
 ## Requirement Implications
 

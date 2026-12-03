@@ -5,6 +5,8 @@
 | Revision ID | Phase | Trigger / Report / Round | Finding IDs | Prior Status | Current Status | Affected Behavior / Requirement IDs | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | SR-001 | Requirements | Initial coherent baseline (Task autobyteus-50) | N/A | N/A | Ready for Approval | BEH-001..BEH-006, REQ-001..REQ-014, AC-001..AC-011 | Waiting for Ryan: DEC-001..DEC-004 |
+| SR-002 | Requirements | Ryan's delegation; Task updates | N/A | Ready for Approval | Approved | DEC-001..DEC-004, REQ-014, REQ-015..REQ-019, AC-011..AC-015 | Approved; repository created |
+| SR-003 | Design (+ requirement refinements) | Architecture design and probes on v1.5.15-beta.8 | N/A | Approved | Design Ready | DEC-003, DEC-007, REQ-009, REQ-019, AC-004, AC-015; design D-02..D-09 | Ready for architecture review |
 
 ## Revision Entries
 
@@ -51,3 +53,31 @@
   - RSK-003: no AutoByteus release with install-from-a-file;
   - DEC-003 owner action: the test key, asked before validation.
 - Next action: architecture design
+
+### SR-003 — Architecture design; requirement refinements from the probes
+
+- Phase and classification: Design (initial), with requirement `Refinement`
+- Trigger: architecture design, and probes on the released AutoByteus v1.5.15-beta.8 with the published devkit 0.1.1 (scratch `/tmp/proofline-probe/`)
+- Prior status: requirements Approved (SR-002); design not started
+- Current status: requirements Approved (refined); design `Ready`
+- Evidence:
+  - WebSocket frames stream incrementally (RSK-002 resolved);
+  - the worker reaches public HTTPS APIs;
+  - the no-key path is `ApplicationConfigurationError` `NOT_SET`;
+  - storage is writable;
+  - a standalone page is not isolated.
+  - Read: the test vault cannot hold an application's configuration secret.
+- Requirement refinements (decided by the Solution Designer on Ryan's delegation; within the direction):
+  - DEC-003: Ryan enters the test key into Proofline's configuration himself; no agent reads, holds or types it.
+  - REQ-019 / AC-015: the live suite drives a configured instance and never handles the key.
+  - REQ-009: hard stop 110 s stated.
+  - DEC-007: the version lives in `package.json` and the tag (the manifest has no version).
+  - AC-004: evidence is the received events (no run log, D-09).
+- Design: design-spec.md. Data contract C1..C6, spines DS-001..DS-006, clean-cut removal of the demo server, env config and limits, decisions D-02..D-09.
+- Follow-ups: FU-001..FU-003 (follow-ups.md)
+- Task size/risk: Large / High → independent architecture review
+- Remaining:
+  - RSK-001: standalone configuration (autobyteus-39).
+  - RSK-003: a beta with install-from-a-file.
+  - Owner actions: the test key (DEC-003) and the beta.
+- Next action: architecture review
