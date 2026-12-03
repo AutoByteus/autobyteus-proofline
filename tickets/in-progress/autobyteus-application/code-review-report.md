@@ -14,15 +14,21 @@
 - Relevant Architecture Review Revision IDs: ARCH-REV-001, ARCH-REV-002
 - Implementation Handoff Reviewed As Context: `implementation-handoff.md` (checks IMP-01..IMP-08, deviations 1–8, known risks)
 - Implementation Revision Record Reviewed As Context: `implementation-revision-record.md`
-- Relevant Implementation Revision IDs: IR-001, IR-002
+- Relevant Implementation Revision IDs: IR-001, IR-002, IR-003
 - Code Review Revision Record: `tickets/in-progress/autobyteus-application/code-review-revision-record.md`
-- Current Code Review Revision ID: `CRR-002`
-- Current Review Round: 2
+- Current Code Review Revision ID: `CRR-003`
+- Current Review Round: 3
 - Review Scope: `Targeted Delta Review`
-- Review Scope Evidence (round >1): `git show --stat f881aed`. The 11 changed files are all CR-001's: `agent.js` l.117, `progress.js` l.43, the two `index.html` lines, `main.js` `showStatus`, the new `settings.js` `modelName`, the new `src/page/model-name.js`, `DESIGN.md` (one convention line), and three test files plus the harness. There is no change to the run lifecycle, the route, the commands, the contracts or the workflows. Round-1 evidence for everything else is carried forward.
-- Trigger: implementation engineer, IR-002: code commit `f881aed`, handoff/evidence commit `7c322a8` (round 1 was IR-001 `5ccf526`; base `7b6ccdb`; branch `codex/autobyteus-application`, not pushed, REQ-014)
-- Prior Review Round Reviewed: 1 (CRR-001, Fail, CR-001)
-- Latest Authoritative Round: 2
+- Review Scope Evidence (round >1): `git show --stat 639cc72`. The 13 files are all CR-002's:
+  - the new `src/shared/model-name.js`, and the deleted `src/page/model-name.js`;
+  - import lines in `settings.js`, `commands.js`, `agent.js`, `main.js`, `progress.js`;
+  - `DESIGN.md` (three lines), and the `README.md` layout line;
+  - four test files' imports or scope.
+
+  `6dae555` changes only the README sentence about `npm run dev` (FU-005). No run lifecycle, contract or workflow change. Evidence from rounds 1 and 2 for everything else is carried forward.
+- Trigger: implementation engineer, IR-003: code `639cc72`, README `6dae555`, handoff and evidence `b0028f0`. Earlier rounds: IR-001 `5ccf526`, IR-002 `f881aed`. Branch `codex/autobyteus-application`, not pushed (REQ-014).
+- Prior Review Round Reviewed: 2 (CRR-002, Fail, CR-002)
+- Latest Authoritative Round: 3
 - Coverage Investigation / Execution Coverage / API/E2E Revision Record / Delivery: N/A (implementation review)
 - Failing Scenario IDs / Exact Failing Commands / Failure Evidence Paths: N/A
 
@@ -91,6 +97,8 @@
 | C-08 | `--tree` key scan pattern vs the real Nebius key format | REQ-004, REQ-012 | CI key scan | Must catch a real `v1.<b64url>.<b64url>` key | Real hack-day env file matched by count only (1, value never printed); synthetic keys matched in bare, `KEY=` and quoted forms; `test-key-not-real` did not | Reject (verified good) | — | — |
 | C-10 | CR-001 recheck: run status, trust strip and footer with a non-default model | SCN-002-M | Owner sets C1 `model` | `start{model}` → `progress.js` names it; `client.model` → `agent.js` status; `status` query → `main.js` `showStatus` sets the two `[data-model-line]` lines; the default model keeps the shipped markup | Diff `f881aed`. Route test with `meta-llama/Llama-3.3-70B-Instruct` and an exact default-text test. Page subtest `othermodel` (default lines as shipped, then the progress line, strip and footer; no "Nemotron" in `#view-app`/`#foot-app`). Screenshots `IMP-05-scripted-run-othermodel.png` and `IMP-05-scripted-home-othermodel.png` opened: "Llama-3.3-70B-Instruct is planning the research…", and the strip and footer both read "Llama-3.3-70B-Instruct on Nebius Token Factory". Implementer reverted the old text and saw both tests fail. | Reject (resolved) | — | CR-001 resolved behaviorally |
 | C-11 | The model-naming rule and the default id now have two owners. `src/backend/settings.js` `DEFAULT_MODEL` + `modelName` and `src/page/model-name.js` `DEFAULT_MODEL` + `modelName` are byte-equal copies, kept equal only by `test/model-name.test.js`. And `agent.js`, a domain module, now imports `modelName` from `settings.js`, the configuration owner. | Engineering contract: `DESIGN.md` l.16 "Dependencies point one way: domain modules (`agent`, …) import no SDK and no configuration; they get a `client` and plain parameters"; Core Principle 15 (one concept, one name/owner) | The change itself (f881aed) | A later change to the naming rule (e.g. another default, a display-name table) has to be made in two files and its test. `agent.js` is the only domain module that imports `settings.js` (grep), the first break of the stated one-way rule. | `grep` of importers of `settings.js`. Devkit `package/frontend-builder.js` and `backend-builder.js` both bundle with esbuild (`bundle: true`), and the page already imports outside `src/frontend` (`app.js` → `../page/main.js`). So one pure module can serve both sides; "the page cannot import the backend" is true of `settings.js` (it imports `errors.js`, a backend owner), not of a shared pure file. | Promote | This ticket | CR-002 (Low): one pure module owns `DEFAULT_MODEL` and `modelName`. It is imported by `settings.js`, `agent.js` and the page, which removes the copy, the copy-equality test and the domain → configuration import. A few lines. The implementer asked whether a different shape was wanted. |
+| C-12 | CR-002 recheck: one owner for `DEFAULT_MODEL` and `modelName` | DESIGN.md l.16; Core Principle 15 | — | `src/shared/model-name.js` (no imports) is imported by `settings.js`, `commands.js`, `agent.js`, `main.js` and `progress.js`. `src/page/model-name.js` is deleted. `settings.js` is imported only by `dossier-route.js` and `commands.js`. | `grep` (mine, and the end of IMP-07). `test/model-name.test.js` is cut to the naming cases. The manifest default is checked once, in `test/manifest.test.js`. The isolation test scans `src/shared/*`. IMP-01 96/96 and IMP-02 "Package is valid" at `639cc72`. Both bundles hold one copy of the default id (IMP-02). | Reject (resolved) | — | CR-002 resolved |
+| C-13 | FU-005: `autobyteus-app dev` does not watch `src/page` or `src/shared`, so editing them needs a touch under `src/frontend` before it rebuilds | REQ-010 (`dev`) | Developer edits a page module during `npm run dev` | The devkit's `application-project-watch.js` watches only `application.json`, the config, `frontendDir`, `backendDir`, `agentsDir` and `agentTeamsDir`. Any watched change rebuilds both bundles (`standalone-development-session.js` and `studio-development-session.js` `onChange` call `buildAndStart` / `buildAndReload`), so the README workaround is accurate. | Devkit source read; implementer's IMP-09 | Promote | Follow-up | The cause is in the devkit, which the Change Scope leaves alone. A Proofline-side layout fix would trade one smell for another: the shared module serves both bundles, so it cannot sit inside one side's watched folder without the other side importing across. Setting `frontendDir: 'src'` would ship backend source in `ui/`. `start` and `dev` still run (REQ-010), and the README states the limit. The fix belongs in the devkit: watch the esbuild metafile inputs. So FU-005 is accepted as recorded (Normal). |
 | C-09 | CI `gh release download v1.5.15-beta.8 --pattern '*linux-x64*.AppImage'` from another repository with `github.token` | REQ-012 | Every push | Asset must exist and be downloadable | `gh release view`: `AutoByteus_personal_linux-x64-1.5.15-beta.8.AppImage` exists, and the glob excludes the `.release.json` files; `AutoByteus/autobyteus-workspace` and `AutoByteus/autobyteus-proofline` are both PUBLIC. The devkit `--autobyteus` takes the extracted folder (`autobyteus-installation.js` refuses a packed AppImage), and that is what CI passes. | Reject (verified good) | — | The first real run is still a known risk (Residual Risks). |
 
 ## Structural / Design Checks
@@ -100,22 +108,22 @@
 | Task design health assessment is present, evidence-backed, and preserved | Pass | The design's spine (route owns run lifecycle; commands own request/response; settings the only configuration reader; model client the only Token Factory caller) is the code's layout; `DESIGN.md` states it | — |
 | Implementation matches approved behavior-defining supplemental artifacts | Pass | C1 fields, C2 event order and codes, C3 `paperIds`/`fullText`, C4 output, C5 status: all match field by field. Deviations 1–8 in the handoff checked. Each is a narrower reading of the design with a reason that holds (e.g. `JSON.stringify` guard in the sender; `found` counted from the cache) | — |
 | Data-flow spine inventory clarity and preservation | Pass | DS-001: page → `/dossier` → `runSession` → `runAgent` → events. DS-002/003: page → commands → `runAsk`/`readFullText`. One owner per hop, no side channels | — |
-| Ownership boundary preservation and clarity | Fail | Round 2: the model-naming policy and the default id have two owners (`settings.js`, `src/page/model-name.js`) held equal by a test (C-11). Everything else as round 1: the route owns the run signal and hard stop, the sender owns ordering, `errors.js` owns codes | CR-002 |
+| Ownership boundary preservation and clarity | Pass | Round 3: `src/shared/model-name.js` is the one owner of the default id and naming rule (C-12). The route owns the run signal and hard stop, the sender owns ordering, `errors.js` owns codes | — |
 | Off-spine concern clarity | Pass | LRU, price table, NCBI queue and link cache are module-level owners listed in `DESIGN.md` "State that outlives a run" with their bounds | — |
 | Existing capability/subsystem reuse check | Pass | Uses `defineApplication`, `resolveSecret`, `connectWebSocket` and the devkit instead of a custom server. Removed `server.js`, `handlers.js`, `config.js`, `limits.js` | — |
-| Reusable owned structures check | Fail | `DEFAULT_MODEL` + `modelName` copied in two files (C-11); otherwise one `createLru`, one `urlLine`/`copyButton` | CR-002 |
+| Reusable owned structures check | Pass | One shared naming module (C-12), one `createLru`, one `urlLine`/`copyButton` | — |
 | Shared-structure/data-model tightness check | Pass | Event and result shapes are each built in one place (`events.emit` calls in the route and agent, `failure()` in commands). No parallel shapes | — |
 | Repeated coordination ownership check | Pass | Key resolution and error mapping are each done once, through `readSettings` and `toProoflineError`, by both the route and the commands | — |
 | Empty indirection check | Pass | `commands.js` adds validation, deadline and error mapping, so it is not a pass-through. `index.js` is the required definition entry | — |
 | Scope-appropriate separation of concerns and file responsibility clarity | Pass | The 388-line `public/app.js` became 13 page modules, each one concern (state, live run, progress, chat, full text, links, …) | — |
-| Ownership-driven dependency check | Fail | Round 2: `agent.js` → `settings.js` (new in f881aed) breaks `DESIGN.md` l.16 "domain modules … import no configuration" (C-11). There are no cycles | CR-002 |
+| Ownership-driven dependency check | Pass | Round 3: no domain module imports `settings.js`; domain → `src/shared/model-name.js` (pure) is written into `DESIGN.md` l.16. No cycles | — |
 | Visible dependencies check | Pass | The model client, key and signal are passed into `runAgent`/`runAsk`/`readFullText`. Providers are a parameter (`providerList`). Module-level state is declared and documented | — |
 | Authoritative Boundary Rule check | Pass | The page uses only `state.backend.{command, query, connectWebSocket}`. Commands call `runAsk`/`readFullText`, not their providers. The route calls `runAgent`, not tools | — |
 | File placement check | Pass | `src/backend/*` (worker), `src/page/*` (page logic), `src/frontend/*` (served files), as the file mapping says | — |
 | Flat-vs-over-split layout judgment | Pass | Small single-purpose files; none trivially thin except `event-sender.js` (13 lines, a real owner) | — |
 | Interface/API/query/command/service-method boundary clarity | Pass | One route, two commands, one query, each one subject; explicit input validation (`parseRunFrame`, `validateAsk`) | — |
 | Naming quality and naming-to-responsibility alignment | Pass | Names match their roles: `runSession`, `readSettings`, `resolveKey`, `geneDatabaseAnswered`, `passageSources`, `reloadFulltext` | — |
-| No unjustified duplication | Fail | Two copies of the naming rule and the default id (C-11) | CR-002 |
+| No unjustified duplication | Pass | One copy (C-12) | — |
 | Patch-on-patch complexity control | Pass | First round; no layered fixes | — |
 | Dead code removed in the touched files and modules | Pass | Demo server, limits, NDJSON handlers, `public/eval.html`, env config removed; no `/api/*` callers left (grep) | — |
 | Relevant test scenarios and assertions are clear and requirement-aligned | Pass | Test names carry AR/FU/REQ IDs. The AR-001 test closes the page during a real in-flight tool call and checks for no event, no rejection and no key in logs. The AR-002 test checks both the timeout and the page-close-is-not-a-timeout case | — |
@@ -129,7 +137,7 @@ Effective non-empty lines. "new" means no base file; the page modules replace `p
 
 | Source File | Before (base) | After | `>500` | `>220` Delta | SoC / Ownership | Placement | Preliminary Classification | Required Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `src/backend/agent.js` | 106 (`src/agent.js`) | 118 | Pass | Pass | see round-2 row | Pass | see round-2 row | — (CR-001 resolved) |
+| `src/backend/agent.js` | 106 (`src/agent.js`) | 118 | Pass | Pass | Pass | Pass | Pass | — |
 | `src/backend/model-client.js` | (`src/nebius.js`) | 99 | Pass | Pass | Pass | Pass | Pass | — |
 | `src/backend/ask.js` | 72 | 76 | Pass | Pass | Pass | Pass | Pass | — |
 | `src/backend/fulltext/index.js` | 57 | 60 | Pass | Pass | Pass | Pass | Pass | — |
@@ -141,8 +149,8 @@ Effective non-empty lines. "new" means no base file; the page modules replace `p
 | `src/page/main.js` | 388 (`public/app.js`) | 45 | Pass | Pass | Pass | Pass | Pass | — |
 | `src/page/chat.js` | new (from `public/app.js`) | 122 | Pass | Pass | Pass | Pass | Pass | — |
 | `src/page/progress.js` | new | 55 | Pass | Pass | Pass | Pass | Pass | — (CR-001 resolved) |
-| `src/page/model-name.js` (round 2) | new | 4 | Pass | Pass | Fail: second owner of the naming rule | Pass | Local Fix | CR-002 |
-| `src/page/main.js`, `src/backend/settings.js`, `agent.js` (round 2) | 45, 31, 117 | 50, 34, 118 | Pass | Pass | `agent.js` import of `settings.js` (C-11) | Pass | Local Fix | CR-002 |
+| `src/shared/model-name.js` (round 3; replaces `src/page/model-name.js`) | new | 5 | Pass | Pass | Pass | Pass (shared by both bundles) | Pass | — |
+| `src/page/main.js`, `src/backend/settings.js`, `agent.js`, `commands.js` (round 3) | 45, 31, 117, 47 | 50, 31, 118, 48 | Pass | Pass | Pass | Pass | Pass | — |
 | `src/page/live-run.js`, `fulltext.js`, `links.js`, others | new | ≤ 103 each | Pass | Pass | Pass | Pass | Pass | — |
 | `scripts/check-secrets.mjs` | 34 | 53 | Pass | Pass | Pass | Pass | Pass | — |
 
@@ -180,75 +188,64 @@ No new or reclassified premise. CR-001 rests on SCN-002-M, a supported normal sc
 
 ## Review Scorecard (Mandatory)
 
-- Overall score: 9.4 / 10 (round 2)
-- Score calculation note: simple average of the ten rows, for trend only. The decision follows CR-002.
+- Overall score: 9.5 / 10 (round 3)
+- Score calculation note: simple average of the ten rows, for trend only.
 
 | Priority | Category | Score | Why This Score | What Is Weak / Holding It Down | What Should Improve |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Data-Flow Spine Inventory and Clarity | 9.6 | DS-001..DS-003 each have one owner per hop; the run signal is owned by the route. CR-001 reuses existing data (`start.model`, `status.model`, `client.model`) and adds no new hop | — | — |
-| 2 | Ownership Clarity and Boundary Encapsulation | 9.1 | Route, sender, settings, model client and errors each own one concern; key stays in one closure | CR-002: the naming rule and default id have two owners; `agent.js` (domain) now imports the configuration owner `settings.js`, against `DESIGN.md` l.16 | One pure module owns `DEFAULT_MODEL` and `modelName` |
-| 3 | API / Interface / Query / Command Clarity | 9.5 | C2–C5 unchanged and implemented exactly; the fix uses the fields the contracts already carry | — | — |
-| 4 | Separation of Concerns and File Placement | 9.5 | Page modules each one concern; `showStatus` is the one place that applies the status answer | — | — |
-| 5 | Shared-Structure / Data-Model Tightness and Reusable Owned Structures | 9.1 | One LRU, one link/copy line, one failure shape | CR-002: two byte-equal copies of a policy held together by a test | Single shared module; the test then checks the manifest default and the naming cases once |
-| 6 | Naming Quality and Local Readability | 9.5 | `showStatus`, `data-model-line`, `modelName` read clearly | — | — |
-| 7 | API/E2E Readiness | 9.4 | 96 fake-network tests (IMP-01 at f881aed); gated live suite; standalone host proven; scripted `othermodel` scenario | Workflows not yet run on GitHub; no real-key run (DEC-003) | First push/tag shows the workflows; API/E2E owns live evidence |
-| 8 | Runtime Correctness And Behavioral Fidelity | 9.5 | CR-001 resolved: the run status, strip and footer name the configured model; the default keeps the shipped text (tests and screenshots) | — | — |
+| 1 | Data-Flow Spine Inventory and Clarity | 9.6 | DS-001..DS-003 each have one owner per hop; the run signal is owned by the route; the model name reuses data the contracts already carry | — | — |
+| 2 | Ownership Clarity and Boundary Encapsulation | 9.5 | Route, sender, settings, model client, errors and the shared naming module each own one concern; the key stays in one closure; DESIGN.md's one-way rule holds again (C-12) | — | — |
+| 3 | API / Interface / Query / Command Clarity | 9.5 | C2–C5 implemented exactly; validated inputs; codes, not exceptions | — | — |
+| 4 | Separation of Concerns and File Placement | 9.5 | 13 single-concern page modules; `src/shared/` holds only what both bundles need | `src/page` and `src/shared` are outside the devkit's dev watch (FU-005, devkit-owned) | Devkit follow-up |
+| 5 | Shared-Structure / Data-Model Tightness and Reusable Owned Structures | 9.5 | One naming module, one LRU, one link/copy line, one failure shape | — | — |
+| 6 | Naming Quality and Local Readability | 9.5 | `showStatus`, `data-model-line`, `modelName`, `src/shared/model-name.js` read clearly | — | — |
+| 7 | API/E2E Readiness | 9.4 | 96 fake-network tests (IMP-01 at 639cc72); `build` + `validate` pass; gated live suite; standalone host proven; scripted `othermodel` scenario | Workflows not yet run on GitHub; no real-key run (DEC-003) | API/E2E owns live evidence; the first push/tag shows the workflows |
+| 8 | Runtime Correctness And Behavioral Fidelity | 9.5 | Contracts, deadlines, page-close and outage paths are correct and tested; the configured model is named correctly (CR-001) | — | — |
 | 9 | No Backward-Compatibility / No Legacy Retention | 9.7 | Demo server, limits, NDJSON and env config removed cleanly | — | — |
-| 10 | Cleanup Completeness | 9.4 | Removed files have no callers | `test/model-name.test.js` exists to keep a copy in sync (goes away with CR-002) | — |
+| 10 | Cleanup Completeness | 9.5 | Removed files have no callers; the copy-sync test is gone; tests import the one owner | — | — |
 
 ## Findings
 
 ### CR-001 — `Local Fix` — Medium — category 8 — the page names Nemotron whatever model is configured
 
-- Status (round 2): **Resolved** in `f881aed` (see CRR-002 and C-10). The start line uses `start.model`, the writer status uses `client.model`, and the strip and footer use `status.model`. The default model keeps the shipped text. The route test, page test and screenshots were checked.
+- Status: **Resolved** in `f881aed` (CRR-002, C-10).
 
-### CR-002 — `Local Fix` — Low — categories 2 and 5 — the model-naming rule has two owners, and a domain module now imports the configuration owner
+### CR-002 — `Local Fix` — Low — categories 2 and 5 — the model-naming rule had two owners, and a domain module imported the configuration owner
 
-- Candidate: C-11. Contract: `DESIGN.md` l.16 ("Dependencies point one way: domain modules (`agent`, …) import no SDK and no configuration; they get a `client` and plain parameters"), and one concept, one owner (Core Principle 15).
-- Where:
-  - `src/backend/settings.js` adds `modelName` beside `DEFAULT_MODEL`;
-  - `src/page/model-name.js` repeats both, byte for byte;
-  - `test/model-name.test.js` exists to keep the two equal;
-  - `src/backend/agent.js` l.5 `import { modelName } from './settings.js'` makes agent the only domain module that imports `settings.js`.
-- Problem:
-  - Any later change to how the model is named, or to the default, has to be made twice, with a test as the only guard.
-  - The new import breaks the one-way dependency rule this ticket wrote into DESIGN.md.
-  - The stated reason ("the page cannot import the backend") holds for `settings.js`, which imports `errors.js`. It does not hold for a pure shared file. Both sides are esbuild bundles (devkit `frontend-builder.js` / `backend-builder.js`, `bundle: true`), and the page already imports outside `src/frontend/`.
-- Required action:
-  - Move `DEFAULT_MODEL` and `modelName` into one pure module with no imports, at a path both sides can use (for example `src/shared/model-name.js`; the location is your call).
-  - Import it from `settings.js` (default), `agent.js` (name) and the page (`main.js`, `progress.js`), and delete `src/page/model-name.js` and the copy in `settings.js`.
-  - Narrow `test/model-name.test.js` to the manifest default equalling `DEFAULT_MODEL` and the naming cases once.
-  - Update the `DESIGN.md` "Naming the model" line. If the shared file lives outside `src/page/`, add it to the isolation test's scanned files.
-  - Rerun `npm test` and `build` + `validate`, since the bundle inputs change.
+- Status: **Resolved** in `639cc72` (CRR-003, C-12). `src/shared/model-name.js` is the one owner. No domain module imports `settings.js`. DESIGN.md is updated.
+
+No open findings.
 
 ## Follow-ups
 
-- Follow-ups this review added: None (rounds 1 and 2). FU-004 was moved into this ticket as CR-001 and is now resolved.
+- Follow-ups this review added: None. FU-004 was moved into this ticket (CR-001, resolved). FU-005 was recorded by the implementation engineer; the review accepts it as a follow-up (C-13).
 
 ## Classification
 
-- `Local Fix` (CR-002). CR-001 is resolved.
+- None (Pass). CR-001 and CR-002 are resolved.
 
 ## Recommended Recipient
 
-- `/implementation_engineer` (Local Fix, per `get_handoff_rules`). After the fix: code review (targeted delta), then API/E2E.
+- `/api_e2e_engineer` (implementation review passed, per `get_handoff_rules`), then an informational note to `/implementation_engineer`.
 
 ## Residual Risks
 
-- The workflows have not run on GitHub. The commands were run by hand (IMP-02, IMP-06), and the asset name and repository visibility are verified here (C-09). The first push or tag is the real test.
-- No real-key dossier has run (DEC-003: no agent holds the key); the gated live suite (REQ-019) is the path for API/E2E with the owner.
-- Only Chromium was used; the node's isolation frame has not been seen with real install-from-file (known risk in the handoff).
+- The workflows have not run on GitHub. The commands were run by hand (IMP-02, IMP-06), and the asset name and repository visibility are verified (C-09). The first push or tag is the real test.
+- No real-key dossier has run (DEC-003: no agent holds the key); the gated live suite (REQ-019) is the path with the owner.
+- A real node with a non-default model has not been exercised (the standalone host cannot set the model before autobyteus-39); the scripted client and backend tests cover it.
+- Only Chromium was used; the node's isolation frame has not been seen with a real install from the package file.
+- `npm run dev` does not rebuild on edits under `src/page` or `src/shared` (FU-005; the README gives the workaround).
 
 ## Latest Authoritative Result
 
-- Review Decision: `Fail`
-- Review Entry Point: `Implementation Review` (round 2, Targeted Delta Review)
+- Review Decision: `Pass`
+- Review Entry Point: `Implementation Review` (round 3, Targeted Delta Review)
 - Supported Product Scenario Gate: `Pass`
 - Material-Premise Gate: `Pass`
-- Score Summary: 9.4 average. Categories 2 and 5 are at 9.1 (CR-002); every other category is ≥ 9.4. CR-001 is resolved (category 8 back to 9.5).
-- Failure Origin (when applicable): implementation (CR-002, `Local Fix`)
-- Recommended Recipient (when applicable): `/implementation_engineer`
+- Score Summary: 9.5 average; every category ≥ 9.4.
+- Failure Origin (when applicable): N/A
+- Recommended Recipient (when applicable): `/api_e2e_engineer`
 - Notes:
-  - Round 2 reused the implementer's IMP-01..IMP-07 reruns at `f881aed`; IMP-08 stands from `5ccf526` because nothing it exercises changed.
-  - I opened both new screenshots.
+  - Round 3 reused the implementer's IMP-01..IMP-07 reruns at `639cc72`; IMP-08 stands from `5ccf526`.
+  - I checked the import graph myself (grep).
   - Nothing is pushed (REQ-014).
