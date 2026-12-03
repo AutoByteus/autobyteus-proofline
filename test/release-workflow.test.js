@@ -92,6 +92,13 @@ test('ci.yml: install with the dev dependencies, test, scan, build, validate wit
   assert.match(ci, /gh release download "\$\{AUTOBYTEUS_RELEASE\}" --repo AutoByteus\/autobyteus-workspace --pattern '\*linux-x64\*\.AppImage'/);
 });
 
+test('ci.yml: a hung check ends as a failed job in minutes: the job and its Tests step have a time limit', () => {
+  const job = Number(/^    timeout-minutes: (\d+)$/m.exec(ci)?.[1]);
+  const tests = Number(/^      - name: Tests[^\n]*\n(?:        [^\n]*\n)*?        timeout-minutes: (\d+)\n/m.exec(ci)?.[1]);
+  assert.ok(job >= 1 && job <= 30, `the verify job needs timeout-minutes of at most 30 (the default is 360): ${job}`);
+  assert.ok(tests >= 1 && tests < job, `the Tests step needs a timeout-minutes below the job's (${job}): ${tests}`);
+});
+
 test('the tools check reads each tool\'s identity and archives nothing, so a busy folder cannot turn the step-running tests off', () => {
   const calls = [];
   const busy = (cmd, args) => {

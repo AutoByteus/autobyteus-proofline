@@ -31,8 +31,9 @@ async function serveHarness() {
 
 test('the rendered page', { skip, timeout: 120_000 }, async (t) => {
   const site = await serveHarness();
+  t.after(() => site.close()); // registered before the launch: a browser that does not start must not leave the server listening
   const browser = await launchBrowser();
-  t.after(() => { browser.close(); site.close(); });
+  t.after(() => browser.close());
   const open = async (scenario) => {
     await browser.navigate(`${site.url}?s=${scenario}`);
     assert.ok(await browser.waitFor("!!document.getElementById('form')"), 'the page mounted its markup');
