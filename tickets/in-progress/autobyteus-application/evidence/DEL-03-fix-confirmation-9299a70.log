@@ -1,0 +1,23 @@
+# Delivery check DEL-03: the reproduction of DEL-02 repeated on the fixed head (autobyteus-50, DR-002)
+# Command: bash DEL-03-fix-confirmation.script.sh <fresh clone with node_modules at 9299a70> <scratch> <log>
+# Commit: 9299a70
+# environment: Linux aarch64 (linuxkit 6.12), root, Node v22.23.5, npm 10.9.9, GNU tar 1.35, gitleaks 8.30.1; fresh clones under env -i; engine AutoByteus v1.5.15-beta.8 linux-arm64 AppImage (sha256 a58b067ea5e490cd…, the value of its release record)
+# Date: 2026-12-03T19:59-20:05Z
+# ----
+# commit: 9299a70   host: Linux aarch64, Node v22.23.5, tar (GNU tar) 1.35, 10 CPUs   date: 2026-12-03T19:59:10Z
+# the fixed test decides its skip from 'tar --version' (GNU tar) and 'sha256sum --version' and archives nothing (toolsProblem in test/release-workflow.test.js)
+
+== A. the whole suite (npm test) 8 times, env -i, os.tmpdir() = /tmp (shared with every process on this machine); DEL-02 part A on the old file: 3 of 8 runs skipped 4
+   run 1: # tests 106 # pass 106 # fail 0 # skipped 0 
+   run 2: # tests 106 # pass 106 # fail 0 # skipped 0 
+   run 3: # tests 106 # pass 106 # fail 0 # skipped 0 
+   run 4: # tests 106 # pass 106 # fail 0 # skipped 0 
+   run 5: # tests 106 # pass 106 # fail 0 # skipped 0 
+   run 6: # tests 106 # pass 106 # fail 0 # skipped 0 
+   run 7: # tests 106 # pass 106 # fail 0 # skipped 0 
+   run 8: # tests 106 # pass 106 # fail 0 # skipped 0 
+
+== B. the pipeline test alone, TMPDIR=/root/.autobyteus-e2e/ab50-dr002/skip/quiet, four processes creating and removing folders there, 30 runs; DEL-02 part E on the old file: 3 of 30 runs skipped 4
+   runs that did not end with fail 0 and skipped 0: 0 of 30 (only those runs are listed; the others were '# tests 10 # pass 10 # fail 0 # skipped 0')
+
+== RESULT Pass: all 8 whole-suite runs ended '# tests 106 # pass 106 # fail 0 # skipped 0' (the old file: 3 of 8 runs skipped 4) and 0 of 30 runs of the pipeline test under churn skipped or failed (the old file: 3 of 30 skipped 4). Consistent with API-17 (0 of 40, 16 of 16).

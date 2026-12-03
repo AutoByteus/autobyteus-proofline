@@ -1,0 +1,24 @@
+# Delivery check DEL-04c: file names (RELEASE.md), the key scan --tree, gitleaks over what will be pushed (autobyteus-50, DR-002)
+# Command: git ls-files | grep -Ei <forbidden>; git ls-files | tr A-Z a-z | sort | uniq -d; node scripts/check-secrets.mjs --tree; gitleaks git --redact --log-opts='origin/main..HEAD'   (fresh clone at the commit)
+# Commit: 9299a70 (head of codex/autobyteus-application after CRR-005; the product and workflow code are those of 639cc72)
+# environment: Linux aarch64 (linuxkit 6.12), root, Node v22.23.5, npm 10.9.9, GNU tar 1.35, gitleaks 8.30.1; fresh clones under env -i; engine AutoByteus v1.5.15-beta.8 linux-arm64 AppImage (sha256 a58b067ea5e490cd…, the value of its release record)
+# Date: 2026-12-03T19:58-20:06Z
+# ----
+== 03a-filenames-bad
+matches: 0
+== 03b-filenames-case
+case-duplicates: 0
+tracked files: 449; longest path: 116
+== 03c-tree-scan
+checked 449 repo files for key-shaped values
+no secret values found
+== 03d-gitleaks-branch
+7:58PM INF Unknown SCM platform. Use --platform to include links in findings. host=
+7:58PM INF 22 commits scanned.
+7:58PM INF scanned ~1062815 bytes (1.06 MB) in 231ms
+7:58PM WRN leaks found: 11
+exit=1
+== gitleaks triage: each of the 11 findings (rule generic-api-key, value redacted in the report) read at its own commit and line. None is a key:
+   - 10 are the same files and lines as in DR-001 (DEL-01c): the model label 'Llama-3.3-70B-Instruct on Nebius Token Factory' (test/page.test.js L129; the two IMP-05 evidence logs; API-03-key-scan.log L26 and L30) and the evaluation data's JSON line '"key": "claude-opus-5-5-medium"' (API-03-key-scan.log L33, L34, L37, TESTING.md L59 and the coverage report L43, which quote it). By the matched text that is 5 and 5; DEL-01c's '4 and 6' split put API-03 L26 and L30 on the other side. The conclusion is the same: model names.
+   - 1 is new: tickets/in-progress/autobyteus-application/api-e2e-test-progress.md L58 (commit 96ba7c5): the rule reads the file names in 'Evidence API-15-mutations.log, API-15-npm-test-r2.log' as a key. A list of two file names; no key.
+   0 unexpected. node scripts/check-secrets.mjs --tree (the repository's own scan, which knows these two lines) reports 449 files clean.
