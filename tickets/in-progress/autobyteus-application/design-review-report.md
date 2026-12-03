@@ -5,15 +5,16 @@
 - Upstream Requirements Doc: `tickets/in-progress/autobyteus-application/requirements-doc.md` (SR-003)
 - Upstream Investigation Notes: `tickets/in-progress/autobyteus-application/investigation-notes.md`
 - Upstream Solution Revision Record: `tickets/in-progress/autobyteus-application/solution-revision-record.md`
-- Reviewed Design Spec: `tickets/in-progress/autobyteus-application/design-spec.md` (SR-003, branch `codex/autobyteus-application` at `ba71365`)
+- Reviewed Design Spec: `tickets/in-progress/autobyteus-application/design-spec.md` (SR-004, branch `codex/autobyteus-application` at `7b6ccdb`; round 1 reviewed SR-003 at `ba71365`)
 - Supplemental Task Artifacts Reviewed: `handoff.md`, `follow-ups.md`
-- Relevant Solution Revision IDs: SR-003
+- Relevant Solution Revision IDs: SR-003, SR-004
 - Architecture Review Revision Record: `tickets/in-progress/autobyteus-application/architecture-review-revision-record.md`
-- Current Architecture Review Revision ID: `ARCH-REV-001`
-- Current Review Round: 1
-- Trigger: Solution Designer, "Architecture Design Complete" (Large / High)
-- Prior Review Round Reviewed: N/A
-- Latest Authoritative Round: 1
+- Current Architecture Review Revision ID: `ARCH-REV-002`
+- Current Review Round: 2
+- Trigger: Solution Designer, SR-004 revision for ARCH-REV-001 (AR-001..AR-006)
+- Prior Review Round Reviewed: 1 (ARCH-REV-001, Fail)
+- Latest Authoritative Round: 2
+- Round 2 scope: the SR-004 delta (`git diff ba71365 7b6ccdb`): DS-001, C2..C4, the interface table, module-level state, the example, tests, and the REQ-002/AC-002 wording. The verdicts on sections the delta does not touch are carried from round 1.
 - Current-State Evidence Basis:
   - Proofline at `22e161b`: `src/handlers.js`, `src/agent.js`, `src/tools.js`, `src/ask.js`, `src/fulltext/index.js`, `src/nebius.js`, `src/config.js`.
   - AutoByteus workspace at `4a8c53c0f4`, in `autobyteus-server-ts/src/`:
@@ -36,7 +37,7 @@
 
 ## Upstream Behavior And Production-Path Basis Confirmation
 
-- Overall Basis Status: `Confirmed` (one wording mismatch between REQ-002/AC-002 and C6: AR-004, Low).
+- Overall Basis Status: `Confirmed`. Round 2: the REQ-002/AC-002 wording now matches C6 (AR-004 resolved).
 - Approved requirements / intended behavior understood:
   - Proofline becomes an installable application.
   - A run behaves as today (REQ-005), and ask and full text stay always on (REQ-006).
@@ -59,10 +60,10 @@
 
 | Behavior ID | Kind | Design Alignment With Approved Intent | Approved Trigger / Contract And Current-State Evidence | Target Outcome / Path / Spine Coherence | Status | Required Action |
 | --- | --- | --- | --- | --- | --- | --- |
-| BEH-001 / REQ-005 (run as today) | Preserved | Pass | Pass | Fail | Needs Correction | AR-001 (page close kills the worker); AR-002 (hard stop has no owner) |
-| REQ-009 (budgets, hard stop 110 s) | Preserved | Pass | Pass | Fail | Needs Correction | AR-002 |
-| REQ-006 / AC-005 (ask with full text) | Preserved | Pass | Pass | Unclear | Needs Correction | AR-005 (state the cache dependency) |
-| REQ-002 / AC-002 (package file) | Changed | Pass | Pass | Pass | Needs Correction | AR-004 (wording) |
+| BEH-001 / REQ-005 (run as today) | Preserved | Pass | Pass | Pass | Confirmed | round 2: AR-001 resolved (event sender) |
+| REQ-009 (budgets, hard stop 110 s) | Preserved | Pass | Pass | Pass | Confirmed | round 2: AR-002 resolved (route owns the hard stop) |
+| REQ-006 / AC-005 (ask with full text) | Preserved | Pass | Pass | Pass | Confirmed | round 2: AR-005 resolved (cache stated; `fullText.found`) |
+| REQ-002 / AC-002 (package file) | Changed | Pass | Pass | Pass | Confirmed | round 2: AR-004 resolved |
 | REQ-003 / REQ-004 (settings, secrecy) | Changed | Pass | Pass | Pass | Confirmed | — |
 | REQ-008 (page isolation) | Changed | Pass | Pass | Pass | Confirmed | — |
 | REQ-010 (standalone) / REQ-011 (CI, release) | Changed | Pass | Pass | Pass | Confirmed | — (RSK-001 and RSK-003 are recorded) |
@@ -89,9 +90,10 @@
 | Record / Message | Each Field Has A Meaning, A Writer And A Reader? | Identities, Relationships And Lifecycle Are Explicit? | Each In-Scope Flow Walked Through It, With An Example Per Case? | Checked Against Existing Data And Real Dependencies? | The Layers Above Follow It Without Mappings Or Second Copies? | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
 | C1 configuration fields | Pass | Pass | Pass | Pass (probe: default read, `NOT_SET`) | Pass | Pass |
-| C2 `/dossier` events and errors | Pass | Pass | Pass | Fail: second-frame rule vs serialized delivery (AR-003, scored in category 5) | Pass | Pass for the event shape |
-| C3 command `ask` | Fail: `fulltext` ids point into worker memory, which the contract does not say | Fail: the cache's lifetime is not stated | Pass | Pass (body ≤ 150 KB under 1 MiB) | Pass | Fail (AR-005) |
-| C4 command `readFullText` | Pass | Fail: it fills the cache that C3 reads, which the contract does not say | Pass | Pass | Pass | Fail (AR-005) |
+| C2 `/dossier` events and errors | Pass | Pass | Pass | Pass. Round 2: only the first frame counts, and later frames are ignored, which fits the serialized `inboundChain` because `onMessage` returns at once. `TIMEOUT` comes from `hardStop` only. | Pass | Pass |
+| C3 command `ask` | Pass. Round 2: `paperIds` are references into the cache; `fullText: {requested, found}` | Pass: cache owner and lifetime stated; 75 s deadline | Pass | Pass (body ≤ 150 KB under 1 MiB) | Pass | Pass |
+| C4 command `readFullText` | Pass | Pass. Round 2: fills the cache (LRU 120, worker-lived); the 20 s budget covers the providers, `fetchXml` and the embedding (`fulltext/index.js` l.20-21, 35-36) | Pass | Pass | Pass | Pass |
+| Module-level state table (round 2) | Pass | Fail (Low): the new elink result cache (FU-012) is worker-lived with no stated bound, while the full-text cache beside it is LRU 120 (AR-007) | Pass | Pass | Pass | Pass with AR-007 (Low) |
 | C5 query `status` | Pass | Pass | Pass | Pass | Pass | Pass |
 | C6 package file | Pass | Pass | Pass | Pass (docs l.129-130 allow the root `README.md`) | Pass | Pass; the requirement wording differs (AR-004) |
 
@@ -99,8 +101,8 @@
 
 | Spine ID | Scope | Spine Is Readable? | Narrative Is Clear? | Facade Vs Governing Owner Is Clear? | Main Domain Subject Naming Is Clear? | One Owner Per Node, In Call Order? | Off-Spine Concerns Stay Off Main Line? | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DS-001 run | Primary | Pass | Fail: `emit: send` is fire-and-forget into a promise that rejects once the session closes (AR-001) | Pass | Pass | Fail: no owner for the 110 s hard stop (AR-002) | Pass | Fail |
-| DS-002 ask | Primary | Pass | Pass | Pass | Pass | Pass | Pass | Pass (dependency: AR-005) |
+| DS-001 run | Primary | Pass | Pass. Round 2: steps 1-7. The route owns the run, the signal, the hard stop and one event sender. `emit` is synchronous and never rejects. Sends are chained one at a time, so the worker's outbound queue (64) holds at most one of them. | Pass | Pass | Pass | Pass | Pass |
+| DS-002 ask | Primary | Pass | Pass | Pass | Pass | Pass | Pass | Pass (round 2: own 75 s deadline; errors never thrown to the platform) |
 | DS-003 full text | Primary | Pass | Pass | Pass | Pass | Pass | Pass | Pass |
 | DS-004 static JSON | Bounded local | Pass | Pass | N/A | Pass | Pass | Pass | Pass |
 | DS-005 status | Primary | Pass | Pass | Pass | Pass | Pass | Pass | Pass |
@@ -111,11 +113,12 @@
 | Boundary / Owner | Authoritative Public Entry Point Is Clear? | Internal Owned Mechanisms Stay Internal? | Caller Bypass Risk Is Controlled? | Verdict | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `settings.js` | Pass | Pass | Pass | Pass | the only reader of `context.configuration` |
-| `dossier-route.js` | Pass | Pass | Pass | Fail | the run's hard stop and abort reason are not owned here or anywhere else (AR-002) |
+| `dossier-route.js` | Pass | Pass | Pass | Pass | round 2: owns the first-frame rule, the run signal and the hard stop (AR-002 resolved) |
+| `event-sender.js` (round 2) | Pass | Pass | Pass | Pass | the only channel the run writes to |
 | `commands.js` | Pass | Pass | Pass | Pass | — |
-| `errors.js` | Pass | Pass | Pass | Pass | one mapping; `TIMEOUT` needs a reason it can read (AR-002) |
+| `errors.js` | Pass | Pass | Pass | Pass | `TIMEOUT` only from a named deadline signal; `null` when the page is gone |
 | `model-client.js` | Pass | Pass | Pass | Pass | — |
-| `fulltext/*` | Pass | Fail: its cache is shared state that ask depends on, and nothing says so | Pass | Fail | AR-005 |
+| `fulltext/*` | Pass | Pass | Pass | Pass | round 2: the cache is stated in C3/C4 and in the module-level state table |
 
 ## Dependency Direction / Forbidden Shortcut Verdict
 
@@ -124,7 +127,7 @@
 | backend composition → domain | Pass | Pass ("Domain modules import no SDK and no configuration") | Pass | Pass | — |
 | page → SDK | Pass | Pass (only `app.js` imports the frontend SDK) | Pass | Pass | — |
 
-Owners receive their collaborators from the composition root; process-wide state meets Principle 16's conditions: `Fail`. The global `config` is removed correctly. Three pieces of process-wide state stay unnamed: the full-text cache, the price cache and the NCBI pacing queue. Only the full-text cache changes behavior (AR-005).
+Owners receive their collaborators from the composition root; process-wide state meets Principle 16's conditions: `Pass` (round 2). The global `config` is removed, and the three remaining module-level states are named with owner, reason and restart effect. None holds a key.
 
 ## Interface Boundary Verdict
 
@@ -132,10 +135,12 @@ Owners receive their collaborators from the composition root; process-wide state
 | --- | --- | --- | --- | --- | --- |
 | `readSettings(context)` | Pass | Pass | Pass | Low | Pass |
 | `createModelClient({apiKey, baseUrl, model})` | Pass | Pass | Pass | Low | Pass |
-| `runAgent(input, {client, emit, signal})` | Pass | Pass | Fail: `emit`'s contract (sync, never throws) is not stated, and the route passes an async, rejecting `send` | Medium | Fail (AR-001) |
-| `runAsk(input, {client, fulltext, signal})` | Fail: `fulltext` is undefined, and `input.fulltext` already means paper ids | Pass | Fail | Medium | Fail (AR-005); the `signal` source is unstated (AR-006) |
-| `readFullText(pmids, {client, ncbiKey, signal})` | Pass | Pass | Pass | Low | Pass; the `signal` source is unstated (AR-006) |
-| WebSocket route `/dossier` (open/onMessage) | Pass | Pass | Fail: the second-frame rule cannot happen under serialized delivery (AR-003) | Medium | Fail |
+| `createEventSender(session)` (round 2) | Pass | Pass | Pass: `{emit, flush, closed}`; never throws or rejects | Low | Pass |
+| `runAgent(input, {client, emit, signal})` | Pass | Pass | Pass (round 2: "`emit` may be called without `await`") | Low | Pass |
+| `runAsk(input, {client, signal})` | Pass (round 2: `input.paperIds`; the option `fulltext` removed) | Pass | Pass | Low | Pass (`signal` = own 75 s deadline) |
+| `readFullText(pmids, {client, ncbiKey, signal?})` | Pass | Pass | Pass | Low | Pass (no platform signal; the 20 s budget is the bound) |
+| `passageSources(question, paperIds, {client, signal})` (round 2) | Pass | Pass | Pass | Low | Pass |
+| WebSocket route `/dossier` (open/onMessage) | Pass | Pass | Pass (round 2: `onMessage` returns at once; `runSession` is not awaited and ends in its own catch) | Low | Pass |
 
 Each interface passes Principle 13's empty-indirection check: `Pass`.
 
@@ -171,7 +176,7 @@ Each interface passes Principle 13's empty-indirection check: `Pass`.
 
 Derived consumers of a changed structure listed with a decision for each: `Pass` (`eval/*.js` follows the move; `eval/env.js`).
 
-Each domain word keeps one meaning: `Pass`, except `fulltext` in `runAsk` (counted under AR-005).
+Each domain word keeps one meaning: `Pass` (round 2: `paperIds` replaces the two-meaning `fulltext`. `input.js` `validateAsk` and `test/fulltext.test.js` l.123-132 still use `fulltext` and follow the rename under "test/*.test.js Modify").
 
 ## File Responsibility Mapping Verdict
 
@@ -216,7 +221,7 @@ Each domain word keeps one meaning: `Pass`, except `fulltext` in `runAsk` (count
 
 | Topic / Area | Example Was Needed? | Example Is Present And Clear? | Bad / Avoided Shape Is Explained When Helpful? | Verdict | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `dossier-route.js` shape | Yes | Present; it carries the AR-001, AR-002 and AR-003 defects | N/A | Pass (each defect is counted under its own finding) | the corrected example comes with those fixes |
+| `event-sender.js` + `dossier-route.js` shape (round 2) | Yes | Pass | N/A | Pass | Checked by reading the shape:<br>- `chain.then(send).catch(→ closed)` never rejects, and `flush` returns that chain;<br>- `parseRunFrame` handles a binary first frame;<br>- the guarded `close` tolerates a session the worker already finalized (state CLOSED before abort, registry l.183-188). |
 
 ## Material Premise Validation (Only When Needed)
 
@@ -246,133 +251,69 @@ Each domain word keeps one meaning: `Pass`, except `fulltext` in `runAsk` (count
 - Reachability: `Reachable` (contract).
 - Review consequence: AR-003 (Medium).
 
+Round 2 status of the premises:
+- MP-001: the SR-004 event sender handles it. A send to a session that is closed or closing rejects inside `chain.catch`, which marks the sender closed. `runSession` cannot reject, and `onMessage` adds a last-resort `.catch`. The route test "page closes during a tool call, no `unhandledRejection`" covers it.
+- MP-002: SR-004 C2 now says later frames are ignored, and `onMessage` returns at once, so the serialized `inboundChain` is never held by a run.
+
 ## Unresolved Approved-Behavior Or Current-State Gaps
 
-None beyond the findings.
+None.
 
 ## Review Decision
 
-`Fail`. AR-001 is High, and AR-002, AR-003 and AR-005 are Medium. Each needs a small, local design correction. The rest of the package is sound and was checked against code:
-
-- data contract C1, C4 output, C5 and C6;
-- settings ownership and secrecy;
-- clean-cut removal;
-- page placement and the devkit build;
-- CI and release.
+`Pass` (round 2). AR-001..AR-006 are resolved by SR-004 and were verified against the code (see the revision record). One new Low finding is open (AR-007); it goes to implementation as a named item.
 
 ## Findings
 
-### AR-001 — `Design Impact` — High — category 3 (Spine)
+### AR-007 — `Design Impact` — Low — category 2 (Data Contract)
 
-- Protected: REQ-005 / AC-004 (a run behaves as today), C2 (page close aborts the run).
-- Scope status: `Within Approved Scope`. Changes approved behavior: `No`.
-- Problem: DS-001 passes `emit: send` into `runAgent`. `runAgent` calls `emit` synchronously and never awaits it (`agent.js` l.59, 61, 81, 83, 90-91, 105, 108, 117-118), as the NDJSON `emit` allowed (`handlers.js` l.38 guarded with `res.writableEnded`). The SDK `send` is async and rejects once the session is closing or closed, or when the outbound queue is full. Any event emitted after the page closes therefore becomes an unhandled rejection, and the worker exits with code 1. Closing the page during a tool call reaches this every time (MP-001). The crash takes down every other run and command of Proofline on the node, and the full-text cache with them.
-- Evidence: MP-001.
-- Required update:
-  - Give DS-001 one owner of event delivery: the route's `emit`. It is synchronous for the domain, and it never lets a send failure escape. For example, it chains sends in order, catches a failure, and aborts the run's controller. It drops events once the session is closed.
-  - State `emit`'s contract in the Interface Boundary Mapping: "never throws, never returns a promise the caller must handle".
-  - Make the example's error path tolerate a closed session too: the final `send(error)` and `close` after an abort.
-  - Add a contract test: close the socket during a stubbed tool call, and the worker stays up.
-- Why proportionate: a few lines in the route and one sentence in the interface table, against a worker crash on a common user action.
-- Recipient: Solution Designer.
-
-### AR-002 — `Design Impact` — Medium — category 4 (Ownership)
-
-- Protected: REQ-009 (hard stop at 110 s), C2 `TIMEOUT`.
-- Scope status: `Within Approved Scope`. Changes approved behavior: `No`.
-- Problem: today the hard stop lives in `handlers.js`, which the design removes:
-  - its `AbortController` (l.39-40);
-  - the `setTimeout(… runBudgetMs + 20_000)` (l.42);
-  - the "took too long" mapping from `controller.signal.aborted` (l.51).
-
-  `agent.js` enforces only soft budgets: the loop condition (l.50) and the writer's `timeoutMs` (l.110). The design says the budgets "become constants in `agent.js` … a 90 s run plus 20 s grace". The example passes `session.signal` only, and `toProoflineError(err, session.signal)` cannot tell a timeout from a page close. So no owner creates the 110 s abort, and `TIMEOUT` has no reason it can be derived from.
-- Required update:
-  - Name one owner of the hard stop. The natural one is the route: `AbortSignal.any([session.signal, AbortSignal.timeout(RUN_HARD_STOP_MS)])`, with the constant exported by `agent.js` if it should stay with the budgets.
-  - Say how `errors.js` decides `TIMEOUT`: from the timeout signal's reason, not from `session.signal`.
-  - Show it in the example.
-- Why proportionate: one owner and one sentence. Without it, the implementation either drops the hard stop or splits it between two files.
-- Recipient: Solution Designer.
-
-### AR-003 — `Design Impact` — Medium — category 5 (API / Interface)
-
-- Protected: C2 (second `run` frame → `INVALID_INPUT`).
-- Scope status: `Within Approved Scope`. Changes approved behavior: `No` (C2 is the design's own contract).
-- Problem: the worker delivers inbound frames one at a time per session (MP-002). The example's `onMessage: once(async …)` awaits the whole run, so a second frame waits until the run has ended and the socket is closed, and it is never answered. `once` would also drop it silently. The C2 rule cannot happen with this shape, so contract tests written from C2 would fail against code written from the example.
-- Required update: choose one rule and write it in both C2 and the example.
-  - Either (a) `onMessage` starts the run without awaiting it (the run's promise is owned and its failures handled, see AR-001), and answers any later frame with `INVALID_INPUT`.
-  - Or (b) C2 drops the second-frame rule and says later frames are ignored while a run is in flight.
-  - Binary frames are `{kind:'binary', data}` (`application-websockets.d.ts` l.2-8); the rule should name them as well.
-- Recipient: Solution Designer.
-
-### AR-004 — `Design Impact` — Low — category 1 (Behavior Basis)
-
-- Protected: REQ-002 / AC-002.
-- Problem:
-  - REQ-002 and AC-002 say the file holds "exactly `applications/proofline/`", and AC-002 checks this with `tar -tzf`.
-  - C6 and the release step (`tar -C dist/importable-package -czf … .`) also put the devkit's `README.md` at the root. The framework docs allow that (`docs/custom-application-development.md` l.129-130).
-  - The design is right, but the acceptance check as written would fail.
-- Required update: align the REQ-002 and AC-002 wording with C6: "exactly one application folder, `applications/proofline/`, plus the devkit's root `README.md`". This is a wording change within the approved direction.
-- Recipient: Solution Designer.
-
-### AR-005 — `Design Impact` — Medium — category 2 (Data Contract)
-
-- Protected: REQ-006 / AC-005 (ask uses the full text read for the dossier).
+- Protected: REQ-018 / AC-014 (elink result cached per PMID).
 - Scope status: `Within Approved Scope`. Changes approved behavior: `No`.
 - Problem:
-  - Ask's full-text passages come from a module-level cache that `readFullText` fills (`fulltext/index.js` l.13, 33-41) and that `passageSources` reads (l.52-53).
-  - C3's `fulltext?` field carries ids into that cache. C3 and C4 do not say so, and they do not say what happens when the ids are missing. That happens after any worker restart: an app update or re-import, a server restart, or a crash such as AR-001. Today the answer is "silently, no passages" (`ask.js` l.57).
-  - The interface `runAsk(input, {client, fulltext, signal})` adds a second, undefined `fulltext` beside `input.fulltext` (paper ids). The design removes the global `config` for Principle 16 but leaves this cross-request dependency unnamed.
-- Required update:
-  - In C3 and C4, state that `fulltext` ids refer to papers cached in the worker by `readFullText`: bounded at 120 papers, worker-lived, owned by `fulltext/index.js`.
-  - State the behavior when the ids are absent (keep today's: answer from the dossier sources only).
-  - Define or rename the `runAsk` option (for example `passages`, if it is the passage source).
-  - In one line, also state which other per-process state stays module-level now that the clients are per request: the price cache in the model client, and the NCBI request pacing (FU-012 adds a key, so the gap may change).
-- Why proportionate: statements and one name; no new mechanism.
-- Recipient: Solution Designer.
+  - The module-level state table added in SR-004 lists the FU-012 elink result cache as worker-lived, but gives it no bound.
+  - The full-text cache beside it is LRU 120.
+  - The elink cache is new code. Without a stated bound, it grows for the worker's whole life, which on a desktop node lasts until the next restart or update.
+  - The entries are small (a PMID → a PMC id or none), so this is hygiene, not a present behavior risk.
+- Required update: in implementation, bound the elink cache the same way, for example an LRU with a few thousand PMIDs, and state the bound in the module-level state table. No re-review is needed.
+- Recipient: Implementation Engineer (named in the handoff). The Solution Designer may also add one cell to the table.
 
-### AR-006 — `Design Impact` — Low — category 5 (API / Interface)
-
-- Problem:
-  - The commands' interfaces take `signal`, but the SDK gives commands no abort signal: `ApplicationHandlerContext` has none (`application-sdk-contracts/dist/index.d.ts` l.200-208).
-  - The gateway route sets no timeout (`application-backends.ts` l.46-62).
-  - Today, closing the request aborts ask and full text (`handlers.js` l.83, 109). In the application, nothing does.
-  - The functions' own budgets are therefore the only bound: 60 s for the ask chat and 20 s for full text.
-- Required update: state in the Interface Boundary Mapping that commands have no caller signal, and that these budgets must stay. Either drop `signal` from the command calls or say it is the budget signal.
-- Recipient: Solution Designer.
+Resolved in round 2 (details in the revision record, ARCH-REV-002): AR-001, AR-002, AR-003, AR-004, AR-005, AR-006.
 
 ## Review Scorecard
 
 | # | Category | Score | Open finding IDs |
 | --- | --- | --- | --- |
-| 1 | Behavior Basis And Product Reality | 9 | AR-004 (Low) |
-| 2 | Data Contract And Persisted-Data Transition | 8 | AR-005 (Medium) |
-| 3 | Data-Flow Spine Inventory and Clarity | 7 | AR-001 (High) |
-| 4 | Ownership Clarity and Boundary Encapsulation | 8 | AR-002 (Medium) |
-| 5 | API / Interface / Query / Command Clarity | 8 | AR-003 (Medium), AR-006 (Low) |
-| 6 | Shared-Structure / Data-Model Tightness and Reusable Owned Structures | 10 | — |
-| 7 | Separation of Concerns and File Placement | 10 | — |
-| 8 | No Backward-Compatibility / No Legacy Retention | 10 | — |
-| 9 | Cleanup Completeness | 10 | — |
-| 10 | Design Actionability | 10 | — |
+| 1 | Behavior Basis And Product Reality | 10 | — (AR-004 resolved) |
+| 2 | Data Contract And Persisted-Data Transition | 9 | AR-007 (Low); AR-005 resolved |
+| 3 | Data-Flow Spine Inventory and Clarity | 10 | — (AR-001 resolved) |
+| 4 | Ownership Clarity and Boundary Encapsulation | 10 | — (AR-002 resolved) |
+| 5 | API / Interface / Query / Command Clarity | 10 | — (AR-003, AR-006 resolved) |
+| 6 | Shared-Structure / Data-Model Tightness and Reusable Owned Structures | 10 | — (carried from ARCH-REV-001; `paperIds` rename re-checked) |
+| 7 | Separation of Concerns and File Placement | 10 | — (re-checked: `event-sender.js` added) |
+| 8 | No Backward-Compatibility / No Legacy Retention | 10 | — (carried from ARCH-REV-001) |
+| 9 | Cleanup Completeness | 10 | — (carried from ARCH-REV-001) |
+| 10 | Design Actionability | 10 | — (re-checked: the example and the route and command tests) |
 
-- Overall: 9.0 / 10. Lowest: category 3 at 7 (AR-001).
+- Overall: 9.9 / 10. Lowest: category 2 at 9 (AR-007, Low). Every category meets the clean-pass bar of 9.
 
 ## Classification
 
-All six findings are `Design Impact`. None is a Requirement Gap. AR-004 changes requirement wording only, within the approved direction.
+AR-007 is a Low `Design Impact` finding. It does not block, and nothing in it is a Requirement Gap.
 
 ## Recommended Recipient
 
-`/solution_designer`
+`/implementation_engineer`, with AR-007 named. Then an informational notice to `/solution_designer`.
 
 ## Residual Risks
 
-- RSK-001 (the standalone configuration is not released) and RSK-003 (install from a file is not released) are recorded owner and framework dependencies. They are not design defects.
-- Suggestion, not a finding: the eval harness keeps `NEBIUS_*` in its env file while the Legacy Removal list removes the `NEBIUS_*` flags. Say "removed from the application" to avoid a misreading.
+- RSK-001 (the standalone configuration is not released) and RSK-003 (install from a file is not released) are recorded owner and framework dependencies.
+- C3's new page text, "answered from abstracts; full text is being reloaded", appears only after a worker restart or an eviction. Today the same case gives no message. This is a small visible change that makes no product claim. Keep its wording plain, and let API/E2E see it once.
+- `AbortSignal.timeout` keeps the 110 s and 75 s timers until they fire, even after the run ends. They are unref'd and harmless; there is no need to clear them.
+- Suggestion carried from round 1: the eval harness keeps `NEBIUS_*` in its env file while the Legacy Removal list removes the `NEBIUS_*` flags. Say "removed from the application".
 
 ## Latest Authoritative Result
 
-- Review Decision: `Fail`
-- Material-Premise Gate: `Pass` (MP-001 and MP-002 are reachable; each drives a finding)
-- Score: overall 9.0 / 10. Below 9: category 3 = 7 (AR-001); category 2 = 8 (AR-005); category 4 = 8 (AR-002); category 5 = 8 (AR-003, AR-006). Category 1 = 9 (AR-004).
-- Notes: the fixes are local to `dossier-route.js`, the interface table, C2, C3, C4 and the REQ-002/AC-002 wording. A delta revision is enough.
+- Review Decision: `Pass`
+- Material-Premise Gate: `Pass` (MP-001 and MP-002 are handled by SR-004)
+- Score: overall 9.9 / 10. No category is below 9. Category 2 = 9 (AR-007, Low).
+- Notes: implementation may start from SR-004 (`7b6ccdb`). It should carry AR-007, plus the route and command tests that SR-004 names: page close during a tool call; the hard stop; later frames and a binary first frame; `ask` with uncached ids; the `ask` deadline.

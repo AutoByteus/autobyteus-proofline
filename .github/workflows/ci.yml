@@ -1,0 +1,43 @@
+name: ci
+
+# Every push and pull request: the tests, the key scan, the package build, and the package check with a real AutoByteus engine.
+# release.yml runs this same workflow before it publishes.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  # An AutoByteus release at or above the devkit's minimum. Its Linux AppImage is the engine that checks the package.
+  AUTOBYTEUS_RELEASE: v1.5.15-beta.8
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install (with the devkit, which is a dev dependency)
+        run: npm ci --include=dev
+      - name: Tests (no network, fake keys, no cost)
+        run: npm test
+      - name: Key scan
+        run: node scripts/check-secrets.mjs --tree
+      - name: Build the package
+        run: npm run build
+      - name: Check the package with the AutoByteus engine
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "${AUTOBYTEUS_RELEASE}" --repo AutoByteus/autobyteus-workspace --pattern '*linux-x64*.AppImage' --dir "${RUNNER_TEMP}/autobyteus"
+          cd "${RUNNER_TEMP}/autobyteus"
+          chmod +x ./*.AppImage && ./*.AppImage --appimage-extract > /dev/null
+          cd "${GITHUB_WORKSPACE}"
+          npx autobyteus-app validate --package-root dist/importable-package --autobyteus "${RUNNER_TEMP}/autobyteus/squashfs-root"

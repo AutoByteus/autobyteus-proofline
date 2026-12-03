@@ -3,12 +3,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-process.env.NEBIUS_API_KEY = 'unit-test-not-a-real-key';
-const { parseJats, splitPassages } = await import('../src/fulltext/jats.js');
-const { topK, cosine } = await import('../src/fulltext/embed.js');
-const ft = await import('../src/fulltext/index.js');
-const { runAsk, validateAsk } = await import('../src/ask.js');
-const { config } = await import('../src/config.js');
+import { parseJats, splitPassages } from '../src/backend/fulltext/jats.js';
+import { topK, cosine } from '../src/backend/fulltext/embed.js';
+import * as ft from '../src/backend/fulltext/index.js';
+import { runAsk, validateAsk } from '../src/backend/ask.js';
+import { createModelClient } from '../src/backend/model-client.js';
+import { BASE_URL, FAKE_KEY } from './helpers/fetch.js';
+
+const client = createModelClient({ apiKey: FAKE_KEY, baseUrl: BASE_URL, model: 'nvidia/nemotron-3-super-120b-a12b' });
 
 const SENT = 'Patients received sotorasib at 960 mg once daily and were followed for a median of 16.8 months. ';
 const XML = (extra = '') => `<article><front><article-meta><title-group><article-title>Sotorasib in <italic>KRAS</italic> pancreatic cancer</article-title></title-group>
@@ -73,14 +75,15 @@ test('providers are tried in order and the second only gets the PMIDs the first 
     const first = { 1: { id: 'PMC1', xml: PAPER_XML('p1') }, 2: { id: 'PMC2', xml: PAPER_XML('p2') }, 3: { id: 'PMC3', fail: true, xml: '' }, 4: { id: 'PMC4', xml: '<article><abstract><p>abstract only</p></abstract></article>' } };
     const second = { 9: { id: 'PMC9', xml: PAPER_XML('europe9') }, 10: { id: 'PMC10', xml: PAPER_XML('europe10') } };
     const pmids = ['1', '2', '3', '4', '9', '10'];
-    const r = await ft.readFullText(pmids, { providerList: [provider('first', first, calls), provider('second', second, calls)] });
+    const r = await ft.readFullText(pmids, { client, providerList: [provider('first', first, calls), provider('second', second, calls)] });
     assert.deepEqual(calls.map(([n, p]) => `${n}:${p.join(',')}`), ['first:1,2,3,4,9,10', 'second:9,10'], 'the second provider only gets what the first did not resolve');
     assert.deepEqual(r.papers.map((p) => p.id), ['PMC1', 'PMC2', 'PMC9', 'PMC10'], 'in priority order; the failing and the abstract-only paper are skipped');
     assert.equal(r.partial, true, 'a failing paper makes the result partial');
+    assert.deepEqual([r.read, r.of], [4, 6], 'FU-012: 4 of the 6 open-access papers found were read');
     assert.deepEqual(r.papers.map((p) => p.provider), ['first', 'first', 'second', 'second']);
     assert.equal(r.passages, r.papers.reduce((t, p) => t + p.passages, 0), 'the passage total is the sum over the papers returned, from the same list');
     assert.ok(r.papers.every((p) => p.licence === 'CC BY 4.0' && p.passages > 0));
-    await ft.readFullText(pmids, { providerList: [provider('first', first), provider('second', second)] });
+    await ft.readFullText(pmids, { client, providerList: [provider('first', first), provider('second', second)] });
     assert.equal(first[1].fetches, 1, 'a paper is fetched once, then served from the cache');
     assert.equal(second[9].fetches, 1);
   } finally { restore(); }
@@ -92,10 +95,12 @@ test('at most 6 papers per dossier, and no second provider once the cap is reach
   try {
     const calls = [];
     const many = {}; for (let i = 1; i <= 9; i += 1) many[i] = { id: `PMC${100 + i}`, xml: PAPER_XML(`m${i}`) };
-    const r = await ft.readFullText(Object.keys(many), { providerList: [provider('first', many, calls), provider('second', {}, calls)] });
+    const r = await ft.readFullText(Object.keys(many), { client, providerList: [provider('first', many, calls), provider('second', {}, calls)] });
     assert.equal(r.papers.length, ft.MAX_PAPERS);
     assert.deepEqual(calls.map(([n]) => n), ['first']);
     assert.equal(r.partial, false);
+    assert.equal(r.of, ft.MAX_PAPERS);
+    assert.equal(r.read, ft.MAX_PAPERS);
   } finally { restore(); }
 });
 
@@ -110,76 +115,28 @@ test('the question picks the closest passages; they become citable sources F1.. 
     ] });
   };
   const { seen, restore } = stubEmbeddings(model);
-  const before = config.fulltextEnabled; config.fulltextEnabled = true;
   try {
-    await ft.readFullText(['10'], { providerList: [provider('first', paper)] });
-    const picked = await ft.passageSources('What adverse events such as diarrhea occurred?', ['PMC10'], { k: 3 });
+    await ft.readFullText(['10'], { client, providerList: [provider('first', paper)] });
+    const picked = await ft.passageSources('What adverse events such as diarrhea occurred?', ['PMC10'], { client, k: 3 });
     assert.equal(picked.sources.length, 3);
     assert.deepEqual(picked.sources.map((s) => s.id), ['F1', 'F2', 'F3']);
     assert.match(picked.sources[0].text, /diarrhea/, 'the best passage is the safety one');
     assert.equal(picked.sources[0].title, 'PMC10 · SAFETY');
     assert.equal(picked.sources[0].url, 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10/');
 
-    const body = { question: 'What adverse events such as diarrhea occurred?', target: 'KRAS', disease: 'pancreatic cancer', fulltext: ['PMC10'], sources: [{ id: 'S1', url: 'https://www.uniprot.org/uniprotkb/P01116/entry', title: 'UniProt P01116', text: 'Signal transducer in the Ras-MAPK signaling pathway.' }] };
+    const body = { question: 'What adverse events such as diarrhea occurred?', target: 'KRAS', disease: 'pancreatic cancer', paperIds: ['PMC10'], sources: [{ id: 'S1', url: 'https://www.uniprot.org/uniprotkb/P01116/entry', title: 'UniProt P01116', text: 'Signal transducer in the Ras-MAPK signaling pathway.' }] };
     const checked = validateAsk(body);
     assert.equal(checked.error, undefined);
-    const r = await runAsk(checked.input);
+    const r = await runAsk(checked.input, { client });
     assert.equal(r.metrics.fulltextPassages, 3, 'the paper has 3 passages; all of them are offered, best first');
     assert.match(seen.chatPrompt, /\[F1\] PMC10 · SAFETY/);
     assert.deepEqual(r.claims.map((c) => c.verified), [true, false], 'the passage quote verifies, the invented one does not');
     assert.equal(r.claims[0].url, 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10/');
-    assert.ok(validateAsk({ ...body, fulltext: ['nonsense'] }).error);
-    assert.ok(validateAsk({ ...body, fulltext: Array.from({ length: 7 }, (_, i) => `PMC${i}`) }).error);
-    config.fulltextEnabled = false;
-    const off = await runAsk(validateAsk(body).input);
-    assert.equal(off.metrics.fulltextPassages, 0, 'flag off: no passages are added');
-  } finally { restore(); config.fulltextEnabled = before; }
-});
-
-// ---- /api/fulltext over HTTP ---------------------------------------------------------------------------------------------------
-const { createServer } = await import('node:http');
-const { handleFullText, handleHealth } = await import('../src/handlers.js');
-async function withServer(fn) {
-  const server = createServer((req, res) => (req.url === '/api/health' ? handleHealth(req, res) : handleFullText(req, res)));
-  await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  const base = `http://127.0.0.1:${server.address().port}`;
-  try { await fn({ base, post: (body, ip) => fetch(`${base}/api/fulltext`, { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip }, body: typeof body === 'string' ? body : JSON.stringify(body) }) }); } finally { server.close(); }
-}
-
-test('/api/fulltext: 404 and health fulltext:false unless TD_ASK=1 and TD_FULLTEXT=1', async () => {
-  const before = { ask: config.askEnabled, ft: config.fulltextEnabled };
-  try {
-    await withServer(async ({ base, post }) => {
-      for (const [ask, fulltext] of [[false, false], [true, false], [false, true]]) {
-        config.askEnabled = ask; config.fulltextEnabled = fulltext;
-        assert.equal((await post({ sources: [] }, '10.2.0.1')).status, 404, `ask=${ask} fulltext=${fulltext}`);
-        assert.equal((await (await fetch(`${base}/api/health`)).json()).fulltext, false);
-      }
-      config.askEnabled = true; config.fulltextEnabled = true;
-      assert.equal((await (await fetch(`${base}/api/health`)).json()).fulltext, true);
-    });
-  } finally { config.askEnabled = before.ask; config.fulltextEnabled = before.ft; }
-});
-
-test('/api/fulltext: invalid bodies are 400; a dossier without PubMed papers is answered at once; the call counts under the ask limits', async () => {
-  const before = { ask: config.askEnabled, ft: config.fulltextEnabled, rate: config.askRatePerIpHour };
-  config.askEnabled = true; config.fulltextEnabled = true; config.askRatePerIpHour = 1;
-  ft.clearFullTextCache();
-  const { restore } = stubEmbeddings(() => '{}');
-  try {
-    await withServer(async ({ post }) => {
-      for (const bad of ['not json', { sources: 'x' }, { sources: [] }, { sources: [{ url: 7 }] }, { sources: Array.from({ length: 41 }, () => ({ url: 'https://x.example/' })) }]) assert.equal((await post(bad, '10.2.0.2')).status, 400);
-      const none = await post({ sources: [{ id: 'S1', url: 'https://www.uniprot.org/uniprotkb/P01116/entry' }] }, '10.2.0.3');
-      assert.equal(none.status, 200);
-      assert.deepEqual(await none.json(), { papers: [], passages: 0, partial: false, ms: 0, tokens: 0 });
-      // a PubMed source goes to the real providers, which is not done here: the limit is checked through a second call from the same network
-      const real = globalThis.fetch;
-      globalThis.fetch = async (url, init) => (String(url).includes('127.0.0.1') ? real(url, init) : new Response(JSON.stringify({ linksets: [] }), { status: 200 }));
-      const one = await post({ sources: [{ id: 'S1', url: 'https://pubmed.ncbi.nlm.nih.gov/12345/' }] }, '10.2.0.4');
-      const two = await post({ sources: [{ id: 'S1', url: 'https://pubmed.ncbi.nlm.nih.gov/12345/' }] }, '10.2.0.4');
-      globalThis.fetch = real;
-      assert.equal(one.status, 200);
-      assert.equal(two.status, 429, 'the second call within the hour is refused: it uses the ask counters');
-    });
-  } finally { restore(); Object.assign(config, { askEnabled: before.ask, fulltextEnabled: before.ft, askRatePerIpHour: before.rate }); }
+    assert.ok(validateAsk({ ...body, paperIds: ['nonsense'] }).error);
+    assert.ok(validateAsk({ ...body, paperIds: Array.from({ length: 7 }, (_, i) => `PMC${i}`) }).error);
+    assert.deepEqual(r.fullText, { requested: 1, found: 1 });
+    const none = await runAsk(validateAsk({ ...body, paperIds: [] }).input, { client });
+    assert.equal(none.metrics.fulltextPassages, 0, 'no paper ids: no passages are added');
+    assert.deepEqual(none.fullText, { requested: 0, found: 0 });
+  } finally { restore(); }
 });

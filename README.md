@@ -6,63 +6,78 @@ Type a gene symbol or protein name such as `KRAS` (and optionally a disease). An
 
 > A research aid, not medical advice. Public data only; do not enter patient data. AI output can be wrong: check the quotes.
 
-## How it works
+Proofline is an **AutoByteus application**: you install it into your own AutoByteus node, enter your Token Factory key once on its setup page, and the key stays in your node's vault. It also runs standalone from this repository.
 
-1. `src/agent.js` — Nemotron 3 Super (OpenAI-style tool calls) chooses and runs up to 8 tool calls (`uniprot_lookup`, `opentargets_target`, `pubmed_search`, `trials_search`). If the model makes no usable call, a deterministic gather runs, so a run never ends empty.
-   A target only counts when the UniProt or Open Targets record that was retrieved is known by that name (gene symbol, synonym or protein name, ignoring case and dashes: `HER2` finds ERBB2). Anything else (`XYZZY1`, `hello`, `cancer`) ends in "No data found", with no dossier written from unrelated papers.
-2. The same model writes a six-section dossier as JSON from the numbered sources it retrieved.
-3. `src/verify.js` normalizes case, punctuation and whitespace and checks each quote against its source text.
-4. The page streams every step (tool, query, result count) and shows model, tokens, cost (live Token Factory prices) and latency.
+## Install
 
-Spend and abuse limits (`src/limits.js`, in memory, reset on restart): by default 3 live runs per visitor per hour, 40 per day and 4 at a time; the environment variables `TD_RATE_PER_IP_HOUR`, `TD_GLOBAL_PER_DAY` and `TD_MAX_CONCURRENT` change them, and `/api/health` shows the values in force. Per run, the limits are on tool calls (8), time (45 s planning, 110 s hard stop) and output tokens per model call (4,000 planner, 8,000 writer); spend is bounded by the per-visitor, daily and concurrency caps. API keys exist only on the server.
+You need an AutoByteus release that installs applications from a file.
 
-## Ask about this dossier (optional)
+1. Download `proofline-<version>.tar.gz` and `proofline-<version>.tar.gz.sha256` from the [releases](https://github.com/AutoByteus/autobyteus-proofline/releases) of this repository, and check the file: `sha256sum -c proofline-<version>.tar.gz.sha256`.
+2. In AutoByteus open **Settings → Applications → Install it yourself → From a file** and choose the `.tar.gz`. AutoByteus warns that it has not checked where the file came from, then runs its package checks.
+3. Open **Proofline** in the Applications list. If Proofline is in the signed applications list, it installs from there too.
 
-With `TD_ASK=1` a chat box appears under a finished dossier (live or saved example). `POST /api/ask` sends the question, the target and the dossier's own retrieved sources, plus up to 4 earlier question and answer pairs; one Nemotron call at low reasoning answers only from those sources, every claim carries a quote that is checked against its source text (✓ / !), and "Not in the retrieved sources." is the answer when they do not contain it. Earlier turns only help to understand a follow-up; they are never evidence. No new database calls. At most 10 questions per dossier per page view (client), 20 per network per hour and 300 per day (server, separate counters from live runs). Without the flag the route answers 404, `/api/health` reports `ask:false` and the page shows no box.
+## Set it up
 
-## Full text for the chat (optional)
+Open Proofline's setup page (its settings in the Applications list):
 
-With `TD_ASK=1` and `TD_FULLTEXT=1` the chat also reads the open-access full text of up to 6 of the dossier's PubMed papers (NCBI PubMed Central first, Europe PMC as a fallback), splits it into passages of about 800 characters, and answers a question from the abstracts, the records and the passages closest to it. A passage quote is verified against the passage text and links to the paper in PMC; the licence of each paper is shown. Providers are small modules in `src/fulltext/providers/` (see DESIGN.md).
+| Setting | What |
+| --- | --- |
+| **Nebius Token Factory API key** (required) | Create one at [tokenfactory.nebius.com](https://tokenfactory.nebius.com). It is kept in your node's vault and used only to call the model. Without it a live run says so; the saved examples and the evaluation view still work. |
+| **Model** | A Token Factory model id. Default `nvidia/nemotron-3-super-120b-a12b`. |
+| **NCBI API key** (optional) | Lets full-text reading fetch 10 papers per second instead of 3. |
+
+Proofline has no other secret and no account of its own. It reads UniProt, Open Targets, PubMed, ClinicalTrials.gov, PubMed Central and Europe PMC (public data) and calls Token Factory with your key.
+
+## Use it
+
+Enter a target (and a disease) and choose **Build dossier**: the page shows the research steps live, then six sections of claims, each with its quote, source and ✓/!. Each source's URL is also shown as text with a copy button, because inside AutoByteus a page cannot open links itself. **Ask about this dossier** answers a question from the dossier's own sources and the open-access full text of up to 6 of its PubMed papers (NCBI PubMed Central first, Europe PMC as a fallback); every claim in an answer is checked the same way, and "Not in the retrieved sources." is the answer when they do not hold it. The four saved example dossiers open without a model call.
+
+## Run it standalone
+
+Requires Node ≥ 22 and an AutoByteus installation (an extracted Linux AppImage, or the desktop app) for the engine.
+
+```
+npm ci --include=dev                      # --include=dev matters where NODE_ENV=production
+npm run build                             # autobyteus-app pack → dist/importable-package
+AUTOBYTEUS_INSTALLATION=<path> npm start  # prints the page's URL
+```
+
+`npm run dev` rebuilds on change. A standalone host has no setup page yet: its configuration is saved with the devkit's configuration command once it is released (autobyteus-39). Until then a standalone run answers that no key is set, and the saved examples and the evaluation view work.
 
 ## Measured, not claimed
 
-`node eval/pubmedqa.js` runs 100 expert-labeled PubMedQA-L questions through six open models on Token Factory (seven settings: Nemotron 3 Super at two reasoning settings) and a closed baseline (Claude Opus 5.5) with an identical prompt, and writes accuracy with 95% intervals, the share of verified quotes, cost per 1,000 answers, latency and failures to `eval/results/` and the public `/eval` page. See the results there; the raw per-question answers are in `eval/results/raw-*.json`. `node eval/dossiers.js` runs the real agent on 12 targets and reports how many claim quotes are found in their sources.
+`node eval/pubmedqa.js` runs 100 expert-labeled PubMedQA-L questions through six open models on Token Factory (seven settings: Nemotron 3 Super at two reasoning settings) and a closed baseline (Claude Opus 5.5) with an identical prompt, and writes accuracy with 95% intervals, the share of verified quotes, cost per 1,000 answers, latency and failures to `eval/results/` and to the page's evaluation view. The raw per-question answers are in `eval/results/raw-*.json`. `node eval/dossiers.js` runs the real agent on 12 targets and reports how many claim quotes are found in their sources. The harness reads its keys from the environment or `.env` (see `.env.example`); the application does not. It needs `npm install --prefix eval` for the Anthropic SDK, an eval-only dependency, and a baseline key file at `BASELINE_ENV_FILE`; without it the baseline is skipped.
 
-## Run it
-
-Requires Node ≥ 22. The app has no npm dependencies.
+## Develop
 
 ```
-cp .env.example .env     # set NEBIUS_API_KEY (or point TD_ENV_FILE at a file that has it)
-npm start                # http://localhost:8787  (PORT to change)
-npm test                 # unit and HTTP-surface tests (no network, no cost)
+npm test               # unit, backend-contract and rendered-page tests: no network, fake keys, no cost
+npm run test:live      # gated: PROOFLINE_LIVE=1 PROOFLINE_LIVE_URL=<page of a configured Proofline>
+node scripts/check-secrets.mjs --tree
 ```
 
-The project's rules live in [DESIGN.md](DESIGN.md) (architecture and conventions), [TESTING.md](TESTING.md) (test layers, live checks, credentials) and [RELEASE.md](RELEASE.md) (finalizing, publishing and running the public demo).
-
-Evaluation (needs `npm install --prefix eval` for the Anthropic SDK, an eval-only dependency, and a baseline key file at `BASELINE_ENV_FILE`; without it the baseline is skipped):
-
-```
-npm install --prefix eval
-node eval/pubmedqa.js --n 100 --seed 7
-```
-
-Before publishing, `node scripts/check-secrets.mjs --keys <key files>` fails if any key value appears in the repository, its git history or extra files.
+The project's rules live in [DESIGN.md](DESIGN.md) (architecture and conventions), [TESTING.md](TESTING.md) (test layers, live checks, credentials) and [RELEASE.md](RELEASE.md) (versions, tags, the package file). Licence: [Apache-2.0](LICENSE).
 
 ## Layout
 
 ```
-server.js            static pages + /api/run (NDJSON stream) + /api/health; malformed URLs answer 400
-src/handlers.js      validation, limits, streaming
-src/limits.js        per-visitor, daily and concurrent-run caps
-src/agent.js         tool loop, fallback, grounding check, synthesis
-src/nebius.js        the only Token Factory caller (tools, JSON retry, live prices)
-src/sources/*.js     one public database each (match.js: name matching)
-src/verify.js        quote verification and the target grounding rule
-public/              page, /eval page, 4 saved example dossiers from real runs
-eval/                PubMedQA harness, 12-target dossier evaluation, closed-baseline client, results
-test/                unit and HTTP-surface tests (node:test)
-scripts/             check-secrets.mjs (key-leak scan)
+application.json, autobyteus-app.config.mjs   the application's manifest (settings) and the devkit's build settings
+src/backend/index.js          the backend's composition: the /dossier route, the ask and readFullText commands, the status query
+src/backend/dossier-route.js  one run per WebSocket connection: first-frame rule, hard stop, events and errors
+src/backend/commands.js       ask, readFullText, status
+src/backend/settings.js       the configuration: model and keys (resolved at use)
+src/backend/model-client.js   the only Token Factory caller (chat, JSON retry, prices, embeddings)
+src/backend/agent.js          tool loop, fallback, grounding check, synthesis
+src/backend/sources/*.js      one public database each; ncbi.js is the one NCBI queue
+src/backend/fulltext/*        open-access full text: providers, passages, the paper cache
+src/backend/verify.js         quote verification and the target grounding rule
+src/frontend/                 the page's HTML, style, logo, 4 saved example dossiers from real runs, the evaluation data
+src/page/*.js                 the page's logic, bundled into the page by the devkit
+eval/                         PubMedQA harness, 12-target dossier evaluation, closed-baseline client, results
+test/                         unit, backend-contract and rendered-page tests (node:test); test/live/ is gated
+scripts/                      check-secrets.mjs (key-leak scan)
 ```
 
-Built on 2026-12-02 at Accel AI Innovate Berlin. All code in this repository was written that day.
+## History
+
+Proofline began as a hackathon entry, built on 2026-12-02 at Accel AI Innovate Berlin, as a small server with a web page. That version is kept as it was submitted: the tags `live-at-cutoff` and `live-pre-ui-polish` mark it, and the pitch is in `slides/`. The AutoByteus application starts from that code and history.

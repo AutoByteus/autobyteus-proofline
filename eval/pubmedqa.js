@@ -1,13 +1,15 @@
 // Evaluation harness: PubMedQA-L (yes/no/maybe vs expert labels) through several models with identical prompts.
 // Usage: node eval/pubmedqa.js [--n 100] [--seed 7] [--models id1,id2] [--fresh]
-// Writes eval/results/<stamp>.json + .md and copies the JSON to public/eval-results.json (the /eval page) unless --no-publish.
+// Writes eval/results/<stamp>.json + .md and copies the JSON to src/frontend/eval-results.json (the page's evaluation view) unless --no-publish.
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { chat, extractJson, getPrices } from '../src/nebius.js';
-import { isQuoteVerified } from '../src/verify.js';
+import { extractJson } from '../src/backend/model-client.js';
+import { isQuoteVerified } from '../src/backend/verify.js';
+import { evalClient } from './env.js';
 import { baselineChat, closedModels, CLOSED_MODEL } from './baseline.js';
 import { loadAll, stratifiedSample } from './dataset.js';
 
+const client = evalClient();
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
 const N = Number(arg('n', 100));
 const SEED = Number(arg('seed', 7));
@@ -44,7 +46,7 @@ async function ask(model, item) {
   try {
     const res = model.closed
       ? await baselineChat({ model: model.id, system: SYSTEM, user, maxTokens: model.maxTokens, effort: model.effort })
-      : await chat({ model: model.id, messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }], maxTokens: model.maxTokens, effort: model.effort, timeoutMs: 120_000 });
+      : await client.chat({ model: model.id, messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }], maxTokens: model.maxTokens, effort: model.effort, timeoutMs: 120_000 });
     if (model.closed && res.stopReason === 'refusal') return { id: item.id, label: item.label, answer: null, failed: true, error: 'refusal', quoteVerified: false, promptTokens: res.usage.prompt_tokens, completionTokens: res.usage.completion_tokens, ms: res.ms };
     const json = extractJson(res.message.content);
     const answer = String(json?.answer ?? '').trim().toLowerCase();
@@ -83,7 +85,7 @@ const all = await loadAll();
 const sample = stratifiedSample(all, N, SEED);
 const labelDistribution = sample.reduce((d, r) => ({ ...d, [r.label]: (d[r.label] ?? 0) + 1 }), {});
 const [majorityLabel, majorityCount] = Object.entries(labelDistribution).sort((a, b) => b[1] - a[1])[0];
-const prices = await getPrices();
+const prices = await client.prices();
 const root = fileURLToPath(new URL('./results/', import.meta.url));
 mkdirSync(root, { recursive: true });
 
@@ -108,5 +110,5 @@ const report = { generatedAt: new Date().toISOString(), dataset: 'PubMedQA-L (qi
 const stamp = report.generatedAt.replace(/[:.]/g, '-');
 writeFileSync(`${root}${stamp}.json`, JSON.stringify(report, null, 1));
 writeFileSync(`${root}${stamp}.md`, markdown(report));
-if (!process.argv.includes('--no-publish')) copyFileSync(`${root}${stamp}.json`, fileURLToPath(new URL('../public/eval-results.json', import.meta.url)));
+if (!process.argv.includes('--no-publish')) copyFileSync(`${root}${stamp}.json`, fileURLToPath(new URL('../src/frontend/eval-results.json', import.meta.url)));
 console.log(markdown(report));

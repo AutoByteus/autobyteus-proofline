@@ -1,13 +1,14 @@
 // Product-level closed comparison: the SAME gathered sources (saved by eval/dossiers.js), the SAME writer prompt and the SAME
 // verification (src/verify.js); only the writer model differs. Writer-only cost and latency are measured here for both writers.
-// Usage: node eval/writer-compare.js [--max-claude-usd 2.5] [--only APOE,BRAF] [--writers claude]   Nothing under public/ is written.
+// Usage: node eval/writer-compare.js [--max-claude-usd 2.5] [--only APOE,BRAF] [--writers claude]   Nothing under src/frontend/ is written.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { config } from '../src/config.js';
-import { chatJson, extractJson, getPrices } from '../src/nebius.js';
-import { verifyDossier } from '../src/verify.js';
+import { extractJson } from '../src/backend/model-client.js';
+import { verifyDossier } from '../src/backend/verify.js';
+import { evalClient, evalConfig as config } from './env.js';
 import { baselineChat, CLOSED_MODEL, closedModels } from './baseline.js';
 
+const client = evalClient();
 const RUNS = fileURLToPath(new URL('./results/dossier-runs/', import.meta.url));
 const OUT = fileURLToPath(new URL('./results/', import.meta.url));
 const RAW = `${OUT}writer-compare-raw/`;
@@ -55,15 +56,15 @@ function cleanDossier(json, byId) {
 }
 // ---- end of copied code ----
 
-const agentSource = readFileSync(fileURLToPath(new URL('../src/agent.js', import.meta.url)), 'utf8');
+const agentSource = readFileSync(fileURLToPath(new URL('../src/backend/agent.js', import.meta.url)), 'utf8');
 for (const [name, text] of [['SECTIONS', `const SECTIONS = ['Summary', 'Biology & function', 'Disease evidence', 'Therapeutic landscape', 'Recent literature', 'Risks and open questions'];`], ['WRITER_SYSTEM', `const WRITER_SYSTEM = \`${WRITER_SYSTEM}\`;`], ['writerPrompt', writerPrompt.toString()], ['cleanDossier', cleanDossier.toString()]]) {
-  if (!agentSource.includes(text)) throw new Error(`${name} differs from src/agent.js: update the copy in eval/writer-compare.js`);
+  if (!agentSource.includes(text)) throw new Error(`${name} differs from src/backend/agent.js: update the copy in eval/writer-compare.js`);
 }
 
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
 const p90 = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.ceil(s.length * 0.9) - 1)] : null; };
 
-// Same shape as src/nebius.js chatJson (one retry with a correction), for the Claude client.
+// Same shape as src/backend/model-client.js chatJson (one retry with a correction), for the Claude client.
 async function claudeJson(system, user) {
   const base = [{ role: 'user', content: user }];
   let messages = base;
@@ -81,7 +82,7 @@ async function claudeJson(system, user) {
 }
 
 async function nemotronJson(system, user) {
-  const r = await chatJson({ model: config.model, maxTokens: MAX_TOKENS, effort: 'low', timeoutMs: 90_000, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] });
+  const r = await client.chatJson({ model: config.model, maxTokens: MAX_TOKENS, effort: 'low', timeoutMs: 90_000, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] });
   const usage = r.usages.reduce((t, u) => ({ prompt: t.prompt + (u.prompt_tokens ?? 0), completion: t.completion + (u.completion_tokens ?? 0) }), { prompt: 0, completion: 0 });
   return { json: r.json, failure: r.json ? null : 'unparseable JSON after one retry', usage, ms: r.ms };
 }
@@ -96,7 +97,7 @@ async function pool(items, worker) {
 const records = readdirSync(RUNS).filter((f) => f.endsWith('.json')).sort().map((f) => ({ file: f, rec: JSON.parse(readFileSync(`${RUNS}${f}`, 'utf8')) }));
 if (ONLY) records.splice(0, records.length, ...records.filter((r) => ONLY.includes(r.rec.input.target)));
 mkdirSync(RAW, { recursive: true });
-const prices = await getPrices();
+const prices = await client.prices();
 const nemotronPrice = prices.get(config.model);
 let claudeSpent = 0;
 
@@ -157,7 +158,7 @@ const f = (s, w) => !s ? '' : `| ${w} | ${s.verified} of ${s.claims} (${pct(s.ve
 const pf = report.publishedNemotronFullRun;
 const md = `# Writer comparison on identical sources (${report.generatedAt.slice(0, 10)})${ONLY ? ` — PARTIAL: only ${records.map((r) => r.rec.input.target).join(', ')}, writers ${WRITERS.join(', ')}` : ''}
 
-Same ${records.length} targets, the same saved sources, the same writer prompt and the same verification (\`src/verify.js\`); only the writer model differs. No new retrieval. Nothing under public/ was changed.
+Same ${records.length} targets, the same saved sources, the same writer prompt and the same verification (\`src/backend/verify.js\`); only the writer model differs. No new retrieval. Nothing under src/frontend/ was changed.
 
 | Writer | Claims verified | Dossiers with all six sections | Writer cost per dossier | Writer latency median / p90 | Failures |
 | --- | --- | --- | --- | --- | --- |

@@ -1,18 +1,15 @@
 # Release Guide
 
-How a verified change in this repository is finalized, released and rolled out.
-Read it before pushing a ticket to `main`, restarting the public demo or
-publishing anything. It holds what is specific to this repository; one
-release's runs and results belong in the ticket's release/deployment report.
+How a verified change in this repository is finalized and released. Read it before merging into `main`, tagging or publishing. It holds what is specific to this repository; one release's runs and results belong in the ticket's release report.
 
 ## Finalization Target
 
-- Remote `origin` = `https://github.com/ryan-zheng-teki/proofline` (public), branch `main`. Work happens directly on `main` in the one checkout; there is no ticket branch, worktree or merge commit. Several agents commit in that checkout: stage explicit paths (`git add <paths>`), never `git add -A` or `git commit -a`, so another agent's uncommitted work is not committed or lost.
-- Push with a plain `git push origin main`. Never force. Fetch first; when `origin/main` has moved, `git merge --ff-only` or rebase your own commits on top, then rerun the checks below.
+- Remote `origin` = `https://github.com/AutoByteus/autobyteus-proofline` (public), branch `main`. Work happens on a ticket branch (`codex/<ticket>`) and reaches `main` by a fast-forward or a merge that the delivery step makes; never force-push `main`, never rewrite its history.
+- The remote `hackathon` (`ryan-zheng-teki/proofline`) keeps the hackathon entry as it was submitted. Its push is disabled in this checkout. The hackathon tags `live-at-cutoff` and `live-pre-ui-polish`, `eval/results/*` and `slides/` stay as they are.
+- Stage explicit paths (`git add <paths>`), never `git add -A` or `git commit -a`. Commit messages end with the co-author line the working agent is given.
 - The ticket folder moves to `tickets/done/<ticket>/` (`git mv`) before the final commit of its delivery.
-- The repository is public: before every push run the key scan (`node scripts/check-secrets.mjs --keys <key files>`; the key files are the host's `NEBIUS_API_KEY` env file and the Claude baseline key file; the scan prints file names only). A hit blocks the push. Never commit `.env*` (except `.env.example`), key files, `runs/`, `eval/data/` or `node_modules/` (all in `.gitignore`).
-- Paths other documents cite stay where they are: `eval/results/*` (published evaluation results and raw answers), `public/examples/*.json`, `public/eval-*.json`. Rename or move them only with the document that cites them.
-- File names must check out on Linux, macOS and Windows: no `< > : " | ? * \`, no trailing dot or space, no Windows device names (`con`, `prn`, `aux`, `nul`, `com1`–`com9`, `lpt1`–`lpt9`), no two paths that differ only in case. Check before the final commit:
+- The repository is public: before every push run `node scripts/check-secrets.mjs --tree`, and on a machine that holds keys also `--keys <key files>`. A hit blocks the push. Never commit `.env*` (except `.env.example`), key files, `eval/data/`, `dist/`, `.autobyteus/` or `node_modules/` (all in `.gitignore`).
+- File names must check out on Linux, macOS and Windows: no `< > : " | ? * \`, no trailing dot or space, no Windows device names (`con`, `prn`, `aux`, `nul`, `com1`–`com9`, `lpt1`–`lpt9`), no two paths that differ only in case:
 
   ```
   git ls-files | grep -Ei '[<>:"|?*\\]|[ .]$|(^|/)(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|/|$)'   # must print nothing
@@ -21,46 +18,36 @@ release's runs and results belong in the ticket's release/deployment report.
 
 ## Release Decision
 
-- The project has no versions, tags, packages or pipelines (`package.json` is `private`, version `0.1.0`). "Releasing" is making the public demo run a new commit.
-- Finalizing to `main` does not change what the demo serves: the demo host runs the checkout's files, and a commit that only touches documents needs no restart. Code or `public/` changes reach visitors only when the demo's node process is restarted.
-- Restarting the demo is the Solution Designer's / host operator's decision, and the user's (Ryan's) when a pitch or submission is pending. A delivery finalizes and says that a restart is available; it does not restart on its own.
-- Open decision (the user's): whether the project will ever carry versions or tags. None is used until decided.
+- Releases carry **semantic versions**, set in `package.json` (the manifest has no version field). The first application release is `0.2.0`; the hackathon state was `0.1.0`. A version with a hyphen (`0.3.0-beta.1`) is published as a pre-release.
+- A release is cut when the user (Ryan) or the Solution Designer decides, after the checks below pass on the commit to release. A change that only touches documents needs none.
+- A release does not change what an installed application is until its owner installs the new file.
 
-## Checks Before Pushing
+## Checks Before Merging
 
-Everything a local machine can run is in `TESTING.md`. Before a push to `main`:
-
-1. `npm test` (all tests must pass; no network, no cost).
-2. The key scan above.
-3. The file-name checks above.
-4. For a change to `server.js`, `src/` or `public/` that will be deployed, the live checks `TESTING.md` names for that area, on a private instance, before the demo is restarted.
+1. `npm test` (all pass; no network, no cost; the page test skips with its reason where there is no browser).
+2. `node scripts/check-secrets.mjs --tree`.
+3. `npm run build`, then `validate` against an AutoByteus engine (CI does this; see TESTING.md).
+4. The file-name checks above.
+5. For a change to `src/backend/` or `src/page/` that will be released: the live and node checks TESTING.md names for that area, with the key entered by the owner.
 
 ## Cutting The Release
 
-No tag or artifact. To deploy a commit to the demo, see Deployment.
+1. On the commit to release (on `main`), set `version` in `package.json` and commit it (`npm version --no-git-tag-version <version>` edits the file and the lockfile without tagging).
+2. Tag it: `git tag v<version>` and `git push origin v<version>`. The tag must equal `package.json`'s version.
+3. `.github/workflows/release.yml` runs the same checks as `ci.yml` and, only if they pass, builds `proofline-<version>.tar.gz` (`tar -C dist/importable-package -czf …`, which holds `applications/proofline/` and the devkit's `README.md`, nothing else) with `proofline-<version>.tar.gz.sha256`, and publishes both on the GitHub release `v<version>`. A failing check releases nothing; a tag that does not equal the version fails the job.
+4. The first release is followed by a listing entry `autobyteus/proofline` for `AutoByteus/autobyteus-applications` (its `packageUrl` is the release asset and its SHA-256 the `.sha256` file's value); the maintainers' signing is theirs.
 
 ## Watching The Rollout
 
-No pipelines. After a restart: `GET /api/health` answers `ok: true` and shows the limits in force; the landing page and `/eval` load; one saved example opens; one live run (costs about $0.01 and counts against the per-visitor and daily caps) completes with a verified count.
+- The release page shows both assets; `sha256sum -c proofline-<version>.tar.gz.sha256` says OK; `tar -tzf` lists only `./applications/proofline/…` and `./README.md`.
+- On a clean AutoByteus node: install the file (Settings → Applications → Install it yourself → From a file), open Proofline from the Applications list, check the setup page and the vault, run one dossier and one chat question (TESTING.md, "Node").
 
-## Recovery
+## Recovery And Rollback
 
-- A server that exits is restarted by the demo host's loop script (the loop sits outside this repository, in the workspace's `tools/run/`).
-- A restart storm with `EADDRINUSE` in the server log means an older node process still holds the port: find it with `ps` and stop that one process by its PID.
-- Never use `pkill -f "node server.js"` on a shared host: it also kills other instances, drops in-flight visitor runs and resets the in-memory limits.
-
-## Rollback
-
-`git checkout <previous commit>` in the demo's checkout (or `git revert` and push), then restart the demo's node process. Documents-only commits need no rollback. Nothing persists between runs (`runs/` is a write-only log), so there is no data to migrate back.
-
-## Deployment
-
-- The repository deploys no service by itself. The public demo is `node server.js` (port `PORT`, default 8787) on the host, behind a Cloudflare quick tunnel (`cloudflared tunnel --url http://localhost:8787`) that supplies the visitor address in `CF-Connecting-IP`. Its key comes from `TD_ENV_FILE` or the environment, never from a committed file.
-- Limits default to 3 live runs per visitor per hour, 40 per day and 4 at a time. The host may override them with `TD_RATE_PER_IP_HOUR`, `TD_GLOBAL_PER_DAY` and `TD_MAX_CONCURRENT` (venue visitors may share one address); `/api/health` shows the values in force.
-- A quick tunnel gets a new URL whenever `cloudflared` restarts, and the URL may already be in a form, a deck or a README. Restart only the node process to deploy; leave `cloudflared` alone unless the URL is allowed to change.
-- Deploy: update the checkout, restart only the node process (the loop restarts it after its PID is stopped), then run Watching The Rollout. A restart drops runs in flight and resets the limits.
-- Health check: `GET /api/health`.
+- A failed release job leaves no release: fix the cause, delete the tag (`git push origin :refs/tags/v<version>` and `git tag -d v<version>`) only while no release exists, and tag again. A release that is out is not edited: publish the next version.
+- Rollback for a user is installing the previous version's file over it. Nothing persists beyond the node's vault entries and the application's own storage, and Proofline writes no run log (D-09), so there is no data to migrate back.
 
 ## Workflow Reference
 
-None: the repository has no CI.
+- `.github/workflows/ci.yml`: push, pull request and the release workflow: `npm ci --include=dev`, `npm test`, the key scan, `npm run build`, and `validate` with the engine of the AutoByteus release named in the workflow (`AUTOBYTEUS_RELEASE`).
+- `.github/workflows/release.yml`: tag `v*`: `ci.yml`, the tag check, the package file and its SHA-256, the GitHub release.

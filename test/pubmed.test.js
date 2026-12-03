@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseArticles } from '../src/sources/pubmed.js';
+import { parseArticles } from '../src/backend/sources/pubmed.js';
 
 const XML = `<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID Version="1">123</PMID><Article><Journal><JournalIssue><PubDate><Year>2025</Year></PubDate></JournalIssue><Title>Cancer research</Title></Journal><ArticleTitle>KRAS &amp; NF-&#x3ba;B signalling</ArticleTitle><Abstract><AbstractText Label="BACKGROUND">Text with <i>markup</i> and &lt;5%.</AbstractText><AbstractText>Second part.</AbstractText></Abstract></Article></MedlineCitation></PubmedArticle><PubmedArticle><MedlineCitation><PMID>456</PMID><Article><ArticleTitle>No abstract here</ArticleTitle></Article></MedlineCitation></PubmedArticle></PubmedArticleSet>`;
 
