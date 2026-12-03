@@ -1,0 +1,61 @@
+# Delivery check DEL-02: why 'npm test' sometimes skips the four pipeline tests (autobyteus-50, DR-001) — a defect in the ticket's durable test, proven cause
+# Scripts: DEL-02-intermittent-skip.script.sh (parts A-D) and DEL-02-intermittent-skip-e.script.sh (part E)
+# environment: Linux aarch64 (linuxkit 6.12), root, Node v22.23.5, npm 10.9.9, GNU tar 1.35, gitleaks 8.30.1; fresh clones under env -i; engine AutoByteus v1.5.15-beta.8 linux-arm64 AppImage (sha256 a58b067ea5e490cd…, the value of its release record)
+# Date: 2026-12-03 19:39-19:50 UTC
+# ----
+# commit: 6e6cce1   host: Linux aarch64, Node v22.23.5, tar (GNU tar) 1.35, 10 CPUs   date: 2026-12-03T19:39:55Z
+# the skip probe in the test: spawnSync('tar', ['--sort=name','--owner=0','--group=0','--numeric-owner','-cf','/dev/null','-C', os.tmpdir(), '--no-recursion','.']); the tests skip unless it exits 0
+
+== A. the whole suite (npm test) 8 times, env -i, os.tmpdir() = /tmp (shared with every process on this machine)
+   run 1: # tests 102 # pass 98 # fail 0 # skipped 4 
+   run 2: # tests 102 # pass 102 # fail 0 # skipped 0 
+   run 3: # tests 102 # pass 102 # fail 0 # skipped 0 
+   run 4: # tests 102 # pass 98 # fail 0 # skipped 4 
+   run 5: # tests 102 # pass 98 # fail 0 # skipped 4 
+   run 6: # tests 102 # pass 102 # fail 0 # skipped 0 
+   run 7: # tests 102 # pass 102 # fail 0 # skipped 0 
+   run 8: # tests 102 # pass 102 # fail 0 # skipped 0 
+
+== B. the pipeline test alone, TMPDIR=/root/.autobyteus-e2e/ab50-dr001/skip/quiet (a folder nothing else touches), 10 times
+   run 1: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 2: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 3: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 4: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 5: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 6: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 7: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 8: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 9: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 10: # tests 6 # pass 6 # fail 0 # skipped 0 
+
+== C. the same, while another process creates and removes folders in that TMPDIR (what the other test files do in /tmp), 10 times
+   run 1: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 2: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 3: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 4: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 5: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 6: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 7: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 8: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 9: # tests 6 # pass 6 # fail 0 # skipped 0 
+   run 10: # tests 6 # pass 6 # fail 0 # skipped 0 
+
+== D. the probe command alone, 200 times each
+   folder not touched by anyone: 0 of 200 exit non-zero
+   folder changing while tar reads it: 14 of 200 exit non-zero; tar says: tar: .: file changed as we read it
+
+== CAUSE: GNU tar exits 1 with 'tar: .: file changed as we read it' when the directory it archives changes during the read. The probe archives os.tmpdir() itself, which the other test files (and every other process on the machine) create folders in, so the probe fails now and then; any non-zero exit makes the four tests that need GNU tar skip, silently, with exit 0.
+
+== E. the pipeline test alone, TMPDIR=/root/.autobyteus-e2e/ab50-dr001/skip/quiet, four processes creating and removing folders there, 30 runs
+   run 9: # tests 6 # pass 2 # fail 0 # skipped 4 
+   run 12: # tests 6 # pass 2 # fail 0 # skipped 4 
+   run 22: # tests 6 # pass 2 # fail 0 # skipped 4 
+   runs with skipped tests: 3 of 30 (only those runs are listed; the others were '# tests 6 # pass 6 # fail 0 # skipped 0')
+
+== The first occurrence, in step 3 of DEL-01a (npm test of the CI-steps run), as the test runner printed it:
+ok 83 - the tag check passes for the package version and records it; any other tag fails with a message and records nothing # SKIP needs GNU tar (--sort, --owner) and sha256sum, as on the release runner
+ok 84 - the package step makes proofline-<version>.tar.gz with only the application and the README, owned by 0/0, and a checksum that verifies # SKIP needs GNU tar (--sort, --owner) and sha256sum, as on the release runner
+ok 85 - the package step refuses a package that is not exactly the application and the README: a stray file, no README, no manifest # SKIP needs GNU tar (--sort, --owner) and sha256sum, as on the release runner
+ok 86 - the publish step creates the release for the tag with both assets, and marks a hyphenated version a pre-release # SKIP needs GNU tar (--sort, --owner) and sha256sum, as on the release runner
+
+== The same skip in a full-suite run of this check (npm test, summary lines): '# tests 102 # pass 98 # fail 0 # skipped 4' (runs 1, 4 and 5 of part A)
