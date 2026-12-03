@@ -1,0 +1,28 @@
+# Delivery check DEL-07: the release's own checks on the exact branch head, from fresh clones (autobyteus-50, DR-003)
+# Script: DEL-01-rerun.script.sh (the same script as DR-001 and DR-002), run as: rerun.sh 5ad04ef /root/.autobyteus-e2e/ab50-dr003 /tmp/ab50-dr003/logs <beta.8 arm64 AppImage>
+# Commit: 5ad04ef (head of codex/autobyteus-application after CRR-007). origin/main 76af755 (the DR-002 merge) is not an ancestor of it: the branch continues from 10c86a1, which the merge contains; main has nothing the branch lacks except the merge commit itself, so the next merge brings only this round's changes and has no conflict. Changed since DR-002's 10c86a1 outside the ticket folder: .github/workflows/ci.yml, test/helpers/browser.js, test/page.test.js, test/browser-helper.test.js, test/release-workflow.test.js, TESTING.md. The product code is that of 639cc72.
+# environment: Linux aarch64 (linuxkit 6.12), root, Node v22.23.5, npm 10.9.9, GNU tar 1.35, gitleaks 8.30.1, Chromium 156; fresh clones under env -i; engine AutoByteus v1.5.15-beta.8 linux-arm64 AppImage (sha256 a58b067ea5e490cd…, the value of its release record)
+# Date: 2026-12-03 22:04-22:08 UTC
+# ----
+# DEL-01 rerun on 5ad04ef, 2026-12-03T22:04:29Z
+=== STEP 01-ci-steps (22:04:29): bash /home/autobyteus/workspace/autobyteus-proofline/tickets/in-progress/autobyteus-application/probes/api-01-ci-steps.sh 5ad04ef /root/.autobyteus-e2e/ab50-dr003/ci /root/.autobyteus-e2e/a50/engine/dl/AutoByteus_personal_linux
+=== STEP 01-ci-steps exit=0 (22:04:53)
+=== STEP 02-release-steps (22:04:53): bash /home/autobyteus/workspace/autobyteus-proofline/tickets/in-progress/autobyteus-application/probes/api-02-release-steps.sh 5ad04ef /root/.autobyteus-e2e/ab50-dr003/rel /root/.autobyteus-e2e/ab50-dr003/artifact
+=== STEP 02-release-steps exit=0 (22:05:02)
+=== STEP 03a-filenames-bad (22:05:03): bash -c cd '/root/.autobyteus-e2e/ab50-dr003/names' && git ls-files | grep -Ei '[<>:"|?*\\]|[ .]$|(^|/)(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|/|$)'; echo "matches: $(git ls-files | grep -Eic '[<>:"|?*\\]|[ .]$|(^|/)(con|p
+=== STEP 03a-filenames-bad exit=0 (22:05:03)
+=== STEP 03b-filenames-case (22:05:03): bash -c cd '/root/.autobyteus-e2e/ab50-dr003/names' && git ls-files | tr 'A-Z' 'a-z' | sort | uniq -d; echo "case-duplicates: $(git ls-files | tr 'A-Z' 'a-z' | sort | uniq -d | wc -l)"; echo "tracked files: $(git ls-file
+=== STEP 03b-filenames-case exit=0 (22:05:03)
+=== STEP 03c-tree-scan (22:05:03): bash -c cd '/root/.autobyteus-e2e/ab50-dr003/names' && node scripts/check-secrets.mjs --tree
+=== STEP 03c-tree-scan exit=0 (22:05:03)
+=== STEP 03d-gitleaks-branch (22:05:03): bash -c cd '/root/.autobyteus-e2e/ab50-dr003/names' && git fetch -q origin main 2>/dev/null; gitleaks git --redact --no-banner --log-opts='origin/main..HEAD' --report-format json --report-path '/tmp/ab50-dr003/logs/gitl
+=== STEP 03d-gitleaks-branch exit=0 (22:05:03)
+=== STEP 04-history (22:05:03): bash /home/autobyteus/workspace/autobyteus-proofline/tickets/in-progress/autobyteus-application/probes/api-13-history.sh /home/autobyteus/workspace/autobyteus-proofline 5ad04ef
+=== STEP 04-history exit=0 (22:05:06)
+
+== result lines (the full step logs are DEL-07a to DEL-07d; the reproduction is DEL-06)
+-- DEL-07a (ci.yml job verify, every run: block, real tools): npm test '# tests 118 / # pass 118 / # fail 0 / # skipped 0' (DR-002: 106 tests); one expected '# browser helper:' line (the stand-in's deliberate first failure); key scan 'no secret values found' (472 files); build exit 0; validate 'Using AutoByteus 1.5.15-beta.8' + 'Package is valid'; lockfile 35 packages from registry.npmjs.org, 0 workspace:/file:/link: sources; ALL_CI_STEPS_PASSED
+-- DEL-07b (release.yml job release, every run: block, gh recording): S1 v0.2.0 passes, 1 gh call, tarball sha256 OK; S2 wrong tag, S3 stray file, S4 no README fail with no gh call; S5 0.3.0-beta.1 passes with --prerelease (gh calls 1/0/0/0/1, --prerelease only in S5)
+-- DEL-07c: file names: 0 matches, 0 case-only duplicates (472 tracked files, longest path 116); --tree: 472 files, 'no secret values found'; gitleaks over origin/main..HEAD: 7 commits, 1 finding, a list of file names in a progress log, 0 unexpected
+-- DEL-07d: both hackathon tags and hackathon main reachable, 0 of 57 commits missing, same root commit, slides PDF and the 73 eval/results files unchanged: RESULT Pass
+-- DEL-06: the reproduction of DEL-05 on the fixed head: hang -> failure with reasons in 60 s and nothing left running; 6 of 6 whole-suite runs 118/118 skipped 0: RESULT Pass

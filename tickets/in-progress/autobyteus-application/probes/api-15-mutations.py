@@ -5,6 +5,7 @@ the test file must then FAIL. A mutation the test does not catch is a gap, repor
 Round 2 (delivery DR-001) added mutations of the test's own tools check (the check that decides whether the step-running tests skip): one re-introduces an archive
 probe, one drops the GNU-tar check, one drops the sha256sum check, and one removes the CI guard (judged under CI=true with no sha256sum, where the guard is the
 only thing that fails the run). The baseline must end with `skipped 0`.
+Round 3 (delivery DR-002) added four mutations of the time limits in ci.yml (the job's, the Tests step's, a step longer than its job, the GitHub default).
 usage: api-15-mutations.py <repo> <commit> <test file> <scratch dir>"""
 import os, re, shutil, subprocess, sys, datetime
 
@@ -76,6 +77,10 @@ mutations = [
   ('M26 the tools check no longer asks for sha256sum', F, lambda s: s.replace("  if (sum.error || sum.status !== 0) return 'sha256sum was not found';\n", '')),
   ('M27 a missing tool is no longer reported as missing', F, lambda s: s.replace("if (tar.error || tar.status !== 0) return 'tar was not found';", "if (tar.error || tar.status !== 0) return false;")),
   ('M28 the CI guard is removed (judged with CI=true and no sha256sum)', F, lambda s: s.replace("if (process.env.CI) assert.equal(skip, false,", "if (false) assert.equal(skip, false,"), ci_no_sha),
+  ('M29 the verify job has no time limit (GitHub would wait six hours)', C, lambda s: s.replace('    timeout-minutes: 20\n', '')),
+  ('M30 the Tests step has no time limit of its own', C, lambda s: s.replace('        timeout-minutes: 10\n', '')),
+  ('M31 the Tests step may run longer than its job', C, lambda s: s.replace('        timeout-minutes: 10\n', '        timeout-minutes: 25\n')),
+  ('M32 the job limit is the GitHub default (360 minutes)', C, lambda s: s.replace('    timeout-minutes: 20\n', '    timeout-minutes: 360\n')),
 ]
 code, failing, summary = run_test()
 print(f"baseline (unchanged workflows): exit {code}, tests {summary['tests']}, pass {summary['pass']}, fail {summary['fail']}, skipped {summary['skipped']}")

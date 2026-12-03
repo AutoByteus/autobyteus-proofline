@@ -18,6 +18,8 @@ env:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    # A hung check must end as a failed job in minutes, not after GitHub's default of six hours; release.yml waits for this job.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,6 +29,7 @@ jobs:
       - name: Install (with the devkit, which is a dev dependency)
         run: npm ci --include=dev
       - name: Tests (no network, fake keys, no cost)
+        timeout-minutes: 10
         run: npm test
       - name: Key scan
         run: node scripts/check-secrets.mjs --tree

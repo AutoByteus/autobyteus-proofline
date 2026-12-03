@@ -1,0 +1,23 @@
+# Delivery check DEL-07c: file names (RELEASE.md), the key scan --tree, gitleaks over what will be pushed (autobyteus-50, DR-003)
+# Command: git ls-files | grep -Ei <forbidden>; git ls-files | tr A-Z a-z | sort | uniq -d; node scripts/check-secrets.mjs --tree; gitleaks git --redact --log-opts='origin/main..HEAD'   (fresh clone at the commit)
+# Commit: 5ad04ef (head of codex/autobyteus-application after CRR-007; the product code is that of 639cc72; changed since DR-002's 10c86a1: .github/workflows/ci.yml, test/helpers/browser.js, test/page.test.js, test/browser-helper.test.js, test/release-workflow.test.js, TESTING.md)
+# environment: Linux aarch64 (linuxkit 6.12), root, Node v22.23.5, npm 10.9.9, GNU tar 1.35, gitleaks 8.30.1, Chromium 156; fresh clones under env -i; engine AutoByteus v1.5.15-beta.8 linux-arm64 AppImage (sha256 a58b067ea5e490cd…, the value of its release record)
+# Date: 2026-12-03T22:04-22:06Z
+# ----
+== 03a-filenames-bad
+matches: 0
+== 03b-filenames-case
+case-duplicates: 0
+tracked files: 472; longest path: 116
+== 03c-tree-scan
+checked 472 repo files for key-shaped values
+no secret values found
+== 03d-gitleaks-branch
+10:05PM INF Unknown SCM platform. Use --platform to include links in findings. host=
+10:05PM INF 7 commits scanned.
+10:05PM INF scanned ~176798 bytes (176.80 KB) in 150ms
+10:05PM WRN leaks found: 1
+exit=1
+== gitleaks triage: the range origin/main..HEAD is now 7 commits (origin/main holds the DR-002 merge 76af755 and with it the branch up to 0f320f9). 1 finding (rule generic-api-key, value redacted), read at its commit and line:
+   - tickets/in-progress/autobyteus-application/api-e2e-test-progress.md L67 (commit 050cfc0): the rule reads the file names in 'Evidence API-15-mutations.log, API-15-npm-test-r3.log' as a key, the same kind as DR-002's finding at 96ba7c5 L58 (a list of file names). No key.
+   0 unexpected. node scripts/check-secrets.mjs --tree reports 472 files clean.

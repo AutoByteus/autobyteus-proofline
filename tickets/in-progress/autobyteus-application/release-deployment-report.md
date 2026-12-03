@@ -1,6 +1,6 @@
 # Delivery / Release / Deployment Report — autobyteus-application (autobyteus-50)
 
-Current delivery revision: `DR-002`. `DR-001` verified the package from the evidence, ran the release's own checks on the exact branch head, and found a defect of ours in the ticket's new durable test (`test/release-workflow.test.js`): it silently skipped four of its six tests now and then; that round ended `Rerouted` to `api_e2e_engineer`. API/E2E fixed it (`API-REV-002`, `96ba7c5`), the code reviewer passed it (`CRR-005`, `9299a70`), and `DR-002` reran the checks on the fixed head and continues with the finalization and the release. The sections below are the current state; where a `DR-001` fact is kept it says so. This report is updated after each finalization and release step. Task size `Large`, architectural risk `High`, route `Reviewed` (preserved).
+Current delivery revision: `DR-003`. `DR-003` followed the second reroute: API/E2E rounds 3 and 4 fixed the browser start-up hang of the page test (`API-REV-003`, `API-REV-004`), the code reviewer passed it (`CRR-007`, head `5ad04ef`), and delivery reran the checks and continues with the second merge, the tag and the release; it is the round that cuts `v0.2.0`. `DR-002` (kept below where it matters) merged the first time and found the hang. `DR-001` verified the package from the evidence, ran the release's own checks on the exact branch head, and found a defect of ours in the ticket's new durable test (`test/release-workflow.test.js`): it silently skipped four of its six tests now and then; that round ended `Rerouted` to `api_e2e_engineer`. API/E2E fixed it (`API-REV-002`, `96ba7c5`), the code reviewer passed it (`CRR-005`, `9299a70`), and `DR-002` reran the checks on the fixed head and continues with the finalization and the release. The sections below are the current state; where a `DR-001` fact is kept it says so. This report is updated after each finalization and release step. Task size `Large`, architectural risk `High`, route `Reviewed` (preserved).
 
 ## Release / Publication / Deployment Scope
 
@@ -40,6 +40,15 @@ Current delivery revision: `DR-002`. `DR-001` verified the package from the evid
 - Handoff state current with latest tracked remote base: `Yes`
 - Blocker (if applicable): the intermittent skip, below (`DR-001`)
 
+### `DR-003` refresh (2026-12-03 about 22:10 UTC)
+
+- Latest tracked remote base reference checked: `origin/main` `76af755` (the `DR-002` merge; unchanged since I pushed it); `origin/codex/autobyteus-application` `10c86a1`.
+- Base advanced since the previous refresh: `No`. The ticket branch (`5ad04ef`) is 7 commits ahead of `origin/main` and 1 behind: the one is my own merge commit `76af755`, which holds the branch up to `0f320f9`; `main` has nothing else the branch lacks, so the next merge has no conflict.
+- Integration method: `Already current`; nothing merged into the branch, no rerun plan for incoming files.
+- Changes since `DR-002`'s checked head `10c86a1` (outside the ticket folder): `.github/workflows/ci.yml` (`timeout-minutes` 20 on the job, 10 on the Tests step), `test/helpers/browser.js`, `test/page.test.js`, `test/browser-helper.test.js`, `test/release-workflow.test.js`, `TESTING.md`. The product is that of `639cc72`.
+- Post-integration verification result: `Passed`. `DEL-07` (the same checks as `DEL-01`, on `5ad04ef`): `npm test` 118 tests, 118 pass, 0 fail, 0 skipped; release steps as expected; 0 bad file names; `--tree` clean (472 files); gitleaks 7 commits, 1 finding (a list of file names in a progress log), 0 unexpected; history kept. `DEL-06` (the reproduction of `DEL-05`): a browser that never opens its port fails the page test in 60 s with each attempt's reason and leaves nothing running (the old helper: exit 124, a `TypeError`, the browser left running); a browser that exits at once fails in 1 s with its status; 6 of 6 whole-suite runs 118/118 with `skipped 0` and no browser left.
+- Blocker: none
+
 ### `DR-002` refresh (2026-12-03 about 20:00 UTC)
 
 - Latest tracked remote base reference checked: `origin/main` `22e161bd24` (`git fetch origin`); `origin/codex/autobyteus-application` `39e6e52`
@@ -52,7 +61,7 @@ Current delivery revision: `DR-002`. `DR-001` verified the package from the evid
 ## Verification
 
 - Evidence judged: `Sufficient` for the product, with the parts DEC-010 accepted and the parts only the user can check listed below. The durable test's defect is a separate finding (below), not a gap in the product's proof.
-- Evidence relied on: `api-e2e-execution-coverage-report.md` (`API-REV-001`, Pass, final confidence 95%, every critical criterion directly proven apart from the DEC-010 and user-only parts); the node journey (`API-05` to `API-11`, 41 passing checks, six runs, the last one passing) and its screenshots; `API-01` and `API-02` (the pipeline's real steps); `API-03` (scans with controls); `API-12` and `API-16` (standalone host); `API-13` (history); `API-15` (23 of 23 workflow mutations); the code review (`CRR-001` to `CRR-003`, 9.5 average) and the test-code reviews (`CRR-004`, `CRR-005`, Pass); round 2 (`API-REV-002`, Pass, 95%): `API-17` (the skip decision from a fresh start: 6 of 40 runs skipped under churn before the fix, 0 of 40 after; 16 of 16 whole-suite runs `skipped 0`; a missing tool fails on CI), `API-15` rerun (28 of 28 mutations caught). Delivery reran `API-01`, `API-02` and `API-13` unchanged on `6e6cce1` (`DEL-01`) and again on `9299a70` (`DEL-04`), reproduced the skip (`DEL-02`) and confirmed the fix (`DEL-03`), and read the evidence files below.
+- Evidence relied on: `api-e2e-execution-coverage-report.md` (`API-REV-001`, Pass, final confidence 95%, every critical criterion directly proven apart from the DEC-010 and user-only parts); the node journey (`API-05` to `API-11`, 41 passing checks, six runs, the last one passing) and its screenshots; `API-01` and `API-02` (the pipeline's real steps); `API-03` (scans with controls); `API-12` and `API-16` (standalone host); `API-13` (history); `API-15` (23 of 23 workflow mutations); the code review (`CRR-001` to `CRR-003`, 9.5 average) and the test-code reviews (`CRR-004`, `CRR-005`, Pass); round 2 (`API-REV-002`, Pass, 95%): `API-17` (the skip decision from a fresh start: 6 of 40 runs skipped under churn before the fix, 0 of 40 after; 16 of 16 whole-suite runs `skipped 0`; a missing tool fails on CI), `API-15` rerun (28 of 28 mutations caught); rounds 3 and 4 (`API-REV-003`, `API-REV-004`, Pass, 95%; `CRR-006` found one Low finding, `TR-002`, closed in round 4; `CRR-007` Pass): `API-18` (a browser that never opens its port or exits at once: the old helper hung with a `TypeError`, the fixed one fails in 61 s and 1 s with the reasons and leaves nothing; the real browser leaves nothing; a 4 KB `/dev/shm` does not stop it), `API-18c` (16 whole-suite runs 117/117 and 6 runs 118/118, `skipped 0`, no browser left), `API-19` (15 of 15 helper mutations caught), `API-15` rerun (32 of 32 workflow mutations caught, with the new `timeout-minutes`). Delivery reran `API-01`, `API-02` and `API-13` unchanged on `6e6cce1` (`DEL-01`) and again on `9299a70` (`DEL-04`), reproduced the skip (`DEL-02`) and confirmed the fix (`DEL-03`), and again on `5ad04ef` (`DEL-07`), reproduced the hang (`DEL-05`) and confirmed the fix (`DEL-06`), and read the evidence files below.
 
 | Acceptance-Criteria ID | Cases And Files Checked | What You Saw | Judgement |
 | --- | --- | --- | --- |
@@ -73,7 +82,7 @@ Current delivery revision: `DR-002`. `DR-001` verified the package from the evid
 | AC-015 | `API-16` | Off by default the suite skips with its reason; with the gate on against an instance with no key it fails (it does not pass vacuously) | off/not-vacuous `Proven`; run against a configured instance `Accepted Risk (DEC-010)`, an explicit residual with AC-008 |
 
 - Accepted unverified risk (all `DEC-010`, "this round only"): AC-004, AC-005, AC-014 (live paths), AC-007 (the real key), AC-008 (a keyed standalone run), AC-015 (the suite against a configured instance). The decision covers what was not tested: the real model, the real key, a released node. The loopback stand-in is the one mock; the real public sources, worker, vault, isolation frame and WebSocket route were real.
-- More evidence requested (from whom, what, result): `DR-001`, from `api_e2e_engineer`: a durable check and fix for the intermittent skip of the pipeline tests (below). Result: delivered in `API-REV-002` (`API-17`, `API-15`, `96ba7c5`), passed by `CRR-005`, confirmed by `DEL-03`.
+- More evidence requested (from whom, what, result): `DR-001`, from `api_e2e_engineer`: a durable check and fix for the intermittent skip of the pipeline tests (below). Result: delivered in `API-REV-002` (`API-17`, `API-15`, `96ba7c5`), passed by `CRR-005`, confirmed by `DEL-03`. `DR-002`, from `api_e2e_engineer`: a durable check and fix for the browser start-up hang of the page test and a time limit for the CI job. Result: delivered in `API-REV-003` and `API-REV-004` (`API-18`, `API-19`, `API-15`; `a7e9df2`, `c84d4fa`), passed by `CRR-007`, confirmed by `DEL-06`.
 - User check needed: `Yes`, and not yet possible. DEC-010 requires Ryan's own check before the Task closes: when an AutoByteus beta with autobyteus-46 exists, he installs the released `proofline-0.2.0.tar.gz`, enters his Token Factory key himself, runs KRAS / pancreatic cancer, asks one question and does one full-text read; delivery records his result. No agent holds the key. Why it needs the user: the key and the node are his (DEC-003), and what API/E2E tried is above (the whole journey with a stand-in).
 - User check reference: `requirements-doc.md` DEC-010; `api-e2e-execution-coverage-report.md` "Residual Risks For Delivery" 1 to 3
 - Re-verification after later re-integration: `Not needed` so far
@@ -87,7 +96,7 @@ Current delivery revision: `DR-002`. `DR-001` verified the package from the evid
 
 - Docs sync artifact: `docs-sync-report.md` (written in `DR-002` against `9299a70`; `DR-001` had deferred it because the fix could touch `TESTING.md`, which it did: API/E2E's round 2 states the exact skip condition)
 - Docs sync result: `Pass`
-- Docs updated: `TESTING.md` (one sentence of the pipeline-test bullet: the rule and its reason instead of one incident's frequency)
+- Docs updated: `DR-002`: `TESTING.md` (one sentence of the pipeline-test bullet: the rule and its reason instead of one incident's frequency). `DR-003`: `TESTING.md` (the page-tests bullet: the recovered-start line `# browser helper: started on attempt 2 of 2 after: …` is printed in every run by the helper's own test; a line with another reason is a real recovery) and `RELEASE.md` (Workflow Reference: the `ci.yml` job ends after 20 minutes, its test step after 10)
 - Review: `README.md`, `DESIGN.md`, `TESTING.md` and `RELEASE.md` were read against the final behavior and the reports (the node journey, the standalone host, the pipeline, the model naming, the key handling, the limits removed): no discrepancy found. `FU-005` is in the README. No `AGENTS.md` exists in this repository.
 
 ## Ticket State Transition
@@ -104,17 +113,17 @@ Current delivery revision: `DR-002`. `DR-001` verified the package from the evid
 - Bootstrap context source: the Solution Designer's handoff (`handoff.md`): repository `/home/autobyteus/workspace/autobyteus-proofline` (the only working tree), branch `codex/autobyteus-application` from `main` (`22e161b`), finalization target `origin/main` (DEC-001); the remote `hackathon` has its push disabled
 - Ticket branch: `codex/autobyteus-application` (`DR-001` found it at `6e6cce1`; `DR-002` checked `9299a70`; the commits after `39e6e52` were local until the `DR-002` push)
 - Ticket branch commit result: the `DR-002` records and evidence are committed on the branch with the docs-sync change (see "Release record" below for the commit)
-- Ticket branch push result: pending at the time of writing
+- Ticket branch push result: `Completed`: `origin/codex/autobyteus-application` `39e6e52..0f320f9` (2026-12-03 20:03 UTC), after `node scripts/check-secrets.mjs --tree` (458 files clean) and the file-name checks (0 matches). `ci` run `47191649284` on `0f320f9`: success in 43 s (106 tests, 0 skipped, key scan clean, `validate` with `1.5.15-beta.8` valid).
 - Finalization target remote: `origin` (`https://github.com/AutoByteus/autobyteus-proofline`, public; `main` unprotected; delivery has admin)
 - Finalization target branch: `main`
 - Target advanced after verification / acceptance: `No` (`22e161bd24`, checked 2026-12-03 19:30 UTC)
 - Delivery-owned edits protected before re-integration: `Not needed`
 - Re-integration before final merge result: `Not needed`
-- Target branch update result: not done
-- Merge into target result: not done (planned: `git merge --no-ff`, so that one revert undoes the ticket; the hackathon history stays reachable either way)
-- Push target branch result: not done
-- User's checkout of the target branch (path): not applicable yet. The repository's only working tree, `/home/autobyteus/workspace/autobyteus-proofline`, is on the ticket branch; it is brought to `main` at the end
-- Repository finalization status: `In progress` (`DR-002`)
+- Target branch update result: `Completed` (`git fetch origin`; local `main` and `origin/main` both `22e161bd24`, an ancestor of the ticket branch)
+- Merge into target result: `Completed`: `git merge --no-ff codex/autobyteus-application` into `main` gives `76af755` (so that one revert undoes the ticket); its tree equals the pushed ticket head `0f320f9`
+- Push target branch result: `Completed`: `origin/main` `22e161b..76af755` (2026-12-03 20:04 UTC), a fast-forward, after the tree scan (458 files clean). The first `ci` run on `main` (`47191938938`) hung and was cancelled; see the table below. Nothing is tagged.
+- User's checkout of the target branch (path): not updated yet. The repository's only working tree, `/home/autobyteus/workspace/autobyteus-proofline`, is the ticket worktree and stays on the ticket branch while the team works in it; local `main` equals `origin/main` (`76af755`). It is brought to `main` at the end
+- Repository finalization status: `DR-002`: the merge `76af755` is on `origin/main`. `DR-003`: the second merge is pending at the time of writing (updated after each step)
 - Blocker (if applicable): none
 
 ## Release / Publication / Deployment
@@ -122,16 +131,18 @@ Current delivery revision: `DR-002`. `DR-001` verified the package from the evid
 - Applicable: `Yes`
 - Method: `Project Release Guide` (`RELEASE.md` "Cutting The Release": the tag `v0.2.0` on `main`, then `.github/workflows/release.yml`)
 - Method reference / command: `git tag v0.2.0` on the merge commit, `git push origin v0.2.0`, `gh run watch --exit-status`, then "Watching The Rollout"
-- Pipelines triggered and their results: none triggered. The `ci` workflow ran on GitHub for `39e6e52` (run `47175335177`, success); the `release` workflow has never run on GitHub (only `ci` is registered until `release.yml` is on `main`).
+- Pipelines triggered and their results: `ci` on GitHub: `39e6e52` run `47175335177` success; `0f320f9` run `47191649284` success; `76af755` (push to `main`) run `47191938938` attempt 1 hung in the page test and was cancelled by delivery after 16 minutes, attempt 2 success (106 tests, 0 skipped). The `release` workflow has not run (no tag; `release.yml` is on `main` since `76af755`).
 
 | Failed Run And Job | Classification (`Platform`/`Ours`) | Log Lines That Show The Cause | Action (rerun, or handed to whom) | Result |
 | --- | --- | --- | --- | --- |
 | `DR-001`: a check before tagging, delivery's rerun of `ci.yml`'s `npm test` step (`DEL-01a`) and then the full suite alone (`DEL-02`): `test/release-workflow.test.js`, tests 83 to 86 | `Ours` (our test's probe; the same commit gives `# skipped 4` in 3 of 8 full-suite runs and `# skipped 0` in the others) | `ok 83 - the tag check passes for the package version and records it; … # SKIP needs GNU tar (--sort, --owner) and sha256sum, as on the release runner` (tests 83 to 86); `# tests 102 # pass 98 # fail 0 # skipped 4`; and from the probe command alone under a changing folder: `tar: .: file changed as we read it` (14 of 200 runs exit non-zero; 0 of 200 on a quiet folder) | Handed to `api_e2e_engineer` (`DR-001`'s result) | `Resolved`: `API-REV-002` (`96ba7c5`: the skip is decided from `tar --version` and `sha256sum --version`, archives nothing; on CI a skip fails; four tests added), `CRR-005` Pass, `DEL-03` (8 of 8 whole-suite runs and 0 of 30 churned runs `skipped 0`) |
 
-- What the defect is: the test decides whether to skip by running `tar --sort=name … -cf /dev/null -C <os.tmpdir()> --no-recursion .`. GNU tar exits 1 with `file changed as we read it` when the folder it archives changes while it reads. `os.tmpdir()` is the shared `/tmp`, which the other test files create folders in at the same moment, so the probe fails now and then, and any non-zero exit skips the four tests that run the release steps for real. The run still exits 0, so nothing says that the pipeline test did not run. On the test file alone with a private temporary folder and four processes creating folders in it, 3 of 30 runs skipped exactly those four tests (`DEL-02` part E).
+| `DR-002`: `ci` run `47191938938`, job `verify` (ID 144559514330), step `Tests`, attempt 1, on `76af755` | `Ours` for the hang and the unclear failure; why Chrome did not answer for 15 s on the runner is not in the log (the helper starts it with stdio ignored), and attempt 2 of the same commit passed | `not ok 79 - the rendered page … duration_ms: 15104 … error: "Cannot read properties of undefined (reading 'find')" … launchBrowser (test/helpers/browser.js:26:36)`; then nothing for 15 minutes until `The operation was canceled` and `Terminate orphan process: pid (2620) (chrome)`; `ci.yml` has no `timeout-minutes`. Reproduced locally with a browser stand-in that never opens its DevTools port: the same `TypeError` at 15.25 s and the run still going at 45 s (`DEL-05`) | Cancelled and re-run once (attempt 2: success); handed to `api_e2e_engineer` (the failing path is in the ticket's page-test helper and in `ci.yml`) | `Resolved`: `API-REV-003` (`a7e9df2`: the helper kills the browser's process group on every path, bounds every wait, captures its stderr, retries once; `ci.yml` `timeout-minutes` 20 and 10), `API-REV-004` (`c84d4fa`: a recovered retry is reported), `CRR-007` Pass, `DEL-06` (60 s failure with reasons, nothing left running; 6 of 6 whole-suite runs 118/118). Why Chrome did not answer on the runner stays unexplained: the helper now says why the next time |
+
+- What the `DR-001` defect is: the test decides whether to skip by running `tar --sort=name … -cf /dev/null -C <os.tmpdir()> --no-recursion .`. GNU tar exits 1 with `file changed as we read it` when the folder it archives changes while it reads. `os.tmpdir()` is the shared `/tmp`, which the other test files create folders in at the same moment, so the probe fails now and then, and any non-zero exit skips the four tests that run the release steps for real. The run still exits 0, so nothing says that the pipeline test did not run. On the test file alone with a private temporary folder and four processes creating folders in it, 3 of 30 runs skipped exactly those four tests (`DEL-02` part E).
 - Why it matters: the four skipped tests are the ones that run the real tag check, package step and publish step (REQ-011, AC-002, `TESTING.md` "Pipeline"); a pipeline edit that breaks one would pass on such a run. It does not touch the released file: the release job runs those steps for real on the tag. `API-15` (6 of 6, 23 of 23 mutations, `# skipped 0`) ran the file alone and could not meet it.
 - Published artifacts checked against what the release should produce: not applicable yet
-- Release/publication/deployment result: not started at the time of writing (updated after each step below)
+- Release/publication/deployment result: not started at the time of writing (`DR-003` cuts the tag after the second merge and a green `ci` on `main`; updated after each step)
 - Release notes handoff result: `Not required` (the workflow generates the release notes with `--generate-notes`; the guide asks for no curated notes)
 - Blocker (if applicable): none
 
@@ -148,9 +159,15 @@ Current delivery revision: `DR-002`. `DR-001` verified the package from the evid
 
 `DR-001` (resolved in `DR-002`; the record is kept):
 
-- Classification: `Local Fix` (a defect in the ticket's new durable test, `test/release-workflow.test.js`; no requirement or design question)
+- Classification (`DR-001`): `Local Fix` (a defect in the ticket's new durable test, `test/release-workflow.test.js`; no requirement or design question)
 - Recommended recipient: `api_e2e_engineer` (a check before tagging that fails because of our own code goes to API/E2E to reproduce it from a fresh start and turn it into a durable check; the defect follows API/E2E's failure route)
-- Why final handoff could not complete: the test that guards the release steps is unreliable, and the guide says the check goes into the stage that let it through. The release is not urgent (Ryan's check cannot start before an AutoByteus beta with autobyteus-46 exists), so the fix comes first.
+- Why final handoff could not complete (`DR-001`): the test that guards the release steps is unreliable, and the guide says the check goes into the stage that let it through. The release is not urgent (Ryan's check cannot start before an AutoByteus beta with autobyteus-46 exists), so the fix comes first.
+
+`DR-002` (resolved in `DR-003`; the record is kept):
+
+- Classification (`DR-002`): `Local Fix` (test code and the CI job: `test/helpers/browser.js` `launchBrowser`, which on a failed start leaves the browser running and throws an unclear `TypeError`, so `npm test` hangs; `.github/workflows/ci.yml` has no job or step timeout). No requirement or design question.
+- Recommended recipient: `api_e2e_engineer` (a check before tagging that fails because of our own code: reproduce locally and make it a durable check; the defect follows API/E2E's failure route, which may include the workflow edit).
+- Why the release cannot be cut now: `release.yml` runs `ci.yml` as its first job; the same hang on the tag's run would stall the release job for up to six hours and show nothing. One run of four failed (`DEL-05`). The merge is on `origin/main` and is not undone: it carries no release; the tag waits for the fix.
 
 ## Release Notes Summary
 
@@ -172,6 +189,7 @@ Not applicable (a GitHub release of a package file; nothing is deployed). Planne
 
 - `DEL-01` (rerun plan and script), `DEL-01a` (`ci.yml` job steps), `DEL-01b` (`release.yml` job steps), `DEL-01c` (file names, tree scan, gitleaks with the triage), `DEL-01d` (history): all pass on `6e6cce1`, apart from the skip noted in `DEL-01a`.
 - `DEL-02` (`DEL-02-pipeline-test-intermittent-skip.log`, with its two scripts): the cause of the skip, reproduced.
+- `DEL-05` (`DEL-05-main-ci-hang-47191938938.log`, with `DEL-05-fake-chrome.sh` and `DEL-05-hang-repro.script.sh`): the run that hung, its log lines, the local reproduction.
 - `DEL-04` (rerun plan and result lines), `DEL-04a` to `DEL-04d` (the same checks on `9299a70`: all pass, `# skipped 0`) and `DEL-03` (the reproduction on the fixed head, with its script): the fix confirmed.
 
 ## Rollback Criteria
@@ -180,11 +198,11 @@ Not applicable (a GitHub release of a package file; nothing is deployed). Planne
 
 ## Final Status
 
-- Verification complete (from the evidence, or the user's check where needed): `No` (the evidence is sufficient apart from the DEC-010 and user-only parts, but the round found a defect in a durable test, and Ryan's real-model check is outstanding)
-- Repository finalization complete: `No`
+- Verification complete (from the evidence, or the user's check where needed): `No` (the evidence is sufficient apart from the DEC-010 and user-only parts, and Ryan's real-model check is outstanding)
+- Repository finalization complete: `Yes` for the merge and the push of `main` (`76af755`); the checkout update and the ticket's archive come with the last round
 - Applicable release/deployment/rollout complete or not required: `No`
 - Applicable safe cleanup complete or not required: `Not required` this round
-- Unresolved blocker: the intermittent skip of the pipeline tests (`Ours`), then Ryan's real-model check (DEC-010)
+- Unresolved blocker: Ryan's real-model check (DEC-010) and the user-only checks; no technical blocker at the time of writing
 - Successful terminal package eligible for return: `No`
 - Terminal package sent to the Solution Designer: `No`
-- Terminal message/reference: this round's one result is sent to `api_e2e_engineer` (Rerouted)
+- Terminal message/reference: `DR-001`'s result went to `api_e2e_engineer` (Rerouted); `DR-002`'s result goes to `api_e2e_engineer` (Rerouted, second time, after the merge)

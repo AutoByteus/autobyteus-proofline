@@ -75,7 +75,7 @@ try {
   check('API-12e', example && refusedAsk && noAnswer, `a saved example opens without a key, and a question is refused with the setup message and no answer: "${askOut.slice(0, 200)}"`);
   await browser.screenshot(path.join(outDir, 'API-12-standalone-ask-refused.png'));
   check('API-12f', browser.logs.filter((l) => !/Failed to load resource/.test(l)).length === 0, `no console error or exception in the page (${browser.logs.length} log entries)`);
-} finally { browser.close(); }
+} finally { await browser.close(); } // returns when the browser and its processes are gone (round 3: close() is a promise)
 
 // the gated live suite, gate on, against this unconfigured instance: it must FAIL on the refusal, never pass vacuously
 r = spawnSync('npm', ['run', 'test:live'], { cwd: clone, env: { ...cleanEnv, PROOFLINE_LIVE: '1', PROOFLINE_LIVE_URL: url }, encoding: 'utf8', timeout: 240000 });

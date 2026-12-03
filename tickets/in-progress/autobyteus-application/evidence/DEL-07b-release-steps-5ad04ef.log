@@ -1,0 +1,143 @@
+# Delivery check DEL-07b: release.yml job release, step by step with the real tar, sha256sum, npm and node; gh is a recording stand-in (autobyteus-50, DR-003)
+# Command: bash probes/api-02-release-steps.sh 5ad04ef <scratch>/rel <scratch>/artifact   (the ticket's own probe, unchanged)
+# Commit: 5ad04ef (head of codex/autobyteus-application after CRR-007; the product code is that of 639cc72; changed since DR-002's 10c86a1: .github/workflows/ci.yml, test/helpers/browser.js, test/page.test.js, test/browser-helper.test.js, test/release-workflow.test.js, TESTING.md)
+# environment: Linux aarch64 (linuxkit 6.12), root, Node v22.23.5, npm 10.9.9, GNU tar 1.35, gitleaks 8.30.1, Chromium 156; fresh clones under env -i; engine AutoByteus v1.5.15-beta.8 linux-arm64 AppImage (sha256 a58b067ea5e490cd…, the value of its release record)
+# Date: 2026-12-03T22:04-22:06Z
+# ----
+# command: api-02-release-steps.sh 5ad04ef /root/.autobyteus-e2e/ab50-dr003/rel /root/.autobyteus-e2e/ab50-dr003/artifact   (workflow: .github/workflows/release.yml, job release)
+# commit: 5ad04ef   host: Linux aarch64, Node v22.23.5, npm 10.9.9, tar (GNU tar) 1.35, sha256sum (GNU coreutils) 9.4
+# date: 2026-12-03T22:04:53Z   case: API-02   (steps run under env -i; gh is a recording stand-in)
+structure: trigger tags ['v*'] | permissions {'contents': 'read'} | verify uses ./.github/workflows/ci.yml | release needs verify | release permissions {'contents': 'write'}
+ci.yml triggers: ['pull_request', 'push', 'workflow_call'] (workflow_call present: True )
+
+######## S1: tag v0.2.0, mutation: none
+== STEP 2: step 2
+added 10 packages, and audited 11 packages in 978ms
+2 low severity vulnerabilities
+Some issues need review, and may require choosing
+a different dependency.
+Run `npm audit` for details.
+== STEP 2 exit=0
+== STEP 3: The tag must equal the package version
+== STEP 3 exit=0
+== STEP 4: step 4
+> proofline@0.2.0 build
+> autobyteus-app pack
+Generated importable package at /root/.autobyteus-e2e/ab50-dr003/rel/S1/work/dist/importable-package
+Generated application root at /root/.autobyteus-e2e/ab50-dr003/rel/S1/work/dist/importable-package/applications/proofline
+== STEP 4 exit=0
+== STEP 5: Make the package file and its checksum
+== STEP 5 exit=0
+== STEP 6: Publish the GitHub release
+== STEP 6 exit=0
+-- job result: all steps passed; gh calls recorded: 1
+   gh release create v0.2.0 proofline-0.2.0.tar.gz proofline-0.2.0.tar.gz.sha256 --title Proofline 0.2.0 --generate-notes
+-- S1 artifact checks (outside the workflow, read-only)
+   107398 bytes  proofline-0.2.0.tar.gz
+   89 bytes  proofline-0.2.0.tar.gz.sha256
+   sha256 file: e6e617b5e43c2bf1873627429a0272d832311652bbf12b14b73584ebc4fdcf6c  proofline-0.2.0.tar.gz
+   proofline-0.2.0.tar.gz: OK
+   tar -tzf (first 12 entries of 23):
+     ./
+     ./README.md
+     ./applications/
+     ./applications/proofline/
+     ./applications/proofline/application.json
+     ./applications/proofline/backend/
+     ./applications/proofline/backend/bundle.json
+     ./applications/proofline/backend/dist/
+     ./applications/proofline/backend/dist/entry.mjs
+     ./applications/proofline/ui/
+     ./applications/proofline/ui/app.js
+     ./applications/proofline/ui/eval-dossiers.json
+   entries other than ./applications/proofline/ and ./README.md: 0
+   owner of entries (numeric, should be 0/0 only): 0/0 
+   artifact kept in /root/.autobyteus-e2e/ab50-dr003/artifact
+
+######## S2: tag v0.2.1, mutation: none
+== STEP 2: step 2
+added 10 packages, and audited 11 packages in 531ms
+2 low severity vulnerabilities
+Some issues need review, and may require choosing
+a different dependency.
+Run `npm audit` for details.
+== STEP 2 exit=0
+== STEP 3: The tag must equal the package version
+The tag v0.2.1 is not package.json's version v0.2.0.
+== STEP 3 exit=1
+STEP FAILED: The tag must equal the package version (the job stops here, as on the runner; later steps do not run)
+-- job result: failed (exit 1); gh calls recorded: 0
+
+######## S3: tag v0.2.0, mutation: stray
+== STEP 2: step 2
+added 10 packages, and audited 11 packages in 510ms
+2 low severity vulnerabilities
+Some issues need review, and may require choosing
+a different dependency.
+Run `npm audit` for details.
+== STEP 2 exit=0
+== STEP 3: The tag must equal the package version
+== STEP 3 exit=0
+== STEP 4: step 4
+> proofline@0.2.0 build
+> autobyteus-app pack
+Generated importable package at /root/.autobyteus-e2e/ab50-dr003/rel/S3/work/dist/importable-package
+Generated application root at /root/.autobyteus-e2e/ab50-dr003/rel/S3/work/dist/importable-package/applications/proofline
+== STEP 4 exit=0
+(mutation after the build step: dist/importable-package/stray.txt added)
+== STEP 5: Make the package file and its checksum
+Unexpected package content: README.md applications stray.txt 
+== STEP 5 exit=1
+STEP FAILED: Make the package file and its checksum (the job stops here, as on the runner; later steps do not run)
+-- job result: failed (exit 1); gh calls recorded: 0
+
+######## S4: tag v0.2.0, mutation: noreadme
+== STEP 2: step 2
+added 10 packages, and audited 11 packages in 493ms
+2 low severity vulnerabilities
+Some issues need review, and may require choosing
+a different dependency.
+Run `npm audit` for details.
+== STEP 2 exit=0
+== STEP 3: The tag must equal the package version
+== STEP 3 exit=0
+== STEP 4: step 4
+> proofline@0.2.0 build
+> autobyteus-app pack
+Generated importable package at /root/.autobyteus-e2e/ab50-dr003/rel/S4/work/dist/importable-package
+Generated application root at /root/.autobyteus-e2e/ab50-dr003/rel/S4/work/dist/importable-package/applications/proofline
+== STEP 4 exit=0
+(mutation after the build step: dist/importable-package/README.md removed)
+== STEP 5: Make the package file and its checksum
+Unexpected package content: applications 
+== STEP 5 exit=1
+STEP FAILED: Make the package file and its checksum (the job stops here, as on the runner; later steps do not run)
+-- job result: failed (exit 1); gh calls recorded: 0
+
+######## S5: tag v0.3.0-beta.1, mutation: version
+== STEP 2: step 2
+added 10 packages, and audited 11 packages in 552ms
+2 low severity vulnerabilities
+Some issues need review, and may require choosing
+a different dependency.
+Run `npm audit` for details.
+== STEP 2 exit=0
+== STEP 3: The tag must equal the package version
+== STEP 3 exit=0
+== STEP 4: step 4
+> proofline@0.3.0-beta.1 build
+> autobyteus-app pack
+Generated importable package at /root/.autobyteus-e2e/ab50-dr003/rel/S5/work/dist/importable-package
+Generated application root at /root/.autobyteus-e2e/ab50-dr003/rel/S5/work/dist/importable-package/applications/proofline
+== STEP 4 exit=0
+== STEP 5: Make the package file and its checksum
+== STEP 5 exit=0
+== STEP 6: Publish the GitHub release
+== STEP 6 exit=0
+-- job result: all steps passed; gh calls recorded: 1
+   gh release create v0.3.0-beta.1 proofline-0.3.0-beta.1.tar.gz proofline-0.3.0-beta.1.tar.gz.sha256 --title Proofline 0.3.0-beta.1 --generate-notes --prerelease
+
+== SUMMARY: S1 exit=0 (expect 0) | S2 exit=1 (expect nonzero, no gh call) | S3 exit=1 (expect nonzero, no gh call) | S4 exit=1 (expect nonzero, no gh call) | S5 exit=0 (expect 0, --prerelease)
+-- S5 artifact: proofline-0.3.0-beta.1.tar.gz
+-- gh calls: S1: 1, S2: 0, S3: 0, S4: 0, S5: 1; --prerelease in S1: 0, in S5: 1
+ALL_RELEASE_SCENARIOS_DONE
