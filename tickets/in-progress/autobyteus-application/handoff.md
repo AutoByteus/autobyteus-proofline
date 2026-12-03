@@ -72,3 +72,4 @@ Not provable standalone: the node's page isolation (RSK-003). Details are in inv
 
 - 2026-12-03: `get_handoff_rules` → Large/High rule → `/architecture_reviewer`.
 - 2026-12-03: ARCH-REV-001 Fail (AR-001..AR-006, Design Impact) received and verified; design revised (SR-004); `get_handoff_rules` → Large/High rule → `/architecture_reviewer` (round 2).
+- 2026-12-03: API/E2E round 1 asked for an evidence decision on the real-model criteria. DEC-010: the stand-in is accepted for this round as `Accepted Unverified Risk`; Ryan's owner check is required before close. `get_handoff_rules` → Evidence Decision rule → `/api_e2e_engineer`.
