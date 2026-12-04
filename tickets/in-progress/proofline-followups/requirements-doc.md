@@ -3,14 +3,14 @@
 ## Document Status
 
 - Status: `Approved`
-- Current solution revision ID: `SR-002`
+- Current solution revision ID: `SR-003`
 - Package identifier: `proofline-followups`
 - Request / ticket: Project Task `autobyteus-59` (Project `project_f34a9537-07d7-449a-b78f-16368f1aa619`), with the manager's priorities comment (2026-12-04)
 - Requested by: `/project_task_manager` (run `project_task_manager_5def73d0ea524e15bf96b1b228286a1b`), at Ryan's direction: "if they are not finished or have a follow-up that needs to be finished, then finish those and publish"
 - Requirements owner: Solution Designer
 - Date: 2026-12-04
 - Approved by and reference: DEC-001 by Ryan, "Of course, it's in the setup page, right? … we should first make it available in the application, then I can just put the key there, right? Then I can test." (Ryan, 2026-12-04); the rest by the Solution Designer within the direction, Ryan informed in the conversation (2026-12-04)
-- Exact approved requirements baseline / solution revision: this document at SR-002 (REQ-001..REQ-010, AC-001..AC-010)
+- Exact approved requirements baseline / solution revision: this document at SR-003 (REQ-001..REQ-010, AC-001..AC-010; REQ-006 refined by the Solution Designer within the direction)
 - Behavior-defining supplements: none
 
 ## Problem And Desired Outcome
@@ -76,7 +76,7 @@ None. FU-007 waits for a devkit release (RSK-001), recorded as waiting.
 | REQ-003 | Page isolation is unchanged. The page asks for nothing the sandbox does not grant, and no source is opened through the backend | BEH-001 | Must | Task comment (1) |
 | REQ-004 | The missing-key message names the refused action. For example: "Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to ask a question." The same applies to running a dossier and reading full text. The full-text area shows that message, not its generic "could not be read" text | BEH-003 | Must | FU-006 |
 | REQ-005 | After any key refusal (`KEY_NOT_SET` or `KEY_UNAVAILABLE`), the page reads the status again and shows or hides the setup note to match | BEH-004 | Must | FU-006 |
-| REQ-006 | No test fails because a runner is slow to start a browser. The helper's retry logic is tested without depending on a real browser's start time. Real browser starts get a bound that covers the slow runs seen, or the cause of the slow start is removed (UNK-001) | BEH-005 | Must | FU-009 |
+| REQ-006 | No test fails because a runner is slow to start a browser. A test that spends a start attempt on purpose still gives the real browser the same start budget a page test gets, and that budget covers the slowest start seen (more than 30 s, DEL-13). A known cause of slow starts (D-Bus waits) is removed where it is cheap (SR-003) | BEH-005 | Must | FU-009 |
 | REQ-007 | Version 0.2.1 is released through the repository's release process (tag `v0.2.1`, package file and SHA-256). A listing PR offers `autobyteus/proofline` 0.2.1; the manager is told to run "Release the listing" | — | Must | Task; Ryan "finish those and publish" |
 | REQ-008 | On a beta.10 test node with 0.2.0 installed and configured with a fake key: the catalog shows "Update available"; the update installs 0.2.1; afterwards the key state is still `SET` and the model setting is unchanged | — | Must | Task comment (4) |
 | REQ-009 | The real-model run (FU-008) is Ryan's own check after 0.2.1 is in the catalog (DEC-001). He updates or installs Proofline on his beta.10, enters his key on the setup page, and runs a dossier, a question and a full-text read. Delivery asks him for the result once the catalog offers 0.2.1 and records it, with a dossier showing at least one verified quote. Until he reports, it is recorded as waiting for his run | — | Must | Task done-when |
@@ -91,7 +91,7 @@ None. FU-007 waits for a devkit release (RSK-001), recorded as waiting.
 | AC-003 | REQ-003 | The sandbox attributes and CSP are unchanged; the page opens no window and makes no navigation | Page test (no `window.open`, no top navigation); node check |
 | AC-004 | REQ-004 | With no key: a run, a question and a full-text read each show a message naming that action | Backend contract tests; page test |
 | AC-005 | REQ-005 | An open page whose key is removed shows the setup note right after the first refusal; after the key is set again and a status refresh, the note is hidden | Page test; node check |
-| AC-006 | REQ-006 | The helper's retry test passes with a slow stand-in for the second start. Real starts pass under a simulated slow start. CI is green on several consecutive runs | Tests; CI run list |
+| AC-006 | REQ-006 | The retry tests leave the real browser the full start budget; the bound covers the slowest start seen; CI is green on several consecutive runs | Tests; CI run list |
 | AC-007 | REQ-007 | Release `v0.2.1` with its assets and SHA-256; the listing PR's check is green | Release page; PR |
 | AC-008 | REQ-008 | "Update available" shown; after the update, the version is 0.2.1, key `SET` and the model unchanged | Node evidence |
 | AC-009 | REQ-009 | A real dossier with at least one verified quote, an answer and a full-text read, through the installed application; no agent handles the key | Ryan's report (screenshots if he sends them); otherwise recorded as waiting |

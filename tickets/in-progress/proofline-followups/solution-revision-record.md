@@ -6,6 +6,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | SR-001 | Requirements | Task autobyteus-59 and the manager's priorities comment | N/A | N/A | Ready for Approval | BEH-001..005, REQ-001..010, AC-001..010 | Waiting for Ryan: DEC-001 |
 | SR-002 | Requirements | Ryan's answer to DEC-001 | N/A | Ready for Approval | Approved | REQ-009, AC-009, DEC-001 | Approved; design next |
+| SR-003 | Design (+ REQ-006 refinement) | Architecture design | N/A | Approved | Design Ready | REQ-006, AC-006 | Medium / Low → direct implementation |
 
 ## Revision Entries
 
@@ -24,3 +25,13 @@
 - Changed: REQ-009 and AC-009 now describe his run after the catalog offers 0.2.1; delivery asks him and records the result.
 - Approval: DEC-001 by Ryan; the rest by the Solution Designer within the direction.
 - Next action: architecture design.
+
+### SR-003 — Design; REQ-006 refined
+
+- Evidence:
+  - the isolation probe (`self.origin` is `"null"` under the node's CSP sandbox);
+  - local D-Bus timing;
+  - the retry tests' 20 s single real attempt.
+- REQ-006 / AC-006: a stand-in for a working browser needs a DevTools server and a WebSocket server, which Proofline's no-dependency rule makes a large fixture. Refined to "full start budget for the real browser in tests that spend an attempt on purpose, and a bound covering the slowest start". Decided by the Solution Designer within the direction (the manager offered "a longer bound, or a stand-in").
+- Classification: Medium / Low.
+- Next action: implementation.

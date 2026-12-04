@@ -41,7 +41,7 @@
 
 | ID | Type | Description | Status |
 | --- | --- | --- | --- |
-| UNK-001 | Unknown | Why Chrome starts slowly on the runner. Hypothesis: D-Bus connection waits (the stderr lines), which a launch setting could avoid. Not reproduced here | Open (design/implementation measures it) |
-| UNK-002 | Unknown | Whether the page can tell that it is isolated (opaque origin: `self.origin === 'null'`) | Open (design verifies; docs say the origin is `null`) |
+| UNK-001 | Unknown | Why Chrome starts slowly on the runner. Locally, `DBUS_SESSION_BUS_ADDRESS=disabled:` cuts the dbus lines from 26 to 8 and the start from 0.21 s to 0.11 s. The runner's slowness is general (57 s against 28–35 s for the whole suite). The retry test gave its real start only 20 s with no retry left | Partly resolved (design-spec evidence) |
+| UNK-002 | Unknown | Whether the page can tell that it is isolated | Resolved. Probe: with the node's CSP sandbox header, `self.origin` is `"null"`; without it, the URL's origin. The bootstrap has no host field |
 | RSK-001 | Risk | FU-007 needs a devkit release with `config` on npm. That is a release decision outside this repository | Waiting |
 | RSK-002 | Risk | FU-008 needs a real key in an installed Proofline. No agent has handled the key so far (autobyteus-50 DEC-003) | Needs user (DEC-001) |
