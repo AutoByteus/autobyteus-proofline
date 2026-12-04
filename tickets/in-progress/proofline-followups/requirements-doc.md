@@ -2,15 +2,15 @@
 
 ## Document Status
 
-- Status: `Ready for Approval` (one `Needs user` decision: DEC-001)
-- Current solution revision ID: `SR-001`
+- Status: `Approved`
+- Current solution revision ID: `SR-002`
 - Package identifier: `proofline-followups`
 - Request / ticket: Project Task `autobyteus-59` (Project `project_f34a9537-07d7-449a-b78f-16368f1aa619`), with the manager's priorities comment (2026-12-04)
 - Requested by: `/project_task_manager` (run `project_task_manager_5def73d0ea524e15bf96b1b228286a1b`), at Ryan's direction: "if they are not finished or have a follow-up that needs to be finished, then finish those and publish"
 - Requirements owner: Solution Designer
 - Date: 2026-12-04
-- Approved by and reference: pending (DEC-001 needs Ryan)
-- Exact approved requirements baseline / solution revision: —
+- Approved by and reference: DEC-001 by Ryan, "Of course, it's in the setup page, right? … we should first make it available in the application, then I can just put the key there, right? Then I can test." (Ryan, 2026-12-04); the rest by the Solution Designer within the direction, Ryan informed in the conversation (2026-12-04)
+- Exact approved requirements baseline / solution revision: this document at SR-002 (REQ-001..REQ-010, AC-001..AC-010)
 - Behavior-defining supplements: none
 
 ## Problem And Desired Outcome
@@ -79,7 +79,7 @@ None. FU-007 waits for a devkit release (RSK-001), recorded as waiting.
 | REQ-006 | No test fails because a runner is slow to start a browser. The helper's retry logic is tested without depending on a real browser's start time. Real browser starts get a bound that covers the slow runs seen, or the cause of the slow start is removed (UNK-001) | BEH-005 | Must | FU-009 |
 | REQ-007 | Version 0.2.1 is released through the repository's release process (tag `v0.2.1`, package file and SHA-256). A listing PR offers `autobyteus/proofline` 0.2.1; the manager is told to run "Release the listing" | — | Must | Task; Ryan "finish those and publish" |
 | REQ-008 | On a beta.10 test node with 0.2.0 installed and configured with a fake key: the catalog shows "Update available"; the update installs 0.2.1; afterwards the key state is still `SET` and the model setting is unchanged | — | Must | Task comment (4) |
-| REQ-009 | The real-model run (FU-008): a dossier with at least one verified quote, a question and a full-text read, through the installed application with a real Token Factory key, done as DEC-001 decides. Until it is done, it is recorded as waiting with its reason | — | Must | Task done-when |
+| REQ-009 | The real-model run (FU-008) is Ryan's own check after 0.2.1 is in the catalog (DEC-001). He updates or installs Proofline on his beta.10, enters his key on the setup page, and runs a dossier, a question and a full-text read. Delivery asks him for the result once the catalog offers 0.2.1 and records it, with a dossier showing at least one verified quote. Until he reports, it is recorded as waiting for his run | — | Must | Task done-when |
 | REQ-010 | FU-007 (a keyed standalone run and the live suite) is recorded as waiting for a devkit release with `config` on npm. It runs if one is published before delivery | — | Should | Task item 2 |
 
 ## Acceptance Criteria
@@ -94,7 +94,7 @@ None. FU-007 waits for a devkit release (RSK-001), recorded as waiting.
 | AC-006 | REQ-006 | The helper's retry test passes with a slow stand-in for the second start. Real starts pass under a simulated slow start. CI is green on several consecutive runs | Tests; CI run list |
 | AC-007 | REQ-007 | Release `v0.2.1` with its assets and SHA-256; the listing PR's check is green | Release page; PR |
 | AC-008 | REQ-008 | "Update available" shown; after the update, the version is 0.2.1, key `SET` and the model unchanged | Node evidence |
-| AC-009 | REQ-009 | A real dossier with at least one verified quote, an answer and a full-text read, through the installed application; the key appears nowhere in the evidence | Screenshots or event log, per DEC-001 |
+| AC-009 | REQ-009 | A real dossier with at least one verified quote, an answer and a full-text read, through the installed application; no agent handles the key | Ryan's report (screenshots if he sends them); otherwise recorded as waiting |
 | AC-010 | REQ-010 | FU-007 is run, or recorded as waiting with the npm version seen | Ticket record |
 
 ## Relevant Scenarios And Journeys
@@ -123,7 +123,7 @@ None. FU-007 waits for a devkit release (RSK-001), recorded as waiting.
 
 | ID | Question | Options | Reasoning and recommendation | Owner | Status |
 | --- | --- | --- | --- | --- | --- |
-| DEC-001 | How does the real-model run (FU-008) get a real key into an installed Proofline? | (a) Ryan enters the key on the setup page of Proofline on his own beta.10 and runs one dossier, one question and one full-text read himself (about 5 minutes). (b) Ryan creates a key and saves it himself in a file he chooses, outside any repository, readable only by him. API/E2E's script passes that file to a test node's Proofline configuration without printing it, runs the checks, and then removes the node; the file stays with Ryan, and he may revoke the key afterwards. (c) Keep it waiting as an accepted risk | Ryan said he does not test himself, so (b) fits him best. It follows the test vault's precedent: an owner-private file the user chooses, which agents never pick or print. It costs under $1. (a) involves no agent with a key, but needs his time. **Recommend (b).** Credentials, so Ryan decides | Ryan | Needs user |
+| DEC-001 | How does the real-model run (FU-008) get a real key into an installed Proofline? | (a) Ryan enters the key on the setup page of Proofline on his own beta.10 and runs one dossier, one question and one full-text read himself (about 5 minutes). (b) Ryan creates a key and saves it himself in a file he chooses, outside any repository, readable only by him. API/E2E's script passes that file to a test node's Proofline configuration without printing it, runs the checks, and then removes the node; the file stays with Ryan, and he may revoke the key afterwards. (c) Keep it waiting as an accepted risk | Ryan said he does not test himself, so (b) fits him best. It follows the test vault's precedent: an owner-private file the user chooses, which agents never pick or print. It costs under $1. (a) involves no agent with a key, but needs his time. **Recommend (b).** Credentials, so Ryan decides | Ryan | Decided: (a) Ryan enters the key on the setup page himself after the release, and tests. "Of course, it's in the setup page, right? … we should first make it available in the application, then I can just put the key there, right? Then I can test." (Ryan, 2026-12-04) |
 | DEC-002 | FU-007 without a published devkit `config` | wait / use the devkit built from the beta.10 tag | `config` is meant for developers using the published devkit, and a build from the tag proves nothing about a release. Wait, and record it (REQ-010) | Solution Designer | Decided |
 | DEC-003 | Wording and placement of the copy control and the node notice | — | The control sits next to each source's URL, as today, with the label "Copy link". The notice is one sentence under the existing notices, shown only inside AutoByteus | Solution Designer | Decided |
 | DEC-004 | What a source title does inside a node | plain text / a link that copies / a link left dead | Plain title text next to the URL and Copy link: no dead click, and no surprising copy on a click. Standalone keeps the link | Solution Designer | Decided |
@@ -152,4 +152,4 @@ None. FU-007 waits for a devkit release (RSK-001), recorded as waiting.
 - Desired and preserved behavior are explicit: Yes
 - Scope and non-goals are clear: Yes
 - Requirements and acceptance criteria are testable and traceable: Yes
-- Open: DEC-001 (Ryan)
+- Open: none (DEC-001 decided by Ryan)
