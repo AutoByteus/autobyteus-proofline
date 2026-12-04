@@ -33,7 +33,7 @@ export async function runSession(frame, session, context, hardStopMs = HARD_STOP
     await runAgent(input, { client, emit: events.emit, signal });
     events.emit({ type: 'done' });
   } catch (err) {
-    const failure = toProoflineError(err, { deadline: hardStop, pageClosed: session.signal.aborted || events.closed });
+    const failure = toProoflineError(err, { deadline: hardStop, pageClosed: session.signal.aborted || events.closed, action: 'run' });
     if (failure) events.emit({ type: 'error', ...failure }); // nothing when the page is gone: nobody is listening
   } finally {
     await events.flush();

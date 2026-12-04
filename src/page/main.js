@@ -4,9 +4,9 @@ import { $ } from './dom.js';
 import { wireChat } from './chat.js';
 import { loadExamples } from './examples.js';
 import { loadEval } from './eval-view.js';
-import { copyButton } from './links.js';
+import { copyButton, linksOpen } from './links.js';
 import { runLive } from './live-run.js';
-import { DEFAULT_MODEL, modelName } from '../shared/model-name.js';
+import { refreshSetupStatus } from './setup-status.js';
 import { state } from './state.js';
 
 let evalLoaded = false;
@@ -25,18 +25,6 @@ function showView(name) {
   window.scrollTo({ top: 0 });
 }
 
-// What the backend says about itself: with no key saved a live run cannot start (the saved examples work), and the page names the model
-// that is set. The default model keeps the markup as shipped; another model replaces the two lines that state the running model.
-async function showStatus() {
-  try {
-    const status = await state.backend.query('status');
-    $('setup-note').hidden = status?.keyState === 'SET';
-    if (typeof status?.model === 'string' && status.model && status.model !== DEFAULT_MODEL) {
-      document.querySelectorAll('[data-model-line]').forEach((line) => { line.textContent = `${modelName(status.model)} on Nebius Token Factory`; });
-    }
-  } catch { /* no hint when the status cannot be read */ }
-}
-
 export function startPage({ applicationClient, rootElement }) {
   state.backend = applicationClient.backend;
   rootElement.replaceChildren(document.getElementById('page-template').content.cloneNode(true));
@@ -50,7 +38,8 @@ export function startPage({ applicationClient, rootElement }) {
   $('pill').addEventListener('click', () => { $('hero').classList.add('expanded'); $('pill').setAttribute('aria-expanded', 'true'); $('target').focus(); });
   wireChat();
 
+  document.querySelectorAll('.node-note').forEach((note) => { note.hidden = linksOpen; }); // inside a node a source's link opens nothing: say how to open it
   if (location.hash === '#eval') showView('eval');
   loadExamples();
-  showStatus();
+  refreshSetupStatus();
 }

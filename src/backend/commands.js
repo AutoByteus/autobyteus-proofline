@@ -23,7 +23,7 @@ export const createAskCommand = (deadlineMs) => async (rawInput, context) => {
     const client = await modelClient(await readSettings(context));
     return { ok: true, ...(await runAsk(checked.input, { client, signal: deadline })) };
   } catch (err) {
-    return failure(err, { deadline, timeoutMessage: ASK_TIMEOUT_MESSAGE });
+    return failure(err, { deadline, timeoutMessage: ASK_TIMEOUT_MESSAGE, action: 'ask' });
   }
 };
 export const askCommand = createAskCommand(ASK_DEADLINE_MS);
@@ -38,7 +38,7 @@ export async function readFullTextCommand(rawInput, context) {
     const client = await modelClient(settings);
     return { ok: true, ...(await readFullText(parsed.pmids, { client, ncbiKey: await settings.resolveNcbiKey() })) };
   } catch (err) {
-    return failure(err);
+    return failure(err, { action: 'readFullText' });
   }
 }
 

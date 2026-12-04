@@ -4,6 +4,7 @@ import { updateAsk } from './chat.js';
 import { renderDossier } from './dossier-view.js';
 import { progressEvent, startProgress, stopProgress } from './progress.js';
 import { renderMetrics, renderSources, setTitle, showError, showNote, showStep, startView } from './run-view.js';
+import { isKeyRefusal, refreshSetupStatus } from './setup-status.js';
 import { state } from './state.js';
 
 const INTERRUPTED = 'The connection was interrupted. Please try again.';
@@ -20,7 +21,11 @@ export async function runLive(input) {
     if (!begun || !state.view?.ready) $('result').hidden = true;
   };
   const handle = (e) => {
-    if (e.type === 'error') { fail(e.message); return; }
+    if (e.type === 'error') {
+      fail(e.message);
+      if (isKeyRefusal(e.code)) refreshSetupStatus(); // the key was removed or cannot be read: the setup note follows
+      return;
+    }
     if (!begun) { begun = true; startView(input); startProgress(); }
     progressEvent(e);
     if (e.type === 'start') setTitle(e.input);

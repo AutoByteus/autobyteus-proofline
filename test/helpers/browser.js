@@ -4,8 +4,9 @@
 // Every path that starts a browser also ends it:
 //  - a launch that fails (the browser exits, or does not answer on its DevTools port in time) kills the browser's whole process group, removes
 //    the profile and throws an Error that says what happened: the browser, each attempt's reason, its exit status and the last of its stderr;
-//  - a launch gets one retry, and a time limit longer than a slow runner needs; a retry that recovers says why the first start failed (one stderr line, and
-//    `retriedAfter` on the returned object); every wait after it is bounded too;
+//  - a launch gets one retry, and a time limit longer than a slow runner needs (45 s a start: DEL-13 saw a real start take more than 30 s); a retry that
+//    recovers says why the first start failed (one stderr line, and `retriedAfter` on the returned object); every wait after it is bounded too;
+//  - the browser starts without D-Bus (DBUS_SESSION_BUS_ADDRESS=disabled:), which a headless run does not use and a slow runner waits on;
 //  - a launch that is never closed cannot outlive its test process (an exit hook kills the browser and removes the profile);
 //  - `close()` returns a promise that ends when the browser is gone.
 import { spawn, spawnSync } from 'node:child_process';
@@ -50,7 +51,7 @@ async function stopBrowser(b) {
 function startBrowser(browser, port) {
   const profile = mkdtempSync(join(tmpdir(), 'proofline-browser-'));
   const args = ['--headless=new', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'];
-  const chrome = spawn(browser, args, { stdio: ['ignore', 'ignore', 'pipe'], detached: true });
+  const chrome = spawn(browser, args, { stdio: ['ignore', 'ignore', 'pipe'], detached: true, env: { ...process.env, DBUS_SESSION_BUS_ADDRESS: 'disabled:' } });
   const b = { chrome, profile, port, stderr: '', exited: null };
   b.gone = new Promise((resolve) => { chrome.once('exit', (code, signal) => { b.exited = signal ? `was ended by ${signal}` : `exited with status ${code}`; resolve(true); }); });
   chrome.once('error', (e) => { b.exited = `could not be started (${e.message})`; });
@@ -85,7 +86,7 @@ async function connect(b, ms) {
   return ws;
 }
 
-export async function launchBrowser({ width = 1280, height = 900, mobile = false, browser = findBrowser(), startTimeoutMs = 30000, attempts = 2, answerTimeoutMs = 30000 } = {}) {
+export async function launchBrowser({ width = 1280, height = 900, mobile = false, browser = findBrowser(), startTimeoutMs = 45000, attempts = 2, answerTimeoutMs = 30000 } = {}) {
   if (!browser) throw new Error('no Chromium or Chrome found (set CHROME_BIN)');
   const reasons = [];
   let b; let ws; let started = 0;

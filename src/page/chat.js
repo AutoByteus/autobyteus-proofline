@@ -2,7 +2,7 @@
 import { $, el, reducedMotion } from './dom.js';
 import { renderClaim } from './dossier-view.js';
 import { ensureFulltext, MAX_ASK_SOURCES, reloadFulltext, setFine } from './fulltext.js';
-import { sourceLink } from './links.js';
+import { isKeyRefusal, refreshSetupStatus } from './setup-status.js';
 import { state } from './state.js';
 
 const MAX_QUESTIONS = 10; // per dossier per page view
@@ -63,14 +63,26 @@ export function updateAsk() {
   if (!v.example) ensureFulltext(); // live runs: read the open-access papers right after the dossier appears; saved examples: on first use
 }
 
+// A citation number leads to its claim's card in the same answer, which holds the title, the quote and the link: the same in a node and standalone.
+function jumpTo(card) {
+  card.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+  card.focus({ preventScroll: true });
+}
+
+let answers = 0; // numbers the answers, so each claim card has an id of its own
+
 function answerCard(data) {
-  const cites = data.claims.map((c, i) => sourceLink(c.url, String(i + 1), c.sourceTitle));
-  cites.forEach((a, i) => { a.className = 'cite'; a.ariaLabel = `Source ${i + 1}: ${data.claims[i].sourceTitle}`; });
+  const turn = (answers += 1);
+  const cards = data.claims.map((c, i) => Object.assign(renderClaim(c, i + 1), { id: `ask-claim-${turn}-${i + 1}`, tabIndex: -1 }));
+  const cites = data.claims.map((c, i) => el('a', {
+    className: 'cite', href: `#${cards[i].id}`, textContent: String(i + 1), title: c.sourceTitle, ariaLabel: `Source ${i + 1}: ${c.sourceTitle}`,
+    onclick: (ev) => { ev.preventDefault(); jumpTo(cards[i]); },
+  }));
   const m = data.metrics;
   return [
     el('div', { className: 'answer-card' },
       el('p', { className: 'ask-answer' }, data.answer, ' ', el('span', { className: 'cites' }, ...cites)),
-      ...data.claims.map((c, i) => renderClaim(c, i + 1))),
+      ...cards),
     el('p', { className: 'ask-meta', textContent: `${data.claims.filter((c) => c.verified).length} of ${data.claims.length} claims verified · ${(m.ms / 1000).toFixed(1)} s · ${m.costUsd == null ? '' : `$${m.costUsd.toFixed(4)} · `}${m.tokens.toLocaleString()} tokens` }),
   ];
 }
@@ -99,7 +111,11 @@ async function ask(question) {
     phase = setTimeout(() => { thinkText.textContent = 'Writing the answer and checking quotes…'; }, 2200);
     const sources = v.sources.slice(0, MAX_ASK_SOURCES).map(({ id, url, title, text }) => ({ id, url, title, text }));
     const data = await state.backend.command('ask', { question, target: v.input.target, disease: v.input.disease ?? '', sources, history: v.thread.slice(-HISTORY_PAIRS), paperIds: (v.ft?.papers ?? []).map((p) => p.id) });
-    if (!data?.ok) { say('error', data?.message ?? 'The question failed. Please try again.'); return; }
+    if (!data?.ok) {
+      say('error', data?.message ?? 'The question failed. Please try again.');
+      if (isKeyRefusal(data?.code)) refreshSetupStatus();
+      return;
+    }
     if (data.notFound) { v.thread.push({ question, answer: 'Not in the retrieved sources.' }); body.replaceChildren(el('div', { className: 'chat-note neutral' }, el('span', { className: 'chat-note-ico', ariaHidden: 'true', textContent: '∅' }), el('span', { textContent: 'Not in the retrieved sources.' }))); return; }
     v.thread.push({ question, answer: data.answer });
     body.replaceChildren(...answerCard(data));
