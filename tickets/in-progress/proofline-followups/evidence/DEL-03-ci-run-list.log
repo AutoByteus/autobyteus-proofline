@@ -1,0 +1,19 @@
+# DEL-03: the CI run list for AC-006 (autobyteus-59, delivery round DR-001, 2026-12-04): consecutive runs of ci.yml (and the release's verify job) with the new browser helper, and the base helper's two red runs of the same test
+# Source: gh api repos/AutoByteus/autobyteus-proofline/actions/runs/<id>/logs (the job's log, saved by delivery); the helper lines are counted as TESTING.md Setup says: one '# browser helper:' line is always the helper test's own stand-in (reason ends 'stand-in browser: the first start fails'); any other is a real recovered start
+
+== before (the base helper: 20 s start bound for the real browser in the helper's own retry test, D-Bus on): the same test fails on GitHub's runner
+47270799219 push main bb63445 (the previous ticket, DEL-13 of autobyteus-application): 118 tests, 1 failed: 'a first start that fails is retried and the second start is used', 'no DevTools answer on port 35151 in 20 s', npm test 57.3 s
+47310609414 push codex/proofline-followups b7825e9: # tests 118 # pass 117 # fail 1 # skipped 0  duration_ms 54867.352474 (the same test; its log lines:)
+      location: '/home/runner/work/autobyteus-proofline/autobyteus-proofline/test/browser-helper.test.js:163:1'
+      failureType: 'testCodeFailure'
+      error: |-
+        Chromium did not start (/tmp/pbh-4aG8A6/flaky/browser.sh):
+          attempt 1 of 2: the browser stopped before it answered on DevTools port 39239; the browser exited with status 9; its stderr: stand-in browser: the first start fails
+47310214938 push codex/proofline-followups 83e47c1: 118 tests, 118 pass, 0 failed, 30.3 s, one helper line (the stand-in's)
+
+== after (the 0.2.1 helper: D-Bus off, 45 s bound, the retry tests ask for 3 attempts): consecutive runs on GitHub, 2026-12-04
+47326932681 ci 63401ab (the-ticket-branch-head): # tests 123 # pass 123 # fail 0 # skipped 0 duration_ms 45308.5874; '# browser helper:' lines: 1, real recovered starts: 0; engine step: Using AutoByteus 1.5.15-beta.8 at /home/runner/work/_temp/au; Package is valid:
+47327172600 ci a99ec64 (main-after-the-merge): # tests 123 # pass 123 # fail 0 # skipped 0 duration_ms 42709.655791; '# browser helper:' lines: 1, real recovered starts: 0; engine step: Using AutoByteus 1.5.15-beta.8 at /home/runner/work/_temp/au; Package is valid:
+47327372531 release a99ec64 (the-tag-v0.2.1-verify-job): # tests 123 # pass 123 # fail 0 # skipped 0 duration_ms 40796.725759; '# browser helper:' lines: 1, real recovered starts: 0; engine step: Using AutoByteus 1.5.15-beta.8 at /home/runner/work/_temp/au; Package is valid:
+
+Reading: the x64 engine step ran on the real linux-x64 asset of the pinned release (AutoByteus 1.5.15-beta.8): the part API/E2E could not reproduce on arm64 is confirmed. The runs took 41 to 45 s for npm test (the base: 30 to 55 s), none needed a real retry.

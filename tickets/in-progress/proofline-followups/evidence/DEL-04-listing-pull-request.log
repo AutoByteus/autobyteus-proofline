@@ -1,0 +1,33 @@
+# DEL-04: the listing pull request for 0.2.1 (autobyteus-59, delivery round DR-001, 2026-12-04)
+# https://github.com/AutoByteus/autobyteus-applications/pull/3 (branch codex/autobyteus-59-proofline-0.2.1-listing, commit 7633e37, base main fa768fd); opened ready for review (not a draft): the manager merges it and runs 'Release the listing'
+
+== the change (git diff against main)
+-      "version": "0.2.0",
++      "version": "0.2.1",
+-      "packageUrl": "https://github.com/AutoByteus/autobyteus-proofline/releases/download/v0.2.0/proofline-0.2.0.tar.gz",
+-      "sha256": "e0865d616f255f16d0985e378c9d7e043135c9161a011cc0ecf0a74b8e3641a9"
++      "packageUrl": "https://github.com/AutoByteus/autobyteus-proofline/releases/download/v0.2.1/proofline-0.2.1.tar.gz",
++      "sha256": "ab9ec810a2955537eac597694bc427ed4556c632b5c65e0fa71797570536a9fd"
+
+== the entry's fields were read from the released file: sha256 ab9ec810a2955537eac597694bc427ed4556c632b5c65e0fa71797570536a9fd (the release's .sha256), requires from the package (manifestVersion 5), unchanged from 0.2.0
+
+== node --test tests/*.test.mjs (the listing repo's own tests, local)
+# tests 15
+# pass 15
+# fail 0
+
+== node scripts/check-listing.mjs --listing applications-listing.json (it downloads each package)
+OK: applications-listing.json lists 2 applications; every package checks out.
+
+== control: a copy with a wrong checksum fails, naming the entry
+STOPPED: 1 problem in /tmp/ab59-dr001/wrong-sha.json:
+  - autobyteus/proofline: its sha256 is 0000000000000000eac597694bc427ed4556c632b5c65e0fa71797570536a9fd, but the package file at its packageUrl hashes to ab9ec810a2955537eac597694bc427ed4556c632b5c65e0fa71797570536a9fd
+
+== on GitHub: the pull request's checks
+{"checks":[{"conclusion":"SUCCESS","name":"check"},{"conclusion":"SKIPPED","name":"release"}],"isDraft":false,"mergeable":"MERGEABLE","state":"OPEN","url":"https://github.com/AutoByteus/autobyteus-applications/pull/3"}
+
+== the listing repository's earlier pull requests: #1 (proofline 0.2.0) and #2 (lead-radar 1.0.0) are merged; the latest 'listing' release is dated 2026-12-03T15:24:44Z, so neither is in a signed listing yet: the manager's 'Release the listing' after this pull request publishes all three changes
+#3 OPEN null
+#2 MERGED 2026-12-04T11:00:13Z
+#1 MERGED 2026-12-04T05:31:43Z
+Application listing	Latest	listing	2026-12-03T15:24:44Z
