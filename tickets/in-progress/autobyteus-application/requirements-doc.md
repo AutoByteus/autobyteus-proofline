@@ -3,14 +3,14 @@
 ## Document Status
 
 - Status: `Approved`
-- Current solution revision ID: `SR-005`
+- Current solution revision ID: `SR-006`
 - Package identifier: `autobyteus-application` (Proofline repository)
 - Request / ticket: Project Task `autobyteus-50` (Project `project_f34a9537-07d7-449a-b78f-16368f1aa619`)
 - Requested by: `/project_task_manager` (run `project_task_manager_5def73d0ea524e15bf96b1b228286a1b`), at Ryan's direction (2026-12-03)
 - Requirements owner: Solution Designer
 - Date: 2026-12-03
 - Approved by and reference: `Solution Designer`, on Ryan's delegation. Ryan, 2026-12-03, after the four questions: "So yeah I think you understand the better than me you were to sight" … "You will decide". DEC-001..DEC-004 decided with the recommended options; Ryan informed in this conversation
-- Exact approved requirements baseline / solution revision: this document at SR-005 (REQ-001..REQ-019, AC-001..AC-015)
+- Exact approved requirements baseline / solution revision: this document at SR-006 (REQ-001..REQ-019, AC-001..AC-015)
 - Behavior-defining supplements and their approved versions: none
 
 ## Problem And Desired Outcome
@@ -191,6 +191,7 @@ None.
 | DEC-008 | Application id | Package path, listing id | — | `proofline`; listing id `autobyteus/proofline` | Solution Designer | Decided |
 | DEC-010 | Evidence decision (API/E2E round 1): how are the real-model criteria proven when no agent may handle the key? | AC-004, AC-005, AC-007 (real-key half), AC-008, AC-014, AC-015 | (a) owner check after delivery; (b) owner check before push; (c) wait for standalone configuration; (d) accept the stand-in for this round. Facts checked on 2026-12-03: no AutoByteus release carries install-from-a-file (newest is `v1.5.15-beta.8`, cut before autobyteus-46 merged); devkit 0.1.1 has no `config` command | (d) for **this round only**: the loopback Token Factory stand-in on a node built from the workspace main, with real UniProt, Open Targets, PubMed and PMC, counts as round evidence. The criteria are recorded `Accepted Unverified Risk (DEC-010)`, not Passed. The owner check is **required before the Task closes**, because the Task's done-when asks for a real dossier with a verified quote and a chat answer. When Ryan's beta with autobyteus-46 exists, Ryan installs the released file on his node, enters the key himself, and runs KRAS / pancreatic cancer, one question and one full-text read; delivery records his result. AC-008 (keyed standalone) and AC-015 stay open on RSK-001 (autobyteus-39). If they are still unreleased at delivery, they become an explicit residual for the Project Task Manager, not a silent pass | Solution Designer (Ryan delegated: "You will decide"); Ryan informed | Decided |
 | DEC-011 | Is a keyed standalone run part of done? | AC-008, AC-015; the Task's done-when "a standalone start with its configuration" | Keep it (needs a devkit release with `config`), or not | Users use applications installed in AutoByteus from the catalog, with its setup page. "Standalone" means built in its own repository with the published SDK, not used standalone. The standalone host is a developer tool. Its keyless start is proven; the keyed run and the live suite against a configured instance become FU-007. "Normally, users will just use the application itself … The user will not use the standalone application itself. I'm just saying build it as a standalone application. Doesn't mean that it will be used as a standalone application." Asked whether the keyed standalone run should leave the done-when: "Yeah" (Ryan, 2026-12-04) | Ryan | Decided |
+| DEC-012 | Does the owner's real-model check (DEC-010) gate closing the Task? | AC-004, AC-005, AC-007 (real-key half), AC-014; the Task's done-when "a real dossier with ≥1 verified quote plus a chat answer" | Wait for a beta and Ryan's own check, or close on API/E2E's evidence | Ryan does not test himself and accepts API/E2E's evidence. That evidence: a node built from the workspace main, the released package installed from a file, real UniProt, Open Targets, PubMed and PMC, and a Token Factory-compatible stand-in for the model. The criteria stay recorded as `Accepted Unverified Risk` for the real model service. A real-model run on a released beta becomes FU-008. "if the task is already done, then let's do a follow up. And what's left is still there. I don't have to test. Okay. I trust the API E2E. I don't test myself." (Ryan, 2026-12-04) | Ryan | Decided |
 
 ## Traceability
 

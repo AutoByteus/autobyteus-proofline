@@ -9,6 +9,7 @@
 | SR-003 | Design (+ requirement refinements) | Architecture design and probes on v1.5.15-beta.8 | N/A | Approved | Design Ready | DEC-003, DEC-007, REQ-009, REQ-019, AC-004, AC-015; design D-02..D-09 | Ready for architecture review |
 | SR-004 | Design (revision) | ARCH-REV-001 Fail | AR-001..AR-006 | Design Ready (SR-003) | Design Ready | DS-001, C2, C3, C4, interface table, REQ-002/AC-002 wording | Ready for architecture review round 2 |
 | SR-005 | Requirements (refinement after delivery) | Ryan's decision DEC-011 | N/A | Approved | Approved | REQ-010, AC-008, AC-015, DEC-011 | Keyed standalone run moved to FU-007 |
+| SR-006 | Requirements (closing decision) | Ryan's decision DEC-012 | N/A | Approved | Approved | DEC-010, DEC-012 | Owner check is no longer a closing gate; FU-008 |
 
 ## Revision Entries
 
@@ -114,3 +115,9 @@
 - Design and code: unchanged; the design already serves both.
 - Effect on closing: the devkit release with `config` is no longer needed for this Task. The owner check (DEC-010) on a node with install-from-a-file remains.
 - Next action: tell the delivery engineer and the Project Task Manager; wait for Ryan's beta and check.
+
+### SR-006 — The owner check no longer gates closing (DEC-012, Ryan)
+
+- Trigger: Ryan, 2026-12-04: "if the task is already done, then let's do a follow up … I don't have to test … I trust the API E2E."
+- Changed: DEC-010's required owner check is waived as a closing gate. The real-model criteria stay `Accepted Unverified Risk` (stand-in model service, everything else real). A real-model run on a released beta is FU-008.
+- Next action: the delivery engineer resumes DR-004 (record, ticket to done, cleanup, `Delivery Completed`).
