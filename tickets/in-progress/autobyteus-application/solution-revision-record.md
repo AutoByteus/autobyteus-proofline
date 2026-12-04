@@ -8,6 +8,7 @@
 | SR-002 | Requirements | Ryan's delegation; Task updates | N/A | Ready for Approval | Approved | DEC-001..DEC-004, REQ-014, REQ-015..REQ-019, AC-011..AC-015 | Approved; repository created |
 | SR-003 | Design (+ requirement refinements) | Architecture design and probes on v1.5.15-beta.8 | N/A | Approved | Design Ready | DEC-003, DEC-007, REQ-009, REQ-019, AC-004, AC-015; design D-02..D-09 | Ready for architecture review |
 | SR-004 | Design (revision) | ARCH-REV-001 Fail | AR-001..AR-006 | Design Ready (SR-003) | Design Ready | DS-001, C2, C3, C4, interface table, REQ-002/AC-002 wording | Ready for architecture review round 2 |
+| SR-005 | Requirements (refinement after delivery) | Ryan's decision DEC-011 | N/A | Approved | Approved | REQ-010, AC-008, AC-015, DEC-011 | Keyed standalone run moved to FU-007 |
 
 ## Revision Entries
 
@@ -101,3 +102,15 @@
   - AR-006: commands get no platform signal. `ask` makes its own 75 s deadline (`TIMEOUT`); `readFullText`'s 20 s budget is its bound.
 - Task size/risk: unchanged, Large / High → architecture review round 2
 - Next action: architecture review of the SR-004 delta
+
+### SR-005 — The keyed standalone run leaves the done-when (DEC-011, Ryan)
+
+- Phase and classification: Requirements, `Refinement` (scope narrowed by the user)
+- Trigger: Ryan, 2026-12-04: users use applications installed in AutoByteus from the catalog. "Standalone" describes how an app is built, not how it is used. He answered "Yeah" to removing the keyed standalone run from the done-when.
+- Changed:
+  - REQ-010, AC-008: the keyless standalone start only.
+  - AC-015: skip paths only.
+  - The keyed run and the live suite against a configured instance → FU-007.
+- Design and code: unchanged; the design already serves both.
+- Effect on closing: the devkit release with `config` is no longer needed for this Task. The owner check (DEC-010) on a node with install-from-a-file remains.
+- Next action: tell the delivery engineer and the Project Task Manager; wait for Ryan's beta and check.

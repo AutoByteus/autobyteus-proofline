@@ -3,14 +3,14 @@
 ## Document Status
 
 - Status: `Approved`
-- Current solution revision ID: `SR-004`
+- Current solution revision ID: `SR-005`
 - Package identifier: `autobyteus-application` (Proofline repository)
 - Request / ticket: Project Task `autobyteus-50` (Project `project_f34a9537-07d7-449a-b78f-16368f1aa619`)
 - Requested by: `/project_task_manager` (run `project_task_manager_5def73d0ea524e15bf96b1b228286a1b`), at Ryan's direction (2026-12-03)
 - Requirements owner: Solution Designer
 - Date: 2026-12-03
 - Approved by and reference: `Solution Designer`, on Ryan's delegation. Ryan, 2026-12-03, after the four questions: "So yeah I think you understand the better than me you were to sight" … "You will decide". DEC-001..DEC-004 decided with the recommended options; Ryan informed in this conversation
-- Exact approved requirements baseline / solution revision: this document at SR-004 (REQ-001..REQ-019, AC-001..AC-015)
+- Exact approved requirements baseline / solution revision: this document at SR-005 (REQ-001..REQ-019, AC-001..AC-015)
 - Behavior-defining supplements and their approved versions: none
 
 ## Problem And Desired Outcome
@@ -96,7 +96,7 @@ None. Standalone configuration is a dependency already in progress (autobyteus-3
 | REQ-007 | The examples and the evaluation page are part of the application, with today's data and wording. The raw evaluation results stay in the repository, not in the package. | BEH-004, BEH-005 | Must | Direction (c) | — | DEC-006 |
 | REQ-008 | The page works under AutoByteus page isolation: no browser storage, and every backend call goes through the SDK transport. | BEH-001..BEH-005 | Must | Direction (e) | Isolation contract (docs l.429-450) | — |
 | REQ-009 | Per-visitor, per-day and concurrency demo limits are removed. The per-run budgets stay: at most 8 tool calls, a 45 s loop, a 90 s run budget with a hard stop at 110 s, and a 60 000-token cap. | BEH-001, BEH-006 | Must | A private node's owner pays with his own key; one run's cost stays bounded | — | DEC-005 |
-| REQ-010 | The same project runs standalone with `autobyteus-app start` (and `dev`), with the key and model given through the standalone configuration the devkit provides. | BEH-006 | Must | Direction (d) | Depends on autobyteus-39 item 2 (`autobyteus-app config`, in rework) | RSK-001 |
+| REQ-010 | The same project runs standalone with `autobyteus-app start` (and `dev`) as a developer tool; without a key it refuses with the setup message. Users use Proofline installed in AutoByteus (DEC-011). A keyed standalone run through `autobyteus-app config` is a follow-up (FU-007), not part of this ticket. | BEH-006 | Must | Direction (d) | Depends on autobyteus-39 item 2 (`autobyteus-app config`, in rework) | RSK-001 |
 | REQ-011 | The repository's tests (the existing unit tests, ported) and the package checks (`pack`, `validate` with a released AutoByteus) pass in CI on every push. A tag `v<version>` builds, checks and releases the package file. | — | Must | Done-when | Devkit CI recipe (docs l.197-221) | DEC-007 |
 | REQ-012 | The README says what Proofline is and how to install it (from the file now, from the list once listed), set it up, use it standalone, and where the key lives. It keeps the notices. The repository's DESIGN.md, TESTING.md and RELEASE.md describe the application, not the hackathon demo. | — | Must | Done-when | — | — |
 | REQ-013 | After the first release, a listing entry `autobyteus/proofline` is proposed to `AutoByteus/autobyteus-applications`. | BEH-006 | Should | Direction (a) | The listing has had a first release (autobyteus-46) | DEC-001 (a public repository is needed for a download without sign-in) |
@@ -118,13 +118,13 @@ None. Standalone configuration is a dependency already in progress (autobyteus-3
 | AC-005 | REQ-006 | SCN-003 | Finished dossier | A question gets an answer whose claims carry checked quotes; full text loads papers and their licence | A question the sources cannot answer → `notFound` | Screenshot; response record |
 | AC-006 | REQ-007 | SCN-004 | Installed app, also without a key | Examples open; the evaluation page shows today's numbers and wording | — | Screenshot; text compare with `public/eval*` |
 | AC-007 | REQ-004 | all | After AC-003..AC-005 | The key does not appear in: page traffic, the worker and app logs, saved runs, the package file, git history | — | Grep for the key value (in memory; never printed) over those places |
-| AC-008 | REQ-010 | SCN-005 | Repository checkout, released AutoByteus | `autobyteus-app start` serves the app; with the key set through the standalone configuration, a dossier runs | Without a key: the same refusal as AC-003 | Log and screenshot |
+| AC-008 | REQ-010 | SCN-005 | Repository checkout, released AutoByteus | `autobyteus-app start` serves the app; without a key it refuses a run and a question with the setup message, as AC-003 (DEC-011: the keyed standalone run moved to FU-007) | — | Log and screenshot |
 | AC-009 | REQ-012 | — | — | README and project documents as required; notices present | — | Review |
 | AC-010 | REQ-013 | — | After the first release | Listing entry pull request opened, with its checks green | Maintainer signing is outside this ticket | PR link |
 | AC-012 | REQ-015, REQ-016 | SCN-002 | Gene databases or model service unreachable (simulated) | The outage message, not the spelling message; "The model service could not be reached." | — | Unit tests with failing fetch |
 | AC-013 | REQ-017 | SCN-002 | 390×844 viewport | The notice and the form are both visible above the fold | — | Screenshot |
 | AC-014 | REQ-018 | SCN-003 | NCBI key set; and a 429 from NCBI (simulated) | Papers read with the key; the elink result is cached (a second read makes no elink call); a 429 is retried; a partial read shows "read N of M papers" | Without the key: works at 3 requests/s as today | Unit tests; one live read |
-| AC-015 | REQ-019 | — | Gate on, a standalone instance configured with the key | The live suite runs and reports; off by default, it is skipped with its reason | — | Suite log |
+| AC-015 | REQ-019 | — | Gate off, and gate on without a configured instance | The suite is skipped with its reason. A run against a configured instance is FU-007 (DEC-011) | — | Suite log |
 | AC-011 | REQ-014 | — | Throughout | Both hackathon tags point at their original commits; the slides PDF and `eval/results/*` are reachable at the same paths; no rewritten history (every original commit is still an ancestor) | — | `git ls-remote`, `git merge-base --is-ancestor`, path checks |
 
 ## Relevant Scenarios And Journeys
@@ -190,6 +190,7 @@ None.
 | DEC-007 | Versioning and release | REQ-002, REQ-011 | — | Semantic versions in `package.json` and the release tag (the manifest has no version field), starting at `0.2.0` (the hackathon state was `0.1.0`). Tag `v<version>` → GitHub Actions: tests, `pack`, `validate` against a released AutoByteus AppImage, package file and SHA-256 as release assets | Solution Designer | Decided |
 | DEC-008 | Application id | Package path, listing id | — | `proofline`; listing id `autobyteus/proofline` | Solution Designer | Decided |
 | DEC-010 | Evidence decision (API/E2E round 1): how are the real-model criteria proven when no agent may handle the key? | AC-004, AC-005, AC-007 (real-key half), AC-008, AC-014, AC-015 | (a) owner check after delivery; (b) owner check before push; (c) wait for standalone configuration; (d) accept the stand-in for this round. Facts checked on 2026-12-03: no AutoByteus release carries install-from-a-file (newest is `v1.5.15-beta.8`, cut before autobyteus-46 merged); devkit 0.1.1 has no `config` command | (d) for **this round only**: the loopback Token Factory stand-in on a node built from the workspace main, with real UniProt, Open Targets, PubMed and PMC, counts as round evidence. The criteria are recorded `Accepted Unverified Risk (DEC-010)`, not Passed. The owner check is **required before the Task closes**, because the Task's done-when asks for a real dossier with a verified quote and a chat answer. When Ryan's beta with autobyteus-46 exists, Ryan installs the released file on his node, enters the key himself, and runs KRAS / pancreatic cancer, one question and one full-text read; delivery records his result. AC-008 (keyed standalone) and AC-015 stay open on RSK-001 (autobyteus-39). If they are still unreleased at delivery, they become an explicit residual for the Project Task Manager, not a silent pass | Solution Designer (Ryan delegated: "You will decide"); Ryan informed | Decided |
+| DEC-011 | Is a keyed standalone run part of done? | AC-008, AC-015; the Task's done-when "a standalone start with its configuration" | Keep it (needs a devkit release with `config`), or not | Users use applications installed in AutoByteus from the catalog, with its setup page. "Standalone" means built in its own repository with the published SDK, not used standalone. The standalone host is a developer tool. Its keyless start is proven; the keyed run and the live suite against a configured instance become FU-007. "Normally, users will just use the application itself … The user will not use the standalone application itself. I'm just saying build it as a standalone application. Doesn't mean that it will be used as a standalone application." Asked whether the keyed standalone run should leave the done-when: "Yeah" (Ryan, 2026-12-04) | Ryan | Decided |
 
 ## Traceability
 
