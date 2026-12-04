@@ -1,0 +1,222 @@
+{
+  "startedAt": "2026-12-04T11:08:41.334Z",
+  "result": "Fail",
+  "platform": "linux-arm64",
+  "node": "v22.23.5",
+  "uid": 20391,
+  "checks": {
+    "R-05a": {
+      "result": "Pass",
+      "detail": "the file handed to the node has the SHA-256 its release asset lists (28b6f98ccea2f598…)"
+    },
+    "R-05b": {
+      "result": "Pass",
+      "detail": "the warning names the file and nothing is installed before the owner agrees: \"AutoByteus has not checked this application proofline-0.2.1.tar.gz is not from the list of applications. An application runs on this node an\""
+    },
+    "R-05c": {
+      "result": "Pass",
+      "detail": "Install puts Proofline in Applications (packageId application-file:proofline); the row names the file: \"proofline File From proofline-0.2.1.tar.gz Remove\""
+    },
+    "R-05d": {
+      "result": "Pass",
+      "detail": "the Applications list shows the Proofline card with its description (screenshot API-05-applications-list.png)"
+    },
+    "R-06a": {
+      "result": "Pass",
+      "detail": "the setup page shows the three fields: the key (required, not set), the model (default nvidia/nemotron-3-super-120b-a12b), the NCBI key (optional, not set)"
+    },
+    "R-06b": {
+      "result": "Pass",
+      "detail": "before the key is set the host refuses to open the application and names the key: \"Check the settings before opening the app Nebius Token Factory API key is not set. Enter application\""
+    },
+    "R-06c": {
+      "result": "Pass",
+      "detail": "after Save the setup page shows the key only as \"Set\" (no input, the value is not in the page)"
+    },
+    "R-06d": {
+      "result": "Pass",
+      "detail": "with the key saved, the host lets the owner enter the application"
+    },
+    "R-06c2": {
+      "result": "Pass",
+      "detail": "the vault (secret_entries of the node's database) holds 1 entry after the key was saved: [\"app-config.<uuid>\"]"
+    },
+    "R-07a": {
+      "result": "Pass",
+      "detail": "the host frame is sandboxed: sandbox=\"allow-scripts allow-forms allow-modals\" (no same-origin, no popups)"
+    },
+    "R-07b": {
+      "result": "Pass",
+      "detail": "inside the frame the security origin is opaque (window.origin is \"null\"; location.origin only echoes the URL), storage/cookie/top access are refused (SecurityError, SecurityError, SecurityError, SecurityError), window.open is blocked (null), and the page still works"
+    },
+    "N-01": {
+      "result": "Pass",
+      "detail": "in the node's real frame self.origin is \"null\" (the page's one test for \"links cannot open here\") while location.origin only echoes the URL (http://127.0.0.1:39461)"
+    },
+    "N-02": {
+      "result": "Pass",
+      "detail": "AC-003: the frame's sandbox attribute is still \"allow-scripts allow-forms allow-modals\" (no popups, no same-origin); the page's document answers with CSP [\"sandbox allow-scripts allow-forms allow-modals\"]; the package adds no CSP meta tag (0)"
+    },
+    "N-03": {
+      "result": "Pass",
+      "detail": "the node notice is shown on the first screen under the hero notice, with the exact sentence: {\"hidden\":false,\"display\":\"block\",\"text\":\"Links can't open from inside AutoByteus: use Copy link and paste it into your browser.\",\"height\":20}; the hero notice is unchanged: \"A research aid, not medical advice. Public data only, so nev\"…"
+    },
+    "R-07c": {
+      "result": "Pass",
+      "detail": "a saved example opens with 21 claims in 6 sections and makes no model call"
+    },
+    "N-04": {
+      "result": "Pass",
+      "detail": "inside the node no source is a link: 21 claim titles and 27 entries of the sources list are plain text (no pointer, no underline, no arrow), each with its URL as text; 0 a[target] in the page; every Copy link button reads [\"Copy link\"]"
+    },
+    "N-05": {
+      "result": "Pass",
+      "detail": "48 real clicks on source titles (claims and the list): no popup or window opened (0), no navigation (the frame's address is unchanged), 0 click errors"
+    },
+    "N-06": {
+      "result": "Pass",
+      "detail": "AC-001: a real click on Copy link puts the source URL on the system clipboard (read from the display): claim \"https://pubmed.ncbi.nlm.nih.gov/38686056/\" = its URL true, list entry true; the button says \"Copied\" and returns to \"Copy link\""
+    },
+    "N-07": {
+      "result": "Pass",
+      "detail": "the node notice is shown under the results notice, exact sentence \"Links can't open from inside AutoByteus:\"…; the results notice is unchanged: \"A research aid, not medical advice. Public data on\"…"
+    },
+    "R-07d": {
+      "result": "Pass",
+      "detail": "the evaluation view opens in the frame (6702 characters of text)"
+    },
+    "R-08a": {
+      "result": "Pass",
+      "detail": "while the run is in progress the page shows 4 research steps (UniProt, Open Targets, PubMed, ClinicalTrials.gov) and the button is disabled"
+    },
+    "R-08b": {
+      "result": "Pass",
+      "detail": "six sections, 19 claims of which 18 verified against real source text and 1 flagged (the stand-in wrote one invented quote): \"✓ 18 of 19 claims verified\""
+    },
+    "R-08c": {
+      "result": "Pass",
+      "detail": "the metrics line shows time, cost and sources (sources = what the writer received: 17): \"nemotron-3-super-120b-a12b/1.6 s/$0.0014/7,321 in · 1,248 out tokens/4 tool calls/17 sources\""
+    },
+    "R-08d": {
+      "result": "Pass",
+      "detail": "the default model id is the one sent on every model request"
+    },
+    "R-08e": {
+      "result": "Pass",
+      "detail": "an unknown word ends in \"No data found\" and the writer is not called: \"No data foundNo data found for \\\"XYZZY1\\\": UniProt and Open Targets know no gene or protein \""
+    },
+    "R-08f": {
+      "result": "Pass",
+      "detail": "a model-service HTTP 500 (after the client's retries) ends in a clear error: \"Model service returned HTTP 500.\""
+    },
+    "R-08g": {
+      "result": "Pass",
+      "detail": "the next run works after the error (19 claims)"
+    },
+    "R-08h": {
+      "result": "Pass",
+      "detail": "with the model service stopped: \"The model service could not be reached.\""
+    },
+    "R-08i": {
+      "result": "Pass",
+      "detail": "closing the page during a run leaves the worker healthy: the next run gives 19 claims and the worker's stderr shows no unhandled error"
+    },
+    "R-09a": {
+      "result": "Pass",
+      "detail": "full text of open-access papers (real PMC) was read and embedded by the stand-in: \"Read 3 full papers (143 passages) · licence shown per paper\"; 3 papers listed with their licences; over the journey the stand-in received 3 passage-embedding requests holding 143 inputs for the 143 passages shown (3 of them in this dossier's own window: the worker reuses the papers it already embedded)"
+    },
+    "R-09b": {
+      "result": "Pass",
+      "detail": "the answer carries a checked quote (1 claim mark, 0 unverified) and the writer was given 8 full-text passages besides the abstracts: \"[stand-in] S13 answers: Targeting KRAS in pancreatic cancer.. Pancreatic cancer has a dismal… 1✓[stand-in] PubMed 38686056 (2024, Oncology research): Targeting KRAS in“Targeting KRAS in pancreatic cancer.. Pancreatic cancer has a dismal prognosis due”1PubMedTargeting KRAS in pancreatic cancer.https:\""
+    },
+    "R-09c": {
+      "result": "Pass",
+      "detail": "a question the sources cannot answer shows \"Not in the retrieved sources\" (the stand-in says notFound; the page, the command and the node carry it)"
+    },
+    "N-08": {
+      "result": "Pass",
+      "detail": "a real click on citation \"Source 1: PubMed 38686056 (2024, Oncolog\" moves to its claim card (ask-claim-1-1, focused, on screen: true); the card holds a plain title, the URL \"https://pubmed.ncbi.nlm.nih.gov/38686056/\" and Copy link, and the copy reached the clipboard (true); the address, hash and windows are unchanged"
+    }
+  },
+  "observations": {
+    "stand-in": {
+      "port": 43659
+    },
+    "shell": {
+      "hasElectronApi": true,
+      "origin": "file://"
+    },
+    "R-07-isolation": {
+      "iframeAttrs": {
+        "sandbox": "allow-scripts allow-forms allow-modals",
+        "src": "http://127.0.0.1:39461/rest/application-pages/…/…/assets/ui/index.html?…=4&…=…&…=…%3A%3Aiframe-launch-1&…=file%3A%2F%2F"
+      },
+      "isolation": {
+        "windowOrigin": "null",
+        "locationOrigin": "http://127.0.0.1:39461",
+        "localStorage": "SecurityError",
+        "sessionStorage": "SecurityError",
+        "cookie": "SecurityError",
+        "topLocation": "SecurityError",
+        "popup": "blocked (null)",
+        "pageWorks": true
+      }
+    },
+    "N-01-frame-info": {
+      "iframeAttrs": {
+        "sandbox": "allow-scripts allow-forms allow-modals",
+        "src": "http://127.0.0.1:39461/rest/application-pages/…/…/assets/ui/index.html?…=4&…=…&…=…%3A%3Aiframe-launch-1&…=file%3A%2F%2F"
+      },
+      "frameDocs": [
+        {
+          "status": 200,
+          "csp": "sandbox allow-scripts allow-forms allow-modals"
+        },
+        {
+          "status": 200,
+          "csp": "sandbox allow-scripts allow-forms allow-modals"
+        },
+        {
+          "status": 200,
+          "csp": "sandbox allow-scripts allow-forms allow-modals"
+        },
+        {
+          "status": 200,
+          "csp": "sandbox allow-scripts allow-forms allow-modals"
+        }
+      ],
+      "frameInfo": {
+        "clipboardApi": "object",
+        "clipboardPolicy": true,
+        "metaCsp": 0,
+        "hasOpener": false
+      }
+    },
+    "N-04-colours": {
+      "body": "rgb(30, 41, 59)",
+      "titles": [
+        "rgb(30, 41, 59)"
+      ]
+    },
+    "N-06-clipboard": {
+      "claim": {
+        "label": "Copied",
+        "equal": true,
+        "marker": "proofline-probe-marker"
+      },
+      "list": {
+        "label": "Copied",
+        "equal": true
+      },
+      "labelBack": "Copy link"
+    },
+    "R-08-worker-log": {
+      "stderrLines": 1,
+      "preloadMarker": true
+    }
+  },
+  "softFailures": [],
+  "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#ft-list li .copy').first()\n    - locator resolved to <button class=\"copy\" type=\"button\" title=\"Copy this link\" aria-label=\"Copy the link https://pmc.ncbi.nlm.nih.gov/articles/PMC11055996/\">Copy link</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at copyReal (/home/autobyteus/workspace/.codex/worktrees/proofline-followups/tickets/in-progress/proofline-followups/probes/api-59-node-probe.mjs:94:16)\n    at async file:///home/autobyteus/workspace/.codex/worktrees/proofline-followups/tickets/in-progress/proofline-followups/probes/api-59-node-probe.mjs:468:37",
+  "stop": true,
+  "finishedAt": "2026-12-04T11:10:05.448Z"
+}

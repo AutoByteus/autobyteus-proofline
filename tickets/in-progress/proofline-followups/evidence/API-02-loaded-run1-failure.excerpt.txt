@@ -1,0 +1,44 @@
+# API-02 excerpt: the failing test of loaded run 1 (full log: /tmp/a59/sl/logs/load-1.log, not kept; the run's summary line is in API-02-loaded-suite-runs.log)
+# command: taskset -c 2,3 npm test (4 busy loops pinned to CPUs 2,3, folder churn in TMPDIR) in a fresh clone of 19077b6; date 2026-12-04T10:27Z
+
+  duration_ms: 1300.0185
+  type: 'test'
+  ...
+# Subtest: a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left
+not ok 18 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left
+  ---
+  duration_ms: 3529.386835
+  type: 'test'
+  location: '/tmp/a59/sl/clone/test/browser-helper.test.js:138:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   15626
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 15626
+  operator: 'deepStrictEqual'
+  stack: |-
+    file:///tmp/a59/sl/clone/test/browser-helper.test.js:144:124
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async inPrivateTmp (file:///tmp/a59/sl/clone/test/browser-helper.test.js:60:16)
+    async TestContext.<anonymous> (file:///tmp/a59/sl/clone/test/browser-helper.test.js:140:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the run does not hang: a failed launch lets its test process end by itself, and the stand-in browser is gone
+ok 19 - the run does not hang: a failed launch lets its test process end by itself, and the stand-in browser is gone
+  ---
+
+# tests 123
+# pass 122
+# fail 1
+# skipped 0

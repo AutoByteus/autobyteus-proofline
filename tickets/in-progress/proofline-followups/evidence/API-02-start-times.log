@@ -1,0 +1,19 @@
+# API-02 (real browser start time through the test helper): api-59-start-times.sh, 12 starts per tree and load; base 136fbfa helper (no D-Bus switch, 30 s bound) and 19077b6 helper (D-Bus off, 45 s bound)
+# host: Linux aarch64, no D-Bus session in this container (the runner's D-Bus wait cannot be reproduced here); the numbers show the margin to the 45 s bound, not the runner's
+
+# command: probes/api-59-start-times.sh <tree> 12 base-burners0   (BURNERS=0 busy loops pinned to CPUs 2,3 with the run)
+# tree: base-burners0 ()   helper: 0 D-Bus line(s), start bound startTimeoutMs = 30000   env: Linux aarch64, node v22.23.5, Chromium 156.0.8078.73 b   date: 2026-12-04T10:39:18Z
+starts 12: min 265 ms, median 278 ms, max 339 ms; all: 265 267 271 272 273 275 278 278 281 282 298 339
+browsers left of this run: 0
+# command: probes/api-59-start-times.sh <tree> 12 head-burners0   (BURNERS=0 busy loops pinned to CPUs 2,3 with the run)
+# tree: head-burners0 (19077b6 feat(proofline) [implementation]: 0.2.1 follow-ups â)   helper: 2 D-Bus line(s), start bound startTimeoutMs = 45000   env: Linux aarch64, node v22.23.5, Chromium 156.0.8078.73 b   date: 2026-12-04T10:39:22Z
+starts 12: min 266 ms, median 276 ms, max 318 ms; all: 266 269 271 271 272 274 276 277 277 285 286 318
+browsers left of this run: 0
+# command: probes/api-59-start-times.sh <tree> 12 base-burners4   (BURNERS=4 busy loops pinned to CPUs 2,3 with the run)
+# tree: base-burners4 ()   helper: 0 D-Bus line(s), start bound startTimeoutMs = 30000   env: Linux aarch64, node v22.23.5, Chromium 156.0.8078.73 b   date: 2026-12-04T10:39:26Z
+starts 12: min 560 ms, median 624 ms, max 649 ms; all: 560 578 582 585 586 608 624 628 631 636 642 649
+browsers left of this run: 0
+# command: probes/api-59-start-times.sh <tree> 12 head-burners4   (BURNERS=4 busy loops pinned to CPUs 2,3 with the run)
+# tree: head-burners4 (19077b6 feat(proofline) [implementation]: 0.2.1 follow-ups â)   helper: 2 D-Bus line(s), start bound startTimeoutMs = 45000   env: Linux aarch64, node v22.23.5, Chromium 156.0.8078.73 b   date: 2026-12-04T10:39:34Z
+starts 12: min 574 ms, median 621 ms, max 651 ms; all: 574 584 597 598 609 619 621 626 629 645 646 651
+browsers left of this run: 0

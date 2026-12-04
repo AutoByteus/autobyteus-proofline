@@ -1,0 +1,75 @@
+OBS  stand-in: {"port":42257}
+OBS  shell: {"hasElectronApi":true,"origin":"file://"}
+PASS R-05a: the file handed to the node has the SHA-256 its release asset lists (28b6f98ccea2f598…)
+PASS R-05b: the warning names the file and nothing is installed before the owner agrees: "AutoByteus has not checked this application proofline-0.2.1.tar.gz is not from the list of applications. An application runs on this node an"
+PASS R-05c: Install puts Proofline in Applications (packageId application-file:proofline); the row names the file: "proofline File From proofline-0.2.1.tar.gz Remove"
+PASS R-05d: the Applications list shows the Proofline card with its description (screenshot API-05-applications-list.png)
+PASS R-06a: the setup page shows the three fields: the key (required, not set), the model (default nvidia/nemotron-3-super-120b-a12b), the NCBI key (optional, not set)
+PASS R-06b: before the key is set the host refuses to open the application and names the key: "Check the settings before opening the app Nebius Token Factory API key is not set. Enter application"
+PASS R-06c: after Save the setup page shows the key only as "Set" (no input, the value is not in the page)
+PASS R-06d: with the key saved, the host lets the owner enter the application
+PASS R-06c2: the vault (secret_entries of the node's database) holds 1 entry after the key was saved: ["app-config.<uuid>"]
+(node:42150) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+OBS  R-07-isolation: {"iframeAttrs":{"sandbox":"allow-scripts allow-forms allow-modals","src":"http://127.0.0.1:32841/rest/application-pages/…/…/assets/ui/index.html?…=4&…=…&…=…%3A%3Aiframe-launch-1&…=file%3A%2F%2F"},"isolation":{"windowOrigin":"null","locationOrigin":"http://127.0.0.1:32841","localStorage":"SecurityErr
+PASS R-07a: the host frame is sandboxed: sandbox="allow-scripts allow-forms allow-modals" (no same-origin, no popups)
+PASS R-07b: inside the frame the security origin is opaque (window.origin is "null"; location.origin only echoes the URL), storage/cookie/top access are refused (SecurityError, SecurityError, SecurityError, SecurityError), window.open is blocked (null), and the page still works
+OBS  N-01-frame-info: {"iframeAttrs":{"sandbox":"allow-scripts allow-forms allow-modals","src":"http://127.0.0.1:32841/rest/application-pages/…/…/assets/ui/index.html?…=4&…=…&…=…%3A%3Aiframe-launch-1&…=file%3A%2F%2F"},"frameDocs":[{"status":200,"csp":"sandbox allow-scripts allow-forms allow-modals"}],"frameInfo":{"clipbo
+PASS N-01: in the node's real frame self.origin is "null" (the page's one test for "links cannot open here") while location.origin only echoes the URL (http://127.0.0.1:32841)
+PASS N-02: AC-003: the frame's sandbox attribute is still "allow-scripts allow-forms allow-modals" (no popups, no same-origin); the page's document answers with CSP ["sandbox allow-scripts allow-forms allow-modals"]; the package adds no CSP meta tag (0)
+PASS N-03: the node notice is shown on the first screen under the hero notice, with the exact sentence: {"hidden":false,"display":"block","text":"Links can't open from inside AutoByteus: use Copy link and paste it into your browser.","height":20}; the hero notice is unchanged: "A research aid, not medical advice. Public data only, so nev"…
+PASS R-07c: a saved example opens with 21 claims in 6 sections and makes no model call
+OBS  N-04-colours: {"body":"rgb(30, 41, 59)","titles":["rgb(30, 41, 59)"]}
+PASS N-04: inside the node no source is a link: 21 claim titles and 27 entries of the sources list are plain text (no pointer, no underline, no arrow), each with its URL as text; 0 a[target] in the page; every Copy link button reads ["Copy link"]
+PASS N-05: 48 real clicks on source titles (claims and the list): no popup or window opened (0), no navigation (the frame's address is unchanged), 0 click errors
+OBS  N-06-clipboard: {"claim":{"label":"Copied","equal":true,"marker":"proofline-probe-marker"},"list":{"label":"Copied","equal":true},"labelBack":"Copy link"}
+PASS N-06: AC-001: a real click on Copy link puts the source URL on the system clipboard (read from the display): claim "https://pubmed.ncbi.nlm.nih.gov/38686056/" = its URL true, list entry true; the button says "Copied" and returns to "Copy link"
+PASS N-07: the node notice is shown under the results notice, exact sentence "Links can't open from inside AutoByteus:"…; the results notice is unchanged: "A research aid, not medical advice. Public data on"…
+PASS R-07d: the evaluation view opens in the frame (6702 characters of text)
+PASS R-08a: while the run is in progress the page shows 4 research steps (UniProt, Open Targets, PubMed, ClinicalTrials.gov) and the button is disabled
+PASS R-08b: six sections, 19 claims of which 18 verified against real source text and 1 flagged (the stand-in wrote one invented quote): "✓ 18 of 19 claims verified"
+PASS R-08c: the metrics line shows time, cost and sources (sources = what the writer received: 17): "nemotron-3-super-120b-a12b/1.7 s/$0.0014/7,321 in · 1,271 out tokens/4 tool calls/17 sources"
+PASS R-08d: the default model id is the one sent on every model request
+OBS  R-08-worker-log: {"stderrLines":1,"preloadMarker":true}
+PASS R-08e: an unknown word ends in "No data found" and the writer is not called: "No data foundNo data found for \"XYZZY1\": UniProt and Open Targets know no gene or protein "
+PASS R-08f: a model-service HTTP 500 (after the client's retries) ends in a clear error: "Model service returned HTTP 500."
+PASS R-08g: the next run works after the error (19 claims)
+PASS R-08h: with the model service stopped: "The model service could not be reached."
+PASS R-08i: closing the page during a run leaves the worker healthy: the next run gives 19 claims and the worker's stderr shows no unhandled error
+PASS R-09a: full text of open-access papers (real PMC) was read and embedded by the stand-in: "Read 3 full papers (143 passages) · licence shown per paper"; 3 papers listed with their licences; over the journey the stand-in received 5 passage-embedding requests holding 223 inputs for the 143 passages shown (5 of them in this dossier's own window: the worker reuses the papers it already embedded)
+PASS R-09b: the answer carries a checked quote (1 claim mark, 0 unverified) and the writer was given 8 full-text passages besides the abstracts: "[stand-in] S13 answers: Targeting KRAS in pancreatic cancer.. Pancreatic cancer has a dismal… 1✓[stand-in] PubMed 38686056 (2024, Oncology research): Targeting KRAS in“Targeting KRAS in pancreatic cancer.. Pancreatic cancer has a dismal prognosis due”1PubMedTargeting KRAS in pancreatic cancer.https:"
+PASS R-09c: a question the sources cannot answer shows "Not in the retrieved sources" (the stand-in says notFound; the page, the command and the node carry it)
+PASS N-08: a real click on citation "Source 1: PubMed 38686056 (2024, Oncolog" moves to its claim card (ask-claim-1-1, focused, on screen: true); the card holds a plain title, the URL "https://pubmed.ncbi.nlm.nih.gov/38686056/" and Copy link, and the copy reached the clipboard (true); the address, hash and windows are unchanged
+PASS N-09: 3 full-text papers: each a plain title with its URL text and Copy link (no link), and the first one's copy reached the clipboard: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11055996/"
+OBS  N-10-first-card-before-the-click: {"aboveThePanel":true,"belowThePanel":false,"scrollTop":408}
+PASS N-10: two answers in one thread keep their own claim cards (ask-claim-1-1, ask-claim-2-1); a citation of the second answer leads to ask-claim-2-1, and one of the first answer (its card was above the panel) brings its card into the panel (true)
+OBS  R-10-status-delay-ms: {"afterFrameReady":2}
+PASS R-10a: after the owner sets stand-in/other-model, the page names that model where the hackathon page named Nemotron: ["other-model on Nebius Token Factory","other-model on Nebius Token Factory"]
+PASS R-10b: the model sent on every request is stand-in/other-model (3 requests) and the run's text names it: notes [], metrics "other-model/1.3 s/$0.0025/7,321 in · 1,271 out tokens/4 tool calls/17 sources"
+PASS R-10c: with the default model set again the shipped Nemotron wording returns: ["NVIDIA Nemotron on Nebius Token Factory","Nemotron 3 Super on Nebius Token Factory"]
+OBS  R-06e-state: {"stateText":"Not set","issue":"Nebius Token Factory API key is not set.","reloadEnabled":false}
+PASS R-06e: Remove on the setup panel removes the vault entry (1 -> 0) and the panel says: state "Not set", "Nebius Token Factory API key is not set."
+PASS N-11: AC-004, AC-005: with the key removed while the page is open, a run is refused with "Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to run a dossier." and the setup note, hidden until then (hidden), is shown right after the refusal (true)
+PASS R-06f: with the key removed a run is refused with the message naming the setup page, no model request is made, the page does not hang: "Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to run a dossier." (setup note shown after the refusal: true)
+PASS R-07e: without a key the saved examples still work (21 claims)
+PASS N-12: AC-004: reading full text with no key says "tup page) to read full papers." and the question says "setup page) to ask a question." (each names its action, the code and the settings page are as before); the setup note is up (true)
+PASS R-07f: without a key the evaluation view still works (6702 characters of text)
+PASS R-06g: the key is entered again (the fake value): the panel shows Set and the vault holds one entry
+OBS  N-13-note-after-key-set-again: {"shownBeforeAnyRefusal":true}
+OBS  N-14-key-unreadable: {"entries":1,"error":"Proofline cannot read your key right now. Try again, or enter it again in the settings.","noteShown":true}
+PASS N-14: AC-004 (KEY_UNAVAILABLE): with the vault entry unreadable (the scratch node's own vault, restored right after) a run is refused with "Proofline cannot read your key right now. Try again, or enter it again in the settings." and reaches no model service; the setup note after it is shown (it was shown before)
+OBS  N-15-recovery-attempts: [{"attempt":1,"error":"Proofline cannot read your key right now. Try again, or enter it again in the settings.","reachedModelService":false,"claimsOnPage":21,"at":"2026-12-04T11:19:08.124Z"},{"attempt":2,"error":"Proofline cannot read your key right now. Try again, or enter it again in the settings.
+FAIL N-15: with the vault entry restored the very next run works (attempts: [["Proofline cannot read your key right now. Try again, or ente",false],["Proofline cannot read your key right now. Try again, or ente",false],["Proofline cannot read your key right now. Try again, or ente",false],["Proofline cannot read your key right now. Try again, or ente",false]])
+PASS R-06h: after a node restart the application is still installed and the key still shows as set
+PASS R-06i: the first run after the restart works on a new worker (worker pids before 42487, after 42487,43434): 19 claims
+PASS R-11a: the stand-in received 40 requests and the Authorization header carried exactly the fake key on every one
+PASS R-11b: the key was in no request body, no URL and no other header of any request that reached the stand-in
+OBS  R-11-renderer-key-hits: {"requestsSeen":175,"frameRequests":69,"wsFrames":166,"hits":["PUT /rest/applications/…/configuration"]}
+PASS R-11c: in everything the renderer sent to the node (175 requests, 166 WebSocket frames) the fake key is only in the owner's own configuration saves, PUT /rest/applications/<id>/configuration (2 request(s): the first entry and the re-entry): ["PUT /rest/applications/…/configuration"]
+OBS  R-11-logs: {"scannedFiles":84,"filesWithKey":[]}
+PASS R-11d: the fake key is in none of the 84 files of the node's logs, the application's worker logs and the launcher's log
+PASS R-11e: the fake key is not in the package file (as a compressed archive; the unpacked package is searched by the key scan of API-03)
+OBS  R-11-data-root: {"scannedFiles":185,"filesHoldingTheKeyBytes":[]}
+PASS R-11f: the fake key's bytes appear in 0 of 185 files under the data root: [] (the vault's own store is the only place allowed)
+OBS  R-11-env-keys: ["APP_ENV","LOG_LEVEL","AUTOBYTEUS_SERVER_HOST","ENABLE_APPLICATIONS","NODE_OPTIONS","PROOFLINE_STAND_IN_URL","AUTOBYTEUS_APPLICATION_PACKAGE_ROOTS"]
+Fail: /tmp/a59-own/out/run/result.json
