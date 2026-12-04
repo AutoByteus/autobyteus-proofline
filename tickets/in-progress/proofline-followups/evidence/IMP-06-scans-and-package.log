@@ -1,0 +1,57 @@
+# IMP-06
+# command: key scan of the repository and of the built package; file names; what the built package contains
+# commit: 19077b67dafde4147b875920fa549ddc642d3baa (clean copy: git archive 19077b6, npm ci --include=dev)
+# environment: Linux 6.12.54-linuxkit aarch64; node v22.23.5; npm 10.9.9
+# date: 2026-12-04T10:14:06Z
+# note: the repository scan runs in the worktree at 19077b6 (it lists files with git, so it cannot run in a git-archive copy: the same limitation as autobyteus-50); the package scan runs in the clean copy's dist/. The version lives in package.json only (the package has no version field); it is checked by test/manifest.test.js (IMP-01)
+
+== node scripts/check-secrets.mjs --tree (worktree, HEAD 19077b6, changed files in the tree: 0)
+checked 492 repo files for key-shaped values
+no secret values found
+exit 0
+
+== key-shaped values in the built package (names of hits only)
+checked 16 package files; key-shaped values: 0
+
+== file names in the commit that Windows or macOS cannot check out (must print nothing between the markers)
+-- begin
+-- end
+
+== the built package (/tmp/proofline-clean-59/dist/importable-package)
+./applications/proofline/application.json
+./applications/proofline/backend/bundle.json
+./applications/proofline/backend/dist/entry.mjs
+./applications/proofline/ui/app.js
+./applications/proofline/ui/eval-dossiers.json
+./applications/proofline/ui/eval-results.json
+./applications/proofline/ui/eval-writers.json
+./applications/proofline/ui/examples/egfr-non-small-cell-lung-cancer.json
+./applications/proofline/ui/examples/index.json
+./applications/proofline/ui/examples/kras-pancreatic-cancer.json
+./applications/proofline/ui/examples/lrrk2-parkinson-disease.json
+./applications/proofline/ui/examples/pcsk9-hypercholesterolemia.json
+./applications/proofline/ui/index.html
+./applications/proofline/ui/logo.svg
+./applications/proofline/ui/style.css
+./README.md
+
+page files (ui/) carry the new texts:
+2 file(s)  Copy link
+2 file(s)  src-title
+3 file(s)  node-note
+1 file(s)  Links can't open from inside AutoByteus
+1 file(s)  ask-claim-
+
+backend bundle (backend/dist/entry.mjs) carries the message parts and the action names:
+1 line(s)  run a dossier
+1 line(s)  ask a question
+1 line(s)  read full papers
+1 line(s)  (the setup page) to
+1 line(s)  action: "ask"
+1 line(s)  action: "readFullText"
+1 line(s)  action: "run"
+
+old texts gone from the package (must be 0 files):
+0 file(s)  sourceLink
+0 file(s)  textContent: "Copy"
+0 file(s)  >Copy<

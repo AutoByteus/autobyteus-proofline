@@ -1,0 +1,84 @@
+# IMP-05
+# command: git diff 136fbfa 19077b6 over the paths the design leaves alone; the notices and the evaluation wording; the contract fields
+# commit: 19077b67dafde4147b875920fa549ddc642d3baa (clean copy: git archive 19077b6, npm ci --include=dev)
+# environment: Linux 6.12.54-linuxkit aarch64; node v22.23.5; npm 10.9.9
+# date: 2026-12-04T10:13:44Z
+# note: base = origin/main 136fbfa; run in the worktree (a git checkout) at commit 19077b6
+
+== files this ticket's code commit changed (git diff --stat 136fbfa 19077b6, source and test paths only)
+ DESIGN.md                    |   3 +-
+ README.md                    |   2 +-
+ TESTING.md                   |   6 +-
+ package-lock.json            |   4 +-
+ package.json                 |   2 +-
+ src/backend/commands.js      |   4 +-
+ src/backend/dossier-route.js |   2 +-
+ src/backend/errors.js        |  11 +++-
+ src/frontend/index.html      |   2 +
+ src/frontend/style.css       |   8 ++-
+ src/page/chat.js             |  26 ++++++--
+ src/page/dossier-view.js     |   4 +-
+ src/page/fulltext.js         |  23 ++++---
+ src/page/links.js            |  19 ++++--
+ src/page/live-run.js         |   7 ++-
+ src/page/main.js             |  19 ++----
+ src/page/run-view.js         |   4 +-
+ src/page/setup-status.js     |  20 ++++++
+ test/browser-helper.test.js  |  24 ++++++--
+ test/commands.test.js        |   5 +-
+ test/errors.test.js          |  14 +++++
+ test/helpers/browser.js      |   9 +--
+ test/manifest.test.js        |   4 +-
+ test/page.test.js            | 141 ++++++++++++++++++++++++++++++++++++++++---
+ test/page/harness-entry.js   |  14 ++++-
+ 25 files changed, 303 insertions(+), 74 deletions(-)
+
+== paths the design leaves alone: pipeline, sources, quote check, evaluation view, manifest, configuration, workflows, release files, the hackathon results and slides (must print only 'unchanged')
+unchanged  src/backend/agent.js
+unchanged  src/backend/tools.js
+unchanged  src/backend/verify.js
+unchanged  src/backend/ask.js
+unchanged  src/backend/input.js
+unchanged  src/backend/cost.js
+unchanged  src/backend/sources
+unchanged  src/backend/fulltext
+unchanged  src/backend/model-client.js
+unchanged  src/backend/settings.js
+unchanged  src/backend/event-sender.js
+unchanged  src/backend/index.js
+unchanged  src/shared
+unchanged  src/page/eval-view.js
+unchanged  src/page/examples.js
+unchanged  src/page/dom.js
+unchanged  src/page/state.js
+unchanged  src/page/progress.js
+unchanged  src/frontend/app.js
+unchanged  src/frontend/eval-dossiers.json
+unchanged  src/frontend/eval-results.json
+unchanged  src/frontend/eval-writers.json
+unchanged  src/frontend/examples
+unchanged  application.json
+unchanged  autobyteus-app.config.mjs
+unchanged  .github
+unchanged  eval
+unchanged  slides
+unchanged  RELEASE.md
+unchanged  scripts
+unchanged  LICENSE
+
+== src/frontend/index.html: only additions, and they are the two node-note lines (a change to an existing notice would show as a '-' line)
++      <p class="node-note" role="note" hidden>Links can't open from inside AutoByteus: use Copy link and paste it into your browser.</p>
++      <p class="node-note" role="note" hidden>Links can't open from inside AutoByteus: use Copy link and paste it into your browser.</p>
+
+== the notice sentences, as they stand at 19077b6 (counts per exact sentence)
+1  <- A research aid, not medical advice. Public data only, so never enter patient data. AI can be wrong: check the quotes.
+1  <- A research aid, not medical advice. Public data only; never enter patient data. AI can be wrong: check the quotes and open the sources.
+2  <- Links can't open from inside AutoByteus: use Copy link and paste it into your browser.
+
+== the contract: the error codes list in errors.js is unchanged (diff of the MESSAGES keys), and no new route, command or query
+same MESSAGES keys
+lines changed in src/backend/index.js (composition): 0
+
+== the sandbox: nothing in the page asks for more (isolation test, then a scan for the things it forbids)
+(nothing above = none present)
+target _blank only here: 19077b6:src/page/links.js:1

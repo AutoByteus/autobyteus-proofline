@@ -1,0 +1,15 @@
+# IMP-07
+# command: node node_modules/@autobyteus/application-devkit/dist/cli.js start --port 43187 --data-dir <scratch> (AUTOBYTEUS_INSTALLATION = the beta.10 engine), then node /tmp/proofline-evid59/standalone.mjs <clean copy> http://127.0.0.1:43187/
+# commit: 19077b67dafde4147b875920fa549ddc642d3baa (clean copy: git archive 19077b6, npm ci --include=dev)
+# environment: Linux 6.12.54-linuxkit aarch64; node v22.23.5; npm 10.9.9
+# date: 2026-12-04T10:14:59Z
+# note: the standalone host runs the devkit's own bundle of the page and the real backend with NO key saved (the devkit 0.1.1 has no configuration command, RSK-001): refusals only; no model or database call is made. Host started by PID and stopped by PID afterwards.
+
+form ready: true
+boot: {"origin":"http://127.0.0.1:43187","sameAsLocation":true,"setupNoteShown":true,"nodeNotesShown":0,"examples":4}
+run refused: {"error":"Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to run a dossier.","setupNoteShown":true,"button":"Build dossier"}
+example: {"claims":21,"titleLinks":21,"plainTitles":0,"urlTexts":21,"copyLabels":["Copy link"],"askBar":true}
+full text: {"ftStatus":"Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to read full papers."}
+question refused: {"note":"!Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to ask a question.","setupNoteShown":true}
+console problems: []
+port 43187 closed

@@ -1,0 +1,25 @@
+# IMP-03
+# command: env -u NODE_ENV npm run build; then npx autobyteus-app validate --package-root dist/importable-package --autobyteus /tmp/proofline-engine-b10/squashfs-root
+# commit: 19077b67dafde4147b875920fa549ddc642d3baa (clean copy: git archive 19077b6, npm ci --include=dev)
+# environment: Linux 6.12.54-linuxkit aarch64; node v22.23.5; npm 10.9.9
+# date: 2026-12-04T10:09:06Z
+# note: engine: AutoByteus 1.5.15-beta.10 AppImage (arm64), sha256 5baf851c… as in its release.json (verified below); the node checks of the update path are the delivery engineer's
+
+== sha256 of the engine file
+5baf851c550919bf51d794596f88693e6e743455a3d3c40fe2e5162746491511
+release.json says: "sha256":"5baf851c550919bf51d794596f88693e6e743455a3d3c40fe2e5162746491511"
+
+== npm run build
+
+> proofline@0.2.1 build
+> autobyteus-app pack
+
+Generated importable package at /tmp/proofline-clean-59/dist/importable-package
+Generated application root at /tmp/proofline-clean-59/dist/importable-package/applications/proofline
+build exit=0
+
+== validate
+Using AutoByteus 1.5.15-beta.10 at /tmp/proofline-engine-b10/squashfs-root
+AgentFactory (Singleton) initialized.
+Package is valid: /tmp/proofline-clean-59/dist/importable-package
+validate exit=0
