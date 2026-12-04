@@ -27,6 +27,6 @@ None (no prior API/E2E round). Failures found in this round: API-02b (pre-existi
 - Canonical artifacts and sections updated: `api-e2e-coverage-investigation.md` (Round 1 plan updates 1-8), `api-e2e-execution-coverage-report.md` (all sections), `api-e2e-test-progress.md` (rows), `follow-ups.md` (FU-003, FU-004, FU-005), `evidence/` (API-01..API-08 files), `probes/` (api-59-*)
 - Prior result and confidence (`N/A` for `API-REV-001`): N/A
 - Current result and confidence: `Pass`; overall final confidence 94.7%, no category below 90% (lowest: environment fidelity 92%); the 95% default target is not met by 0.3 points, and the remainder belongs to delivery's CI run list and to the user's real-model run
-- New or remaining failure IDs: FU-003 (pre-existing flake, not urgent); observations FU-004 and FU-005 (not urgent)
+- New or remaining failure IDs: FU-003 (pre-existing flake; marked urgent by the rule for a test that also fails on the base commit, sent to the Solution Designer); observations FU-004 and FU-005 (not urgent)
 - Recommended owner: delivery for the release, the listing PR, the update from 0.2.0 (AC-008), the CI run list (AC-006's CI half) and FU-007 (AC-010); the user (Ryan) for AC-009
 - Remaining risks, blocked evidence, or untested scope: the x64 engine step of `ci.yml` (run on arm64 here), the runner's D-Bus start margin, the real model's output, the catalog update, copying on macOS/Windows nodes, API-09 (not run)
