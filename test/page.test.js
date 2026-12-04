@@ -161,8 +161,21 @@ test('the rendered page', { skip, timeout: 120_000 }, async (t) => {
     assert.ok(await browser.waitFor("document.querySelectorAll('#ask-out .answer-card').length === 2 && !document.getElementById('ask-q').disabled"));
     const ids = await browser.evalJs("({ cards: [...document.querySelectorAll('#ask-out .claim')].map((c) => c.id), hrefs: [...document.querySelectorAll('#ask-out a.cite')].map((a) => a.getAttribute('href')) })");
     assert.deepEqual(ids, { cards: ['ask-claim-1-1', 'ask-claim-2-1'], hrefs: ['#ask-claim-1-1', '#ask-claim-2-1'] });
+    // a citation scrolls its claim card into view and focuses it: the first answer is pushed far above the second, so each click has to move the thread
+    const shown = (id) => `(() => { const c = document.getElementById('${id}'); const r = c.getBoundingClientRect(); const b = document.getElementById('ask-out').getBoundingClientRect(); return document.activeElement === c && r.top >= Math.max(b.top, 0) - 1 && r.bottom <= Math.min(b.bottom, innerHeight) + 1; })()`;
+    await browser.evalJs("document.querySelector('#ask-out .turn').style.marginBottom = '1600px'");
     await browser.evalJs("document.querySelectorAll('#ask-out a.cite')[1].click()");
-    assert.ok(await browser.waitFor("document.activeElement === document.getElementById('ask-claim-2-1')"), 'a citation in the second answer leads to the second answer\'s claim');
+    assert.ok(await browser.waitFor(shown('ask-claim-2-1')), 'a citation in the second answer leads to the second answer\'s claim, on screen');
+    await browser.evalJs("document.querySelectorAll('#ask-out a.cite')[0].click()");
+    assert.ok(await browser.waitFor(shown('ask-claim-1-1')), 'a citation in the first answer scrolls back up to its claim');
+    // an answer of two claims: citation 2 leads to claim 2 (with one claim per answer a wrong index cannot show)
+    await browser.evalJs('window.__claims = 2');
+    await askMore('Which drugs are in trials?');
+    assert.ok(await browser.waitFor("document.querySelectorAll('#ask-out .answer-card').length === 3 && !document.getElementById('ask-q').disabled"));
+    assert.deepEqual(await browser.evalJs("[...document.querySelectorAll('#ask-out .answer-card')[2].querySelectorAll('a.cite')].map((a) => [a.textContent, a.getAttribute('href')])"), [['1', '#ask-claim-3-1'], ['2', '#ask-claim-3-2']]);
+    await browser.evalJs("document.querySelectorAll('#ask-out .answer-card')[2].querySelectorAll('a.cite')[1].click()");
+    assert.ok(await browser.waitFor(shown('ask-claim-3-2')), 'citation 2 of an answer leads to its second claim');
+    assert.equal(await browser.evalJs("document.getElementById('ask-claim-3-2').querySelector('.cite-n').textContent"), '2', 'the card it leads to is numbered 2');
     const left = await browser.evalJs("({ opened: window.__opened.length, moved: location.href !== window.__start })");
     assert.deepEqual(left, { opened: 0, moved: false }, 'a citation opens nothing and leaves nothing');
   };
@@ -204,6 +217,7 @@ test('the rendered page', { skip, timeout: 120_000 }, async (t) => {
     assert.ok(await browser.waitFor("window.__copied !== null"));
     assert.equal(await browser.evalJs('window.__copied'), URLS.list[1], 'the copy button puts the source URL on the clipboard');
     assert.equal(await browser.evalJs("document.querySelectorAll('#source-list .copy')[1].textContent"), 'Copied');
+    assert.ok(await browser.waitFor("document.querySelectorAll('#source-list .copy')[1].textContent === 'Copy link'", 4000), 'the label returns to Copy link');
     await answerOnce();
     assert.deepEqual(await browser.evalJs("({ links: document.querySelectorAll('#ft-list a').length, titles: [...document.querySelectorAll('#ft-list .src-title')].map((t) => t.textContent), urls: [...document.querySelectorAll('#ft-list code')].map((c) => c.textContent), claimLinks: document.querySelectorAll('#ask-out a[target]').length })"), { links: 0, titles: ['PMC1 · Sotorasib in KRAS cancer'], urls: [URLS.paper], claimLinks: 0 });
     await followCitations();

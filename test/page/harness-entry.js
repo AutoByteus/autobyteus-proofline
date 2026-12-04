@@ -1,7 +1,7 @@
 // The real page modules with a scripted application client: no node, no network, no key. The scenario comes from ?s=...
 // It is bundled by test/page.test.js and driven in a headless browser.
 // A test can change what the client answers while the page is open: `window.__keyState` is the key state that `status` reports, and
-// `window.__refuse = { run | ask | readFullText: <code> }` makes that action refuse with the backend's own message for the code.
+// `window.__refuse = { run | ask | readFullText: <code> }` makes that action refuse with the backend's own message for the code; `window.__claims` is the number of claims an answer has (default 1).
 import { ProoflineError, toProoflineError } from '../../src/backend/errors.js';
 import { startPage } from '../../src/page/main.js';
 
@@ -30,7 +30,7 @@ const stream = {
   othermodel: [['start', { runId: 'x', input, model: OTHER }]],
 };
 const papers = [{ id: 'PMC1', pmid: '12345', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1/', title: 'Sotorasib in KRAS cancer', licence: 'CC BY 4.0', provider: 'NCBI PMC', passages: 30 }];
-const answer = (found) => ({ ok: true, answer: 'KRAS inhibitors are approved.', notFound: false, claims: [claim('KRAS inhibitors are approved.', 'Signal transducer in the Ras-MAPK signaling pathway.')], fullText: { requested: 1, found }, metrics: { ms: 1500, costUsd: 0.001, tokens: 900 } });
+const answer = (found) => ({ ok: true, answer: 'KRAS inhibitors are approved.', notFound: false, claims: Array.from({ length: window.__claims ?? 1 }, (_, i) => claim(i ? 'A second claim.' : 'KRAS inhibitors are approved.', 'Signal transducer in the Ras-MAPK signaling pathway.')), fullText: { requested: 1, found }, metrics: { ms: 1500, costUsd: 0.001, tokens: 900 } });
 
 function connect(path) {
   const listeners = { message: [], error: [], close: [] };
