@@ -1,0 +1,23 @@
+# DEL-12: the repository checks on the final tree of delivery round DR-004 (2026-12-04, before the final commit)
+# Tree: ticket branch codex/autobyteus-application = origin/main f2b349b, plus the staged final commit (ticket moved to tickets/done/autobyteus-application/, delivery records, TESTING.md). Temporary working tree /tmp/ab50-dr004/wt; env: Linux aarch64, Node v22.23.5, npm 10.9.9, gitleaks 8.30.1.
+# Why these: RELEASE.md asks for the tree scan and the file-name checks before every push; npm test is RELEASE.md's check 1. No source, test, workflow or package file changed since the released tag, so no other check applies.
+== file names (RELEASE.md; each command must print nothing)
+(first: exit 1, 1 = no match)
+(second: printed nothing above)
+== node scripts/check-secrets.mjs --tree
+checked 484 repo files for key-shaped values
+no secret values found
+== gitleaks git --staged --redact
+5:09AM INF 0 commits scanned.
+5:09AM INF scanned ~45626 bytes (45.63 KB) in 197ms
+5:09AM INF no leaks found
+== npm ci --include=dev; npm test (full output in the run; summary lines)
+# tests 118
+# pass 118
+# fail 0
+# cancelled 0
+# skipped 0
+not ok lines: 0
+== rerun after the last edit of the records (tree scan and gitleaks again, same commands)
+checked 484 repo files for key-shaped values; no secret values found
+gitleaks: scanned ~47715 bytes (47.72 KB); no leaks found

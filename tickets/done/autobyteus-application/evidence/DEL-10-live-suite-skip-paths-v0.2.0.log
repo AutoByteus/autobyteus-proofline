@@ -1,0 +1,17 @@
+# DEL-10: the live suite's two skip paths, on the released tag (delivery round DR-004, 2026-12-04)
+# Why: DEC-011 (SR-005) narrowed AC-015 to the skip paths; the earlier evidence (IMP-08 on 5ccf526, API-16b) predates the browser helper's change, which the live test imports
+# Source: fresh shallow clone of https://github.com/AutoByteus/autobyteus-proofline at tag v0.2.0
+# Commit: b3a8f5ecdd5197202b426e78793b6990855f7061  (package.json version 0.2.0)
+# Commands: npm ci --include=dev; then npm run test:live with the gate off; then PROOFLINE_LIVE=1 npm run test:live without PROOFLINE_LIVE_URL. No key, no network call by the suite.
+== gate off: npm run test:live
+ok 1 - live Proofline, through its page # SKIP set PROOFLINE_LIVE=1 to run the live checks
+# tests 1
+# pass 0
+# fail 0
+# skipped 1
+== gate on, no URL: PROOFLINE_LIVE=1 npm run test:live
+ok 1 - live Proofline, through its page # SKIP set PROOFLINE_LIVE_URL to the page of a configured Proofline (its configuration must already hold the key)
+# tests 1
+# pass 0
+# fail 0
+# skipped 1

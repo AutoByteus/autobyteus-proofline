@@ -1,0 +1,16 @@
+# DEL-11: the listing pull request marked ready for review (delivery round DR-004, 2026-12-04 05:04 UTC)
+# Why: DEC-012 (Ryan) waived the owner's real-model check as a closing gate; the Solution Designer asked for the pull request to be marked ready. Merging, signing and 'Release the listing' stay with the maintainers.
+# Steps: gh pr ready 1 (ok); the body edit through 'gh pr edit' failed with a GraphQL projects-classic error, so the body was replaced through the REST API (gh api -X PATCH .../pulls/1 --input).
+## state after
+{"checks":[{"conclusion":"SUCCESS","name":"check"},{"conclusion":"SKIPPED","name":"release"}],"headRefName":"codex/autobyteus-50-proofline-listing","isDraft":false,"mergeable":"MERGEABLE","reviewDecision":"","state":"OPEN","url":"https://github.com/AutoByteus/autobyteus-applications/pull/1"}
+## body (the section that changed)
+## Ready for review
+
+What was verified, and what was not:
+
+- A package whose application files are byte-identical to the released `proofline-0.2.0.tar.gz` was installed from a file on an AutoByteus node built from the main branch, and run end to end: the Applications list, the setup page with the key in the vault, a dossier, a chat answer and a full-text read, against the real public sources (UniProt, Open Targets, PubMed, Europe PMC / PMC). A placeholder key was entered, not a real one; the evidence scans every log, file and request for it.
+- The model service in that run was a Token Factory-compatible stand-in. The real Token Factory model has not been run against this application. The owner accepted the stand-in evidence instead of running it himself (the ticket's decision DEC-012), and a real-model run on a released AutoByteus beta is recorded as a follow-up (FU-008) in the ticket.
+- Maintainer review, signing and "Release the listing" stay with the maintainers.
+
+Ticket: autobyteus-50 (Proofline as an installable AutoByteus application that also runs standalone).
+## the earlier section it replaced (heading only): 'Please do not merge or run "Release the listing" yet' (draft on purpose until the owner's check, DEC-010)
