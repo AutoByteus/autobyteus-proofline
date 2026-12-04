@@ -1,0 +1,35 @@
+# IMP-01
+# command: npm test (excerpt of IMP-01-npm-test.full.log: the lines that prove the result for this ticket)
+# commit: 19077b67dafde4147b875920fa549ddc642d3baa (clean copy: git archive 19077b6, npm ci --include=dev)
+# environment: Linux 6.12.54-linuxkit aarch64; node v22.23.5; npm 10.9.9
+# date: 2026-12-04T10:08:47Z
+
+ok 20 - the browser starts without D-Bus and with the rest of the environment; the test process's own environment is not changed
+# browser helper: started on attempt 2 of 3 after: attempt 1 of 3: the browser stopped before it answered on DevTools port 33039; the browser exited with status 9; its stderr: stand-in browser: the first start fails
+ok 21 - a first start that fails is retried and the second start is used
+ok 22 - a retry that recovers is reported in the run's output, with the reason the first start failed
+ok 28 - ask: a valid question is answered with its claims verified, and the result says how much full text it had
+ok 30 - ask: invalid input, no key, an unreachable model and a model error are results with a code, never an exception
+ok 32 - readFullText: reads the dossier's PubMed papers into the cache (C4), then ask finds them by id; read and of are reported (FU-012)
+ok 33 - readFullText: a dossier without PubMed papers is answered at once; invalid bodies, no key and a lost model service are results with a code
+ok 37 - no key saved: one KEY_NOT_SET error, then close; no model or database call is made
+ok 45 - a ProoflineError keeps its code and its message; a code has a default message
+ok 46 - a missing key says what it is needed for: one message per action, one code; the key being unavailable is one message for all
+ok 70 - the notices are kept word for word on the page
+ok 75 - the package: version 0.2.1, Apache-2.0, only the SDKs as runtime dependencies, the devkit as a dev dependency
+    ok 1 - a live run: progress, steps, the dossier with its verification, sources as text with a copy button, the metrics
+    ok 2 - the chat: full text read first ("Read N of M papers"), the answer with its verification, the call with paper ids
+    ok 5 - error events and a dropped connection: the message is shown, nothing half-built stays, the button comes back
+    ok 6 - no key saved: the setup hint shows (status query), the saved examples and the evaluation view work without a backend
+    ok 7 - CR-001: the default model keeps the shipped wording; another configured model is named in the trust strip, the footer and the run's first line
+    ok 8 - a page with its own origin: a source title is a link that opens the source, with its URL as text and Copy link beside it; no node notice
+    ok 9 - inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Copy link; the notice says how to open it; a citation leads to its claim
+    ok 10 - a key refusal names the refused action and brings the setup note up to date: a run, full text, a question; any other failure keeps its own text
+    ok 11 - FU-004: at 390 × 844 the notice shows together with the form, without scrolling
+ok 92 - the rendered page
+# tests 123
+# pass 123
+# fail 0
+# cancelled 0
+# skipped 0
+exit=0

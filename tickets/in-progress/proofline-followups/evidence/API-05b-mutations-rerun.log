@@ -1,0 +1,14 @@
+# command: probes/api-59-mutations.py /home/autobyteus/workspace/.codex/worktrees/proofline-followups 0d38a4d <scratch> 240
+# commit: 0d38a4d   environment: Linux aarch64, node v22.23.5, Chromium 156.0.8078.73 b   date: 2026-12-04T10:54:30Z   case: API-05
+baseline test/page.test.js: exit 0, tests 12, pass 12, fail 0, skipped 0, left running 0
+B5 | a citation click does not focus its claim card | src/page/chat.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 9 fail 3; failing: a page with its own origin: a source title is a link that opens the source, with its URL as text and Copy link; inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+B6 | a citation click does not scroll to its claim card | src/page/chat.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 9 fail 3; failing: a page with its own origin: a source title is a link that opens the source, with its URL as text and Copy link; inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+B11 | the label does not return to "Copy link" after "Copied" | src/page/links.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 10 fail 2; failing: inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+B23 | a claim card in an answer cannot take the focus | src/page/chat.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 9 fail 3; failing: a page with its own origin: a source title is a link that opens the source, with its URL as text and Copy link; inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+B24 | the claim cards of an answer are not marked as its cited cards: the citation points one card too far | src/page/chat.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 9 fail 3; failing: a page with its own origin: a source title is a link that opens the source, with its URL as text and Copy link; inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+== 5 of 5 mutations are caught; survivors: none; not run: none

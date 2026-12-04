@@ -30,7 +30,7 @@ Proofline has no other secret and no account of its own. It reads UniProt, Open 
 
 ## Use it
 
-Enter a target (and a disease) and choose **Build dossier**: the page shows the research steps live, then six sections of claims, each with its quote, source and ✓/!. Each source's URL is also shown as text with a copy button, because inside AutoByteus a page cannot open links itself. **Ask about this dossier** answers a question from the dossier's own sources and the open-access full text of up to 6 of its PubMed papers (NCBI PubMed Central first, Europe PMC as a fallback); every claim in an answer is checked the same way, and "Not in the retrieved sources." is the answer when they do not hold it. The four saved example dossiers open without a model call.
+Enter a target (and a disease) and choose **Build dossier**: the page shows the research steps live, then six sections of claims, each with its quote, source and ✓/!. Each source's URL is also shown as text with a **Copy link** button, because inside AutoByteus a page cannot open links itself: there a source's title is plain text, and you paste the copied link into your browser. Standalone, the title is a link too. **Ask about this dossier** answers a question from the dossier's own sources and the open-access full text of up to 6 of its PubMed papers (NCBI PubMed Central first, Europe PMC as a fallback); every claim in an answer is checked the same way, and "Not in the retrieved sources." is the answer when they do not hold it. The four saved example dossiers open without a model call.
 
 ## Run it standalone
 

@@ -1,0 +1,51 @@
+# IMP-04
+# command: node /tmp/proofline-evid59/shots.mjs <clean copy> <out>; node /tmp/proofline-evid59/focus.mjs <clean copy> <out> (the test harness page served as a standalone page and with the node's CSP sandbox header; desktop 1280x900 and mobile 390x844; the run, the sources, the chat, a citation click)
+# commit: 19077b67dafde4147b875920fa549ddc642d3baa (clean copy: git archive 19077b6, npm ci --include=dev)
+# environment: Linux 6.12.54-linuxkit aarch64; node v22.23.5; npm 10.9.9
+# date: 2026-12-04T10:15:15Z
+# note: the DOM report below is the script's own output; screenshots are IMP-04-*.png in this folder. A headless page is not 'focused' unless focus emulation is on, so the focus tint of a cited claim is read in focus.mjs (emulation on).
+
+== shots.mjs report (key: <variant>-<size>)
+{
+ "normal-desktop": {
+  "origin": "http://127.0.0.1:38753",
+  "vw": 1280,
+  "overflowX": false,
+  "anchorsTarget": 9,
+  "srcTitles": 0,
+  "nodeNotesShown": 0,
+  "focusId": "ask-claim-1-1"
+ },
+ "normal-mobile": {
+  "origin": "http://127.0.0.1:38753",
+  "vw": 390,
+  "overflowX": false,
+  "anchorsTarget": 9,
+  "srcTitles": 0,
+  "nodeNotesShown": 0,
+  "focusId": "ask-claim-1-1"
+ },
+ "node-desktop": {
+  "origin": "null",
+  "vw": 1280,
+  "overflowX": false,
+  "anchorsTarget": 1,
+  "srcTitles": 8,
+  "nodeNotesShown": 1,
+  "focusId": "ask-claim-1-1"
+ },
+ "node-mobile": {
+  "origin": "null",
+  "vw": 390,
+  "overflowX": false,
+  "anchorsTarget": 1,
+  "srcTitles": 8,
+  "nodeNotesShown": 1,
+  "focusId": "ask-claim-1-1"
+ }
+}
+browser console problems: []
+
+== focus.mjs report (the cited claim card under focus emulation)
+hasFocus before: true
+{"hasFocus":true,"active":"ask-claim-1-1","matches":true,"bg":"rgb(230, 244, 241)","radius":"8px"}

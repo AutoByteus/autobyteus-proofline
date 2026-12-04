@@ -1,0 +1,42 @@
+# API/E2E Test Progress
+
+Your own progress log while tests run. The conversation can be compacted in the middle of a run, and afterwards you may not remember which cases already ran, which one was running, or how they ended. This file tells you. Read it first whenever you pick the run back up, or are unsure what has already run.
+
+- Write a `Started` row right before a case begins and a `Completed` row with its result right after it ends, before the next case starts. During a long case, add `Checkpoint` rows.
+- Only add rows; never change earlier ones.
+- Keep it to progress. What a case ran, its evidence and what it proves go into the execution report's Cases table when the case completes.
+
+- Execution coverage report: `api-e2e-execution-coverage-report.md` (same folder)
+- Planned cases: the coverage investigation's Planned Cases (`api-e2e-coverage-investigation.md`, same case IDs)
+
+| Time | Case ID | Event (`Started`/`Checkpoint`/`Completed`) | Result (`Pass`/`Fail`/`Blocked`/`Not Tested`) | Note (what is running and where, what to do next) |
+| --- | --- | --- | --- | --- |
+| 2026-12-04T10:22:35Z | — | Checkpoint | — | Round 1 begins (autobyteus-59, commit 19077b6 code + 091f8bc docs). Package read; investigation being written. Helper: /root/.autobyteus-e2e/a50/plog59.sh <case> <event> <result> <note>. Scratch: /tmp/a59 (short TMPDIR), node user UID 20391 (own folder /tmp/a59-own), Xvnc :187 via /root/.autobyteus-e2e/a50/session.sh (OWN to be set to /tmp/a59-own). |
+| 2026-12-04T10:26:01Z | API-01 | Started | — | fresh clone /tmp/a59/sr, npm ci, npm test x5 quiet; log /tmp/a59/api-01.log (background) |
+| 2026-12-04T10:27:28Z | API-01 | Completed | Pass | 5 quiet runs in a fresh clone of 19077b6: each tests 123 pass 123 fail 0 skipped 0, ~12 s, exactly one '# browser helper:' line (the helper's own stand-in); evidence API-01-quiet-suite-runs.log |
+| 2026-12-04T10:27:28Z | API-02 | Started | — | 3 runs pinned to 2 CPUs with 4 busy loops + folder churn, /tmp/a59/sl; log /tmp/a59/api-02.log |
+| 2026-12-04T10:30:32Z | API-02 | Checkpoint | Fail | loaded runs: 1 of 3 failed: test/browser-helper.test.js 'a browser that ignores SIGTERM…' groupMembers(pid) not empty right after SIGKILL (line 144). Investigating frequency on 19077b6 vs base 136fbfa with api-59-flake-under-load.sh |
+| 2026-12-04T10:42:44Z | API-02 | Completed | Fail | whole suite pinned to 2 CPUs + 4 busy loops: 1 of 3 runs red on ONE test (helper 'ignores SIGTERM', group member still running <=13 ms after SIGKILL). Pre-existing: base 136fbfa fails it 9/30 vs head 7/30 (4 burners); 0/30 quiet. Real browser starts 0.3-0.65 s (bound 45 s). Recorded as FU-003 (not urgent), classified pre-existing/out of this ticket. Evidence API-02-*. |
+| 2026-12-04T10:42:49Z | API-03 | Started | — | ci.yml verify steps in a fresh clone at /tmp/a59/ci with the beta.8 arm64 AppImage standing in for linux-x64; log /tmp/a59/api-03.log |
+| 2026-12-04T10:43:28Z | API-03 | Completed | Pass | ci.yml verify steps in a fresh clone: install, npm test 123/123 skipped 0, key scan clean, build, validate Package is valid (beta.8 arm64 stand-in; also beta.10); npm ls registry-only, lockfile 0 workspace/file links. Evidence API-03-ci-verify-steps.log |
+| 2026-12-04T10:43:28Z | API-04 | Started | — | release.yml release steps for 0.2.1 in fresh clones S1..S5; artifact dir /tmp/a59-own/in; log /tmp/a59/api-04.log |
+| 2026-12-04T10:44:01Z | API-04 | Completed | Pass | release.yml steps on 0.2.1 in fresh clones: S1 v0.2.1 ok (tarball 108115 B, sha256 28b6f98c..., 0/0 owners, only README + applications, gh release create with 2 assets, no --prerelease); S2 wrong tag fails, S3 stray file fails, S4 no README fails, S5 0.3.0-beta.1 --prerelease. Evidence API-04-release-steps.log; package kept at /tmp/a59-own/in |
+| 2026-12-04T10:44:45Z | API-05 | Started | — | mutation check B1..B25 (own set) on a scratch clone /tmp/a59/mu; log /tmp/a59/api-05.log (background); helper mutations H1..H17 to follow |
+| 2026-12-04T10:53:00Z | API-05 | Checkpoint | — | B1..B25: 19 caught; survivors B6 (citation scroll), B11 (label returns), B12 (hasOwn), B17/B18 (extra status read on non-key failure), B24 (citation index; harness answer has 1 claim). Judging: add 2 small page-test assertions (B6, B11); B12/B17/B18 equivalent for the requirement; B24 covered on the node (multi-claim answer). Evidence API-05-mutations.log |
+| 2026-12-04T10:54:24Z | API-05 | Checkpoint | — | durable tests strengthened and committed locally (0d38a4d): page.test.js +assertions (citation scroll up/down, label returns, two-claim citation index), harness-entry.js window.__claims. Next: API-05b rerun B6,B11,B24 (+B5,B23) against it |
+| 2026-12-04T10:54:28Z | API-05b | Started | — | B5,B6,B11,B23,B24 against 0d38a4d (strengthened tests); log /tmp/a59/api-05b.log |
+| 2026-12-04T10:57:43Z | API-05b | Completed | Pass | B5,B6,B11,B23,B24 all caught by the strengthened tests on 0d38a4d (B6, B11, B24 were survivors before). Evidence API-05b-mutations-rerun.log |
+| 2026-12-04T10:57:43Z | API-05h | Started | — | helper mutations H1..H17 on 0d38a4d; log /tmp/a59/api-05h.log |
+| 2026-12-04T11:06:38Z | API-05h | Completed | Pass | helper mutations H1..H17 on 0d38a4d: 17 of 17 caught; restored suite 12/12 green; tree clean. Evidence API-05h-helper-mutations.log |
+| 2026-12-04T11:06:38Z | API-01b | Started | — | 5 quiet whole-suite runs in a fresh clone of 0d38a4d (strengthened tests); log /tmp/a59/api-01b.log |
+| 2026-12-04T11:08:31Z | API-01b | Completed | Pass | 5 quiet runs in a fresh clone of 0d38a4d: each tests 123 pass 123 fail 0 skipped 0 (~18 s), one '# browser helper:' line each (the helper's stand-in). Evidence API-01b-quiet-suite-runs-0d38a4d.log |
+| 2026-12-04T11:08:40Z | API-06 | Started | — | node journey (regression R- checks) on beta.10 with proofline-0.2.1.tar.gz (sha 28b6f98c..., built from 19077b6 by the release steps); API-07 N- checks in the same run; user 20391, Xvnc :187, data /tmp/a59-own/data, out /tmp/a59-own/out/run; log /tmp/a59/api-06-07.log |
+| 2026-12-04T11:10:22Z | API-06 | Checkpoint | Fail | run 1 aborted at N-09 (probe defect: the full-text list is a closed <details>; the probe clicked a hidden button). Before it: R-05..R-09c and N-01..N-08 all PASS. Fixed the probe (open the details first); rerunning from a clean data root. Evidence API-06-aborted-run1.* |
+| 2026-12-04T11:10:28Z | API-06 | Started | — | run 2 of the node journey (probe fixed), clean data root /tmp/a59-own/data; log /tmp/a59/api-06-07b.log |
+| 2026-12-04T11:12:55Z | API-06 | Checkpoint | Fail | run 2 aborted at the old probe's R-07f click (the chat backdrop my N-12 left open intercepted it): probe defect; N-01..N-12 and R-05..R-09 PASS in that run. Fixed (close the chat), status-read waits added; run 3 from a clean data root; log /tmp/a59/api-06-07c.log. Evidence API-06-aborted-run2.log |
+| 2026-12-04T11:24:35Z | API-06 | Completed | Pass | node journey run 5 (final): 57 PASS, 0 FAIL: R- checks (autobyteus-50 journey) and N-01..N-16. N-15 (restore in DB) learned: the node's vault latches CORRUPT after one undecryptable read until restart (platform), so recovery check redefined to refusals-until-restart + N-16 after restart. Evidence API-06-07-node-journey.* + screenshots; earlier runs kept: aborted-run1/2, run3 N-15 first fail, run4 diagnostic |
+| 2026-12-04T11:24:35Z | API-08 | Started | - | standalone host (devkit cli.js start on beta.10 engine), no key |
+| 2026-12-04T11:25:11Z | API-08 | Completed | Pass | standalone host: 7 of 7 checks (own origin, links with target/noopener, real click opens a new tab with no opener, Copy link clipboard, 3 refusals name their action, setup note up, no console problems). Host stopped by PID. Evidence API-08-standalone.log + 2 screenshots |
+| 2026-12-04T11:29:54Z | API-09 | Completed | Not Tested | optional rehearsal not run: manifest and settings.js identical to 0.2.0 (git diff empty), persisted data Not Affected, a file install is not the catalog update; AC-008 stays with delivery |
+| 2026-12-04T11:29:54Z | - | Checkpoint | - | all cases done: report written; scratch /tmp/a59 and /tmp/a59-own removed, standalone host and node stopped by PID; next: revision record, key scan, commit, handoff to /delivery_engineer |
+| 2026-12-04T11:31:33Z | API-02 | Checkpoint | - | FU-003 re-marked Urgent=Yes in follow-ups.md (ticket-scope.md: a test that also fails on the base commit); Solution Designer told its ID; earlier rows said not urgent (history kept) |

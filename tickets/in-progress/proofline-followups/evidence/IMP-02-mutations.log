@@ -1,0 +1,62 @@
+# IMP-02
+# command: /tmp/proofline-evid59/mutate.sh (one production line changed in a scratch copy of the commit, the test file run, the file restored and compared with the commit)
+# commit: 19077b67dafde4147b875920fa549ddc642d3baa (clean copy: git archive 19077b6, npm ci --include=dev)
+# environment: Linux 6.12.54-linuxkit aarch64; node v22.23.5; npm 10.9.9
+# date: 2026-12-04T10:09:24Z
+# note: the scratch copy is a git archive of 19077b6 with node_modules linked from the clean copy
+
+M1 | page believes links open inside a node | src/page/links.js | test exit=1 (caught) | restored
+      not ok 9 - inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Copy link; the notice says how 
+      not ok 1 - the rendered page
+M2 | node notice never shown | src/page/main.js | test exit=1 (caught) | restored
+      not ok 9 - inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Copy link; the notice says how 
+      not ok 1 - the rendered page
+M3 | button label back to Copy | src/page/links.js | test exit=1 (caught) | restored
+      not ok 8 - a page with its own origin: a source title is a link that opens the source, with its URL as text and Copy link beside it; no node notice
+      not ok 9 - inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Copy link; the notice says how 
+      not ok 1 - the rendered page
+M4 | citation click also navigates (no preventDefault) | src/page/chat.js | test exit=1 (caught) | restored
+      not ok 8 - a page with its own origin: a source title is a link that opens the source, with its URL as text and Copy link beside it; no node notice
+      not ok 9 - inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Copy link; the notice says how 
+      not ok 1 - the rendered page
+M5 | claim ids repeat across answers | src/page/chat.js | test exit=1 (caught) | restored
+      not ok 8 - a page with its own origin: a source title is a link that opens the source, with its URL as text and Copy link beside it; no node notice
+      not ok 9 - inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Copy link; the notice says how 
+      not ok 1 - the rendered page
+M6 | run refusal does not refresh the status | src/page/live-run.js | test exit=1 (caught) | restored
+      not ok 10 - a key refusal names the refused action and brings the setup note up to date: a run, full text, a question; any other failure keeps its own
+      not ok 1 - the rendered page
+M7 | full-text refusal does not refresh the status | src/page/fulltext.js | test exit=1 (caught) | restored
+      not ok 10 - a key refusal names the refused action and brings the setup note up to date: a run, full text, a question; any other failure keeps its own
+      not ok 1 - the rendered page
+M8 | question refusal does not refresh the status | src/page/chat.js | test exit=1 (caught) | restored
+      not ok 10 - a key refusal names the refused action and brings the setup note up to date: a run, full text, a question; any other failure keeps its own
+      not ok 1 - the rendered page
+M9 | full text hides the key message behind its fixed text | src/page/fulltext.js | test exit=1 (caught) | restored
+      not ok 10 - a key refusal names the refused action and brings the setup note up to date: a run, full text, a question; any other failure keeps its own
+      not ok 1 - the rendered page
+M10 | KEY_UNAVAILABLE not treated as a key refusal | src/page/setup-status.js | test exit=1 (caught) | restored
+      not ok 10 - a key refusal names the refused action and brings the setup note up to date: a run, full text, a question; any other failure keeps its own
+      not ok 1 - the rendered page
+M11 | ask names no action | src/backend/commands.js | test exit=1 (caught) | restored
+      not ok 3 - ask: invalid input, no key, an unreachable model and a model error are results with a code, never an exception
+M12 | readFullText names no action | src/backend/commands.js | test exit=1 (caught) | restored
+      not ok 6 - readFullText: a dossier without PubMed papers is answered at once; invalid bodies, no key and a lost model service are results with a code
+M13 | run names no action (default message is the run one: only errors.test sees it if the table changes) | src/backend/dossier-route.js | test exit=0 (NOT CAUGHT) | restored
+      
+M14 | ask message text changed | src/backend/errors.js | test exit=1 (caught) | restored
+      not ok 3 - ask: invalid input, no key, an unreachable model and a model error are results with a code, never an exception
+      not ok 9 - a missing key says what it is needed for: one message per action, one code; the key being unavailable is one message for all
+M15 | KEY_NOT_SET ignores the action | src/backend/errors.js | test exit=1 (caught) | restored
+      not ok 3 - ask: invalid input, no key, an unreachable model and a model error are results with a code, never an exception
+      not ok 6 - readFullText: a dossier without PubMed papers is answered at once; invalid bodies, no key and a lost model service are results with a code
+      not ok 9 - a missing key says what it is needed for: one message per action, one code; the key being unavailable is one message for all
+M16 | browser starts with D-Bus | test/helpers/browser.js | test exit=1 (caught) | restored
+      not ok 8 - the browser starts without D-Bus and with the rest of the environment; the test process's own environment is not changed
+M17 | start bound back to 30 s (no test pins the number: expect NOT CAUGHT, see handoff) | test/helpers/browser.js | test exit=0 (NOT CAUGHT) | restored
+      
+
+== reading the table
+- 15 of 17 mutations are caught by the test file named for them; every file was restored and compared byte for byte with the commit ("restored").
+- M13 is an equivalent mutant: without `action` the message is the run message (the default of `new ProoflineError('KEY_NOT_SET')`, pinned by test/errors.test.js), so dropping `action: 'run'` in dossier-route.js changes no output. The route passes it so that each caller names its action; the run message itself is pinned by test/dossier-route.test.js and, per action, by test/errors.test.js.
+- M17 is not caught on purpose: 45 000 ms is a bound for a slow runner, not behaviour; a test of the number would only repeat the constant. TESTING.md states it.

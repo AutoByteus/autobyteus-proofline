@@ -1,0 +1,210 @@
+# API-02 (flake rate of one helper test under load): api-59-flake-under-load.sh, test name pattern 'ignores SIGTERM' of test/browser-helper.test.js; four runs of the script, one per tree and load
+# date: 2026-12-04T10:30Z..10:38Z; commit under test 19077b6 (fresh clone with npm ci --include=dev) and base 136fbfa (git archive, node_modules of the clone)
+
+######## /tmp/a59/flake-head-0.log
+# command: probes/api-59-flake-under-load.sh <dir> 30 'ignores SIGTERM' head-19077b6-no-burners
+# tree: 19077b6 feat(proofline) [implementation]: 0.2.1 follow-ups — source links in a node, key messages per action, browser start (IR-001, autobyteus-59)   environment: Linux aarch64, node v22.23.5, 10 CPUs   date: 2026-12-04T10:34:47Z
+RESULT head-19077b6-no-burners: 0 of 30 runs failed
+
+######## /tmp/a59/flake-head-2.log
+# command: probes/api-59-flake-under-load.sh <dir> 30 'ignores SIGTERM' head-19077b6-2-burners
+# tree: 19077b6 feat(proofline) [implementation]: 0.2.1 follow-ups — source links in a node, key messages per action, browser start (IR-001, autobyteus-59)   environment: Linux aarch64, node v22.23.5, 10 CPUs   date: 2026-12-04T10:36:36Z
+   run 2: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   82406
+            + ]
+            - []
+          location: '/tmp/a59/sl/clone/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/sl/clone/test/browser-helper.test.js:144:124
+RESULT head-19077b6-2-burners: 1 of 30 runs failed
+
+######## /tmp/a59/flake-head.log
+# command: probes/api-59-flake-under-load.sh <dir> 30 'ignores SIGTERM' head-19077b6
+# tree: 19077b6 feat(proofline) [implementation]: 0.2.1 follow-ups — source links in a node, key messages per action, browser start (IR-001, autobyteus-59)   environment: Linux aarch64, node v22.23.5, 10 CPUs   date: 2026-12-04T10:30:34Z
+   run 3: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   77395
+            + ]
+            - []
+          location: '/tmp/a59/sl/clone/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/sl/clone/test/browser-helper.test.js:144:124
+   run 6: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   77927
+            + ]
+            - []
+          location: '/tmp/a59/sl/clone/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/sl/clone/test/browser-helper.test.js:144:124
+   run 7: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   78022
+            + ]
+            - []
+          location: '/tmp/a59/sl/clone/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/sl/clone/test/browser-helper.test.js:144:124
+   run 19: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   78737
+            + ]
+            - []
+          location: '/tmp/a59/sl/clone/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/sl/clone/test/browser-helper.test.js:144:124
+   run 23: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   79001
+            + ]
+            - []
+          location: '/tmp/a59/sl/clone/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/sl/clone/test/browser-helper.test.js:144:124
+   run 29: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   79307
+            + ]
+            - []
+          location: '/tmp/a59/sl/clone/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/sl/clone/test/browser-helper.test.js:144:124
+   run 30: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   79355
+            + ]
+            - []
+          location: '/tmp/a59/sl/clone/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/sl/clone/test/browser-helper.test.js:144:124
+RESULT head-19077b6: 7 of 30 runs failed
+
+######## /tmp/a59/flake-base.log
+# command: probes/api-59-flake-under-load.sh <dir> 30 'ignores SIGTERM' base-136fbfa
+# tree: /tmp/a59/base   environment: Linux aarch64, node v22.23.5, 10 CPUs   date: 2026-12-04T10:32:32Z
+   run 2: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   79517
+            + ]
+            - []
+          location: '/tmp/a59/base/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/base/test/browser-helper.test.js:144:124
+   run 5: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   79701
+            + ]
+            - []
+          location: '/tmp/a59/base/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/base/test/browser-helper.test.js:144:124
+   run 9: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   79946
+            + ]
+            - []
+          location: '/tmp/a59/base/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/base/test/browser-helper.test.js:144:124
+   run 14: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   80263
+            + ]
+            - []
+          location: '/tmp/a59/base/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/base/test/browser-helper.test.js:144:124
+   run 15: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   80309
+            + ]
+            - []
+          location: '/tmp/a59/base/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/base/test/browser-helper.test.js:144:124
+   run 17: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   80434
+            + ]
+            - []
+          location: '/tmp/a59/base/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/base/test/browser-helper.test.js:144:124
+   run 20: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   80615
+            + ]
+            - []
+          location: '/tmp/a59/base/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/base/test/browser-helper.test.js:144:124
+   run 23: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   80779
+            + ]
+            - []
+          location: '/tmp/a59/base/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/base/test/browser-helper.test.js:144:124
+   run 30: FAIL (exit 1): not ok 1 - a browser that ignores SIGTERM is ended with SIGKILL, and nothing of it is left 
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+            + [
+            +   81088
+            + ]
+            - []
+          location: '/tmp/a59/base/test/browser-helper.test.js:138:1'
+            file:///tmp/a59/base/test/browser-helper.test.js:144:124
+RESULT base-136fbfa: 9 of 30 runs failed
+

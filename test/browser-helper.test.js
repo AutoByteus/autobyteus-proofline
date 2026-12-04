@@ -160,14 +160,30 @@ try { await launchBrowser({ browser: ${JSON.stringify(hang.file)}, startTimeoutM
   for (const pid of hang.pids()) assert.equal(alive(pid), false, `the stand-in browser ${pid} is gone`);
 });
 
+test('the browser starts without D-Bus and with the rest of the environment; the test process\'s own environment is not changed', async () => {
+  const before = process.env.DBUS_SESSION_BUS_ADDRESS;
+  process.env.PBH_SENTINEL = 'kept';
+  const spy = standIn('env-spy', 'printenv DBUS_SESSION_BUS_ADDRESS > "$(dirname "$0")/dbus"\nprintenv PBH_SENTINEL > "$(dirname "$0")/sentinel"\nexit 9');
+  try {
+    await inPrivateTmp(async (tmp) => {
+      await assert.rejects(launchBrowser({ browser: spy.file, startTimeoutMs: 1000, attempts: 1 }), /Chromium did not start/);
+      assert.equal(readFileSync(join(spy.dir, 'dbus'), 'utf8'), 'disabled:\n', 'the browser is told there is no D-Bus session');
+      assert.equal(readFileSync(join(spy.dir, 'sentinel'), 'utf8'), 'kept\n', 'the rest of the environment reaches it');
+      assert.deepEqual(profiles(tmp), []);
+    });
+    assert.equal(process.env.DBUS_SESSION_BUS_ADDRESS, before, 'the test process keeps its own value');
+  } finally { delete process.env.PBH_SENTINEL; }
+});
+
 test('a first start that fails is retried and the second start is used', { skip: skipReal }, async () => {
   const flaky = standIn('flaky', `if [ ! -e "$0.second" ]; then touch "$0.second"; echo "stand-in browser: the first start fails" >&2; exit 9; fi\nexec "${real}" "$@"`);
   await inPrivateTmp(async (tmp) => {
-    const browser = await launchBrowser({ browser: flaky.file, startTimeoutMs: 20000, attempts: 2 });
+    // the first start is spent on purpose: the real browser keeps the start bound of a page test (the default), and a start to retry
+    const browser = await launchBrowser({ browser: flaky.file, attempts: 3 });
     try {
       assert.equal(flaky.pids().length, 2, 'the first start failed and the second one started the browser');
       assert.equal(browser.retriedAfter.length, 1, 'the recovered retry is reported on the returned object');
-      assert.match(browser.retriedAfter[0], /^attempt 1 of 2: the browser stopped before it answered on DevTools port \d+; the browser exited with status 9; its stderr: stand-in browser: the first start fails/);
+      assert.match(browser.retriedAfter[0], /^attempt 1 of 3: the browser stopped before it answered on DevTools port \d+; the browser exited with status 9; its stderr: stand-in browser: the first start fails/);
       assert.equal(await browser.evalJs('1 + 1'), 2, 'the browser from the second start works');
     } finally { await browser.close(); }
     assert.deepEqual(groupMembers(browser.pid), [], 'nothing of the browser is left after close()');
@@ -180,7 +196,7 @@ test('a retry that recovers is reported in the run\'s output, with the reason th
   await inPrivateTmp(async (tmp) => {
     const script = join(work, 'recovered-retry.mjs');
     writeFileSync(script, `import { launchBrowser } from ${JSON.stringify(HELPER)};
-const b = await launchBrowser({ browser: ${JSON.stringify(flaky.file)}, startTimeoutMs: 20000, attempts: 2 });
+const b = await launchBrowser({ browser: ${JSON.stringify(flaky.file)}, attempts: 3 });
 console.log('STARTED ' + (await b.evalJs('1 + 1')));
 await b.close();
 `);
@@ -188,7 +204,7 @@ await b.close();
     assert.equal(r.error, undefined, `the script ended by itself: ${r.error?.code}`);
     assert.equal(r.status, 0, r.stderr);
     assert.match(r.stdout, /^STARTED 2$/m);
-    assert.match(r.stderr, /^browser helper: started on attempt 2 of 2 after: attempt 1 of 2: .*exited with status 9; its stderr: stand-in browser: the first start fails$/m);
+    assert.match(r.stderr, /^browser helper: started on attempt 2 of 3 after: attempt 1 of 3: .*exited with status 9; its stderr: stand-in browser: the first start fails$/m);
     assert.deepEqual(profiles(tmp), []);
   });
 });

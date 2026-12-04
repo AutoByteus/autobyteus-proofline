@@ -1,0 +1,12 @@
+# API-08 — the devkit's standalone host (real page bundle, real backend, NO key), driven by a real Chromium (headless, --no-sandbox, route stand-in for the source sites)
+# Command: AUTOBYTEUS_INSTALLATION=<beta.10 engine> node node_modules/@autobyteus/application-devkit/dist/cli.js start --port 43391 --data-dir <scratch>  (clone at 19077b6, npm ci); then node probes/api-59-standalone.mjs http://127.0.0.1:43391/ <out>
+# Commit: 19077b6 (src/ identical at 0d38a4d). Environment: linux-arm64 container, node v22.23.5, chromium /usr/bin/chromium. Date: 2026-12-04. Host started and stopped by PID.
+# ---------------------------------------------------------------------------------------------
+PASS S-01: AC-002: the page has its own origin, the node notice is hidden (none, none), the two existing notices are unchanged, the setup note is shown (no key): {"own":true,"setupNote":true}
+PASS S-02: AC-001 (standalone): 21 claims, each title a link (target _blank, rel noopener noreferrer) to the URL shown beside it, no plain title, Copy link on every source
+PASS S-03: AC-001 (standalone): a real click on a source title opens "https://www.uniprot.org/uniprotkb/P00533/entry" in a new tab (the link's href), the new tab has no opener (true) and the page stays where it was
+PASS S-04: Copy link: label "Copied", clipboard "https://www.uniprot.org/uniprotkb/P00533/entry" = the URL shown (true), label back to "Copy link"
+PASS S-05: AC-004: a run with no key says "etup page) to run a dossier." (the real backend) and the setup note is up (true)
+PASS S-06: AC-004: full text says "page) to read full papers.", a question says "p page) to ask a question." (the real backend, no key); the setup note is up (true)
+PASS S-07: no console error or warning and no script exception: []
+RESULT Pass: 7 of 7 checks

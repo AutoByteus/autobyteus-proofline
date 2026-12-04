@@ -2,7 +2,7 @@
 import { $, el } from './dom.js';
 import { hideToc } from './dossier-view.js';
 import { hideAsk } from './chat.js';
-import { sourceLink, urlLine } from './links.js';
+import { sourceTitle, urlLine } from './links.js';
 import { stepQuery, stopProgress, TOOLS } from './progress.js';
 import { state } from './state.js';
 
@@ -73,7 +73,7 @@ export function renderSources(sources) {
   if (state.view) state.view.sources = sources;
   if (!sources.length) return;
   $('sources-title').textContent = `All ${sources.length} sources`;
-  $('source-list').replaceChildren(...sources.map((s) => el('li', {}, el('b', { textContent: s.id }), el('span', { className: 'src-item' }, sourceLink(s.url, s.title), urlLine(s.url)))));
+  $('source-list').replaceChildren(...sources.map((s) => el('li', {}, el('b', { textContent: s.id }), el('span', { className: 'src-item' }, sourceTitle(s.url, s.title), urlLine(s.url)))));
   $('sources').hidden = false;
 }
 

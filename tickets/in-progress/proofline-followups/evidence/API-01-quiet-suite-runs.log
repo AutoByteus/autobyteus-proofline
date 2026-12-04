@@ -1,0 +1,23 @@
+# command: probes/api-59-suite-runs.sh /home/autobyteus/workspace/.codex/worktrees/proofline-followups 19077b6 <scratch> 5 0
+# commit: 19077b6   environment: Linux aarch64, node v22.23.5, npm 10.9.9, Chromium 156.0.8078.73 b, 10 CPUs   date: 2026-12-04T10:26:01Z   cases: API-01, API-02
+clone head: 19077b6 feat(proofline) [implementation]: 0.2.1 follow-ups — source links in a node, key messages per action, browser start (IR-001, autobyteus-59); build output present: 0 entries
+== npm ci --include=dev in the fresh clone: ok
+== kind quiet: the run's own TMPDIR (/tmp/a59/sr/tmp), 5 runs in a row
+   run 1: exit 0; tests 123 pass 123 fail 0 skipped 0 duration_ms 11863.748797 ; wall 12 s; browser processes left: 0
+        # browser helper: started on attempt 2 of 3 after: attempt 1 of 3: the browser stopped before it answered on DevTools port 39449; the browser exited with status 9; its stderr: stand-in browser: the first start fails
+        # browser helper lines in this run: 1
+   run 2: exit 0; tests 123 pass 123 fail 0 skipped 0 duration_ms 11645.560589 ; wall 12 s; browser processes left: 0
+        # browser helper: started on attempt 2 of 3 after: attempt 1 of 3: the browser stopped before it answered on DevTools port 42159; the browser exited with status 9; its stderr: stand-in browser: the first start fails
+        # browser helper lines in this run: 1
+   run 3: exit 0; tests 123 pass 123 fail 0 skipped 0 duration_ms 11894.496547 ; wall 12 s; browser processes left: 0
+        # browser helper: started on attempt 2 of 3 after: attempt 1 of 3: the browser stopped before it answered on DevTools port 46573; the browser exited with status 9; its stderr: stand-in browser: the first start fails
+        # browser helper lines in this run: 1
+   run 4: exit 0; tests 123 pass 123 fail 0 skipped 0 duration_ms 12014.705422 ; wall 12 s; browser processes left: 0
+        # browser helper: started on attempt 2 of 3 after: attempt 1 of 3: the browser stopped before it answered on DevTools port 44919; the browser exited with status 9; its stderr: stand-in browser: the first start fails
+        # browser helper lines in this run: 1
+   run 5: exit 0; tests 123 pass 123 fail 0 skipped 0 duration_ms 12069.852964 ; wall 12 s; browser processes left: 0
+        # browser helper: started on attempt 2 of 3 after: attempt 1 of 3: the browser stopped before it answered on DevTools port 38107; the browser exited with status 9; its stderr: stand-in browser: the first start fails
+        # browser helper lines in this run: 1
+== all helper lines over every run (count by reason tail):
+      5 stand-in browser: the first start fails
+RESULT Pass: every run ended with exit 0, pass = tests, fail 0, skipped 0, and no browser process left

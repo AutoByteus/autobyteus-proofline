@@ -1,0 +1,61 @@
+# DEL-01: delivery's rerun of the release's own checks on the ticket branch head (autobyteus-59, delivery round DR-001, 2026-12-04)
+# Tree: codex/proofline-followups 872e0c9 (src/ and the workflows are those of 19077b6, the commit API/E2E tested; base origin/main 136fbfa, unchanged). Fresh clone (git clone --no-local), npm ci --include=dev.
+# Environment: Linux aarch64 (linuxkit 6.12), 10 CPUs, Node v22.23.5, npm 10.9.9, Chromium 156.0.8078.73, gitleaks 8.30.1; engines: AutoByteus 1.5.15-beta.8 (linux-arm64 AppImage standing in for the CI's linux-x64 asset) and 1.5.15-beta.10.
+# Why these: RELEASE.md 'Checks Before Merging' 1-4 on the commit to release. No other rerun: no base commit came in, and nothing that API/E2E's results rest on changed (see the report's integration refresh).
+
+== npm test, run 1
+# tests 123
+# pass 123
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 19074.941175
+# browser helper lines: 1 (real recovered starts, i.e. a reason other than the helper test's stand-in: 0)
+# browser helper: started on attempt 2 of 3 after: attempt 1 of 3: the browser stopped before it answered on DevTools port 38681; the browser exited with status 9; its stderr: stand-in browser: the first start fails
+
+== npm test, run 2
+# tests 123
+# pass 123
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 18776.01455
+# browser helper lines: 1 (real recovered starts, i.e. a reason other than the helper test's stand-in: 0)
+# browser helper: started on attempt 2 of 3 after: attempt 1 of 3: the browser stopped before it answered on DevTools port 37947; the browser exited with status 9; its stderr: stand-in browser: the first start fails
+
+== npm test, run 3
+# tests 123
+# pass 123
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 18415.775299
+# browser helper lines: 1 (real recovered starts, i.e. a reason other than the helper test's stand-in: 0)
+# browser helper: started on attempt 2 of 3 after: attempt 1 of 3: the browser stopped before it answered on DevTools port 43869; the browser exited with status 9; its stderr: stand-in browser: the first start fails
+
+== file names, tree scan, workflow diff (RELEASE.md)
+== file names (must print nothing)
+== tree scan
+checked 589 repo files for key-shaped values
+no secret values found
+== workflows and engine pin unchanged since the base
+(empty = unchanged)
+
+== gitleaks git --redact --log-opts='origin/main..HEAD'
+11:35AM INF Unknown SCM platform. Use --platform to include links in findings. host=
+11:35AM INF 9 commits scanned.
+11:35AM INF scanned ~602061 bytes (602.06 KB) in 186ms
+11:35AM INF no leaks found
+
+== npm run build, then autobyteus-app validate
+== validate with /root/.autobyteus-e2e/a50/engine/extract/squashfs-root
+Using AutoByteus 1.5.15-beta.8 at /root/.autobyteus-e2e/a50/engine/extract/squashfs-root
+AgentFactory (Singleton) initialized.
+Package is valid: /tmp/ab59-dr001/head/dist/importable-package
+== validate with /tmp/proofline-engine-b10/squashfs-root
+Using AutoByteus 1.5.15-beta.10 at /tmp/proofline-engine-b10/squashfs-root
+AgentFactory (Singleton) initialized.
+Package is valid: /tmp/ab59-dr001/head/dist/importable-package
+
+== the package built from 872e0c9 against the one built from 19077b6 (the commit API/E2E tested): diff -r dist/importable-package
+only difference: README.md line 5, the devkit-generated build path (/tmp/ab59-dr001/head/… against …/code/…); applications/proofline is byte-identical (16 files)

@@ -1,0 +1,7 @@
+# API-02 (what the helper leaves in the group when it returns): api-59-sigkill-race.mjs
+
+# command: BURNERS=4 pinned to CPUs 2,3: node probes/api-59-sigkill-race.mjs /tmp/a59/sl/clone 40   date: 2026-12-04T10:40:06Z   tree: 19077b6
+  start 7: members right after the helper returned: sleep[R]; gone after 9 ms
+  start 8: members right after the helper returned: sleep[R]; gone after 7 ms
+  start 11: members right after the helper returned: sleep[R]; gone after 1 ms
+RESULT 20 of 40 returns left a live member in the group (not a zombie); time until it was gone: 0..13 ms

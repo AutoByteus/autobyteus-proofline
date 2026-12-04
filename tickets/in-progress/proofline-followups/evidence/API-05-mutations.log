@@ -1,0 +1,63 @@
+# command: probes/api-59-mutations.py /home/autobyteus/workspace/.codex/worktrees/proofline-followups 19077b6 <scratch> 240
+# commit: 19077b6   environment: Linux aarch64, node v22.23.5, Chromium 156.0.8078.73 b   date: 2026-12-04T10:44:47Z   case: API-05
+baseline test/commands.test.js: exit 0, tests 7, pass 7, fail 0, skipped 0, left running 0
+baseline test/dossier-route.test.js: exit 0, tests 10, pass 10, fail 0, skipped 0, left running 0
+baseline test/errors.test.js: exit 0, tests 5, pass 5, fail 0, skipped 0, left running 0
+baseline test/page.test.js: exit 0, tests 12, pass 12, fail 0, skipped 0, left running 0
+B1 | a page that reads location.origin instead of self.origin (the trap: it is the URL origin in the node frame) | src/page/links.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 10 fail 2; failing: inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+B2 | KEY_NOT_SET is not a key refusal (no status read after it) | src/page/setup-status.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 10 fail 2; failing: a key refusal names the refused action and brings the setup note up to date: a run, full text, a question; any; the rendered page
+B3 | the setup note is never hidden after a status read | src/page/setup-status.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 9 fail 3; failing: a live run: progress, steps, the dossier with its verification, sources as text with a copy button, the metric; a key refusal names the refused action and brings the setup note up to date: a run, full text, a question; any; the rendered page
+B4 | the setup note is never shown after a status read | src/page/setup-status.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 9 fail 3; failing: no key saved: the setup hint shows (status query), the saved examples and the evaluation view work without a b; a key refusal names the refused action and brings the setup note up to date: a run, full text, a question; any; the rendered page
+B5 | a citation click does not focus its claim card | src/page/chat.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 9 fail 3; failing: a page with its own origin: a source title is a link that opens the source, with its URL as text and Copy link; inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+B6 | a citation click does not scroll to its claim card | src/page/chat.js | test/page.test.js | exit=0 (NOT CAUGHT) | restored=yes | left running 0
+      tests 12 pass 12 fail 0; failing: -
+      expected beforehand: may survive: the card is already on screen in the test
+B7 | a full-text paper is always a link, also inside a node | src/page/fulltext.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 10 fail 2; failing: inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+B8 | a full-text paper shows no URL text and no Copy link | src/page/fulltext.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 9 fail 3; failing: the chat: full text read first ("Read N of M papers"), the answer with its verification, the call with paper i; inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+B9 | an entry of the sources list shows no URL text and no Copy link | src/page/run-view.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 9 fail 3; failing: a page with its own origin: a source title is a link that opens the source, with its URL as text and Copy link; inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+B10 | the node notice is shown where links open and hidden in a node | src/page/main.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 9 fail 3; failing: a page with its own origin: a source title is a link that opens the source, with its URL as text and Copy link; inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+B11 | the label does not return to "Copy link" after "Copied" | src/page/links.js | test/page.test.js | exit=0 (NOT CAUGHT) | restored=yes | left running 0
+      tests 12 pass 12 fail 0; failing: -
+      expected beforehand: may survive: no test waits 2.2 s for the label to return
+B12 | a key message for an inherited property name (`in` instead of `Object.hasOwn`) | src/backend/errors.js | test/errors.test.js | exit=0 (NOT CAUGHT) | restored=yes | left running 0
+      tests 5 pass 5 fail 0; failing: -
+      expected beforehand: may survive: the action is always an internal literal
+B13 | readFullText names the wrong action (ask) | src/backend/commands.js | test/commands.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 7 pass 6 fail 1; failing: readFullText: a dossier without PubMed papers is answered at once; invalid bodies, no key and a lost model ser
+B14 | the run route names the wrong action (ask) | src/backend/dossier-route.js | test/dossier-route.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 10 pass 9 fail 1; failing: no key saved: one KEY_NOT_SET error, then close; no model or database call is made
+B15 | the full-text area shows the backend message for any failure, not only a key refusal | src/page/fulltext.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 10 fail 2; failing: a key refusal names the refused action and brings the setup note up to date: a run, full text, a question; any; the rendered page
+B16 | a full-text failure that is not about the key also reads the status | src/page/fulltext.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 10 fail 2; failing: a key refusal names the refused action and brings the setup note up to date: a run, full text, a question; any; the rendered page
+B17 | a question that fails for another reason also reads the status | src/page/chat.js | test/page.test.js | exit=0 (NOT CAUGHT) | restored=yes | left running 0
+      tests 12 pass 12 fail 0; failing: -
+      expected beforehand: may survive: only the full-text path is tested for "no read on a non-key failure"
+B18 | a run that fails for another reason also reads the status | src/page/live-run.js | test/page.test.js | exit=0 (NOT CAUGHT) | restored=yes | left running 0
+      tests 12 pass 12 fail 0; failing: -
+      expected beforehand: may survive: only the full-text path is tested for "no read on a non-key failure"
+B19 | the page does not read the status when it starts | src/page/main.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 8 fail 4; failing: no key saved: the setup hint shows (status query), the saved examples and the evaluation view work without a b; CR-001: the default model keeps the shipped wording; another configured model is named in the trust strip, the; a key refusal names the refused action and brings the setup note up to date: a run, full text, a question; any
+B20 | a plain title keeps the arrow that promises a link | src/frontend/style.css | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 10 fail 2; failing: inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+B21 | the node notice says something else (both places) | src/frontend/index.html | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 10 fail 2; failing: inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+B22 | Copy link copies the URL with a trailing space | src/page/links.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 10 fail 2; failing: inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+B23 | a claim card in an answer cannot take the focus | src/page/chat.js | test/page.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 12 pass 9 fail 3; failing: a page with its own origin: a source title is a link that opens the source, with its URL as text and Copy link; inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Co; the rendered page
+B24 | the claim cards of an answer are not marked as its cited cards: the citation points one card too far | src/page/chat.js | test/page.test.js | exit=0 (NOT CAUGHT) | restored=yes | left running 0
+      tests 12 pass 12 fail 0; failing: -
+      expected beforehand: may survive: the scripted answer has one claim
+B25 | the key message of a refused question is the run message | src/backend/commands.js | test/commands.test.js | exit=1 (caught) | restored=yes | left running 0
+      tests 7 pass 6 fail 1; failing: ask: invalid input, no key, an unreachable model and a model error are results with a code, never an exception
+== 19 of 25 mutations are caught; survivors: ['B6', 'B11', 'B12', 'B17', 'B18', 'B24']; not run: none

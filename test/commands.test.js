@@ -54,7 +54,7 @@ test('ask: invalid input, no key, an unreachable model and a model error are res
       assert.ok(r.message);
     }
     assert.equal(stub.calls.length, 0, 'no model call for invalid input');
-    assert.deepEqual(await askCommand(ASK(), fakeContext({ secrets: {} })), { ok: false, code: 'KEY_NOT_SET', message: "Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to run a dossier." });
+    assert.deepEqual(await askCommand(ASK(), fakeContext({ secrets: {} })), { ok: false, code: 'KEY_NOT_SET', message: "Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to ask a question." });
     assert.equal((await askCommand(ASK(), fakeContext({ vaultDown: true }))).code, 'KEY_UNAVAILABLE');
   } finally { stub.restore(); }
   const down = installFetch(() => { throw new TypeError('fetch failed'); });
@@ -138,7 +138,8 @@ test('readFullText: a dossier without PubMed papers is answered at once; invalid
     }
     assert.equal(stub.calls.length, 0);
     const withPaper = { sources: [{ id: 'S1', url: 'https://pubmed.ncbi.nlm.nih.gov/11/' }] };
-    assert.equal((await readFullTextCommand(withPaper, fakeContext({ secrets: {} }))).code, 'KEY_NOT_SET');
+    assert.deepEqual(await readFullTextCommand(withPaper, fakeContext({ secrets: {} })), { ok: false, code: 'KEY_NOT_SET', message: "Enter your Nebius Token Factory API key in Proofline's settings (the setup page) to read full papers." });
+    assert.equal((await readFullTextCommand(withPaper, fakeContext({ vaultDown: true }))).code, 'KEY_UNAVAILABLE');
   } finally { stub.restore(); }
 });
 
