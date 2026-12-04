@@ -16,3 +16,14 @@ Result: **Terminal**. The `Delivery Completed` receipt (DR-001, DR-002) was veri
 - Follow-ups:
   - FU-003 (urgent) was sent earlier.
   - FU-001, FU-002, FU-004, FU-005 and FU-006 are sent at Terminal to `/project_task_manager`.
+
+## AC-009 — Ryan's real-model run (recorded 2026-12-04, Solution Designer)
+
+- Result: **Proven by the owner**, per DEC-001. Ryan ran the dossier on his own AutoByteus beta.10 with Proofline 0.2.1 and his own key, entered by him on the setup page. No agent handled the key.
+- His screenshot, `evidence/AC-009-ryan-real-model-dossier.png`, shows:
+  - KRAS · pancreatic cancer on model `nemotron-3-super-120b-a12b`;
+  - 23.8 s, $0.0085, 17,421 tokens in and 3,654 out, 5 tool calls, 19 sources;
+  - **24 of 24 claims verified**;
+  - sources with URL text and "Copy link" (0.2.1).
+- The question and the full-text read were still running in the screenshot. Ryan's words: "no worries, all working i already checked." They are recorded as his statement, not a screenshot.
+- This closes the accepted unverified risk of autobyteus-50 (DEC-010/DEC-012) for the real Token Factory model path.
