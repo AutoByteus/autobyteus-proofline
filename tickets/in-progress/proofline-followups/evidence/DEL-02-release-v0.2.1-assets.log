@@ -1,0 +1,79 @@
+# DEL-02: the published release v0.2.1 checked against what the release should produce (autobyteus-59, delivery round DR-001, 2026-12-04)
+# Release run: https://github.com/AutoByteus/autobyteus-proofline/actions/runs/47327372531 (workflow release, push of tag v0.2.1 on a99ec64): job verify success (2026-12-04T11:40:52Z to 11:42:11Z), job release success (11:42:13Z to 11:42:26Z)
+# Environment of these checks: Linux aarch64, Node v22.23.5, npm 10.9.9, GNU tar, fresh clone of the tag
+
+== the release page
+{
+    "assets": [
+        {
+            "name": "proofline-0.2.1.tar.gz",
+            "size": 108114
+        },
+        {
+            "name": "proofline-0.2.1.tar.gz.sha256",
+            "size": 89
+        }
+    ],
+    "isDraft": false,
+    "isPrerelease": false,
+    "name": "Proofline 0.2.1",
+    "publishedAt": "2026-12-04T11:42:23Z",
+    "tagName": "v0.2.1",
+    "targetCommitish": "main",
+    "url": "https://github.com/AutoByteus/autobyteus-proofline/releases/tag/v0.2.1"
+}
+
+== sha256sum -c (the assets downloaded from the release)
+proofline-0.2.1.tar.gz: OK
+ab9ec810a2955537eac597694bc427ed4556c632b5c65e0fa71797570536a9fd  proofline-0.2.1.tar.gz
+
+== tar -tzf: entries (the guide: only ./applications/proofline/… and ./README.md)
+.
+./applications
+./applications/proofline
+./applications/proofline/application.json
+./applications/proofline/backend
+./applications/proofline/backend/bundle.json
+./applications/proofline/backend/dist
+./applications/proofline/backend/dist/entry.mjs
+./applications/proofline/ui
+./applications/proofline/ui/app.js
+./applications/proofline/ui/eval-dossiers.json
+./applications/proofline/ui/eval-results.json
+./applications/proofline/ui/eval-writers.json
+./applications/proofline/ui/examples
+./applications/proofline/ui/examples/egfr-non-small-cell-lung-cancer.json
+./applications/proofline/ui/examples/index.json
+./applications/proofline/ui/examples/kras-pancreatic-cancer.json
+./applications/proofline/ui/examples/lrrk2-parkinson-disease.json
+./applications/proofline/ui/examples/pcsk9-hypercholesterolemia.json
+./applications/proofline/ui/index.html
+./applications/proofline/ui/logo.svg
+./applications/proofline/ui/style.css
+./README.md
+entries: 23
+owners (numeric uid/gid, count):
+     23 0/0
+
+== the unpacked release against a fresh clone of the tag, rebuilt (npm ci --include=dev; npm run build): diff -r
+diff -r unpacked/README.md tag/dist/importable-package/README.md
+5c5
+< - /home/runner/work/autobyteus-proofline/autobyteus-proofline/dist/importable-package
+---
+> - /tmp/ab59-dr001/tag/dist/importable-package
+(only README.md line 5 differs: the devkit-generated build directory; applications/ is byte-identical)
+
+== the unpacked release against the package built from 19077b6, the commit API/E2E tested: diff -r
+diff -r unpacked/README.md code/dist/importable-package/README.md
+5c5
+< - /home/runner/work/autobyteus-proofline/autobyteus-proofline/dist/importable-package
+---
+> - /tmp/ab59-dr001/code/dist/importable-package
+(same single line)
+
+== content hash of applications/ in the release: 6077efef9c6bc5ad9c87cec17795935da7a070e9d9ed6ce3b0c59e9ac1636237
+
+== the release job's own log (the packaging lines, as run)
+tar --sort=name --owner=0 --group=0 --numeric-owner -C dist/importable-package -czf "${file}" .
+sha256sum "${file}" > "${file}.sha256"
+gh release create "${GITHUB_REF_NAME}" "proofline-${VERSION}.tar.gz" "proofline-${VERSION}.tar.gz.sha256" \
