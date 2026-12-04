@@ -1,0 +1,8 @@
+# DEL-05 run 0 (autobyteus-59, delivery round DR-002, 2026-12-04): the first run, stopped by a harness defect (see DEL-05-update-path.log, header). Same command and environment.
+PASS U-01: the 0.2.0 file handed to the node is the released one: its SHA-256 equals the one the v0.2.0 release lists (e0865d616f255f16…)
+OBS  test-listing: {"url":"https://127.0.0.1:33761","entry":{"id":"autobyteus/proofline","version":"0.2.0","requires":{"manifestVersion":"5","frontendSdkContractVersion":"6","backendDefinitionContractVersion":"7"},"packageUrl":"https://127.0.0.1:33761/proofline-0.2.0.tar.gz"},"realEntryVersion":"0.2.1"}
+OBS  stand-in: {"port":35761}
+OBS  shell: {"hasElectronApi":true,"origin":"file://"}
+ERROR page.waitForSelector: Timeout 60000ms exceeded.
+Fail: /tmp/ab59-dr002/own/out/run1/result.json
+RUN-EXIT 1

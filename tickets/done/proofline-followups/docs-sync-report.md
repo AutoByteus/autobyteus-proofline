@@ -59,3 +59,10 @@ Not used: `TESTING.md` was changed (three pointers). For `README.md`, `DESIGN.md
 - Result: `Pass`
 - Next delivery action: push the ticket branch and read its `ci` runs (`AC-006`), merge it into `main`, tag `v0.2.1`, watch the release, check the assets, open the listing pull request for 0.2.1; then wait for the manager's "Release the listing" and verify the update path (`AC-008`); Ryan's own run (`AC-009`) follows.
 - Notes: nothing in the docs claims a result that has not happened. The README and the design describe the page as built; the real-model run (`AC-009`) and the update path (`AC-008`) are in the ticket's reports, not in the project documents. No follow-up from docs sync: the problems seen outside the ticket's scope (`FU-001`, `FU-002`, `FU-004`, `FU-005`) were already recorded by the implementation and API/E2E.
+
+## Addendum, delivery round `DR-002` (2026-12-04)
+
+- What the closing round taught the long-lived docs: `TESTING.md` gained a Node Validation bullet, **An update through the catalog** (the node offers Update only for a listing install and the signed listing offers the newest version only, so the update is tested in two steps on one node: a test listing that offers the released old file under a throwaway key, then the real signed listing; the public key goes into the data folder's `.env` as one quoted line because the settings writer cuts a multi-line value; the card's wording is "<version> available" and "Update to <version>"; run it after the listing is released, once per release that changes what an installed copy keeps), and its pointer for `api-59-node-probe.mjs` now names `tickets/done/proofline-followups/probes/` (the row above that said the archiving round would change it).
+- `README.md`, `DESIGN.md`, `RELEASE.md`: no change in `DR-002` (the update changed no behavior; `RELEASE.md`'s "Watching The Rollout" already names the catalog check).
+- Follow-up from this round: `FU-006` (opt-in automatic updates of catalog applications: a product request, recorded in `follow-ups.md`).
+- Result: `Pass`.
