@@ -1,0 +1,45 @@
+# DEL-13: ci run 47270799219 (push to main, bb63445, the Solution Designer's docs-only commit), job verify, step Tests: 1 of 118 failed (delivery round DR-004, 2026-12-04)
+# Source: gh run view 47270799219 --log (saved by delivery; the same for runs 47271796671, 47270845334); excerpt lines are verbatim, the run's own timestamps are kept
+# Classification: Platform (a slow runner): see the report's failed-run table. Same code (the test tree is that of 5ad04ef/b3a8f5e) passed on 47270845334 (f2b349b), 47271793030 and 47271796671 (94a92e5).
+
+== the failing test (not ok 20), test/browser-helper.test.js:163 'a first start that fails is retried and the second start is used'
+2026-12-04T05:02:47.5180888Z not ok 20 - a first start that fails is retried and the second start is used
+2026-12-04T05:02:47.5182196Z   ---
+2026-12-04T05:02:47.5182891Z   duration_ms: 23326.123356
+2026-12-04T05:02:47.5183570Z   type: 'test'
+2026-12-04T05:02:47.5184799Z   location: '/home/runner/work/autobyteus-proofline/autobyteus-proofline/test/browser-helper.test.js:163:1'
+2026-12-04T05:02:47.5186103Z   failureType: 'testCodeFailure'
+2026-12-04T05:02:47.5186742Z   error: |-
+2026-12-04T05:02:47.5187432Z     Chromium did not start (/tmp/pbh-SouG8x/flaky/browser.sh):
+2026-12-04T05:02:47.5189465Z       attempt 1 of 2: the browser stopped before it answered on DevTools port 38911; the browser exited with status 9; its stderr: stand-in browser: the first start fails
+2026-12-04T05:02:47.5198550Z       attempt 2 of 2: no DevTools answer on port 35151 in 20 s; the browser was still running; its stderr: [2652:2906:1204/050225.715206:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix") | [2652:2906:1204/050226.027584:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix") 
+2026-12-04T05:02:47.5222416Z   code: 'ERR_TEST_FAILURE'
+2026-12-04T05:02:47.5222861Z   stack: |-
+2026-12-04T05:02:47.5223868Z     launchBrowser (file:///home/runner/work/autobyteus-proofline/autobyteus-proofline/test/helpers/browser.js:96:18)
+
+== the same run, a page test's real browser also needed its retry (the only 'browser helper:' line whose reason is not the helper test's stand-in)
+2026-12-04T05:02:51.8713341Z # browser helper: started on attempt 2 of 2 after: attempt 1 of 2: no DevTools answer on port 40809 in 30 s; the browser was still running; its stderr: [2730:2905:1204/050225.715201:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix") | [2730:2905:1204/050226.027550:ERROR:dbus/bus.c
+   (what delivery reads from it: the captured stderr ends with 'DevTools listening on ws://127.0.0.1:40809/…', after dbus lines that Chrome stamped 05:02:25 to 05:02:32 on its own clock, and the helper had waited 30 s for the port: Chrome opened it about when the bound ended, so the browser needed roughly 30 s here, where it needs a few seconds in the other runs). Also: the two browsers, started by two different test files (processes 2652 and 2730), printed their first stderr line at the same instant, 05:02:25.715, as if both had waited on the same stall of the runner
+
+== the whole run was slow: '# duration_ms' of npm test in three runs of the same test code
+47270799219  # duration_ms 57304.084175
+47270845334  # duration_ms 27631.880922
+47271796671  # duration_ms 35003.70271
+
+== summary lines of the failed run
+# tests 118
+# pass 117
+# fail 1
+# cancelled 0
+# skipped 0
+
+== the runs since the helper fix (5417138): 9 runs, 1 failed; before it, the hang of run 47191938938 (DEL-05)
+47214360817 ci push codex/autobyteus-application 5417138 success
+47214562463 ci push main b3a8f5e success
+47214783751 release push v0.2.0 b3a8f5e success
+47215666807 ci push codex/autobyteus-application 78f4a88 success
+47215673843 ci push main 78f4a88 success
+47270799219 ci push main bb63445 failure
+47270845334 ci push main f2b349b success
+47271793030 ci push codex/autobyteus-application 94a92e5 success
+47271796671 ci push main 94a92e5 success

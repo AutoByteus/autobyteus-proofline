@@ -21,3 +21,6 @@ not ok lines: 0
 == rerun after the last edit of the records (tree scan and gitleaks again, same commands)
 checked 484 repo files for key-shaped values; no secret values found
 gitleaks: scanned ~47715 bytes (47.72 KB); no leaks found
+
+== second records commit of DR-004 (FU-009, DEL-13, the report's failed-run row; records only)
+file names: 0 matches; node scripts/check-secrets.mjs --tree: checked 485 repo files for key-shaped values, no secret values found; gitleaks git --staged --redact: scanned ~11375 bytes, no leaks found. No code, test, workflow or package file changed; npm test (118 of 118) is that of the first commit's tree.

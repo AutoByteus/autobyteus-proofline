@@ -35,6 +35,7 @@ See "Release / Publication / Deployment" in `release-deployment-report.md`; this
 - **`DEC-011` (Ryan, 2026-12-04):** users use the installed application; "standalone" describes how it is built. The keyed standalone run and the live suite against a configured instance (they wait for the devkit's `config` command, autobyteus-39) are follow-up `FU-007`.
 - Follow-ups in `follow-ups.md`, none urgent: `FU-001`, `FU-002`, `FU-003`, `FU-005`, `FU-006`, `FU-007` and `FU-008` are unsent (the Solution Designer sends them when the ticket leaves the team); `FU-004` was resolved inside the ticket.
 - The listing pull request waits for the maintainers.
+- **A flaky check, `FU-009` (not urgent):** one of the 9 `ci` runs since the browser helper's fix failed (run `47270799219`, 1 of 118 tests) because GitHub's runner took about 30 s to start Chrome; the same code passed on the next three runs (`DEL-13`). The helper failed cleanly with its reasons. A longer start bound or a stand-in for the second start in the helper's own test would remove it; it is for an API/E2E Task, not part of this delivery.
 - The project rule files this ticket rewrote (`DESIGN.md`, `TESTING.md`, `RELEASE.md`) stay as merged; Ryan's agreement to them is unconfirmed (the release report lists them and the two rules that touch his role).
 - Off CI, macOS without GNU tar skips the four step-running pipeline tests and prints the reason; on CI a skip fails.
 
