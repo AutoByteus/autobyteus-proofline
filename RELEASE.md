@@ -35,7 +35,7 @@ How a verified change in this repository is finalized and released. Read it befo
 1. On the commit to release (on `main`), set `version` in `package.json` and commit it (`npm version --no-git-tag-version <version>` edits the file and the lockfile without tagging).
 2. Tag it: `git tag v<version>` and `git push origin v<version>`. The tag must equal `package.json`'s version.
 3. `.github/workflows/release.yml` runs the same checks as `ci.yml` and, only if they pass, builds `proofline-<version>.tar.gz` (`tar -C dist/importable-package -czf …`, which holds `applications/proofline/` and the devkit's `README.md`, nothing else) with `proofline-<version>.tar.gz.sha256`, and publishes both on the GitHub release `v<version>`. A failing check releases nothing; a tag that does not equal the version fails the job.
-4. The first release is followed by a listing entry `autobyteus/proofline` for `AutoByteus/autobyteus-applications` (its `packageUrl` is the release asset and its SHA-256 the `.sha256` file's value); the maintainers' signing is theirs.
+4. Every release is followed by a pull request on `AutoByteus/autobyteus-applications` that sets the `autobyteus/proofline` entry's `version`, `packageUrl` (the release asset) and `sha256` (the published `.sha256` file's value; it is known only after step 3, because the workflow builds the file). Its check downloads each package, so it passes only once the release is out. The catalog offers the new version after the pull request is merged and the maintainers run "Release the listing"; the signing is theirs.
 
 ## Watching The Rollout
 
