@@ -57,3 +57,19 @@
 - Downstream impact: implementation, then code review, API/E2E and delivery as the team's rules route
 - Remaining gaps: DEC-010 (Codex login on beta.14) is settled by API/E2E's check or an evidence request
 - Next action: implementation
+
+### SR-003 — The manager's two points: who gives the word, and older nodes
+
+- Phase and classification: Requirements, `Refinement` (evidence and reporting; no change to the app's behavior)
+- Triggering input: `/project_task_manager`, 2026-12-07:
+  - "(1) The publishing hold stands, and the founder's own word counts wherever he says it … ('Release the listing' stays mine)."
+  - "(2) … can AutoByteus older than beta.14 still install or update to Proofline 0.2.2 and Lead Radar 1.0.1? … If it can, say so in your ready-to-publish report."
+- Prior status: Approved (SR-002); design Ready
+- Current status: Approved (SR-003); design unchanged
+- IDs affected: REQ-007 (who gives the word), AC-009 (report content), AC-010 (new: install on a beta.13 scratch node, recorded as a fact)
+- Answer given now (Read): yes. The listing's `requires` keeps contract values 5/6/7, which SDK 0.1.2 did not raise. A node offers Install/Update unless an entry names an unknown key or value (`application_listing.md:53`), and a higher `version` is offered as an update (`:50`). The devkit's beta.14 minimum is checked only by the devkit's own commands. So nodes that list apps today will be offered both updates. There, Proofline's clicks do nothing (the SDK prevents the default and the old host ignores the message), and Copy link is gone; Lead Radar's links did nothing there before either. AC-010 measures it.
+- Intended behavior changed: `No` (the app's behavior is unchanged; one evidence AC and a reporting duty added)
+- Approval impact: within the direction (the manager's request); user informed through the ready-to-publish report
+- Design impact: none; API/E2E scope gains AC-010 (one more scratch-node install, beta.13 AppImage)
+- Handoff: none needed now; implementation continues. The handoff file notes AC-010 for API/E2E and AC-009's report content for delivery
+- Next action: implementation

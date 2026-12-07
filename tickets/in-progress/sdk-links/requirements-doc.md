@@ -3,14 +3,14 @@
 ## Document Status
 
 - Status: `Approved`
-- Current solution revision ID: `SR-002`
+- Current solution revision ID: `SR-003`
 - Package identifier: `sdk-links`
 - Request / ticket: Project Task `autobyteus-77`, "Lead Radar and Proofline: rebuild on Application SDK 0.1.2 and release, so their links open in the browser"
 - Requested by: `/project_task_manager` (run `project_task_manager_5def73d0ea524e15bf96b1b228286a1b`), relaying the founder's go
 - Requirements owner: Solution Designer
 - Date: 2026-12-07
 - Approved by and reference: `User` (Ryan, the founder, in this conversation on 2026-12-07) for DEC-001, DEC-006 and DEC-007, quoted in those rows. The rest by the Solution Designer within the direction, with the user informed in the same conversation.
-- Exact approved requirements baseline / solution revision: this document at SR-002
+- Exact approved requirements baseline / solution revision: this document at SR-003 (SR-003 adds AC-010 and the publishing-word clarification at the manager's request; no change to the app's behavior)
 - Behavior-defining supplements: none
 
 ## Problem And Desired Outcome
@@ -61,7 +61,7 @@
 
 ### Out Of Scope
 
-- The other Proofline follow-ups (autobyteus-66: FU-001…FU-004, AC-010) and auto-updates (autobyteus-67). Exception: one that turns a release check red is handled here and reported.
+- The other Proofline follow-ups (autobyteus-66: autobyteus-59's FU-001…FU-004 and its AC-010, not this ticket's) and auto-updates (autobyteus-67). Exception: one that turns a release check red is handled here and reported.
 - Any AutoByteus host change: the link box, the checks, the desktop hand-off and the catalog's lack of a minimum-version field (FU-001).
 - Lead Radar's stale rule-file sentences (FU-002); this ticket changes no Lead Radar code or rule file.
 - New link behavior, such as buttons that call `openExternalLink`.
@@ -98,7 +98,7 @@ None. AutoByteus beta.14 and SDK 0.1.2 are published.
 | REQ-004 | Proofline is released as 0.2.2 and Lead Radar as 1.0.1, each through its own repository's release process. The listing entries carry these versions, their `packageUrl` and `sha256`, and unchanged `requires` | BEH-005, BEH-006 | Must | A higher version is offered as an update | Listing doc, `check-listing.mjs` | Task 1–2; DEC-003, DEC-008 |
 | REQ-005 | Both READMEs state that the app needs AutoByteus v1.5.15-beta.14 or later. Lead Radar's README loses the line "Until AutoByteus fixes it (autobyteus-55) …". Proofline's README says a source's title is its link, without the Copy link text. No other product claim changes | BEH-007 | Must | The Task; devkit minimum | devkit source | Task 3; DEC-004 |
 | REQ-006 | Each repository's own release checks pass on the release commit, as DEC-007 settles for Lead Radar. For Proofline this includes CI's `validate` with an engine of at least beta.14 | BEH-006 | Must | devkit 0.1.2 refuses an older engine | devkit `controller.js:32` (Read) | DEC-005, DEC-007 |
-| REQ-007 | Nothing is published before the manager's word: no release tag pushed, no GitHub release, no listing merge. Once the listing PR is open and both release files are ready, the manager is told "ready to publish" | BEH-005, BEH-006 | Must | The Task's first instruction | N/A | Task |
+| REQ-007 | Nothing is published before the word to publish: no release tag pushed, no GitHub release, no listing merge. The word is the manager's, or the founder's own wherever he says it; when he says it to the team, his words are reported to the manager. "Release the listing" stays the manager's. Once the listing PR is open and both release files are ready, the manager is told "ready to publish" | BEH-005, BEH-006 | Must | The Task's first instruction | N/A | Task |
 | REQ-008 | Updating an installed Lead Radar 1.0.0 to 1.0.1 and Proofline 0.2.1 to 0.2.2 keeps each app's saved settings, the key entered on its setup page and its data | BEH-005 | Must | Users must not lose work or reconfigure | autobyteus-59 AC-008 did it for 0.2.0 → 0.2.1 | Task "Done when" |
 | REQ-009 | Proofline's rule files say what the page now does: DESIGN.md "Page isolation"; TESTING.md's engine version, the page test's node variant and the stale line about which release installs from a file | BEH-002, BEH-006 | Must | A rule that describes removed behavior misleads the next change | N/A | DEC-006 (founder) |
 
@@ -114,7 +114,8 @@ None. AutoByteus beta.14 and SDK 0.1.2 are published.
 | AC-006 | REQ-004, REQ-006, REQ-007 | SCN-005 | Release commits ready | Each repository's release checks pass. Proofline: `ci.yml` green with the beta.14 engine. Lead Radar: RELEASE.md "Checks Before Tagging", including the real-node suite (Tavily stand-in, DEC-007). The release files are built and checked (`sha256sum -c`, `tar -tzf`). One listing PR updates both entries and is not merged. No tag is pushed and no release exists | A red check releases nothing | API/E2E for the checks; delivery for the preparation; `gh release list` and `git ls-remote --tags` show no new tag |
 | AC-007 | REQ-008 | SCN-004 | Before publishing, on a scratch beta.14 node: Lead Radar 1.0.0 and Proofline 0.2.1 installed from their published files, a fake key entered, a non-default setting saved, Lead Radar searches kept | After installing 1.0.1 / 0.2.2 from the built file over them: the settings, the key's presence (never its value) and the searches are still there, and the app works | — | API/E2E, scratch node (the file route stands in for the list) |
 | AC-008 | REQ-002, REQ-004, REQ-008 | SCN-001, SCN-002, SCN-004 | After publishing and "Release the listing", on a scratch node of beta.14 or newer with 1.0.0 / 0.2.1 from the list | The list offers the update. Updating keeps settings, key and data. AC-002/AC-003's box, Open and "Don't ask again" outcomes hold with the released packages | — | Delivery, scratch node, after the manager's word |
-| AC-009 | REQ-007 | SCN-005 | Before publishing | The manager is told both apps are ready, with the listing PR URL and what remains for publishing | — | Delivery's message; the handoff record |
+| AC-009 | REQ-007 | SCN-005 | Before publishing | The manager is told both apps are ready, with the listing PR URL and what remains for publishing. The message also gives AC-010's result: AutoByteus older than beta.14 can still install or update to 0.2.2 / 1.0.1, and its users would lose Proofline's Copy link and have dead links | — | Delivery's message; the handoff record |
+| AC-010 | REQ-004 | SCN-004 | Before publishing, on a scratch AutoByteus **1.5.15-beta.13** node with Proofline 0.2.1 and Lead Radar 1.0.0 installed from their published files | Installing 0.2.2 / 1.0.1 from the built file over them is accepted (the package's contract versions are unchanged). A click on a source or lead opens nothing and shows no box. Recorded as a fact for the founder's publishing decision, not a pass/fail gate | If the node refuses the package, record its message: then older nodes cannot take the update | API/E2E, scratch node (the file route; the list's "Update available" on older nodes follows from the unchanged `requires`, read in `application_listing.md:53`) |
 
 ## Relevant Scenarios And Journeys
 
@@ -194,7 +195,7 @@ None.
 | REQ-001 | UC-004 | BEH-006 | AC-001 | SCN-005 | — |
 | REQ-002 | UC-001, UC-002 | BEH-001…003 | AC-002, AC-003, AC-008 | SCN-001, SCN-002 | — |
 | REQ-003 | UC-002 | BEH-002…004 | AC-003, AC-004 | SCN-002, SCN-003 | — |
-| REQ-004 | UC-003, UC-004 | BEH-005, BEH-006 | AC-006, AC-008 | SCN-004, SCN-005 | — |
+| REQ-004 | UC-003, UC-004 | BEH-005, BEH-006 | AC-006, AC-008, AC-010 | SCN-004, SCN-005 | — |
 | REQ-005 | UC-005 | BEH-007 | AC-005 | SCN-006 | — |
 | REQ-006 | UC-004 | BEH-006 | AC-006 | SCN-005 | — |
 | REQ-007 | UC-004 | BEH-005, BEH-006 | AC-006, AC-009 | SCN-005 | — |
