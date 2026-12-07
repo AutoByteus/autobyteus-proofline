@@ -1,0 +1,495 @@
+{
+  "stage": "all",
+  "finishedAt": "2026-12-07T18:05:05.503Z",
+  "results": {
+    "D.recorder-control": {
+      "result": "Pass",
+      "detail": "a call to xdg-open from the instance's environment is recorded (1 line, argv [\"http://127.0.0.1:9/recorder-control\"])"
+    },
+    "setup.settings": {
+      "result": "Pass",
+      "detail": "the node's server settings point the model service and Tavily at the stand-ins"
+    },
+    "U.listing-override-set": {
+      "result": "Pass",
+      "detail": "step 1: the node's developer override points at the test listing"
+    },
+    "U.old-offered": {
+      "result": "Pass",
+      "detail": "step 1: the node reads the test listing and offers Lead Radar 1.0.0 and Proofline 0.2.1"
+    },
+    "U.old-installed": {
+      "result": "Pass",
+      "detail": "Lead Radar 1.0.0 and Proofline 0.2.1 are installed from the list ([\"application-listing:autobyteus/lead-radar\",\"application-listing:autobyteus/proofline\"])"
+    },
+    "U.model-in-catalog": {
+      "result": "Pass",
+      "detail": "the scripted model is in the desktop node's LM Studio catalog"
+    },
+    "U.slot-without-codex-login": {
+      "result": "Pass",
+      "detail": "the slot moves to the native runtime on the desktop node with no Codex login: HTTP 200"
+    },
+    "U.configured": {
+      "result": "Pass",
+      "detail": "fake keys and one non-default setting saved in each (HTTP 200, 200)"
+    },
+    "U.old-search": {
+      "result": "Pass",
+      "detail": "Lead Radar 1.0.0 ran a search with 2 leads; 1 search kept"
+    },
+    "U.old-page-has-no-hand-off": {
+      "result": "Pass",
+      "detail": "before the update Lead Radar's page bundle has no link hand-off (false)"
+    },
+    "U.override-removed": {
+      "result": "Pass",
+      "detail": "step 2: the data folder's .env holds no listing override"
+    },
+    "U.real-list-offers-updates": {
+      "result": "Pass",
+      "detail": "AC-008 (1): the REAL signed listing (built-in key) offers both updates: Lead Radar \"1.0.1 available\", Proofline \"0.2.2 available\""
+    },
+    "U.updated": {
+      "result": "Pass",
+      "detail": "AC-008 (2): after Update the installed versions are Lead Radar 1.0.1 and Proofline 0.2.2; no update is offered and no failure is shown"
+    },
+    "U.same-identity": {
+      "result": "Pass",
+      "detail": "after the update there are 2 applications with the same ids and package ids ([\"application-listing:autobyteus/lead-radar\",\"application-listing:autobyteus/proofline\"])"
+    },
+    "U.same-vault-entries": {
+      "result": "Pass",
+      "detail": "the node's vault holds the same 2 entries by id as before the update"
+    },
+    "U.slot-kept": {
+      "result": "Pass",
+      "detail": "Lead Radar's model choice is unchanged by the update (HTTP 200)"
+    },
+    "U.settings-key-kept": {
+      "result": "Pass",
+      "detail": "settings and key state are unchanged by the update (Lead Radar {\"disclosureName\":\"Ryan\",\"draftTone\":\"short\",\"platforms\":[\"reddit\",\"hackernews\",\"indiehackers\",\"stackoverflow\",\"quora\",\"x\",\"linkedin\",\"devto\",\"medium\"],\"maxLeads\":5,\"tavilyApiKey\":\"secret:SET\"}; Proofline {\"nebiusApiKey\":\"secret:SET\",\"model\":\"stand-in/other-model\",\"ncbiApiKey\":\"secret:NOT_SET\"})"
+    },
+    "U.searches-kept": {
+      "result": "Pass",
+      "detail": "the search made on 1.0.0 is still listed after the update (1 search)"
+    },
+    "U.lead-radar-is-1.0.1": {
+      "result": "Pass",
+      "detail": "Lead Radar's page now serves the bundle with the link hand-off (89011 bytes)"
+    },
+    "U.lead-radar-works": {
+      "result": "Pass",
+      "detail": "Lead Radar's page after the update lists the search made before it"
+    },
+    "U.proofline-is-0.2.2": {
+      "result": "Pass",
+      "detail": "Proofline's page now serves the bundle with the link hand-off (103294 bytes)"
+    },
+    "U.proofline-works": {
+      "result": "Pass",
+      "detail": "Proofline's page opens a saved example dossier after the update"
+    },
+    "LR.search-on-1.0.1": {
+      "result": "Pass",
+      "detail": "Lead Radar 1.0.1 ran a search that produced 2 leads and a company"
+    },
+    "LR.ask-by-default": {
+      "result": "Pass",
+      "detail": "Lead Radar starts as \"ask before opening\" ({\"askBeforeOpening\":true})"
+    },
+    "LR.L1-box": {
+      "result": "Pass",
+      "detail": "a click on a lead title shows AutoByteus's box with the lead's address and hands nothing to the system (box=true, system calls=0, address equals the href)"
+    },
+    "LR.L2-cancel": {
+      "result": "Pass",
+      "detail": "Cancel hands nothing to the system (0 recorded calls) and opens no window (0)"
+    },
+    "LR.L3-box-again": {
+      "result": "Pass",
+      "detail": "after the quiet period the box returns (box=true)"
+    },
+    "LR.L3-open-once": {
+      "result": "Pass",
+      "detail": "Open handed the lead's address to the system once: the recording xdg-open holds 1 call(s), argv [[\"https://www.reddit.com/r/SaaS/comments/lr0001/anyone_found_a_scheduling_tool_that_does_not_double_book/\"]]"
+    },
+    "LR.L4-dont-ask-label": {
+      "result": "Pass",
+      "detail": "the second lead asks and offers \"Don't ask again for Lead Radar\" (Open link? Lead Radar wants to open this address in your browser. https://news.ycombinator.com/item?id=900001 Don't ask )"
+    },
+    "LR.L4-trusted-saved": {
+      "result": "Pass",
+      "detail": "with the box ticked, Open handed the second link over (2 calls) and the node now says askBeforeOpening=false"
+    },
+    "LR.L5-source-without-box": {
+      "result": "Pass",
+      "detail": "a company's Source opens at once: no box (box=false), a third hand-off with the Source's address (3 calls; last equals the Source href)"
+    },
+    "LR.L6-page-stays": {
+      "result": "Pass",
+      "detail": "the application's page is the same frame (true) with the same text (true) after the cancel, the opens and the trusted open"
+    },
+    "LR.sandbox": {
+      "result": "Pass",
+      "detail": "the frame's sandbox attribute is allow-scripts allow-forms allow-modals"
+    },
+    "PL.ask-by-default": {
+      "result": "Pass",
+      "detail": "Proofline starts as \"ask before opening\" ({\"askBeforeOpening\":true})"
+    },
+    "PL.claim-box": {
+      "result": "Pass",
+      "detail": "claim: the click shows the box with the link's address and hands nothing over (box=true, calls=0, address equals the href)"
+    },
+    "PL.claim-cancel": {
+      "result": "Pass",
+      "detail": "claim: Cancel hands nothing over"
+    },
+    "PL.claim-open-once": {
+      "result": "Pass",
+      "detail": "claim: Open handed the link's address to the system once (1 call, equals the href)"
+    },
+    "PL.sources-list-box": {
+      "result": "Pass",
+      "detail": "sources-list: the click shows the box with the link's address and hands nothing over (box=true, calls=0, address equals the href)"
+    },
+    "PL.sources-list-cancel": {
+      "result": "Pass",
+      "detail": "sources-list: Cancel hands nothing over"
+    },
+    "PL.sources-list-open-once": {
+      "result": "Pass",
+      "detail": "sources-list: Open handed the link's address to the system once (1 call, equals the href)"
+    },
+    "PL.full-text-papers": {
+      "result": "Pass",
+      "detail": "the full-text read listed 5 paper link(s)"
+    },
+    "PL.full-text-paper-box": {
+      "result": "Pass",
+      "detail": "full-text-paper: the click shows the box with the link's address and hands nothing over (box=true, calls=0, address equals the href)"
+    },
+    "PL.full-text-paper-cancel": {
+      "result": "Pass",
+      "detail": "full-text-paper: Cancel hands nothing over"
+    },
+    "PL.full-text-paper-open-once": {
+      "result": "Pass",
+      "detail": "full-text-paper: Open handed the link's address to the system once (1 call, equals the href)"
+    },
+    "PL.citation-no-box": {
+      "result": "Pass",
+      "detail": "a citation number leads to its claim card (#ask-claim-1-1, in view: true); no box (false); nothing handed to the system"
+    },
+    "PL.footer-box": {
+      "result": "Pass",
+      "detail": "footer: the click shows the box with the link's address and hands nothing over (box=true, calls=0, address equals the href)"
+    },
+    "PL.footer-cancel": {
+      "result": "Pass",
+      "detail": "footer: Cancel hands nothing over"
+    },
+    "PL.footer-open-once": {
+      "result": "Pass",
+      "detail": "footer: Open handed the link's address to the system once (1 call, equals the href)"
+    },
+    "PL.no-copy-no-url-no-notice": {
+      "result": "Pass",
+      "detail": "on the desktop page: {\"copy\":0,\"urlText\":0,\"shownUrls\":false,\"notice\":false,\"copyWord\":false}"
+    },
+    "PL.dont-ask-label": {
+      "result": "Pass",
+      "detail": "the box offers \"Don't ask again for Proofline\" (Open link? Proofline wants to open this address in your browser. https://clinicaltrials.gov/study/NCT07483983 Don't ask )"
+    },
+    "PL.trusted-saved": {
+      "result": "Pass",
+      "detail": "the node says askBeforeOpening=false for Proofline"
+    },
+    "PL.trusted-without-box": {
+      "result": "Pass",
+      "detail": "after \"Don't ask again\" a sources-list entry is handed over at once (box=false, 1 call, equals the href)"
+    },
+    "PL.page-stays": {
+      "result": "Pass",
+      "detail": "the application's frame is the same frame after every cancel and open"
+    },
+    "PL.sandbox": {
+      "result": "Pass",
+      "detail": "the frame's sandbox attribute is allow-scripts allow-forms allow-modals"
+    },
+    "D.only-expected-calls": {
+      "result": "Pass",
+      "detail": "every system call is one http(s) address (9 calls: 3 from Lead Radar, 6 from Proofline)"
+    },
+    "D.main-log-no-address": {
+      "result": "Pass",
+      "detail": "the main process log has \"opened a link for <application id>\" lines and no line of it names the host of a link that was opened (www.reddit.com, news.ycombinator.com, www.indiehackers.com, www.uniprot.org, pmc.ncbi.nlm.nih.gov, github.com, clinicaltrials.gov): [{\"file\":\"<own>/data/run-1796666611859/logs/app.log\",\"linesNamingALinkHost\":0}]"
+    }
+  },
+  "observations": {
+    "instance": {
+      "id": "iso-46813-3385",
+      "uid": 20393,
+      "controlEndpoint": "http://127.0.0.1:46813",
+      "backendUrl": "http://127.0.0.1:33547"
+    },
+    "shell": {
+      "hasElectronApi": true,
+      "origin": "file://"
+    },
+    "config-before": {
+      "lead": {
+        "readiness": "READY",
+        "fields": {
+          "disclosureName": "Ryan",
+          "draftTone": "short",
+          "platforms": [
+            "reddit",
+            "hackernews",
+            "indiehackers",
+            "stackoverflow",
+            "quora",
+            "x",
+            "linkedin",
+            "devto",
+            "medium"
+          ],
+          "maxLeads": 5,
+          "tavilyApiKey": "secret:SET"
+        }
+      },
+      "proofline": {
+        "readiness": "READY",
+        "fields": {
+          "nebiusApiKey": "secret:SET",
+          "model": "stand-in/other-model",
+          "ncbiApiKey": "secret:NOT_SET"
+        }
+      }
+    },
+    "searches-before": [
+      {
+        "id": "b17b3788-949b-4cf2-a081-5aa18e68563f",
+        "target": "cal.com",
+        "status": "done"
+      }
+    ],
+    "real-listing": {
+      "status": "VERIFIED",
+      "items": [
+        {
+          "listingId": "autobyteus/proofline",
+          "name": "Proofline",
+          "version": "0.2.2",
+          "installedVersion": "0.2.1",
+          "installedPackageId": "application-listing:autobyteus/proofline",
+          "updateAvailable": true,
+          "busy": false,
+          "needsNewerAutoByteus": false
+        },
+        {
+          "listingId": "autobyteus/lead-radar",
+          "name": "Lead Radar",
+          "version": "1.0.1",
+          "installedVersion": "1.0.0",
+          "installedPackageId": "application-listing:autobyteus/lead-radar",
+          "updateAvailable": true,
+          "busy": false,
+          "needsNewerAutoByteus": false
+        }
+      ],
+      "cards": {
+        "lr": {
+          "version": "1.0.0",
+          "badge": "1.0.1 available",
+          "install": 0,
+          "update": 1,
+          "failed": null
+        },
+        "pl": {
+          "version": "0.2.1",
+          "badge": "0.2.2 available",
+          "install": 0,
+          "update": 1,
+          "failed": null
+        }
+      }
+    },
+    "config-after": {
+      "lead": {
+        "readiness": "READY",
+        "fields": {
+          "disclosureName": "Ryan",
+          "draftTone": "short",
+          "platforms": [
+            "reddit",
+            "hackernews",
+            "indiehackers",
+            "stackoverflow",
+            "quora",
+            "x",
+            "linkedin",
+            "devto",
+            "medium"
+          ],
+          "maxLeads": 5,
+          "tavilyApiKey": "secret:SET"
+        }
+      },
+      "proofline": {
+        "readiness": "READY",
+        "fields": {
+          "nebiusApiKey": "secret:SET",
+          "model": "stand-in/other-model",
+          "ncbiApiKey": "secret:NOT_SET"
+        }
+      }
+    },
+    "update-keys-in-data-root": "no file of the data root holds either fake key's value",
+    "LR.link-settings-initial": {
+      "askBeforeOpening": true
+    },
+    "LR.L3-recorded": [
+      {
+        "argv": [
+          "https://www.reddit.com/r/SaaS/comments/lr0001/anyone_found_a_scheduling_tool_that_does_not_double_book/"
+        ],
+        "time": "2026-12-07T18:04:15.585Z"
+      }
+    ],
+    "click-debug": {
+      "clickedAt": {
+        "x": 0,
+        "y": 0
+      },
+      "page": {
+        "w": 1200,
+        "h": 773,
+        "dpr": 1
+      },
+      "inFrame": {
+        "rect": {
+          "x": 97,
+          "y": 375.921875,
+          "w": 361.921875,
+          "h": 21.59375
+        },
+        "hit": "A.",
+        "scrollY": 3863,
+        "innerW": 877,
+        "innerH": 773,
+        "activation": true
+      }
+    },
+    "PL.ft-status": "Read 5 full papers (25 passages) · licence shown per paper",
+    "PL.confirmed": {
+      "claim": {
+        "href": "https://www.uniprot.org/uniprotkb/P00533/entry",
+        "argv": [
+          [
+            "https://www.uniprot.org/uniprotkb/P00533/entry"
+          ]
+        ]
+      },
+      "sources-list": {
+        "href": "https://www.uniprot.org/uniprotkb/P00533/entry",
+        "argv": [
+          [
+            "https://www.uniprot.org/uniprotkb/P00533/entry"
+          ]
+        ]
+      },
+      "full-text-paper": {
+        "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC938686056/",
+        "argv": [
+          [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC938686056/"
+          ]
+        ]
+      },
+      "footer": {
+        "href": "https://github.com/ryan-zheng-teki/proofline/tree/main/eval/results",
+        "argv": [
+          [
+            "https://github.com/ryan-zheng-teki/proofline/tree/main/eval/results"
+          ]
+        ]
+      }
+    },
+    "recorder-lines": [
+      {
+        "time": "2026-12-07T18:04:15.585Z",
+        "argv": [
+          "https://www.reddit.com/r/SaaS/comments/lr0001/anyone_found_a_scheduling_tool_that_does_not_double_book/"
+        ]
+      },
+      {
+        "time": "2026-12-07T18:04:18.822Z",
+        "argv": [
+          "https://news.ycombinator.com/item?id=900001"
+        ]
+      },
+      {
+        "time": "2026-12-07T18:04:19.198Z",
+        "argv": [
+          "https://www.indiehackers.com/post/lr0004-we-are-hiring-our-first-customer-success-lead"
+        ]
+      },
+      {
+        "time": "2026-12-07T18:04:29.419Z",
+        "argv": [
+          "https://www.uniprot.org/uniprotkb/P00533/entry"
+        ]
+      },
+      {
+        "time": "2026-12-07T18:04:38.089Z",
+        "argv": [
+          "https://www.uniprot.org/uniprotkb/P00533/entry"
+        ]
+      },
+      {
+        "time": "2026-12-07T18:04:48.844Z",
+        "argv": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC938686056/"
+        ]
+      },
+      {
+        "time": "2026-12-07T18:04:59.030Z",
+        "argv": [
+          "https://github.com/ryan-zheng-teki/proofline/tree/main/eval/results"
+        ]
+      },
+      {
+        "time": "2026-12-07T18:05:02.871Z",
+        "argv": [
+          "https://clinicaltrials.gov/study/NCT07483983"
+        ]
+      },
+      {
+        "time": "2026-12-07T18:05:03.245Z",
+        "argv": [
+          "https://clinicaltrials.gov/study/NCT07483983"
+        ]
+      }
+    ],
+    "browser-errors": [],
+    "main-log-lines": [
+      "[2026-12-07T18:04:15.565Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d6c697374696e673a6175746f6279746575732f6c6561642d7261646172__6c6561642d7261646172",
+      "[2026-12-07T18:04:18.807Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d6c697374696e673a6175746f6279746575732f6c6561642d7261646172__6c6561642d7261646172",
+      "[2026-12-07T18:04:19.183Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d6c697374696e673a6175746f6279746575732f6c6561642d7261646172__6c6561642d7261646172",
+      "[2026-12-07T18:04:29.400Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d6c697374696e673a6175746f6279746575732f70726f6f666c696e65__70726f6f666c696e65",
+      "[2026-12-07T18:04:38.073Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d6c697374696e673a6175746f6279746575732f70726f6f666c696e65__70726f6f666c696e65",
+      "[2026-12-07T18:04:48.827Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d6c697374696e673a6175746f6279746575732f70726f6f666c696e65__70726f6f666c696e65",
+      "[2026-12-07T18:04:59.011Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d6c697374696e673a6175746f6279746575732f70726f6f666c696e65__70726f6f666c696e65",
+      "[2026-12-07T18:05:02.848Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d6c697374696e673a6175746f6279746575732f70726f6f666c696e65__70726f6f666c696e65"
+    ],
+    "main-log-files": [
+      {
+        "file": "<own>/data/run-1796666611859/logs/app.log",
+        "linesNamingALinkHost": 0
+      }
+    ],
+    "http-errors": []
+  }
+}

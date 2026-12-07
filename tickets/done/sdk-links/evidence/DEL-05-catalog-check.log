@@ -1,0 +1,15 @@
+# autobyteus-77 DR-002: the published catalog, checked by delivery
+
+## 'Release the listing' (run 47885219486, AutoByteus/autobyteus-applications)
+{"conclusion":"success","createdAt":"2026-12-07T17:59:01Z","headSha":"5ef62dad7054bd58137017b72cc3e00cba411dde","status":"completed","updatedAt":"2026-12-07T17:59:20Z"}
+
+## Signed catalog of the 'listing' release: Ed25519 signature checked with listing-public-key.pem
+signature valid: true
+autobyteus/proofline 0.2.2 3c0d112362485c711fe4aa99a6bde181031a47966bf1bb5d574b42dcfa3b28c5
+autobyteus/lead-radar 1.0.1 a5277567ac46f096d391d4480e758849a62772f6d7d29d33ac860a8ee60640d5
+
+## The old released files used for step 1
+lead-radar-1.0.0.tar.gz: OK
+proofline-0.2.1.tar.gz: OK
+60ec76dc59b302626800f9820a026cc208a8e942b6aee4a7cbc3fc9bfe4ea01a  lead-radar-1.0.0.tar.gz
+ab9ec810a2955537eac597694bc427ed4556c632b5c65e0fa71797570536a9fd  proofline-0.2.1.tar.gz

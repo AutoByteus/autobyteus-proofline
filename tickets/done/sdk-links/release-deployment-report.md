@@ -1,13 +1,13 @@
 # Delivery / Release / Deployment Report — autobyteus-77 (sdk-links)
 
-Current delivery revision: `DR-001`. Verified from the evidence, merged both repositories into `main`, released **Proofline 0.2.2** and **Lead Radar 1.0.1** on the founder's word, and merged one listing pull request for both. The round ends waiting on "Release the listing" (the manager's step), after which delivery runs `AC-008`. Task size `Medium`, architectural risk `Low`, route `Direct Low-Risk` (no architecture review, no code review).
+Current delivery revision: `DR-002`, `Delivery Completed`. Verified from the evidence, merged both repositories into `main`, released **Proofline 0.2.2** and **Lead Radar 1.0.1** on the founder's word, merged one listing pull request for both; the manager ran "Release the listing"; delivery then updated both apps from the real catalog on a scratch node and clicked their links (`AC-008`). Task size `Medium`, architectural risk `Low`, route `Direct Low-Risk` (no architecture review, no code review).
 
 ## Release / Publication / Deployment Scope
 
 - Two repositories: `AutoByteus/autobyteus-proofline` and `AutoByteus/autobyteus-lead-radar` (finalization target `origin/main` in each).
 - Releases `v0.2.2` (Proofline) and `v1.0.1` (Lead Radar).
 - One listing pull request on `AutoByteus/autobyteus-applications` for both entries.
-- Outside delivery: "Release the listing" (the manager). After it: `AC-008`.
+- Outside delivery: "Release the listing" (the manager, done). After it: `AC-008` (done).
 
 ## The Word To Publish
 
@@ -20,7 +20,7 @@ Current delivery revision: `DR-001`. Verified from the evidence, merged both rep
 - Deviations and why:
   1. **Order of `AC-009` and `DEC-008`:** the founder's word came before the listing pull request was opened, so there was no draft and no separate "ready to publish" message. The pull request was opened after both releases, with the final SHA-256s, and merged on the same word; the manager's one message carries what `AC-009` asks.
   2. Proofline "Checks Before Merging" step 5 (node checks "with the key entered by the owner"): run by API/E2E with a **fake** key and a model stand-in, not the owner's key. The change is how the page renders and opens links; `backend/dist/entry.mjs` is byte-identical to 0.2.1.
-  3. Proofline "Watching The Rollout" (a dossier and a chat question on a node with the released file): not repeated on the released file in this round. Its contents match the file API/E2E tested (`DEL-03`), and `AC-008` runs the released packages on a node.
+  3. Proofline "Watching The Rollout" (a dossier and a chat question on a node with the released file): done in `DR-002` on the released 0.2.2 installed from the catalog, with the model stand-in and a fake key.
   4. Lead Radar "one real search with a real Tavily key": skipped for 1.0.1 by the founder (`DEC-007`).
   5. Proofline's `--keys <key files>` scan was not run: delivery reads no key file. The tree scan, gitleaks over the pushed commits and Lead Radar's `check_secrets.sh` are clean.
 - Proposed guide fixes: Lead Radar `RELEASE.md` (`FU-002`: the repository is public; `FU-006`: every release needs a listing pull request). Not changed: this ticket changes no Lead Radar rule file.
@@ -30,7 +30,7 @@ Current delivery revision: `DR-001`. Verified from the evidence, merged both rep
 - Handoff summary artifact: `handoff-summary.md`
 - Handoff summary status: `Updated`
 - Delivery revision record: `delivery-revision-record.md`
-- Current delivery revision ID: `DR-001`
+- Current delivery revision ID: `DR-002`
 
 ## Initial Delivery Integration Refresh
 
@@ -55,7 +55,7 @@ Current delivery revision: `DR-001`. Verified from the evidence, merged both rep
 | AC-005 | the diffs of both READMEs, `DESIGN.md`, `TESTING.md` | Both READMEs name v1.5.15-beta.14 or later; the autobyteus-55 line is gone; the link sentences match the behaviour; no other claim changed | `Proven` |
 | AC-006 | `API-01`, `API-03`, `API-05`, `API-07`; `DEL-01`..`DEL-04` | CI green on GitHub with the beta.14 engine (Proofline 123 of 123; Lead Radar 184 passed, 20 gated); release files built and checked; one listing pull request. Real-node suite 14 of 15: **API-17 red**, as on the published 1.0.0 (`DEC-012`, `FU-005`) | `Proven` for the checks. Its "not merged, no tag, no release" part held until the founder's word, then publishing followed |
 | AC-007 | `API-10` | 1.0.1 / 0.2.2 installed over the published 1.0.0 / 0.2.1 keeps identity, settings, key state and the search | `Proven` |
-| AC-008 | — | Needs "Release the listing" | `Not Proven` yet (delivery, next round) |
+| AC-008 | `DEL-05`, `DEL-06` (delivery's own run: `del-77-update-probe.ts`, 56 of 56) | 1.0.0 / 0.2.1 installed from a list; the real signed catalog then offers both updates (`DEL-05-02`); after Update they show 1.0.1 / 0.2.2 (`DEL-05-03`) with the same application ids, vault entries, settings, model choice and the saved search. With the released packages: the box names the app and shows the address (`DEL-06-01`, `DEL-06-03`), Cancel opens nothing, Open hands the address over once, "Don't ask again" holds; 9 opener calls, none from a cancel | `Proven` (test listing for the old versions; model and Tavily stand-ins; the opener was a recorder) |
 | AC-009 | the message to the manager | Published rather than "ready" (deviation 1); states the older-version effect as read, not tried, and what remains | `Done` |
 | AC-010 | — | Not run | `Accepted Unverified Risk (DEC-011)` |
 
@@ -72,7 +72,7 @@ Current delivery revision: `DR-001`. Verified from the evidence, merged both rep
 
 ## Ticket State Transition
 
-- Ticket moved to `tickets/done/sdk-links`: `No`: `AC-008` is open. It moves in the closing round, which also rewrites the "in progress until then" note in Proofline's `TESTING.md`.
+- Ticket moved to `tickets/done/sdk-links`: `Yes` (`DR-002`). Proofline's `TESTING.md` no longer names the in-progress path and names the new update probe.
 
 ## Version / Tag / Release Commit
 
@@ -94,12 +94,14 @@ Current delivery revision: `DR-001`. Verified from the evidence, merged both rep
 - Proofline: `git tag v0.2.2` and push; `release` workflow run `47884655104` (`verify` then `release`, both green). Published 2026-12-07 17:57:06 UTC: `proofline-0.2.2.tar.gz` (108 186 bytes, SHA-256 `3c0d112362485c711fe4aa99a6bde181031a47966bf1bb5d574b42dcfa3b28c5`) and `.sha256`; `sha256sum -c` OK; 23 entries, none outside `applications/proofline/` and `README.md` (`DEL-03`).
 - Lead Radar: checks before tagging from a fresh clone, the file kept, `git tag v1.0.1`, `gh release create` with that file and `release-notes.md`. Published 2026-12-07 17:57:27 UTC: `lead-radar-1.0.1.tar.gz` (47 900 bytes, SHA-256 `a5277567ac46f096d391d4480e758849a62772f6d7d29d33ac860a8ee60640d5`) and `.sha256`; downloaded bytes equal the checked file; `./LICENSE` inside (`DEL-02`).
 - Listing: https://github.com/AutoByteus/autobyteus-applications/pull/4 (`version`, `packageUrl`, `sha256` of both entries; `requires` unchanged): local tests 15 of 15, `check-listing` OK, GitHub `check` passed; squash-merged as `5ef62dad70` at 17:58:17 UTC; branch deleted (`DEL-04`).
-- **The signed catalog still offers 0.2.1 and 1.0.0** until the manager runs "Release the listing".
+- "Release the listing": run `47885219486` green on `5ef62dad70`, 17:59:20 UTC (the manager). Delivery downloaded the published catalog and verified its Ed25519 signature: `autobyteus/proofline` 0.2.2 and `autobyteus/lead-radar` 1.0.1 with the SHA-256s above (`DEL-05-catalog-check.log`).
 - Failed pipeline jobs: none.
 
 ## Post-Finalization Cleanup
 
-- Not yet: both worktrees and ticket branches stay until `AC-008` closes the ticket. Delivery's scratch `/tmp/ab77-del` (engine, clones) is kept for `AC-008`.
+- Lead Radar: worktree `lead-radar-sdk-links` removed; branch `codex/sdk-links` deleted locally and on GitHub (merged).
+- Proofline: worktree `proofline-sdk-links` and branch `codex/sdk-links` (local and GitHub) are removed after the commit that holds this report; the delivery message gives the result.
+- Delivery's scratch `/tmp/ab77-del` removed after that. The scratch node of `AC-008` was stopped by the probe; no browser was opened.
 
 ## Environment Or Persisted-Data Transition Notes
 
@@ -108,10 +110,11 @@ Current delivery revision: `DR-001`. Verified from the evidence, merged both rep
 ## Verification Checks
 
 - `DEL-01-ci-runs.log`, `DEL-02-leadradar-checks-and-release.log`, `DEL-03-proofline-release.log`, `DEL-04-listing-pull-request.log`.
+- `DEL-05-catalog-check.log`, `DEL-05-update-and-links-run.log`, `DEL-05-update-and-links-results.json.txt`, `DEL-05-*.png`, `DEL-06-*.png`, `DEL-06-xdg-open-recorder-calls.jsonl`.
 
 ## Rollback Criteria
 
-- A published release is not edited and a tag is never moved: a defect is fixed in the next version. A user rolls back by installing the previous file over it (Proofline 0.2.1, Lead Radar 1.0.0; no schema change, settings and key stay). The catalog can be pointed back with a new listing pull request and another "Release the listing"; until that step runs for this change, the catalog still offers the old versions.
+- A published release is not edited and a tag is never moved: a defect is fixed in the next version. A user rolls back by installing the previous file over it (Proofline 0.2.1, Lead Radar 1.0.0; no schema change, settings and key stay). The catalog can be pointed back with a new listing pull request and another "Release the listing".
 
 ## Known Limits To State With The Release
 
@@ -121,10 +124,10 @@ Current delivery revision: `DR-001`. Verified from the evidence, merged both rep
 
 ## Final Status
 
-- Verification complete: `Yes` for `AC-001`..`AC-007`, `AC-009`; `AC-008` open; `AC-010` accepted unverified (`DEC-011`)
+- Verification complete: `Yes`: `AC-001`..`AC-009` proven or done; `AC-010` accepted unverified risk (`DEC-011`)
 - Repository finalization complete: `Yes`
-- Applicable release/deployment/rollout complete: `No`: both releases and the listing merge are done; "Release the listing" and `AC-008` remain
-- Applicable safe cleanup complete: `Not required` yet
-- Unresolved blocker: "Release the listing" (the manager); nothing failed
-- Successful terminal package eligible for return: `No`
-- Terminal package sent to the Solution Designer: `No`
+- Applicable release/deployment/rollout complete: `Yes`
+- Applicable safe cleanup complete: `Yes` once the Proofline worktree is removed after this commit (see the delivery message)
+- Unresolved blocker: none
+- Successful terminal package eligible for return: `Yes`
+- Terminal package sent to the Solution Designer: after cleanup, by message

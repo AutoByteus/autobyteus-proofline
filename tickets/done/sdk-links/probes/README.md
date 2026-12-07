@@ -17,3 +17,5 @@ Run (one heavy run at a time, about eight minutes each):
 - `run-api17-compare.sh`: API-17 of Lead Radar's real-node suite with the published and the built file (FU-005).
 
 Safety: never port 8000 or 8001, never a person's display, data or login; fake keys; the system opener is only ever the recorder.
+
+Delivery's probe (autobyteus-77, `AC-008`): `del-77-update-probe.ts` installs the old released files from a test listing, removes the override, updates from the real catalog and repeats the desktop link journey. It reads `A77_CATALOG` (the downloaded, signature-checked `applications-listing.json`) in place of the built files, and its scratch layout is `/tmp/ab77-del/` (`own/` for UID 20393, `bin/session.sh`): edit the paths at the top for a later run.
