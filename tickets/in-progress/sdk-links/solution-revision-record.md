@@ -87,3 +87,23 @@
 - Other: FU-002's "why outside" text no longer cites the superseded rule-file rule
 - Handoff: none; the API/E2E round continues, and API/E2E carries "not tried, by the user's instruction" into its report
 - Next action: API/E2E's result
+
+### SR-005 — The founder keeps the ticket to the links (DEC-012)
+
+- Phase and classification: Requirements, `Refinement` (scope held; no change to the app's behavior)
+- Triggering input:
+  - `/project_task_manager`, 2026-12-07: fix FU-005 (Lead Radar's run-follow race, real-node case API-17) in 1.0.1, with a controlled-delay proof, an independent review and five green runs.
+  - The founder in this conversation, before any fix started: "We just want to test whether the link is clickable. Can it be clicked or not? Why just so many stuff? … we just want to make the application use the latest one SDK".
+- Prior status: Approved (SR-004)
+- Current status: Approved (SR-005); design unchanged
+- IDs affected: AC-006 (API-17 may fail as on 1.0.0); DEC-012 (new)
+- Investigation done before the founder's word (kept in case FU-005's Task uses it). A fix needs no platform change:
+  - `ApplicationStartAgentInput.initialInput` is optional, and `agentExecution.sendInput` exists (contracts 0.1.2 `index.d.ts:119-124,162-174`).
+  - The node posts an initial input exactly as it posts later input (`application-orchestration-host-service.ts:231-241,308-321,434-450`).
+  - So Lead Radar can start the run without input, subscribe, then send the first message.
+  - Proofline does not use `agentExecution` at all (no file in `src/` mentions it), so it has no such race.
+- Intended behavior changed: `No`
+- Approval impact: the founder's decision; it overrides the manager's request
+- Design impact: none
+- Handoff: none; API/E2E's round continues with API-17 recorded as pre-existing (FU-005), and delivery follows
+- Next action: API/E2E's result
