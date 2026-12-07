@@ -1,0 +1,31 @@
+# DEL-03: Proofline 0.2.2 (autobyteus-77, DR-001, 2026-12-07): the published release v0.2.2 (tag on 5b6952b, workflow run 47884655104), downloaded into an empty folder
+108186 proofline-0.2.2.tar.gz
+89 proofline-0.2.2.tar.gz.sha256
+proofline-0.2.2.tar.gz: OK
+3c0d112362485c711fe4aa99a6bde181031a47966bf1bb5d574b42dcfa3b28c5  proofline-0.2.2.tar.gz
+entries: 23; outside ./applications/proofline/ and ./README.md: 0
+./
+./README.md
+./applications/
+./applications/proofline/
+./applications/proofline/application.json
+./applications/proofline/backend/
+./applications/proofline/backend/bundle.json
+./applications/proofline/backend/dist/
+./applications/proofline/backend/dist/entry.mjs
+./applications/proofline/ui/
+./applications/proofline/ui/app.js
+./applications/proofline/ui/eval-dossiers.json
+./applications/proofline/ui/eval-results.json
+./applications/proofline/ui/eval-writers.json
+./applications/proofline/ui/examples/
+./applications/proofline/ui/examples/egfr-non-small-cell-lung-cancer.json
+./applications/proofline/ui/examples/index.json
+./applications/proofline/ui/examples/kras-pancreatic-cancer.json
+./applications/proofline/ui/examples/lrrk2-parkinson-disease.json
+./applications/proofline/ui/examples/pcsk9-hypercholesterolemia.json
+./applications/proofline/ui/index.html
+./applications/proofline/ui/logo.svg
+./applications/proofline/ui/style.css
+ui/app.js: 103294 bytes (API-04: 103294); open-link envelope x1; backend/dist/entry.mjs sha256 e55d4806db8a93eb (API-04: e55d4806db8a93eb, equal to 0.2.1)
+{"isDraft":false,"isPrerelease":false,"name":"Proofline 0.2.2","publishedAt":"2026-12-07T17:57:06Z","url":"https://github.com/AutoByteus/autobyteus-proofline/releases/tag/v0.2.2"}

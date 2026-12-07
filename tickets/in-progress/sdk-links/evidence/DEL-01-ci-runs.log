@@ -1,0 +1,50 @@
+# DEL-01: CI on GitHub for both repositories (autobyteus-77, delivery round DR-001, 2026-12-07): the pushed ticket branches, main after the fast-forward, and Proofline's release run
+# Source: gh run list / gh api .../actions/runs/<id>/logs; engine: AutoByteus 1.5.15-beta.14 (linux-x64 on the runner)
+
+== autobyteus-proofline run 47883914833 (ci-ticket-branch-c7dcb6d)
+conclusion: success; jobs: verify=success
+      1 # fail 0
+      1 no secret values found
+      1 Package is valid: /home/runner/work/autobyteus-proofline/autobyteus-proofline/dist/importable-package
+      1 # pass 123
+      1 # skipped 0
+      1 # tests 123
+      1 Using AutoByteus 1.5.15-beta.14 at /home/runner/work/_temp/autobyteus/squashfs-root
+browser-helper lines: 1 (stand-in lines: 1)
+
+== autobyteus-proofline run 47884386960 (ci-main-5b6952b)
+conclusion: success; jobs: verify=success
+      1 # fail 0
+      1 no secret values found
+      1 Package is valid: /home/runner/work/autobyteus-proofline/autobyteus-proofline/dist/importable-package
+      1 # pass 123
+      1 # skipped 0
+      1 # tests 123
+      1 Using AutoByteus 1.5.15-beta.14 at /home/runner/work/_temp/autobyteus/squashfs-root
+browser-helper lines: 1 (stand-in lines: 1)
+
+== autobyteus-proofline run 47884655104 (release-v0.2.2)
+conclusion: success; jobs: verify / verify=success, release=success
+      1 # fail 0
+      1 no secret values found
+      1 Package is valid: /home/runner/work/autobyteus-proofline/autobyteus-proofline/dist/importable-package
+      1 # pass 123
+      1 # skipped 0
+      1 # tests 123
+      1 Using AutoByteus 1.5.15-beta.14 at /home/runner/work/_temp/autobyteus/squashfs-root
+browser-helper lines: 1 (stand-in lines: 1)
+
+== autobyteus-lead-radar run 47883918484 (check-ticket-branch-246f0ca)
+conclusion: success; jobs: check=success
+      1 No secret-like value in 95 files.
+      1 Package is valid: /home/runner/work/autobyteus-lead-radar/autobyteus-lead-radar/dist/importable-package
+browser-helper lines: 0 (stand-in lines: 0)
+
+== autobyteus-lead-radar run 47884393383 (check-main-246f0ca)
+conclusion: success; jobs: check=success
+      1 No secret-like value in 95 files.
+      1 Package is valid: /home/runner/work/autobyteus-lead-radar/autobyteus-lead-radar/dist/importable-package
+browser-helper lines: 0 (stand-in lines: 0)
+
+run 47883918484: Test Files  11 passed | 2 skipped (13);Tests  184 passed | 20 skipped (204);
+run 47884393383: Test Files  11 passed | 2 skipped (13);Tests  184 passed | 20 skipped (204);

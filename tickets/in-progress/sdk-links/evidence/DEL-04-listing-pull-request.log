@@ -1,0 +1,31 @@
+# DEL-04: the listing pull request (autobyteus-77, DR-001, 2026-12-07): AutoByteus/autobyteus-applications #4, checks, merge, and the signed catalog before 'Release the listing'
+== local: node --test tests/*.test.mjs
+# tests 15
+# pass 15
+# fail 0
+== local: node scripts/check-listing.mjs
+OK: applications-listing.json lists 2 applications; every package checks out.
+== the change
+-      "version": "0.2.1",
++      "version": "0.2.2",
+-      "packageUrl": "https://github.com/AutoByteus/autobyteus-proofline/releases/download/v0.2.1/proofline-0.2.1.tar.gz",
+-      "sha256": "ab9ec810a2955537eac597694bc427ed4556c632b5c65e0fa71797570536a9fd"
++      "packageUrl": "https://github.com/AutoByteus/autobyteus-proofline/releases/download/v0.2.2/proofline-0.2.2.tar.gz",
++      "sha256": "3c0d112362485c711fe4aa99a6bde181031a47966bf1bb5d574b42dcfa3b28c5"
+-      "version": "1.0.0",
++      "version": "1.0.1",
+-      "packageUrl": "https://github.com/AutoByteus/autobyteus-lead-radar/releases/download/v1.0.0/lead-radar-1.0.0.tar.gz",
+-      "sha256": "60ec76dc59b302626800f9820a026cc208a8e942b6aee4a7cbc3fc9bfe4ea01a"
++      "packageUrl": "https://github.com/AutoByteus/autobyteus-lead-radar/releases/download/v1.0.1/lead-radar-1.0.1.tar.gz",
++      "sha256": "a5277567ac46f096d391d4480e758849a62772f6d7d29d33ac860a8ee60640d5"
+== pull request
+{"files":["applications-listing.json"],"mergeCommit":"5ef62dad7054bd58137017b72cc3e00cba411dde","mergedAt":"2026-12-07T17:58:17Z","state":"MERGED","url":"https://github.com/AutoByteus/autobyteus-applications/pull/4"}
+== its checks
+
+check	pass
+check	pending
+Refreshing checks status every 10 seconds. Press Ctrl+C to quit.
+release	skipping
+== signed catalog (release 'listing') after the merge, before 'Release the listing'
+autobyteus/proofline 0.2.1
+autobyteus/lead-radar 1.0.0

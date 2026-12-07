@@ -1,0 +1,54 @@
+# DEL-02: Lead Radar 1.0.1 (autobyteus-77, DR-001, 2026-12-07): RELEASE.md 'Checks Before Tagging' from a fresh clone of 246f0ca under env -i (engine AutoByteus 1.5.15-beta.14 arm64, sha256 2ddac35b…), then the published assets
+# The real-node suite and live runs: not rerun here (no change under src/backend/ or application.json; API/E2E's API-07: 14 of 15, API-17 red, DEC-012). The real-Tavily search is skipped by the founder's DEC-007.
+
+$ npm ci --include=dev
+$ npm run typecheck
+> @autobyteus/lead-radar@1.0.1 typecheck
+$ npm test
+> @autobyteus/lead-radar@1.0.1 test
+ Test Files  11 passed | 2 skipped (13)
+      Tests  184 passed | 20 skipped (204)
+$ npm run build
+> @autobyteus/lead-radar@1.0.1 build
+$ npm run validate -- --target package
+> @autobyteus/lead-radar@1.0.1 validate
+Package is valid: /tmp/ab77-del/lr/clone/dist/importable-package
+$ npm run package:release
+> @autobyteus/lead-radar@1.0.1 package:release
+$ scripts/check_secrets.sh
+No secret-like value in 95 files.
+$ bash -c cd release && sha256sum -c lead-radar-1.0.1.tar.gz.sha256 && cat lead-radar-1.0.1.tar.gz.sha256 && ls -l
+lead-radar-1.0.1.tar.gz: OK
+a5277567ac46f096d391d4480e758849a62772f6d7d29d33ac860a8ee60640d5  lead-radar-1.0.1.tar.gz
+$ tar -tzf release/lead-radar-1.0.1.tar.gz
+./
+./LICENSE
+./applications/
+./applications/lead-radar/
+./applications/lead-radar/agents/
+./applications/lead-radar/agents/lead-radar/
+./applications/lead-radar/agents/lead-radar/agent-config.json
+./applications/lead-radar/agents/lead-radar/agent.md
+./applications/lead-radar/backend/
+./applications/lead-radar/backend/migrations/
+./applications/lead-radar/backend/migrations/001_create_lead_radar_tables.sql
+./applications/lead-radar/backend/dist/
+./applications/lead-radar/backend/dist/entry.mjs
+./applications/lead-radar/backend/bundle.json
+./applications/lead-radar/ui/
+./applications/lead-radar/ui/styles.css
+./applications/lead-radar/ui/index.html
+./applications/lead-radar/ui/app.js
+./applications/lead-radar/ui/icon.svg
+./applications/lead-radar/application.json
+./README.md
+$ git status --short
+
+== the built contents against API/E2E's (API-04): ui/app.js 89011 bytes; backend/dist/entry.mjs sha256 5c31718607fe8d15 (same as published 1.0.0); open-link envelope x1
+== published release v1.0.1 (tag on 246f0ca), downloaded into an empty folder
+47900 lead-radar-1.0.1.tar.gz
+90 lead-radar-1.0.1.tar.gz.sha256
+lead-radar-1.0.1.tar.gz: OK
+a5277567ac46f096d391d4480e758849a62772f6d7d29d33ac860a8ee60640d5  lead-radar-1.0.1.tar.gz
+published bytes equal the checked file
+{"isDraft":false,"isPrerelease":false,"name":"Lead Radar 1.0.1","publishedAt":"2026-12-07T17:57:27Z","url":"https://github.com/AutoByteus/autobyteus-lead-radar/releases/tag/v1.0.1"}
