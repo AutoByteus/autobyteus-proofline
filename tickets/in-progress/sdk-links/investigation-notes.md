@@ -167,7 +167,7 @@
 
 | ID | Type | Description | Why It Matters | Resolution / Owner | Status |
 | --- | --- | --- | --- | --- | --- |
-| RSK-001 | Risk | Nodes older than beta.14 are offered the update. There the SDK's posted link message is ignored, so a click does nothing, as before | The catalog cannot gate by AutoByteus version | Proofline keeps Copy link and its notice; FU-001 | Open (follow-up) |
+| RSK-001 | Risk | Nodes older than beta.14 are offered the update. There the SDK's posted link message is ignored, so a click does nothing, as before | The catalog cannot gate by AutoByteus version | The READMEs name beta.14; FU-001. Proofline's Copy link was removed by the founder's decision (requirements DEC-001, SR-002), so there is no fallback on older nodes | Open (follow-up) |
 | UNK-001 | Unknown | Whether Lead Radar's real-node suite still needs a Codex login on beta.14 (autobyteus-55 is fixed since beta.13) | The founder's accounts must not be used | API/E2E; DEC-010 | Open |
 | RSK-002 | Risk | Proofline's release file is built by CI at tag time, and its SHA-256 is not reproducible | The listing PR's `sha256` is known only after publishing | DEC-008 | Decided |
 
@@ -180,7 +180,15 @@
 
 ## Architecture Investigation Findings
 
-(Extended after approval.)
+2026-12-07, after SR-002 approval (design reading gate: `references/architecture-design.md`, `references/design-principles.md`, Proofline and Lead Radar `DESIGN.md`):
+
+| Source | Observation | Established |
+| --- | --- | --- |
+| Proofline `src/page/chat.js:78-79` | A citation is `href="#ask-claim-…"` with `onclick: ev.preventDefault(); jumpTo(…)`. The SDK listener skips `defaultPrevented` events and links inside the page root, so citations never reach the host | Read |
+| Proofline `src/page/links.js`, `dossier-view.js:22-23`, `run-view.js:76`, `fulltext.js:43`, `main.js:7,32,41`, `index.html:35,77,123`, `style.css:51,429-446` | The complete footprint of the copy workaround (the design's Removal plan) | Read (search for `copy`, `urlLine`, `src-url`, `node-note`, `src-title` in `src/` and `test/`) |
+| `git show v0.2.0:src/page/run-view.js` | 0.2.0 named the builder `sourceLink` and already had `urlLine` | Read |
+| Proofline `test/release-workflow.test.js:91` | The CI pin is matched by a pattern, not a fixed version | Read |
+| Lead Radar `pnpm-workspace.yaml`, `package-lock.json:12-36` | npm lockfile at SDK 0.1.1; pnpm file only approves esbuild's build script | Read |
 
 ## Notes For Architecture Design
 
