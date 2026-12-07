@@ -1,0 +1,53 @@
+# case: API-07 (AC-006, DEC-007, DEC-010): Lead Radar's real-node suite (tests/e2e/lead-radar.e2e.test.ts, the whole file) on the beta.14 server image, built lead-radar-1.0.1.tar.gz
+# result: 14 passed, 1 failed (API-17). The failing case is analysed in API-07-api17-diagnosis.log (cause: a timing gap in Lead Radar's run follow-up, code this ticket does not change).
+# case: API-07 (AC-006, DEC-007, DEC-010): Lead Radar real-node suite, the file whole, on the beta.14 server image
+# command: env -i PATH=<node> HOME=/tmp/a77/api07/home TMPDIR=/tmp/a77/api07/tmp RUN_LEAD_RADAR_E2E=1 AUTOBYTEUS_SERVER_DIR=<beta.14 resources/server> LEAD_RADAR_RELEASE_FILE=<built lead-radar-1.0.1.tar.gz> LEAD_RADAR_E2E_CODEX_AUTH=<synthetic file> npx vitest run tests/e2e/lead-radar.e2e.test.ts --no-watch
+# commit: 246f0ca (fresh clone, built by API-03)   environment: Linux aarch64, Node v22.23.5, AutoByteus server 1.5.15-beta.14 (AppImage sha256 2ddac35b…), Codex login = a synthetic file (never ~/.codex)   date: 2026-12-07T16:37:31Z
+
+ RUN  v3.2.7 /tmp/a77/api03/run/work
+
+(node:36424) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-10: the release file installs Lead Radar and nothing else; the node shows its five settings, and the Tavily key is required 130ms
+ ✓ tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-11: invalid settings are refused and change nothing; a search with a bad target, no site or no key writes no row, in that order 69ms
+ ✓ tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-12: a Tavily search with custom settings reads the page, finds posts by group, and gives checked leads, a company and drafts that follow the settings 1071ms
+ ✓ tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-14: Tavily outcomes: a refused key, no credits, a vanished key, one request of two failing, and a service that does not answer 33283ms
+ ✓ tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-15: the tools refuse at the real boundary, in the designed order, and an empty list needs the searches behind it 1198ms
+ ✓ tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-16: without a Tavily key no search starts: the refusal names the key, and nothing is written, run or called 234ms
+ × tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-17: an agent that gives up, an agent that stops early and a provider that fails each end the search with their own reason 240650ms
+   → Timed out after 240000 ms waiting for: search 39ffef48-ba37-4a11-80eb-656efc486d13 to finish
+ ✓ tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-18: Stop ends the search at once, frees the run, and a late tool call changes nothing 3188ms
+ ✓ tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-19: a search keeps the settings it started with when they are changed while it runs 582ms
+ ✓ tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-20: draft decisions are saved, and a restart of AutoByteus with a search running fails that search and keeps the rest 5196ms
+ ✓ tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-21: a slow search of about three minutes ends by the monitor's callbacks long after startSearch returned 167758ms
+ ✓ tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-31: writes by the agent's tools, the user's Stop and the monitor wait for a reader of the database instead of failing 1771ms
+stdout | tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-32: a page that reads during every step of six searches never gets an error, and each search ends done
+API-32: 288 page reads, 0 refused by the node itself with "database is locked" (FU-005)
+
+ ✓ tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-32: a page that reads during every step of six searches never gets an error, and each search ends done 3480ms
+ ✓ tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-13: the Tavily key is in no file, response, log, model request or package the run produced, and only Tavily got it 182ms
+ ✓ tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-22: removing the package removes the key from the vault, and a re-import reads it as not set 329ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-17: an agent that gives up, an agent that stops early and a provider that fails each end the search with their own reason
+Error: Timed out after 240000 ms waiting for: search 39ffef48-ba37-4a11-80eb-656efc486d13 to finish
+ ❯ waitFor tests/e2e/support/harness.ts:32:38
+     30|     const value = await probe();
+     31|     if (value) return value;
+     32|     if (Date.now() > deadline) throw new Error(`Timed out after ${time…
+       |                                      ^
+     33|     await sleep(everyMs);
+     34|   }
+ ❯ runSearch tests/e2e/support/harness.ts:264:17
+ ❯ tests/e2e/lead-radar.e2e.test.ts:520:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  16:37:31
+   Duration  464.95s (transform 114ms, setup 0ms, collect 129ms, tests 464.64s, environment 0ms, prepare 44ms)
+
+exit=1

@@ -1,0 +1,11 @@
+# case: API-11 (DEC-009): what the desktop's MAIN process logged for the nine hand-offs (the scratch data root's logs/app.log). Source: /tmp/a77/own/data/run-1796665048547/logs/app.log; date: 2026-12-07; probe check D.main-log-no-address passed: no line of this file names the host of an opened link.
+[2026-12-07T17:37:56.627Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d66696c653a6c6561642d7261646172__6c6561642d7261646172
+[2026-12-07T17:37:59.872Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d66696c653a6c6561642d7261646172__6c6561642d7261646172
+[2026-12-07T17:38:00.247Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d66696c653a6c6561642d7261646172__6c6561642d7261646172
+[2026-12-07T17:38:10.528Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d66696c653a70726f6f666c696e65__70726f6f666c696e65
+[2026-12-07T17:38:19.242Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d66696c653a70726f6f666c696e65__70726f6f666c696e65
+[2026-12-07T17:38:38.884Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d66696c653a70726f6f666c696e65__70726f6f666c696e65
+[2026-12-07T17:38:49.012Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d66696c653a70726f6f666c696e65__70726f6f666c696e65
+[2026-12-07T17:38:52.824Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d66696c653a70726f6f666c696e65__70726f6f666c696e65
+[2026-12-07T17:38:53.207Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d66696c653a70726f6f666c696e65__70726f6f666c696e65
+# count of lines: 9; lines naming a link host (reddit, ycombinator, indiehackers, uniprot, pmc, github, opentargets): 0

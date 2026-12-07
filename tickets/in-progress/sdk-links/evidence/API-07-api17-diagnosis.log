@@ -1,0 +1,47 @@
+# case: API-07 / API-17 diagnosis (AC-006): why does API-17 time out on the beta.14 node?  date: 2026-12-07
+# commit: Lead Radar 246f0ca; src/ and tests/ are identical to the base 06bf650 (git diff --stat 06bf650 246f0ca: README.md, package.json, package-lock.json only)
+
+## 1. rerun of API-17 alone (working folder kept): first loop passed, the provider-failure loop timed out on 'provider garbage'
+# case: API-07 diagnosis: API-17 alone (to find the cause of its timeout), working folder kept
+# command: env -i … LEAD_RADAR_E2E_KEEP=1 RUN_LEAD_RADAR_E2E=1 AUTOBYTEUS_SERVER_DIR=<beta.14 resources/server> LEAD_RADAR_RELEASE_FILE=<built file> LEAD_RADAR_E2E_CODEX_AUTH=<synthetic> npx vitest run tests/e2e/lead-radar.e2e.test.ts -t API-17 --no-watch --
+ × tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-17: an agent that gives up, an agent that stops early and a provider that fails each end the search with their own reason 123577ms
+   → Timed out after 120000 ms waiting for: search 0e38a32e-64c0-47d5-9a38-ad1c8063d725 to finish
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/e2e/lead-radar.e2e.test.ts > Lead Radar in a real AutoByteus node > API-17: an agent that gives up, an agent that stops early and a provider that fails each end the search with their own reason
+Error: Timed out after 120000 ms waiting for: search 0e38a32e-64c0-47d5-9a38-ad1c8063d725 to finish
+     32|     if (Date.now() > deadline) throw new Error(`Timed out after ${time…
+      Tests  1 failed | 14 skipped (15)
+
+## 2. the stuck search in Lead Radar's database (node-data), and its run binding
+ table searches search_id,target,target_domain,status,created_at,finished_at,failure_kind,failure_message,draft_tone,disclosure_name,platforms_json,max_leads,product_name,website,summary,ideal_customer,problems_json,pain_phrases_json,leads_submitted_at,queries
+   {"search_id":"413520a8-98bd-4603-897b-10a6d1342cfc","target":"gives up at once","target_domain":null,"status":"failed","created_at":"2026-12-07T16:45:44.427Z","finished_at":"2026-12-07T16:45:44.572Z","failure_kind":"agent_reported","failure_message":"I cann
+   {"search_id":"7b55d978-bc40-4408-8275-1d88271a9a8b","target":"gives up later","target_domain":null,"status":"failed","created_at":"2026-12-07T16:45:44.774Z","finished_at":"2026-12-07T16:45:44.890Z","failure_kind":"agent_reported","failure_message":"The prod
+   {"search_id":"02e445e1-394b-4181-a898-9fce4cd43187","target":"stops early","target_domain":null,"status":"failed","created_at":"2026-12-07T16:45:45.060Z","finished_at":"2026-12-07T16:45:45.237Z","failure_kind":"incomplete","failure_message":"The agent finis
+   {"search_id":"e7a35775-ebbf-4d8d-a1ad-de7f9865defe","target":"provider error 401","target_domain":null,"status":"failed","created_at":"2026-12-07T16:45:45.352Z","finished_at":"2026-12-07T16:45:45.451Z","failure_kind":"incomplete","failure_message":"The agen
+   {"search_id":"98cfe070-4c0d-4c4f-8eb8-eaf173e635b7","target":"provider error 429","target_domain":null,"status":"failed","created_at":"2026-12-07T16:45:45.570Z","finished_at":"2026-12-07T16:45:47.455Z","failure_kind":"incomplete","failure_message":"The agen
+   {"search_id":"0e38a32e-64c0-47d5-9a38-ad1c8063d725","target":"provider garbage","target_domain":null,"status":"running","created_at":"2026-12-07T16:45:47.671Z","finished_at":null,"failure_kind":null,"failure_message":null,"draft_tone":"friendly","disclosure
+ table __autobyteus_run_bindings binding_id,launch_request_id,status,runtime_subject,agent_run_id,team_run_id,definition_id,resource_owner,resource_kind,resource_local_id,resource_definition_id,created_at,updated_at,terminated_at,last_error_message,summary_jso
+
+## 3. the worker's JSON-RPC log, in order: startAgent -> subscribeEventStream -> search-changed notification; then only 'running' reads until the unsubscribe at the end of the test
+93:{"jsonrpc":"2.0","id":"host:42","method":"invokeContextCapability","params":{"capability":"agentExecution","operation":"startAgent","input":{"launchRequestId":"0e38a32e-64c0-47d5-9a38-ad1c8063d725","executionResourceRef":{"sour
+95:{"jsonrpc":"2.0","id":"host:43","method":"invokeContextCapability","params":{"capability":"agentExecution","operation":"subscribeEventStream","input":{"subscriptionId":"fd4e8b70-04ce-40e4-923a-5845b3b3b34e","address":{"bindingI
+96:{"jsonrpc":"2.0","method":"application.notification","params":{"topic":"search-changed","payload":{"searchId":"0e38a32e-64c0-47d5-9a38-ad1c8063d725"},"publishedAt":"2026-12-07T16:45:47.859Z"}}
+97:{"jsonrpc":"2.0","id":41,"result":{"searchId":"0e38a32e-64c0-47d5-9a38-ad1c8063d725"}}
+96:{"jsonrpc":"2.0","method":"application.notification","params":{"topic":"search-changed","payload":{"searchId":"0e38a32e-64c0-47d5-9a38-ad1c8063d725"},"publishedAt":"2026-12-07T16:45:47.859Z"}}
+(lines between: 1108 'running' reads in the whole log; the stuck search's last status stayed running; no terminate/findByLaunchRequestId call for binding 7cc7e17d appears: 1 lines mention it)
+
+## 4. the run's own trace times (raw_traces_active.jsonl of agent lead_radar_de787cef…): the provider failure was recorded at 16:45:47.855Z; the app's notification after its subscribe was published at 16:45:47.859Z (item 3)
+2026-12-07T16:45:47.781Z system_instruction SYSTEM_INSTRUCTIONS_SUPPLIED
+2026-12-07T16:45:47.837Z user LLMUserMessageReadyEvent
+2026-12-07T16:45:47.855Z llm_request_recovery LlmPhase.stream
+
+## 5. the node's side (server image dist/application-agent-streaming/services/application-agent-stream-runtime-source.js): a subscription attaches a live listener, run.subscribeToEvents(...), with no replay of earlier events
+15:            return run.subscribeToEvents((event) => {
+28:        return run.subscribeToEvents((event) => {
+
+## 6. Lead Radar's side (src/backend/services/search-launch-service.ts): the run is started first (startAgent, which sends the first input), then the stream is followed (watchSearchRun)
+67:      binding = await context.agentExecution.startAgent({
+74:      // startAgent can throw after the framework already made the binding: the binding decides.
+82:    await watchSearchRun({
+
+## 7. a base-versus-new comparison (3 runs each, built 1.0.1 file against the published 1.0.0 file) was started and stopped by me after the first run, to run the link cases first; it is not part of the evidence

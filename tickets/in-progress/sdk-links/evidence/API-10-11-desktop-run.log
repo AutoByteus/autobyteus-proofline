@@ -1,0 +1,77 @@
+# case: API-10 (AC-007, REQ-008) and API-11 (AC-002, AC-003, DEC-009): update over the published versions, and the link box with the desktop's hand-off to the system browser, on a SCRATCH DESKTOP instance of AutoByteus 1.5.15-beta.14
+# command: /tmp/a77/bin/run-desktop.sh all <out>  = vite-node tickets/in-progress/sdk-links/probes/api-77-desktop.ts (A77_STAGE=all). The probe runs as root OUTSIDE the session; it starts the desktop only through the isolated launcher (autobyteus-web scripts/isolated-app/cli.mjs, tag v1.5.15-beta.14) as the unprivileged UID 20392 in its own Xvnc :188 with its own data root; the instance's PATH starts with a recording xdg-open that opens nothing; the probe attaches over CDP.
+# files: published lead-radar-1.0.0 (sha256 60ec76dc59b30262…) and proofline-0.2.1 (sha256 ab9ec810a2955537…) installed first through the Applications settings page; then the built lead-radar-1.0.1 (sha256 26479685af05b716…) and proofline-0.2.2 (sha256 717ad86ded6c3a31…) over them
+# environment: Linux aarch64 container, AutoByteus desktop 1.5.15-beta.14 (AppImage sha256 2ddac35b…), scratch data root and display only; never port 8000, display :99, ~/.autobyteus; fake keys; scripted model, Tavily stub, Proofline model stand-in and a loopback stand-in for the full-text lookups (DEC-007, DEC-010); DEC-011 (SR-004): only the latest AutoByteus is tested
+# date: 2026-12-07; result below: RESULT ALL PASS: 48 checks
+(node:79253) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS D.recorder-control: a call to xdg-open from the instance's environment is recorded (1 line, argv ["http://127.0.0.1:9/recorder-control"])
+OBS  instance: {"id":"iso-46501-02a2","uid":20392,"controlEndpoint":"http://127.0.0.1:46501","backendUrl":"http://127.0.0.1:37983"}
+OBS  shell: {"hasElectronApi":true,"origin":"file://"}
+PASS setup.settings: the node's server settings point the model service and Tavily at the stand-ins
+OBS  old-install: {"lrOld":{"warning":"AutoByteus has not checked this application lead-radar-1.0.0.tar.gz is not from the list of applications. An application runs on this node and can use its data. Install it only if you trust the person who sent it. Cancel Install","rows":["lead-radarFileFrom lead-radar-1.0.0.tar.gzRemove"],"replaceConfirmed":false},"plOld":{"warning":"AutoByteus has not checked this application proofline-0.2.1.tar.gz is not from the list of applications. An application runs on this node and c
+PASS U.old-installed: both published files installed from their files: [{"id":"lead-radar","packageId":"application-file:lead-radar"},{"id":"proofline","packageId":"application-file:proofline"}]
+PASS U.model-in-catalog: the scripted model is in the desktop node's LM Studio catalog
+PASS U.slot-without-codex-login: the slot moves to the native runtime on the desktop node with no Codex login: HTTP 200
+PASS U.configured: fake keys and one non-default setting saved in each (HTTP 200, 200)
+OBS  config-before: {"lead":{"readiness":"READY","fields":{"disclosureName":"Ryan","draftTone":"short","platforms":["reddit","hackernews","indiehackers","stackoverflow","quora","x","linkedin","devto","medium"],"maxLeads":5,"tavilyApiKey":"secret:SET"}},"proofline":{"readiness":"READY","fields":{"nebiusApiKey":"secret:SET","model":"stand-in/other-model","ncbiApiKey":"secret:NOT_SET"}}}
+PASS U.old-search: Lead Radar 1.0.0 ran a search with 2 leads; 1 search kept
+OBS  searches-before: [{"id":"8e4d260d-ee06-441a-9a32-b164e549b7c7","target":"cal.com","status":"done"}]
+OBS  new-install: {"lrNew":{"warning":"AutoByteus has not checked this application lead-radar-1.0.1.tar.gz is not from the list of applications. An application runs on this node and can use its data. Install it only if you trust the person who sent it. Cancel Install","rows":["lead-radarFileFrom lead-radar-1.0.1.tar.gzRemove","prooflineFileFrom proofline-0.2.1.tar.gzRemove"],"replaceConfirmed":true},"plNew":{"warning":"AutoByteus has not checked this application proofline-0.2.2.tar.gz is not from the list of appl
+PASS U.same-identity: after installing the built files over them there are 2 applications with the same ids and package ids (["application-file:lead-radar","application-file:proofline"])
+OBS  config-after: {"lead":{"readiness":"READY","fields":{"disclosureName":"Ryan","draftTone":"short","platforms":["reddit","hackernews","indiehackers","stackoverflow","quora","x","linkedin","devto","medium"],"maxLeads":5,"tavilyApiKey":"secret:SET"}},"proofline":{"readiness":"READY","fields":{"nebiusApiKey":"secret:SET","model":"stand-in/other-model","ncbiApiKey":"secret:NOT_SET"}}}
+PASS U.settings-key-kept: settings and key state are unchanged by the update (Lead Radar {"disclosureName":"Ryan","draftTone":"short","platforms":["reddit","hackernews","indiehackers","stackoverflow","quora","x","linkedin","devto","medium"],"maxLeads":5,"tavilyApiKey":"secret:SET"}; Proofline {"nebiusApiKey":"secret:SET","model":"stand-in/other-model","ncbiApiKey":"secret:NOT_SET"})
+PASS U.searches-kept: the search made on 1.0.0 is still listed after the update (1 search)
+PASS U.lead-radar-is-1.0.1: Lead Radar's page now serves the bundle with the link hand-off (89011 bytes)
+PASS U.lead-radar-works: Lead Radar's page after the update lists the search made before it
+PASS U.proofline-is-0.2.2: Proofline's page now serves the bundle with the link hand-off (103294 bytes)
+PASS U.proofline-works: Proofline's page opens a saved example dossier after the update
+OBS  update-keys-in-data-root: "no file of the data root holds either fake key's value"
+PASS LR.search-on-1.0.1: Lead Radar 1.0.1 ran a search that produced 2 leads and a company
+OBS  LR.link-settings-initial: {"askBeforeOpening":true}
+PASS LR.ask-by-default: Lead Radar starts as "ask before opening" ({"askBeforeOpening":true})
+PASS LR.L1-box: a click on a lead title shows AutoByteus's box with the lead's address and hands nothing to the system (box=true, system calls=0, address equals the href)
+PASS LR.L2-cancel: Cancel hands nothing to the system (0 recorded calls) and opens no window (0)
+PASS LR.L3-box-again: after the quiet period the box returns (box=true)
+OBS  LR.L3-recorded: [{"argv":["https://www.reddit.com/r/SaaS/comments/lr0001/anyone_found_a_scheduling_tool_that_does_not_double_book/"],"time":"2026-12-07T17:37:56.631Z"}]
+PASS LR.L3-open-once: Open handed the lead's address to the system once: the recording xdg-open holds 1 call(s), argv [["https://www.reddit.com/r/SaaS/comments/lr0001/anyone_found_a_scheduling_tool_that_does_not_double_book/"]]
+PASS LR.L4-dont-ask-label: the second lead asks and offers "Don't ask again for Lead Radar" (Open link? Lead Radar wants to open this address in your browser. https://news.ycombinator.com/item?id=900001 Don't ask )
+PASS LR.L4-trusted-saved: with the box ticked, Open handed the second link over (2 calls) and the node now says askBeforeOpening=false
+OBS  click-debug: {"clickedAt":{"x":0,"y":0},"page":{"w":1200,"h":773,"dpr":1},"inFrame":{"rect":{"x":340,"y":378.609375,"w":44.65625,"h":15},"hit":"A.source-link","scrollY":1297,"innerW":877,"innerH":773,"activation":true}}
+PASS LR.L5-source-without-box: a company's Source opens at once: no box (box=false), a third hand-off with the Source's address (3 calls; last equals the Source href)
+PASS LR.L6-page-stays: the application's page is the same frame (true) with the same text (true) after the cancel, the opens and the trusted open
+PASS LR.sandbox: the frame's sandbox attribute is allow-scripts allow-forms allow-modals
+PASS PL.ask-by-default: Proofline starts as "ask before opening" ({"askBeforeOpening":true})
+PASS PL.claim-box: claim: the click shows the box with the link's address and hands nothing over (box=true, calls=0, address equals the href)
+PASS PL.claim-cancel: claim: Cancel hands nothing over
+PASS PL.claim-open-once: claim: Open handed the link's address to the system once (1 call, equals the href)
+PASS PL.sources-list-box: sources-list: the click shows the box with the link's address and hands nothing over (box=true, calls=0, address equals the href)
+PASS PL.sources-list-cancel: sources-list: Cancel hands nothing over
+PASS PL.sources-list-open-once: sources-list: Open handed the link's address to the system once (1 call, equals the href)
+OBS  PL.ft-status: "Read 5 full papers (25 passages) · licence shown per paper"
+PASS PL.full-text-papers: the full-text read listed 5 paper link(s)
+PASS PL.full-text-paper-box: full-text-paper: the click shows the box with the link's address and hands nothing over (box=true, calls=0, address equals the href)
+PASS PL.full-text-paper-cancel: full-text-paper: Cancel hands nothing over
+PASS PL.full-text-paper-open-once: full-text-paper: Open handed the link's address to the system once (1 call, equals the href)
+OBS  click-debug: {"clickedAt":{"x":0,"y":0},"page":{"w":1200,"h":773,"dpr":1},"inFrame":{"rect":{"x":701.578125,"y":494.015625,"w":19,"h":19},"hit":"A.cite","scrollY":4197,"innerW":877,"innerH":773,"activation":true}}
+PASS PL.citation-no-box: a citation number leads to its claim card (#ask-claim-1-1, in view: true); no box (false); nothing handed to the system
+PASS PL.footer-box: footer: the click shows the box with the link's address and hands nothing over (box=true, calls=0, address equals the href)
+PASS PL.footer-cancel: footer: Cancel hands nothing over
+PASS PL.footer-open-once: footer: Open handed the link's address to the system once (1 call, equals the href)
+PASS PL.no-copy-no-url-no-notice: on the desktop page: {"copy":0,"urlText":0,"shownUrls":false,"notice":false,"copyWord":false}
+PASS PL.dont-ask-label: the box offers "Don't ask again for Proofline" (Open link? Proofline wants to open this address in your browser. https://platform.opentargets.org/target/ENSG00000133703)
+PASS PL.trusted-saved: the node says askBeforeOpening=false for Proofline
+OBS  click-debug: {"clickedAt":{"x":0,"y":0},"page":{"w":1200,"h":773,"dpr":1},"inFrame":{"rect":{"x":97,"y":375.28125,"w":613.625,"h":21.59375},"hit":"A.","scrollY":3787,"innerW":877,"innerH":773,"activation":true}}
+PASS PL.trusted-without-box: after "Don't ask again" a sources-list entry is handed over at once (box=false, 1 call, equals the href)
+PASS PL.page-stays: the application's frame is the same frame after every cancel and open
+PASS PL.sandbox: the frame's sandbox attribute is allow-scripts allow-forms allow-modals
+OBS  PL.confirmed: {"claim":{"href":"https://www.uniprot.org/uniprotkb/P00533/entry","argv":[["https://www.uniprot.org/uniprotkb/P00533/entry"]]},"sources-list":{"href":"https://www.uniprot.org/uniprotkb/P00533/entry","argv":[["https://www.uniprot.org/uniprotkb/P00533/entry"]]},"full-text-paper":{"href":"https://pmc.ncbi.nlm.nih.gov/articles/PMC933676749/","argv":[["https://pmc.ncbi.nlm.nih.gov/articles/PMC933676749/"]]},"footer":{"href":"https://github.com/ryan-zheng-teki/proofline/tree/main/eval/results","argv":
+PASS D.only-expected-calls: every system call is one http(s) address (9 calls: 3 from Lead Radar, 6 from Proofline)
+OBS  recorder-lines: [{"time":"2026-12-07T17:37:56.631Z","argv":["https://www.reddit.com/r/SaaS/comments/lr0001/anyone_found_a_scheduling_tool_that_does_not_double_book/"]},{"time":"2026-12-07T17:37:59.875Z","argv":["https://news.ycombinator.com/item?id=900001"]},{"time":"2026-12-07T17:38:00.248Z","argv":["https://www.indiehackers.com/post/lr0004-we-are-hiring-our-first-customer-success-lead"]},{"time":"2026-12-07T17:38:10.530Z","argv":["https://www.uniprot.org/uniprotkb/P00533/entry"]},{"time":"2026-12-07T17:38:19.
+OBS  browser-errors: ["Failed to load resource: the server responded with a status of 409 (Conflict)","Failed to load resource: the server responded with a status of 409 (Conflict)"]
+OBS  main-log-lines: ["[2026-12-07T17:37:56.627Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d66696c653a6c6561642d7261646172__6c6561642d7261646172","[2026-12-07T17:37:59.872Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d66696c653a6c6561642d7261646172__6c6561642d7261646172","[2026-12-07T17:38:00.247Z] [INFO] [electron] Applications: opened a link for bundle-app__6170706c69636174696f6e2d66696c653a6c6561642d7261646172__6c6561642d7261646
+OBS  main-log-files: [{"file":"<own>/data/run-1796665048547/logs/app.log","linesNamingALinkHost":0}]
+PASS D.main-log-no-address: the main process log has "opened a link for <application id>" lines and no line of it names the host of a link that was opened (www.reddit.com, news.ycombinator.com, www.indiehackers.com, www.uniprot.org, pmc.ncbi.nlm.nih.gov, github.com, platform.opentargets.org): [{"file":"<own>/data/run-1796665048547/logs/app.log","linesNamingALinkHost":0}]
+OBS  http-errors: ["409 POST http://127.0.0.1:37983/rest/application-package-files","409 POST http://127.0.0.1:37983/rest/application-package-files"]
+RESULT ALL PASS: 48 checks
+exit=0

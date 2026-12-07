@@ -1,0 +1,34 @@
+# case: API-06 (the commands the corrected TESTING.md sections name): devkit 0.1.2 'config' with a scratch data folder and a fake key; the minimum engine version
+# command: autobyteus-app config list|set-secret --package-root dist/importable-package --data-dir <scratch> (AUTOBYTEUS_INSTALLATION=<beta.14 squashfs-root>); the engine's startup chatter is cut to each command's last lines   commit: Proofline 786a8fc (fresh clone of API-01)   environment: Linux aarch64, Node v22.23.5, devkit 0.1.2   date: 2026-12-07T16:38:06Z
+== MINIMUM_AUTOBYTEUS_VERSION: '1.5.15-beta.14'
+== config list (nothing saved yet), last 6 lines:
+prisma:info Starting a sqlite pool with 21 connections.
+[2026-12-07T16:38:08.605Z] [INFO] [secret-management.vault] Secret vault: application database
+nebiusApiKey  secret, required  Not set  Nebius Token Factory API key is not set.
+model         text              = nvidia/nemotron-3-super-120b-a12b (default)
+ncbiApiKey    secret            Not set
+Not ready: 1 issue(s)
+== config set-secret nebiusApiKey (a fake on stdin), exit and last 4 lines:
+exit=0
+Database migrations completed successfully.
+prisma:info Starting a sqlite pool with 21 connections.
+[2026-12-07T16:38:10.069Z] [INFO] [secret-management.vault] Secret vault: application database
+nebiusApiKey  secret, required  Set
+== config list (after), last 6 lines:
+prisma:info Starting a sqlite pool with 21 connections.
+[2026-12-07T16:38:11.533Z] [INFO] [secret-management.vault] Secret vault: application database
+nebiusApiKey  secret, required  Set
+model         text              = nvidia/nemotron-3-super-120b-a12b (default)
+ncbiApiKey    secret            Not set
+Ready
+== the fake key's value in the data folder's files (names only):
+   (end of list)
+
+== the old 0.2.1 journey probe still asserts what 0.2.2 removed (read-only grep; it is a done-ticket file, left as history):
+8:// UniProt, Open Targets, PubMed, ClinicalTrials.gov and PMC are real. The real clipboard is read from the display (`xclip -selection clipboard -o`), outside the page.
+83:const NODE_NOTE = "Links can't open from inside AutoByteus: use Copy link and paste it into your browser.";
+87:const xclipSet = (text) => spawnSync('xclip', ['-selection', 'clipboard', '-i'], { input: text, timeout: 5000, stdio: ['pipe', 'ignore', 'ignore'] });
+88:const xclipGet = () => { const r = spawnSync('xclip', ['-selection', 'clipboard', '-o'], { encoding: 'utf8', timeout: 5000 }); return r.status === 0 ? r.stdout : `<xclip exit ${r.status}: ${String(
+89:// a real click on a Copy link button, then the system clipboard read from the display (a marker is put there first, so a stale value cannot pass)
+95:  const label = await waitFor('the button to change its label', async () => { const t = await button.textContent(); return t !== 'Copy link' ? t : null; }, 8000, 50).catch(() => 'the label did not 
+== sourceLink: the tooltip is set only when given one (src/page/links.js) and the page test asserts [null, null, null] for links without a tooltip: test 'a page with its own origin…' and 'inside a node…' pass in API-02

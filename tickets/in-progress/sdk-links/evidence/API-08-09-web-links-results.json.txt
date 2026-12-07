@@ -1,0 +1,269 @@
+{"_header":"API-08/API-09 web probe results (api-77-links-web.ts, stage all); same run as API-08-09-web-links-run.log; 2026-12-07"}
+{
+  "stage": "all",
+  "finishedAt": "2026-12-07T17:18:38.971Z",
+  "results": {
+    "setup.model-in-catalog": {
+      "result": "Pass",
+      "detail": "the scripted model is in the node's LM Studio catalog"
+    },
+    "setup.slot-without-codex-login": {
+      "result": "Pass",
+      "detail": "the slot moves to the native runtime with no Codex login at all: HTTP 200"
+    },
+    "setup.keys-set": {
+      "result": "Pass",
+      "detail": "fake keys set through the configuration route (HTTP 200, 200)"
+    },
+    "LR.leads-and-company": {
+      "result": "Pass",
+      "detail": "the search produced 2 leads and 1 company"
+    },
+    "LR.sandbox-unchanged": {
+      "result": "Pass",
+      "detail": "the frame's sandbox attribute: allow-scripts allow-forms allow-modals"
+    },
+    "LR.L1-box-shown": {
+      "result": "Pass",
+      "detail": "a click on the first lead title shows the box and opens nothing (box=true, tabs=0)"
+    },
+    "LR.L1-box-text": {
+      "result": "Pass",
+      "detail": "the box names Lead Radar and shows the lead's address (equal to the link's href)"
+    },
+    "LR.L2-cancel-opens-nothing": {
+      "result": "Pass",
+      "detail": "after Cancel: 0 tabs, 0 host window.open calls"
+    },
+    "LR.L3-box-again": {
+      "result": "Pass",
+      "detail": "after the quiet period the box returns (box=true)"
+    },
+    "LR.L3-open-once": {
+      "result": "Pass",
+      "detail": "Open opened 1 tab to the lead's address; the host called window.open once with 'noopener,noreferrer'"
+    },
+    "LR.L4-box-second-lead": {
+      "result": "Pass",
+      "detail": "the second lead asks too (box=true)"
+    },
+    "LR.L4-dont-ask-label": {
+      "result": "Pass",
+      "detail": "the box offers \"Don't ask again for Lead Radar\" (Open link? Lead Radar wants to open this address in your browser. https://news.ycombinator.com/item?id=900001 Don't ask again for Lead Radar)"
+    },
+    "LR.L4-trusted-saved": {
+      "result": "Pass",
+      "detail": "Open with the box ticked opened one tab and the node now says askBeforeOpening=false"
+    },
+    "LR.L5-source-opens-without-box": {
+      "result": "Pass",
+      "detail": "the company's Source opened 1 tab at once (box=false); tab URL equals the Source address"
+    },
+    "LR.L6-page-unchanged": {
+      "result": "Pass",
+      "detail": "the application's frame URL and text are as before the clicks (url equal: true, text equal: true)"
+    },
+    "LR.L6-same-frame": {
+      "result": "Pass",
+      "detail": "the frame is the same frame object (no reload, no navigation)"
+    },
+    "LR.csp-sandbox": {
+      "result": "Pass",
+      "detail": "the node serves the page with: sandbox allow-scripts allow-forms allow-modals"
+    },
+    "PL.sandbox-unchanged": {
+      "result": "Pass",
+      "detail": "the frame's sandbox attribute: allow-scripts allow-forms allow-modals"
+    },
+    "PL.claim-box": {
+      "result": "Pass",
+      "detail": "claim: a click shows the box with the link's address (equal to the href), opens nothing (tabs=0)"
+    },
+    "PL.claim-cancel": {
+      "result": "Pass",
+      "detail": "claim: Cancel opens nothing (0 tabs)"
+    },
+    "PL.claim-open-once": {
+      "result": "Pass",
+      "detail": "claim: Open opened 1 tab at the link's address"
+    },
+    "PL.sources-list-box": {
+      "result": "Pass",
+      "detail": "sources-list: a click shows the box with the link's address (equal to the href), opens nothing (tabs=0)"
+    },
+    "PL.sources-list-cancel": {
+      "result": "Pass",
+      "detail": "sources-list: Cancel opens nothing (0 tabs)"
+    },
+    "PL.sources-list-open-once": {
+      "result": "Pass",
+      "detail": "sources-list: Open opened 1 tab at the link's address"
+    },
+    "PL.full-text-papers-listed": {
+      "result": "Pass",
+      "detail": "the full-text read listed 5 paper link(s)"
+    },
+    "PL.full-text-paper-box": {
+      "result": "Pass",
+      "detail": "full-text-paper: a click shows the box with the link's address (equal to the href), opens nothing (tabs=0)"
+    },
+    "PL.full-text-paper-cancel": {
+      "result": "Pass",
+      "detail": "full-text-paper: Cancel opens nothing (0 tabs)"
+    },
+    "PL.full-text-paper-open-once": {
+      "result": "Pass",
+      "detail": "full-text-paper: Open opened 1 tab at the link's address"
+    },
+    "PL.citation-no-box": {
+      "result": "Pass",
+      "detail": "a citation number leads to its claim card (#ask-claim-1-1 in view: true) and shows no box (box=false, tabs=0)"
+    },
+    "PL.citation-stays": {
+      "result": "Pass",
+      "detail": "the citation left the page where it was and made no further window.open call (3 calls, 3 expected from the opened links)"
+    },
+    "PL.footer-box": {
+      "result": "Pass",
+      "detail": "footer: a click shows the box with the link's address (equal to the href), opens nothing (tabs=0)"
+    },
+    "PL.footer-cancel": {
+      "result": "Pass",
+      "detail": "footer: Cancel opens nothing (0 tabs)"
+    },
+    "PL.footer-open-once": {
+      "result": "Pass",
+      "detail": "footer: Open opened 1 tab at the link's address"
+    },
+    "PL.no-copy-no-url-no-notice": {
+      "result": "Pass",
+      "detail": "on the live node page: {\"copy\":0,\"urlText\":0,\"shownUrls\":false,\"notice\":false,\"copyWord\":false}"
+    },
+    "PL.dont-ask-label": {
+      "result": "Pass",
+      "detail": "the box offers \"Don't ask again for Proofline\" (Open link? Proofline wants to open this address in your browser. https://platform.opentargets.org/target/ENSG00000133703)"
+    },
+    "PL.trusted-saved": {
+      "result": "Pass",
+      "detail": "the node says askBeforeOpening=false for Proofline"
+    },
+    "PL.trusted-opens-without-box": {
+      "result": "Pass",
+      "detail": "after \"Don't ask again\" a sources-list entry opens at once (box=false, tabs=1)"
+    },
+    "PL.page-stays": {
+      "result": "Pass",
+      "detail": "the application's frame is the same frame at the same address after every open and cancel"
+    },
+    "PL.csp-sandbox": {
+      "result": "Pass",
+      "detail": "the node serves the page with: sandbox allow-scripts allow-forms allow-modals"
+    },
+    "KEYS.not-in-node-output-or-browser": {
+      "result": "Pass",
+      "detail": "neither fake key appears in what the node printed or answered, the browser console or the stand-in's records"
+    }
+  },
+  "observations": {
+    "node": {
+      "version": "1.5.15-beta.14 server image",
+      "baseUrl": "http://127.0.0.1:<port>"
+    },
+    "installed": {
+      "leadRadar": "bundle-app__6170706c69636174696f6e2d6c6f63616c3a253246746d70253246613737253246772d4e396b6f476a253246756e7061636b65642d6c6561642d7261646172__6c6561642d7261646172",
+      "proofline": "bundle-app__6170706c69636174696f6e2d6c6f63616c3a253246746d70253246613737253246772d4e396b6f476a253246756e7061636b65642d70726f6f666c696e65__70726f6f666c696e65"
+    },
+    "LR.frame": {
+      "sandbox": "allow-scripts allow-forms allow-modals"
+    },
+    "LR.link-settings-initial": {
+      "askBeforeOpening": true
+    },
+    "LR.L1-box": {
+      "text": "Open link? Lead Radar wants to open this address in your browser. https://www.reddit.com/r/SaaS/comments/lr0001/anyone_found_a_scheduling_tool_that_does_not_double_book/ Don't ask again for Lead Radar Cancel Open",
+      "address": "https://www.reddit.com/r/SaaS/comments/lr0001/anyone_found_a_scheduling_tool_that_does_not_double_book/",
+      "host": "www.reddit.com",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "testid": "application-link-dont-ask",
+          "text": "",
+          "type": "checkbox",
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "testid": "application-link-cancel",
+          "text": "Cancel",
+          "type": "button",
+          "disabled": false
+        },
+        {
+          "tag": "BUTTON",
+          "testid": "application-link-open",
+          "text": "Open",
+          "type": "button",
+          "disabled": false
+        }
+      ]
+    },
+    "LR.L3-open": {
+      "tabs": 1,
+      "tabUrl": "https://www.reddit.com/r/SaaS/comments/lr0001/anyone_found_a_scheduling_tool_that_does_not_double_book/",
+      "hostOpens": [
+        {
+          "url": "https://www.reddit.com/r/SaaS/comments/lr0001/anyone_found_a_scheduling_tool_that_does_not_double_book/",
+          "target": "_blank",
+          "features": "noopener,noreferrer",
+          "before": true
+        }
+      ]
+    },
+    "LR.link-settings-after": {
+      "askBeforeOpening": false
+    },
+    "LR.page-csp": {
+      "status": 200,
+      "csp": "sandbox allow-scripts allow-forms allow-modals"
+    },
+    "LR.link-urls-in-logs": [],
+    "PL.link-settings-initial": {
+      "askBeforeOpening": true
+    },
+    "PL.ft-status": "Read 5 full papers (25 passages) · licence shown per paper",
+    "PL.confirmed": {
+      "claim": {
+        "href": "https://www.uniprot.org/uniprotkb/P00533/entry",
+        "tabUrl": "https://www.uniprot.org/uniprotkb/P00533/entry",
+        "boxAgain": true
+      },
+      "sources-list": {
+        "href": "https://www.uniprot.org/uniprotkb/P00533/entry",
+        "tabUrl": "https://www.uniprot.org/uniprotkb/P00533/entry",
+        "boxAgain": true
+      },
+      "full-text-paper": {
+        "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC938686056/",
+        "tabUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC938686056/",
+        "boxAgain": true
+      },
+      "footer": {
+        "href": "https://github.com/ryan-zheng-teki/proofline/tree/main/eval/results",
+        "tabUrl": "https://github.com/ryan-zheng-teki/proofline/tree/main/eval/results",
+        "boxAgain": true
+      }
+    },
+    "browser-errors": [],
+    "stubbed-navigations": [
+      "https://www.reddit.com/r/SaaS/comments/lr0001/anyone_found_a_scheduling_tool_that_does_not_double_book/",
+      "https://news.ycombinator.com/item?id=900001",
+      "https://www.indiehackers.com/post/lr0004-we-are-hiring-our-first-customer-success-lead",
+      "https://www.uniprot.org/uniprotkb/P00533/entry",
+      "https://www.uniprot.org/uniprotkb/P00533/entry",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC938686056/",
+      "https://github.com/ryan-zheng-teki/proofline/tree/main/eval/results",
+      "https://platform.opentargets.org/target/ENSG00000133703",
+      "https://platform.opentargets.org/target/ENSG00000133703"
+    ]
+  }
+}

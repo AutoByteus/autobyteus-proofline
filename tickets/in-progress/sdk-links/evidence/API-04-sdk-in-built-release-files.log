@@ -1,0 +1,53 @@
+# case: API-04 (AC-001, REQ-001): the SDK 0.1.2 link hand-off in the BUILT release files, against the published files
+# command: tar -xzf each file into its own folder; grep -c for the envelope type in ui/app.js; diff -rq of the two unpacked packages; sha256 of the files
+# commit: Proofline 786a8fc (file built by API-01), Lead Radar 246f0ca (file built by API-03); published files: proofline-0.2.1.tar.gz, lead-radar-1.0.0.tar.gz (GitHub releases, sha256 checked)   environment: Linux aarch64   date: 2026-12-07T16:37:01Z
+proofline old: size 101137, 'autobyteus.application.ui.open-link' x0, control 'autobyteus.application.ui.ready' x1
+proofline new: size 103294, 'autobyteus.application.ui.open-link' x1, control 'autobyteus.application.ui.ready' x1
+lead-radar old: size 85494, 'autobyteus.application.ui.open-link' x0, control 'autobyteus.application.ui.ready' x1
+lead-radar new: size 89011, 'autobyteus.application.ui.open-link' x1, control 'autobyteus.application.ui.ready' x1
+--- the handler's lines in the new bundles (what the listener does):
+[proofline]
+var APPLICATION_IFRAME_OPEN_LINK_EVENT = "autobyteus.application.ui.open-link"; 
+
+[lead-radar]
+var APPLICATION_IFRAME_OPEN_LINK_EVENT = "autobyteus.application.ui.open-link"; 
+
+--- diff -rq old new (Proofline):
+Files pl-old/applications/proofline/ui/app.js and pl-new/applications/proofline/ui/app.js differ
+Files pl-old/applications/proofline/ui/index.html and pl-new/applications/proofline/ui/index.html differ
+Files pl-old/applications/proofline/ui/style.css and pl-new/applications/proofline/ui/style.css differ
+Files pl-old/README.md and pl-new/README.md differ
+--- diff -rq old new (Lead Radar):
+Files lr-old/applications/lead-radar/ui/app.js and lr-new/applications/lead-radar/ui/app.js differ
+Files lr-old/README.md and lr-new/README.md differ
+--- backend files (sha256, old vs new):
+proofline backend/dist/entry.mjs old e55d4806db8a93eb new e55d4806db8a93eb
+proofline backend/bundle.json old a12c8b5e801ca422 new a12c8b5e801ca422
+lead-radar backend/dist/entry.mjs old 5c31718607fe8d15 new 5c31718607fe8d15
+lead-radar backend/bundle.json old 2b78b35a28412cd2 new 2b78b35a28412cd2
+--- application.json differences (version only expected):
+proofline application.json identical
+lead-radar application.json identical
+--- listing contract values in each application.json (requires):
+proofline old {'manifestVersion': '5', 'id': 'proofline'}
+proofline new {'manifestVersion': '5', 'id': 'proofline'}
+lead-radar old {'manifestVersion': '5', 'id': 'lead-radar'}
+lead-radar new {'manifestVersion': '5', 'id': 'lead-radar'}
+--- the constant's uses in the new bundles (a listener that posts it):
+proofline: APPLICATION_IFRAME_OPEN_LINK_EVENT x2; 'click' and 'auxclick' listeners x2
+lead-radar: APPLICATION_IFRAME_OPEN_LINK_EVENT x2; 'click' and 'auxclick' listeners x2
+102-  channel: APPLICATION_IFRAME_CHANNEL,
+103-  contractVersion: APPLICATION_IFRAME_CONTRACT_VERSION,
+104:  eventName: APPLICATION_IFRAME_OPEN_LINK_EVENT,
+105-  payload
+106-});
+107-var readApplicationIframeLaunchHints = (search) => {
+108-  const searchParams = new URLSearchParams(search);
+109-  const contractVersion = searchParams.get(APPLICATION_IFRAME_QUERY_CONTRACT_VERSION)?.trim() ?? "";
+110-  const applicationId = searchParams.get(APPLICATION_IFRAME_QUERY_APPLICATION_ID)?.trim() ?? "";
+111-  const iframeLaunchId = searchParams.get(APPLICATION_IFRAME_QUERY_IFRAME_LAUNCH_ID)?.trim() ?? "";
+112-  const hostOrigin = searchParams.get(APPLICATION_IFRAME_QUERY_HOST_ORIGIN)?.trim() ?? "";
+113-  if (contractVersion !== APPLICATION_IFRAME_CONTRACT_VERSION || !applicationId || !iframeLaunchId || !hostOrigin) {
+114-    return null;
+115-  }
+116-  return {

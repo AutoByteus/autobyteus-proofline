@@ -1,0 +1,36 @@
+# case: API-05 (AC-006): no new tag and no new release (read-only checks of GitHub)
+# command: git ls-remote --tags <repo URL>; gh release list --repo <repo>   (run at the start of the round and again at its end)
+# commit: n/a (remote state)   environment: Linux aarch64, gh/git read-only over HTTPS, no login used   date: 2026-12-07T16:37:35Z (START of the round)
+== autobyteus-proofline tags:
+   4e9d6f463a58a397fe1e7afe1a1b15cdf2eb9b70	refs/tags/live-at-cutoff
+   1274b22923c02ff82fdaaf55ef0c6be7bb83328a	refs/tags/live-pre-ui-polish
+   b3a8f5ecdd5197202b426e78793b6990855f7061	refs/tags/v0.2.0
+   a99ec64dd2a7ec8542b9b3628fcd49aaa848b19c	refs/tags/v0.2.1
+== autobyteus-proofline releases:
+   Proofline 0.2.1	Latest	v0.2.1	2026-12-04T11:42:23Z
+   Proofline 0.2.0		v0.2.0	2026-12-03T22:12:52Z
+== autobyteus-lead-radar tags:
+   06bf650eae6003821d2d80f9ecbc0905b26b63ad	refs/tags/v1.0.0
+== autobyteus-lead-radar releases:
+   Lead Radar 1.0.0	Latest	v1.0.0	2026-12-04T10:59:12Z
+== local tags in the two worktrees (nothing created):
+   proofline-sdk-links: live-at-cutoff live-pre-ui-polish v0.2.0 v0.2.1 
+   lead-radar-sdk-links: v1.0.0 
+
+# END of the round: read-only checks again, 2026-12-07T17:40:53Z
+== autobyteus-proofline tags:
+   4e9d6f463a58a397fe1e7afe1a1b15cdf2eb9b70	refs/tags/live-at-cutoff
+   1274b22923c02ff82fdaaf55ef0c6be7bb83328a	refs/tags/live-pre-ui-polish
+   b3a8f5ecdd5197202b426e78793b6990855f7061	refs/tags/v0.2.0
+   a99ec64dd2a7ec8542b9b3628fcd49aaa848b19c	refs/tags/v0.2.1
+== autobyteus-proofline releases:
+   Proofline 0.2.1	Latest	v0.2.1	2026-12-04T11:42:23Z
+   Proofline 0.2.0		v0.2.0	2026-12-03T22:12:52Z
+== autobyteus-lead-radar tags:
+   06bf650eae6003821d2d80f9ecbc0905b26b63ad	refs/tags/v1.0.0
+== autobyteus-lead-radar releases:
+   Lead Radar 1.0.0	Latest	v1.0.0	2026-12-04T10:59:12Z
+== local tags in the two worktrees:
+   proofline-sdk-links: live-at-cutoff live-pre-ui-polish v0.2.0 v0.2.1 
+   lead-radar-sdk-links: v1.0.0 
+== branches on the remotes named codex/sdk-links (nothing pushed): proofline 0, lead-radar 0

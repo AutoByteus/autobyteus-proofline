@@ -1,0 +1,162 @@
+# command: api-77-leadradar-steps.sh 246f0ca 06bf650 /tmp/a77/api03/run /tmp/a77/api03/artifact   (workflow: .github/workflows/check.yml, job check; RELEASE.md Checks Before Tagging 1, 2, 4)
+# commit: 246f0ca (base 06bf650)   host: Linux aarch64, Node v22.23.5, npm 10.9.9, tar (GNU tar) 1.35
+# date: 2026-12-07T16:36:08Z   case: API-03   (the steps run under env -i: no NODE_ENV, no npm config of this host)
+clone head: 246f0ca build(autobyteus-77): SDK and devkit 0.1.2, version 1.0.1; untracked or ignored build output present: 0 entries
+== SKIP (actions, emulated): actions/checkout@v4 = the fresh clone; actions/setup-node@v4 = Node v22.23.5, npm cache not restored
+== STEP 2: npm ci --include=dev
+
+added 62 packages, and audited 63 packages in 2s
+
+5 vulnerabilities (2 low, 1 moderate, 2 critical)
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+== STEP 2 exit=0 after 2 s
+== STEP 3: npm run typecheck
+
+> @autobyteus/lead-radar@1.0.1 typecheck
+> tsc -p tsconfig.json --noEmit && tsc -p tsconfig.frontend.json --noEmit
+
+== STEP 3 exit=0 after 3 s
+== STEP 4: npm test
+
+> @autobyteus/lead-radar@1.0.1 test
+> vitest run --no-watch
+
+
+ RUN  v3.2.7 /tmp/a77/api03/run/work
+
+ ✓ tests/quote-matcher.test.ts (15 tests) 7ms
+(node:33084) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33083) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33090) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33096) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33108) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33123) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33111) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33102) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ↓ tests/e2e/lead-radar.e2e.test.ts (15 tests | 15 skipped)
+ ↓ tests/e2e/lead-radar.ui.e2e.test.ts (5 tests | 5 skipped)
+(node:33285) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33292) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/manifest.test.ts (5 tests) 3ms
+(node:33426) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/secret-gate.test.ts (7 tests) 110ms
+ ✓ tests/topbar-style.test.ts (3 tests) 3ms
+(node:33549) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | tests/search-lifecycle-service.test.ts > Search lifecycle: launch, failure rules and startup recovery > DS-001: start a search > fails the search as run_failed and terminates the run when the stream cannot be followed
+Lead Radar could not subscribe to the run of search c2efd993-0f10-4537-945b-3cd2c37c2390: Error: transport
+    at /tmp/a77/api03/run/work/tests/search-lifecycle-service.test.ts:82:38
+    at file:///tmp/a77/api03/run/work/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11
+    at file:///tmp/a77/api03/run/work/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26
+    at file:///tmp/a77/api03/run/work/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///tmp/a77/api03/run/work/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)
+    at runTest (file:///tmp/a77/api03/run/work/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at runSuite (file:///tmp/a77/api03/run/work/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)
+    at runSuite (file:///tmp/a77/api03/run/work/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)
+
+ ✓ tests/read-and-decision.test.ts (6 tests) 877ms
+ ✓ tests/busy-database.test.ts (2 tests) 874ms
+   ✓ a busy database > a tool write waits for a reader in another process and succeeds  450ms
+   ✓ a busy database > a failure write waits for a reader in another process and the search ends failed  423ms
+ ✓ tests/search-settings.test.ts (19 tests) 1569ms
+ ✓ tests/search-lifecycle-service.test.ts (25 tests) 2193ms
+ ✓ tests/tavily.test.ts (51 tests) 2974ms
+ ✓ tests/result-rules.test.ts (31 tests) 3079ms
+ ✓ tests/search-result-service.test.ts (20 tests) 3579ms
+   ✓ SearchResultService: which result is accepted when > submit_profile > saves the profile found from the caller's binding and notifies  362ms
+
+ Test Files  11 passed | 2 skipped (13)
+      Tests  184 passed | 20 skipped (204)
+   Start at  16:36:13
+   Duration  4.20s (transform 1.42s, setup 0ms, collect 2.95s, tests 15.27s, environment 1ms, prepare 1.15s)
+
+== STEP 4 exit=0 after 5 s
+== STEP 5: npm run build
+
+> @autobyteus/lead-radar@1.0.1 build
+> autobyteus-app pack
+
+Generated importable package at /tmp/a77/api03/run/work/dist/importable-package
+Generated application root at /tmp/a77/api03/run/work/dist/importable-package/applications/lead-radar
+== STEP 5 exit=0 after 0 s
+== STEP 6: npm run validate -- --target package
+
+> @autobyteus/lead-radar@1.0.1 validate
+> autobyteus-app validate --package-root dist/importable-package --target package
+
+Package is valid: /tmp/a77/api03/run/work/dist/importable-package
+== STEP 6 exit=0 after 0 s
+== STEP 7: npm run package:release
+
+> @autobyteus/lead-radar@1.0.1 package:release
+> node scripts/package-release.mjs
+
+lead-radar-1.0.1.tar.gz
+sha256 26479685af05b716dad980335d98720a8d469e93dc3ff8d36afa2ee2325ff3ac
+== STEP 7 exit=0 after 0 s
+== STEP 8: scripts/check_secrets.sh
+No secret-like value in 95 files.
+== STEP 8 exit=0 after 0 s
+== RELEASE FILE CHECKS (RELEASE.md step 4) for release/lead-radar-1.0.1.tar.gz
+lead-radar-1.0.1.tar.gz: OK
+-- tar -tzf:
+   ./
+   ./LICENSE
+   ./applications/
+   ./applications/lead-radar/
+   ./applications/lead-radar/agents/
+   ./applications/lead-radar/agents/lead-radar/
+   ./applications/lead-radar/agents/lead-radar/agent-config.json
+   ./applications/lead-radar/agents/lead-radar/agent.md
+   ./applications/lead-radar/backend/
+   ./applications/lead-radar/backend/migrations/
+   ./applications/lead-radar/backend/migrations/001_create_lead_radar_tables.sql
+   ./applications/lead-radar/backend/dist/
+   ./applications/lead-radar/backend/dist/entry.mjs
+   ./applications/lead-radar/backend/bundle.json
+   ./applications/lead-radar/ui/
+   ./applications/lead-radar/ui/styles.css
+   ./applications/lead-radar/ui/index.html
+   ./applications/lead-radar/ui/app.js
+   ./applications/lead-radar/ui/icon.svg
+   ./applications/lead-radar/application.json
+   ./README.md
+-- entries outside applications/lead-radar/, ./README.md, ./LICENSE: 0
+-- owner of entries (numeric): root/root 
+artifact kept in /tmp/a77/api03/artifact
+-- npm ls (clean environment), the three SDK packages:
+@autobyteus/lead-radar@1.0.1 /tmp/a77/api03/run/work
++-- @autobyteus/application-backend-sdk@0.1.2
+| `-- @autobyteus/application-sdk-contracts@0.1.2
++-- @autobyteus/application-devkit@0.1.2
+| `-- @autobyteus/application-sdk-contracts@0.1.2 deduped
+`-- @autobyteus/application-frontend-sdk@0.1.2
+  `-- @autobyteus/application-sdk-contracts@0.1.2 deduped
+
+-- lockfile: workspace:/file:/link: sources: 0
+-- gitleaks, history 06bf650..246f0ca (redacted; findings are read, not trusted):
+4:36PM INF 1 commits scanned.
+4:36PM INF scanned ~1998 bytes (2 KB) in 137ms
+4:36PM INF no leaks found
+ALL_LEAD_RADAR_STEPS_PASSED
+exit=0
