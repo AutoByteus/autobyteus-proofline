@@ -3,7 +3,7 @@
 - Package: `sdk-links`, Project Task `autobyteus-77` in Project `project_f34a9537-07d7-449a-b78f-16368f1aa619`
 - Requested by: `/project_task_manager` (run `project_task_manager_5def73d0ea524e15bf96b1b228286a1b`), relaying the founder's go
 - Classification: `Architecture Design Complete`, `task_size=Medium`, `architectural_risk=Low`, so direct implementation (no architecture review)
-- Current SR: `SR-003` (adds AC-010 and the publishing-word rule; app behavior unchanged)
+- Current SR: `SR-004` (SR-003 added AC-010 and the publishing-word rule; SR-004 drops AC-010's run by the founder's DEC-011; app behavior unchanged)
 - Approval: requirements `Approved`. The founder decided DEC-001 (Copy link removed), DEC-006 (correct wrong rule-file sentences) and DEC-007 (skip the real-Tavily pre-release search for Lead Radar 1.0.1), in his words quoted in the requirements. The rest was decided by the Solution Designer within the direction, with the user informed.
 
 ## Original request (summary; the Task text is authoritative)
@@ -53,9 +53,9 @@ The ticket folder lives only in the Proofline worktree: `tickets/in-progress/sdk
   - AC-002 and AC-003: the box, Cancel, Open, "Don't ask again";
   - AC-007: an update from 1.0.0 / 0.2.1 keeps settings, key and data;
   - AC-006's checks, including Lead Radar's real-node suite with its Tavily stand-in (DEC-007, DEC-010).
-- API/E2E also runs AC-010. On a scratch **beta.13** node with 0.2.1 / 1.0.0 installed, install 0.2.2 / 1.0.1 from the file over them. Record whether the node accepts the package, and that clicks open nothing. This is a fact for the founder, not a gate.
+- AC-010 is not run (the founder, DEC-011: "you should test the latest"). Validation runs on beta.14 only.
 - Delivery: merge and push `main`; build and check the release files; open the listing PR as a draft (DEC-008); tell the manager "ready to publish" (AC-009).
-  - The report must say whether AutoByteus older than beta.14 can still install or update to 0.2.2 / 1.0.1 (expected yes, by reading; AC-010 measures it). If it can, those users lose Proofline's Copy link and have dead links.
+  - The report must say whether AutoByteus older than beta.14 can still install or update to 0.2.2 / 1.0.1 (expected yes, by reading; not tried, by the founder's instruction, DEC-011). If it can, those users lose Proofline's Copy link and have dead links.
   - The word to publish is the manager's, or the founder's own wherever he says it; his words are then reported to the manager. "Release the listing" stays the manager's.
   - After the word: publishing and AC-008.
 - Not exercised by design (DEC-009): the packaged desktop window handing a URL to a real default browser. The founder confirms his own app.

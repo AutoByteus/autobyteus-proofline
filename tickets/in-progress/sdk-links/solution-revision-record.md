@@ -73,3 +73,17 @@
 - Design impact: none; API/E2E scope gains AC-010 (one more scratch-node install, beta.13 AppImage)
 - Handoff: none needed now; implementation continues. The handoff file notes AC-010 for API/E2E and AC-009's report content for delivery
 - Next action: implementation
+
+### SR-004 — The founder drops AC-010's run (DEC-011)
+
+- Phase and classification: Requirements, `Refinement` (evidence; no change to the app's behavior)
+- Triggering input: `/api_e2e_engineer`, 2026-12-07, relaying the founder's words in its conversation when it began fetching the beta.13 engine: "why do you need to download the early version? ... you should test the latest."
+- Prior status: Approved (SR-003)
+- Current status: Approved (SR-004); design unchanged
+- IDs affected: AC-009 (the older-version effect is stated as expected from reading, not tried), AC-010 (not run), DEC-011 (new)
+- Intended behavior changed: `No`
+- Approval impact: the founder's decision (DEC-011); recorded, no further approval needed
+- Design impact: none. API/E2E validates on beta.14 only
+- Other: FU-002's "why outside" text no longer cites the superseded rule-file rule
+- Handoff: none; the API/E2E round continues, and API/E2E carries "not tried, by the user's instruction" into its report
+- Next action: API/E2E's result

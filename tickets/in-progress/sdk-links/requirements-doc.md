@@ -3,14 +3,14 @@
 ## Document Status
 
 - Status: `Approved`
-- Current solution revision ID: `SR-003`
+- Current solution revision ID: `SR-004`
 - Package identifier: `sdk-links`
 - Request / ticket: Project Task `autobyteus-77`, "Lead Radar and Proofline: rebuild on Application SDK 0.1.2 and release, so their links open in the browser"
 - Requested by: `/project_task_manager` (run `project_task_manager_5def73d0ea524e15bf96b1b228286a1b`), relaying the founder's go
 - Requirements owner: Solution Designer
 - Date: 2026-12-07
 - Approved by and reference: `User` (Ryan, the founder, in this conversation on 2026-12-07) for DEC-001, DEC-006 and DEC-007, quoted in those rows. The rest by the Solution Designer within the direction, with the user informed in the same conversation.
-- Exact approved requirements baseline / solution revision: this document at SR-003 (SR-003 adds AC-010 and the publishing-word clarification at the manager's request; no change to the app's behavior)
+- Exact approved requirements baseline / solution revision: this document at SR-004 (SR-003 added AC-010 and the publishing-word clarification at the manager's request; SR-004 records the founder's DEC-011, which drops AC-010's run; no change to the app's behavior)
 - Behavior-defining supplements: none
 
 ## Problem And Desired Outcome
@@ -114,8 +114,8 @@ None. AutoByteus beta.14 and SDK 0.1.2 are published.
 | AC-006 | REQ-004, REQ-006, REQ-007 | SCN-005 | Release commits ready | Each repository's release checks pass. Proofline: `ci.yml` green with the beta.14 engine. Lead Radar: RELEASE.md "Checks Before Tagging", including the real-node suite (Tavily stand-in, DEC-007). The release files are built and checked (`sha256sum -c`, `tar -tzf`). One listing PR updates both entries and is not merged. No tag is pushed and no release exists | A red check releases nothing | API/E2E for the checks; delivery for the preparation; `gh release list` and `git ls-remote --tags` show no new tag |
 | AC-007 | REQ-008 | SCN-004 | Before publishing, on a scratch beta.14 node: Lead Radar 1.0.0 and Proofline 0.2.1 installed from their published files, a fake key entered, a non-default setting saved, Lead Radar searches kept | After installing 1.0.1 / 0.2.2 from the built file over them: the settings, the key's presence (never its value) and the searches are still there, and the app works | — | API/E2E, scratch node (the file route stands in for the list) |
 | AC-008 | REQ-002, REQ-004, REQ-008 | SCN-001, SCN-002, SCN-004 | After publishing and "Release the listing", on a scratch node of beta.14 or newer with 1.0.0 / 0.2.1 from the list | The list offers the update. Updating keeps settings, key and data. AC-002/AC-003's box, Open and "Don't ask again" outcomes hold with the released packages | — | Delivery, scratch node, after the manager's word |
-| AC-009 | REQ-007 | SCN-005 | Before publishing | The manager is told both apps are ready, with the listing PR URL and what remains for publishing. The message also gives AC-010's result: AutoByteus older than beta.14 can still install or update to 0.2.2 / 1.0.1, and its users would lose Proofline's Copy link and have dead links | — | Delivery's message; the handoff record |
-| AC-010 | REQ-004 | SCN-004 | Before publishing, on a scratch AutoByteus **1.5.15-beta.13** node with Proofline 0.2.1 and Lead Radar 1.0.0 installed from their published files | Installing 0.2.2 / 1.0.1 from the built file over them is accepted (the package's contract versions are unchanged). A click on a source or lead opens nothing and shows no box. Recorded as a fact for the founder's publishing decision, not a pass/fail gate | If the node refuses the package, record its message: then older nodes cannot take the update | API/E2E, scratch node (the file route; the list's "Update available" on older nodes follows from the unchanged `requires`, read in `application_listing.md:53`) |
+| AC-009 | REQ-007 | SCN-005 | Before publishing | The manager is told both apps are ready, with the listing PR URL and what remains for publishing. The message also states, as expected from reading and not tried (DEC-011): AutoByteus older than beta.14 can still install or update to 0.2.2 / 1.0.1 (unchanged contract versions; FU-001), and its users would lose Proofline's Copy link and have dead links | — | Delivery's message; the handoff record |
+| AC-010 | REQ-004 | SCN-004 | — | **Not run, by the founder's instruction (DEC-011).** The question it would have measured (whether AutoByteus older than beta.14 installs 0.2.2 / 1.0.1, with dead links) is answered by reading only: SR-003 and `application_listing.md:50,53` | — | None. Validation runs on beta.14 only |
 
 ## Relevant Scenarios And Journeys
 
@@ -187,6 +187,7 @@ None.
 | DEC-008 | How can the listing PR be opened before publishing? | Proofline's file is built by `release.yml` at tag time, and its SHA-256 is not reproducible. The listing check downloads each `packageUrl` | Open the PR now with both entries and the planned `packageUrl`s. Lead Radar's `sha256` is final, because the checked local file is the one uploaded. Proofline's is replaced by the published `.sha256` after its workflow runs. The PR's check passes only after publishing | Meets "opened but not merged" without changing Proofline's release process. **This** | Solution Designer | Decided |
 | DEC-009 | Evidence for "Open opens the default browser" | The founder's browser and display are off limits | The scratch desktop node's system-browser request is observed through a recording stand-in (the isolated instance's own browser handler or 749's seam). A desktop browser through remote access shows the new tab | 749 proved the host's hand-off; this ticket proves the apps reach it. **Not exercised:** the packaged window handing a URL to a real default browser. The founder confirms his own app | Solution Designer | Decided |
 | DEC-010 | Lead Radar's real-node suite reads a Codex login | The founder's accounts are off limits | Use a synthetic login file (`LEAD_RADAR_E2E_CODEX_AUTH`) if the node's readiness check accepts it, or a native-runtime slot if beta.14 allows it without Codex. Otherwise API/E2E asks for an evidence decision. The host's `~/.codex/auth.json` is not used | Keeps the suite without touching an account. **This** | Solution Designer | Decided |
+| DEC-011 | Is AC-010 (install on a scratch beta.13 node) run? | It would measure what older nodes get | Founder, to API/E2E on 2026-12-07, when it began fetching the beta.13 engine: "why do you need to download the early version? ... you should test the latest." | Validation runs on beta.14 only. The older-version effect is reported as expected from reading, not tried (AC-009); the founder can ask for the check | Founder | Decided |
 
 ## Traceability
 
