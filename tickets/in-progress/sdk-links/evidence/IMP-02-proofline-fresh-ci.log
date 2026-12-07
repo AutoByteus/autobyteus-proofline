@@ -1,0 +1,49 @@
+# check: IMP-02 (Proofline: the ci.yml verify job from a fresh clone)
+# command: each run: block of ci.yml, under env -i, in a fresh git clone (gh stood in by a script that hands out the beta.14 arm64 AppImage)
+# commit: 786a8fc   environment: Linux aarch64, Node v22.23.5, Chromium 156, AutoByteus 1.5.15-beta.14 linux-arm64 (sha256 matches its release.json)   date: 2026-12-07T16:00:33Z
+# excerpt of the full log (831 lines; each test's own lines left out)
+
+clone head: 786a8fc feat(autobyteus-77): sources are links again, opened by AutoByteus (SDK 0.1.2, 0.2.2); untracked or ignored build output present: 0 entries
+workflow env AUTOBYTEUS_RELEASE=v1.5.15-beta.14
+== STEP 2: Install (with the devkit, which is a dev dependency)
+added 10 packages, and audited 11 packages in 1s
+== STEP 2 exit=0 after 1 s
+== STEP 3: Tests (no network, fake keys, no cost)
+# browser helper: started on attempt 2 of 3 after: attempt 1 of 3: the browser stopped before it answered on DevTools port 46519; the browser exited with status 9; its stderr: stand-in browser: the first start fails
+# tests 123
+# pass 123
+# fail 0
+# skipped 0
+== STEP 3 exit=0 after 18 s
+== STEP 4: Key scan
+   | node scripts/check-secrets.mjs --treechecked 618 repo files for key-shaped values
+no secret values found
+== STEP 4 exit=0 after 0 s
+== STEP 5: Build the package
+== STEP 5 exit=0 after 1 s
+== STEP 6: Check the package with the AutoByteus engine
+Using AutoByteus 1.5.15-beta.14 at /tmp/ab77-impl/fresh/ci/runner-temp/autobyteus/squashfs-root
+Package is valid: /tmp/ab77-impl/fresh/ci/work/dist/importable-package
+== STEP 6 exit=0 after 7 s
+ALL_CI_STEPS_PASSED
+
+== AFTER THE STEPS (read-only checks)
+-- npm ls, run in a clean environment (parent NODE_ENV=[production] is not passed on); only registry packages, UNMET OPTIONAL lines are other platforms' esbuild binaries:
+proofline@0.2.2 /tmp/ab77-impl/fresh/ci/work
++-- @autobyteus/application-backend-sdk@0.1.2
+| `-- @autobyteus/application-sdk-contracts@0.1.2
++-- @autobyteus/application-devkit@0.1.2
+| +-- @autobyteus/application-sdk-contracts@0.1.2 deduped
+| +-- chokidar@4.0.3
+| | `-- readdirp@4.1.2
+| +-- esbuild@0.27.7
+| | +-- @esbuild/linux-arm64@0.27.7
+| +-- playwright-core@1.65.2
+| `-- semver@7.8.6
+`-- @autobyteus/application-frontend-sdk@0.1.2
+  `-- @autobyteus/application-sdk-contracts@0.1.2 deduped
+
+-- lockfile: resolved hosts:
+     35 https://registry.npmjs.org
+-- lockfile: workspace:/file:/link: sources: 0
+-- gh calls the workflow made:

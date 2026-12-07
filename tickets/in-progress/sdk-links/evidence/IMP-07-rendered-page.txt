@@ -1,0 +1,28 @@
+# check: IMP-07 (rendered page and the standalone host)
+# command: node probes/imp-77-screenshots.mjs <repo> <out> (test harness entry, scripted client, served plain and with the node's CSP sandbox header);
+#          autobyteus-app config set-secret nebiusApiKey (a fake key on stdin) and config list, then autobyteus-app start --data-dir <scratch> and a browser on its URL; HOME and data folder are scratch
+# commit: working tree equal to 786a8fc   environment: Linux aarch64, Node v22.23.5, Chromium 156, AutoByteus 1.5.15-beta.14 linux-arm64, devkit 0.1.2   date: 2026-12-07T16:00:51Z
+
+== page state per surface and width (claimLink/listLink/paperLink/answerLink: colour, underline, ::after; claimMark: the arrow of a claim card)
+{"standalone-desktop":{"origin":"own","overflowX":false,"claimLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"none"},"claimMark":"\"↗\"","listLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"\" ↗\""},"paperLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"none"},"answerLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"none"},"tooltips":[null,null,null],"leftovers":0,"urlTextShown":false,"evalOverflowX":false},"standalone-mobile":{"origin":"own","overflowX":false,"claimLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"none"},"claimMark":"\"↗\"","listLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"\" ↗\""},"paperLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"none"},"answerLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"none"},"tooltips":[null,null,null],"leftovers":0,"urlTextShown":false,"evalOverflowX":false},"node-desktop":{"origin":"null","overflowX":false,"claimLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"none"},"claimMark":"\"↗\"","listLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"\" ↗\""},"paperLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"none"},"answerLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"none"},"tooltips":[null,null,null],"leftovers":0,"urlTextShown":false,"evalOverflowX":false},"node-mobile":{"origin":"null","overflowX":false,"claimLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"none"},"claimMark":"\"↗\"","listLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"\" ↗\""},"paperLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"none"},"answerLink":{"color":"rgb(15, 118, 110)","underline":"underline","after":"none"},"tooltips":[null,null,null],"leftovers":0,"urlTextShown":false,"evalOverflowX":false}}
+browser console problems: []
+
+== config list (fresh data folder)
+nebiusApiKey  secret, required  Not set  Nebius Token Factory API key is not set.
+model         text              = nvidia/nemotron-3-super-120b-a12b (default)
+ncbiApiKey    secret            Not set
+Not ready: 1 issue(s)
+== printf '<fake key>' | config set-secret nebiusApiKey
+nebiusApiKey  secret, required  Set
+== config list
+nebiusApiKey  secret, required  Set
+model         text              = nvidia/nemotron-3-super-120b-a12b (default)
+ncbiApiKey    secret            Not set
+Ready
+
+== standalone host
+form ready: true
+boot: {"ownOrigin":true,"topLevel":true,"setupNoteShown":false}
+example: {"claims":21,"claimLinks":21,"listItems":22,"listLinks":22,"tooltips":[null]}
+clicks left to the browser: [{"href":"https://www.uniprot.org/uniprotkb/P00533/entry","defaultPrevented":false},{"href":"https://www.uniprot.org/uniprotkb/P00533/entry","defaultPrevented":false}]
+console problems: []

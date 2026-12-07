@@ -1,0 +1,85 @@
+# check: IMP-01 (reproduction, before the page change)
+# command: env -u NODE_ENV node --test test/page.test.js
+# commit: ff15308 page code with the AC-004 tests of 786a8fc and SDK 0.1.2 installed (working tree); run B drops the one tooltip assertion so the later AC-004 assertions are reached
+# environment: Linux aarch64, Node v22.23.5, Chromium 156   date: 2026-12-07T16:00:33Z
+
+== run A: the tests as committed, on the unchanged page code
+45-    # Subtest: a page with its own origin: every source title and the evaluation footer link is a link that opens a new tab; no URL text, no Copy link, no notice
+46:    not ok 8 - a page with its own origin: every source title and the evaluation footer link is a link that opens a new tab; no URL text, no Copy link, no notice
+47-      ---
+48-      duration_ms: 1077.713042
+49-      type: 'test'
+50-      location: '/home/autobyteus/workspace/.codex/worktrees/proofline-sdk-links/test/page.test.js:222:11'
+51-      failureType: 'testCodeFailure'
+52-      error: |-
+53:        a link given no tooltip has none (not the word "undefined")
+54-        + actual - expected
+55-        
+56-          [
+57-        +   'undefined',
+58-        +   'undefined',
+59-        +   'undefined'
+60-        -   null,
+61-        -   null,
+62-        -   null
+63-          ]
+64-        
+65-      code: 'ERR_ASSERTION'
+--
+84-    # Subtest: inside a node (an opaque origin, no popups): the same links, which the page leaves for AutoByteus to open; a citation leads to its claim and is the page's own
+85:    not ok 9 - inside a node (an opaque origin, no popups): the same links, which the page leaves for AutoByteus to open; a citation leads to its claim and is the page's own
+86-      ---
+87-      duration_ms: 865.726042
+88-      type: 'test'
+89-      location: '/home/autobyteus/workspace/.codex/worktrees/proofline-sdk-links/test/page.test.js:226:11'
+90-      failureType: 'testCodeFailure'
+91-      error: |-
+92-        each claim: its source title is the link
+93-        + actual - expected
+94-        
+95-        + []
+96-        - [
+97-        -   {
+# tests 12
+# pass 9
+# fail 3
+# skipped 0
+
+== run B: without the tooltip assertion
+46:     not ok 8 - a page with its own origin: every source title and the evaluation footer link is a link that opens a new tab; no URL text, no Copy link, no notice
+47:       ---
+48:       duration_ms: 4054.981336
+49:       type: 'test'
+50:       location: '/tmp/ab77-impl/red2/test/page.test.js:221:11'
+51:       failureType: 'testCodeFailure'
+52:       error: |-
+53:         Expected values to be strictly deep-equal:
+54:         + actual - expected
+55:         
+56:           {
+57:         +   copy: 12,
+58:         +   notice: true,
+59:         +   shownUrls: true,
+60:         +   urlText: 11
+61:         -   copy: 0,
+62:         -   notice: false,
+63:         -   shownUrls: false,
+64:         -   urlText: 0
+65:           }
+--
+89:     not ok 9 - inside a node (an opaque origin, no popups): the same links, which the page leaves for AutoByteus to open; a citation leads to its claim and is the page's own
+90:       ---
+91:       duration_ms: 848.048667
+92:       type: 'test'
+93:       location: '/tmp/ab77-impl/red2/test/page.test.js:225:11'
+94:       failureType: 'testCodeFailure'
+95:       error: |-
+96:         each claim: its source title is the link
+97:         + actual - expected
+98:         
+99:         + []
+100:         - [
+# tests 12
+# pass 9
+# fail 3
+# skipped 0

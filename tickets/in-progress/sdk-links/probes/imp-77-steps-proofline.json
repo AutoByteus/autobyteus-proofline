@@ -1,0 +1,9 @@
+[
+ {"do":"click","what":"a saved example chip (a button)","selector":"#examples .chip"},
+ {"do":"click","what":"a claim's source title","selector":"#sections .src a"},
+ {"do":"click","what":"a title in the sources list","selector":"#source-list li a"},
+ {"do":"middle","what":"the same title, middle click","selector":"#source-list li a"},
+ {"do":"click","what":"a contents link (in-page)","selector":"#toc-list a"},
+ {"do":"click","what":"'How we measure' (the page's own view link)","selector":"#nav-view"},
+ {"do":"click","what":"the evaluation footer link","selector":".e-foot.proof a"}
+]

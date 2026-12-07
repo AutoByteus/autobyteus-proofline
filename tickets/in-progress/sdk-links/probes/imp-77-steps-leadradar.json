@@ -1,0 +1,4 @@
+[
+ {"do":"add","what":"an outside link shaped like a lead's title (the page's results need a backend)","selector":"#app-root","id":"probe-link","href":"https://example.com/a-lead"},
+ {"do":"click","what":"that link","selector":"#probe-link"}
+]

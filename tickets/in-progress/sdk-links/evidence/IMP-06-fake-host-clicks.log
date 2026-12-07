@@ -1,0 +1,37 @@
+# check: IMP-06 (which clicks in the BUILT page reach the host, under a stand-in host; not the AutoByteus host, no link box, no browser opening)
+# command: node probes/imp-77-fake-host.mjs <proofline repo> <package>/applications/<app>/ui <steps.json>
+# commit: base ff15308 / 06bf650, new 786a8fc / 246f0ca   environment: Linux aarch64, Node v22.23.5, Chromium 156   date: 2026-12-07T16:00:51Z
+
+== Proofline 0.2.1 (base build)
+ready event received: true
+1. click a saved example chip (a button): {"info":{"found":true,"href":null,"origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[]}
+2. click a claim's source title: {"info":{"found":false,"origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[]}
+3. click a title in the sources list: {"info":{"found":false,"origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[]}
+4. middle the same title, middle click: {"info":{"found":false,"origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[]}
+5. click a contents link (in-page): {"info":{"found":true,"href":"#sec-0","origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[]}
+6. click 'How we measure' (the page's own view link): {"info":{"found":true,"href":"#eval","origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[]}
+7. click the evaluation footer link: {"info":{"found":true,"href":"https://github.com/ryan-zheng-teki/proofline/tree/main/eval/results","origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[]}
+browser console problems: []
+
+== Proofline 0.2.2
+ready event received: true
+1. click a saved example chip (a button): {"info":{"found":true,"href":null,"origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[]}
+2. click a claim's source title: {"info":{"found":true,"href":"https://www.uniprot.org/uniprotkb/P00533/entry","origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[{"from":"null","event":"autobyteus.application.ui.open-link","payload":{"applicationId":"app-1","iframeLaunchId":"launch-1","url":"https://www.uniprot.org/uniprotkb/P00533/entry"}}]}
+3. click a title in the sources list: {"info":{"found":true,"href":"https://www.uniprot.org/uniprotkb/P00533/entry","origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[{"from":"null","event":"autobyteus.application.ui.open-link","payload":{"applicationId":"app-1","iframeLaunchId":"launch-1","url":"https://www.uniprot.org/uniprotkb/P00533/entry"}}]}
+4. middle the same title, middle click: {"info":{"found":true,"href":"https://www.uniprot.org/uniprotkb/P00533/entry","origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[{"from":"null","event":"autobyteus.application.ui.open-link","payload":{"applicationId":"app-1","iframeLaunchId":"launch-1","url":"https://www.uniprot.org/uniprotkb/P00533/entry"}}]}
+5. click a contents link (in-page): {"info":{"found":true,"href":"#sec-0","origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[]}
+6. click 'How we measure' (the page's own view link): {"info":{"found":true,"href":"#eval","origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[]}
+7. click the evaluation footer link: {"info":{"found":true,"href":"https://github.com/ryan-zheng-teki/proofline/tree/main/eval/results","origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[{"from":"null","event":"autobyteus.application.ui.open-link","payload":{"applicationId":"app-1","iframeLaunchId":"launch-1","url":"https://github.com/ryan-zheng-teki/proofline/tree/main/eval/results"}}]}
+browser console problems: []
+
+== Lead Radar 1.0.0 (base build)
+ready event received: true
+1. add an outside link shaped like a lead's title (the page's results need a backend): {"info":{"found":true,"origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[]}
+2. click that link: {"info":{"found":true,"href":"https://example.com/a-lead","origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[]}
+browser console problems: []
+
+== Lead Radar 1.0.1
+ready event received: true
+1. add an outside link shaped like a lead's title (the page's results need a backend): {"info":{"found":true,"origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[]}
+2. click that link: {"info":{"found":true,"href":"https://example.com/a-lead","origin":"null","stillHere":"/application-pages/app-1/token-1/index.html"},"toHost":[{"from":"null","event":"autobyteus.application.ui.open-link","payload":{"applicationId":"app-1","iframeLaunchId":"launch-1","url":"https://example.com/a-lead"}}]}
+browser console problems: []

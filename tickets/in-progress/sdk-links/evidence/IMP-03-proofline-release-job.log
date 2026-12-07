@@ -1,0 +1,138 @@
+# check: IMP-03 (Proofline: the release.yml release job from fresh clones, five scenarios)
+# command: each run: block of release.yml under env -i; gh is a recording stand-in, nothing reaches GitHub
+# commit: 786a8fc   environment: Linux aarch64, Node v22.23.5, Chromium 156   date: 2026-12-07T16:00:33Z
+
+structure: trigger tags ['v*'] | permissions {'contents': 'read'} | verify uses ./.github/workflows/ci.yml | release needs verify | release permissions {'contents': 'write'}
+ci.yml triggers: ['pull_request', 'push', 'workflow_call'] (workflow_call present: True )
+
+######## S1: tag v0.2.2, mutation: none
+== STEP 2: step 2
+added 10 packages, and audited 11 packages in 1s
+2 low severity vulnerabilities
+Some issues need review, and may require choosing
+a different dependency.
+Run `npm audit` for details.
+== STEP 2 exit=0
+== STEP 3: The tag must equal the package version
+== STEP 3 exit=0
+== STEP 4: step 4
+> proofline@0.2.2 build
+> autobyteus-app pack
+Generated importable package at /tmp/ab77-impl/fresh/rel/S1/work/dist/importable-package
+Generated application root at /tmp/ab77-impl/fresh/rel/S1/work/dist/importable-package/applications/proofline
+== STEP 4 exit=0
+== STEP 5: Make the package file and its checksum
+== STEP 5 exit=0
+== STEP 6: Publish the GitHub release
+== STEP 6 exit=0
+-- job result: all steps passed; gh calls recorded: 1
+   gh release create v0.2.2 proofline-0.2.2.tar.gz proofline-0.2.2.tar.gz.sha256 --title Proofline 0.2.2 --generate-notes
+-- S1 artifact checks (outside the workflow, read-only)
+   108188 bytes  proofline-0.2.2.tar.gz
+   89 bytes  proofline-0.2.2.tar.gz.sha256
+   sha256 file: d71ec22a9aee50e8ffe66d8e65cdf96640ec0253dd60ad34b17065173b2b5675  proofline-0.2.2.tar.gz
+   proofline-0.2.2.tar.gz: OK
+   tar -tzf (first 12 entries of 23):
+     ./
+     ./README.md
+     ./applications/
+     ./applications/proofline/
+     ./applications/proofline/application.json
+     ./applications/proofline/backend/
+     ./applications/proofline/backend/bundle.json
+     ./applications/proofline/backend/dist/
+     ./applications/proofline/backend/dist/entry.mjs
+     ./applications/proofline/ui/
+     ./applications/proofline/ui/app.js
+     ./applications/proofline/ui/eval-dossiers.json
+   entries other than ./applications/proofline/ and ./README.md: 0
+   owner of entries (numeric, should be 0/0 only): 0/0 
+   artifact kept in /tmp/ab77-impl/fresh/artifact
+
+######## S2: tag v0.2.9, mutation: none
+== STEP 2: step 2
+added 10 packages, and audited 11 packages in 622ms
+2 low severity vulnerabilities
+Some issues need review, and may require choosing
+a different dependency.
+Run `npm audit` for details.
+== STEP 2 exit=0
+== STEP 3: The tag must equal the package version
+The tag v0.2.9 is not package.json's version v0.2.2.
+== STEP 3 exit=1
+STEP FAILED: The tag must equal the package version (the job stops here, as on the runner; later steps do not run)
+-- job result: failed (exit 1); gh calls recorded: 0
+
+######## S3: tag v0.2.2, mutation: stray
+== STEP 2: step 2
+added 10 packages, and audited 11 packages in 528ms
+2 low severity vulnerabilities
+Some issues need review, and may require choosing
+a different dependency.
+Run `npm audit` for details.
+== STEP 2 exit=0
+== STEP 3: The tag must equal the package version
+== STEP 3 exit=0
+== STEP 4: step 4
+> proofline@0.2.2 build
+> autobyteus-app pack
+Generated importable package at /tmp/ab77-impl/fresh/rel/S3/work/dist/importable-package
+Generated application root at /tmp/ab77-impl/fresh/rel/S3/work/dist/importable-package/applications/proofline
+== STEP 4 exit=0
+(mutation after the build step: dist/importable-package/stray.txt added)
+== STEP 5: Make the package file and its checksum
+Unexpected package content: README.md applications stray.txt 
+== STEP 5 exit=1
+STEP FAILED: Make the package file and its checksum (the job stops here, as on the runner; later steps do not run)
+-- job result: failed (exit 1); gh calls recorded: 0
+
+######## S4: tag v0.2.2, mutation: noreadme
+== STEP 2: step 2
+added 10 packages, and audited 11 packages in 586ms
+2 low severity vulnerabilities
+Some issues need review, and may require choosing
+a different dependency.
+Run `npm audit` for details.
+== STEP 2 exit=0
+== STEP 3: The tag must equal the package version
+== STEP 3 exit=0
+== STEP 4: step 4
+> proofline@0.2.2 build
+> autobyteus-app pack
+Generated importable package at /tmp/ab77-impl/fresh/rel/S4/work/dist/importable-package
+Generated application root at /tmp/ab77-impl/fresh/rel/S4/work/dist/importable-package/applications/proofline
+== STEP 4 exit=0
+(mutation after the build step: dist/importable-package/README.md removed)
+== STEP 5: Make the package file and its checksum
+Unexpected package content: applications 
+== STEP 5 exit=1
+STEP FAILED: Make the package file and its checksum (the job stops here, as on the runner; later steps do not run)
+-- job result: failed (exit 1); gh calls recorded: 0
+
+######## S5: tag v0.3.0-beta.1, mutation: version
+== STEP 2: step 2
+added 10 packages, and audited 11 packages in 536ms
+2 low severity vulnerabilities
+Some issues need review, and may require choosing
+a different dependency.
+Run `npm audit` for details.
+== STEP 2 exit=0
+== STEP 3: The tag must equal the package version
+== STEP 3 exit=0
+== STEP 4: step 4
+> proofline@0.3.0-beta.1 build
+> autobyteus-app pack
+Generated importable package at /tmp/ab77-impl/fresh/rel/S5/work/dist/importable-package
+Generated application root at /tmp/ab77-impl/fresh/rel/S5/work/dist/importable-package/applications/proofline
+== STEP 4 exit=0
+== STEP 5: Make the package file and its checksum
+== STEP 5 exit=0
+== STEP 6: Publish the GitHub release
+== STEP 6 exit=0
+-- job result: all steps passed; gh calls recorded: 1
+   gh release create v0.3.0-beta.1 proofline-0.3.0-beta.1.tar.gz proofline-0.3.0-beta.1.tar.gz.sha256 --title Proofline 0.3.0-beta.1 --generate-notes --prerelease
+
+== SUMMARY: S1 exit=0 (expect 0) | S2 exit=1 (expect nonzero, no gh call) | S3 exit=1 (expect nonzero, no gh call) | S4 exit=1 (expect nonzero, no gh call) | S5 exit=0 (expect 0, --prerelease)
+-- S5 artifact: proofline-0.3.0-beta.1.tar.gz
+-- gh calls: S1: 1, S2: 0, S3: 0, S4: 0, S5: 1; --prerelease in S1: 0, in S5: 1
+ALL_RELEASE_SCENARIOS_DONE

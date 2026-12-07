@@ -1,0 +1,37 @@
+# check: IMP-05 (AC-001: the SDK in each released file; what differs from the base package)
+# command: npm ls; grep for the open-link event in ui/app.js of the unpacked release file and of the base build; diff -rq base package vs new package
+# commit: Proofline 786a8fc against base ff15308; Lead Radar 246f0ca against base 06bf650   environment: Linux aarch64, Node v22.23.5, Chromium 156   date: 2026-12-07T16:00:51Z
+
+== proofline
+base: 'autobyteus.application.ui.open-link' occurrences in ui/app.js = 0 (control, 'autobyteus.application.ui.ready' = 1)
+new: 'autobyteus.application.ui.open-link' occurrences in ui/app.js = 1 (control, 'autobyteus.application.ui.ready' = 1)
+diff -rq <base>/applications <new>/applications:
+   Files <base>/applications/proofline/ui/app.js and <new>/applications/proofline/ui/app.js differ
+   Files <base>/applications/proofline/ui/index.html and <new>/applications/proofline/ui/index.html differ
+   Files <base>/applications/proofline/ui/style.css and <new>/applications/proofline/ui/style.css differ
+== lead-radar
+base: 'autobyteus.application.ui.open-link' occurrences in ui/app.js = 0 (control, 'autobyteus.application.ui.ready' = 1)
+new: 'autobyteus.application.ui.open-link' occurrences in ui/app.js = 1 (control, 'autobyteus.application.ui.ready' = 1)
+diff -rq <base>/applications <new>/applications:
+   Files <base>/applications/lead-radar/ui/app.js and <new>/applications/lead-radar/ui/app.js differ
+
+== npm ls (clean environment, fresh clones)
+proofline@0.2.2 /tmp/ab77-impl/fresh/ci/work
++-- @autobyteus/application-backend-sdk@0.1.2
+| `-- @autobyteus/application-sdk-contracts@0.1.2
++-- @autobyteus/application-devkit@0.1.2
+| +-- @autobyteus/application-sdk-contracts@0.1.2 deduped
+| +-- chokidar@4.0.3
+| | `-- readdirp@4.1.2
+| +-- esbuild@0.27.7
+| | +-- @esbuild/linux-arm64@0.27.7
+| +-- playwright-core@1.65.2
+| `-- semver@7.8.6
+`-- @autobyteus/application-frontend-sdk@0.1.2
+@autobyteus/lead-radar@1.0.1 /tmp/ab77-impl/lr-fresh/work
++-- @autobyteus/application-backend-sdk@0.1.2
+| `-- @autobyteus/application-sdk-contracts@0.1.2
++-- @autobyteus/application-devkit@0.1.2
+| +-- @autobyteus/application-sdk-contracts@0.1.2 deduped
++-- @autobyteus/application-frontend-sdk@0.1.2
+| `-- @autobyteus/application-sdk-contracts@0.1.2 deduped

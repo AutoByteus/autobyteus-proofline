@@ -1,0 +1,140 @@
+# check: IMP-04 (Lead Radar: the check.yml steps from a fresh clone, release file checks)
+# command: npm ci --include=dev; typecheck; test; build; validate --target package; package:release; scripts/check_secrets.sh; sha256sum -c; tar -tzf; under env -i
+# commit: 246f0ca (autobyteus-lead-radar, branch codex/sdk-links)   environment: Linux aarch64, Node v22.23.5, Chromium 156   date: 2026-12-07T16:00:33Z
+# per-test lines left out of the npm test step
+
+== npm ci --include=dev
+
+added 62 packages, and audited 63 packages in 2s
+
+5 vulnerabilities (2 low, 1 moderate, 2 critical)
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+== exit=0
+== npm run typecheck
+
+> @autobyteus/lead-radar@1.0.1 typecheck
+> tsc -p tsconfig.json --noEmit && tsc -p tsconfig.frontend.json --noEmit
+
+== exit=0
+== npm test
+
+> @autobyteus/lead-radar@1.0.1 test
+> vitest run --no-watch
+
+
+ RUN  v3.2.7 /tmp/ab77-impl/lr-fresh/work
+
+(node:7653) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7662) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7647) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7679) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7641) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7640) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7659) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7667) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7826) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7833) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8071) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | tests/search-lifecycle-service.test.ts > Search lifecycle: launch, failure rules and startup recovery > DS-001: start a search > fails the search as run_failed and terminates the run when the stream cannot be followed
+Lead Radar could not subscribe to the run of search 9cfa0a0e-178b-4144-aa07-e55209b64243: Error: transport
+    at /tmp/ab77-impl/lr-fresh/work/tests/search-lifecycle-service.test.ts:82:38
+    at file:///tmp/ab77-impl/lr-fresh/work/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11
+    at file:///tmp/ab77-impl/lr-fresh/work/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26
+    at file:///tmp/ab77-impl/lr-fresh/work/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///tmp/ab77-impl/lr-fresh/work/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)
+    at runTest (file:///tmp/ab77-impl/lr-fresh/work/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at runSuite (file:///tmp/ab77-impl/lr-fresh/work/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)
+    at runSuite (file:///tmp/ab77-impl/lr-fresh/work/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)
+
+
+ Test Files  11 passed | 2 skipped (13)
+      Tests  184 passed | 20 skipped (204)
+   Start at  15:59:33
+   Duration  4.09s (transform 1.26s, setup 0ms, collect 2.59s, tests 15.08s, environment 1ms, prepare 976ms)
+
+== exit=0
+== npm run build
+
+> @autobyteus/lead-radar@1.0.1 build
+> autobyteus-app pack
+
+Generated importable package at /tmp/ab77-impl/lr-fresh/work/dist/importable-package
+Generated application root at /tmp/ab77-impl/lr-fresh/work/dist/importable-package/applications/lead-radar
+== exit=0
+== npm run validate -- --target package
+
+> @autobyteus/lead-radar@1.0.1 validate
+> autobyteus-app validate --package-root dist/importable-package --target package
+
+Package is valid: /tmp/ab77-impl/lr-fresh/work/dist/importable-package
+== exit=0
+== npm run package:release
+
+> @autobyteus/lead-radar@1.0.1 package:release
+> node scripts/package-release.mjs
+
+lead-radar-1.0.1.tar.gz
+sha256 4468a88d54511261f2b28747d6dee96e38fe8b4a07a31f6e85d0184f1136a1cf
+== exit=0
+== scripts/check_secrets.sh
+No secret-like value in 95 files.
+== exit=0
+== sha256sum -c release/lead-radar-1.0.1.tar.gz.sha256 --ignore-missing 2>/dev/null || (cd release && sha256sum -c lead-radar-1.0.1.tar.gz.sha256)
+lead-radar-1.0.1.tar.gz: OK
+== exit=0
+== tar -tzf release/lead-radar-1.0.1.tar.gz
+./
+./LICENSE
+./applications/
+./applications/lead-radar/
+./applications/lead-radar/agents/
+./applications/lead-radar/agents/lead-radar/
+./applications/lead-radar/agents/lead-radar/agent-config.json
+./applications/lead-radar/agents/lead-radar/agent.md
+./applications/lead-radar/backend/
+./applications/lead-radar/backend/migrations/
+./applications/lead-radar/backend/migrations/001_create_lead_radar_tables.sql
+./applications/lead-radar/backend/dist/
+./applications/lead-radar/backend/dist/entry.mjs
+./applications/lead-radar/backend/bundle.json
+./applications/lead-radar/ui/
+./applications/lead-radar/ui/styles.css
+./applications/lead-radar/ui/index.html
+./applications/lead-radar/ui/app.js
+./applications/lead-radar/ui/icon.svg
+./applications/lead-radar/application.json
+./README.md
+== exit=0
+== git status --short
+== exit=0
+== npm ls --all --include=dev | grep -i autobyteus
+@autobyteus/lead-radar@1.0.1 /tmp/ab77-impl/lr-fresh/work
++-- @autobyteus/application-backend-sdk@0.1.2
+| `-- @autobyteus/application-sdk-contracts@0.1.2
++-- @autobyteus/application-devkit@0.1.2
+| +-- @autobyteus/application-sdk-contracts@0.1.2 deduped
++-- @autobyteus/application-frontend-sdk@0.1.2
+| `-- @autobyteus/application-sdk-contracts@0.1.2 deduped
+== exit=0
