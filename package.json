@@ -1,6 +1,6 @@
 {
   "name": "proofline",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "type": "module",
   "description": "Proofline: drug-target diligence in a minute, every claim with checked proof. An AutoByteus application: an agent researches UniProt, Open Targets, PubMed and ClinicalTrials.gov, then writes a dossier whose every quote is checked against its source.",
@@ -16,10 +16,10 @@
     "eval": "node eval/pubmedqa.js"
   },
   "dependencies": {
-    "@autobyteus/application-backend-sdk": "^0.1.1",
-    "@autobyteus/application-frontend-sdk": "^0.1.1"
+    "@autobyteus/application-backend-sdk": "^0.1.2",
+    "@autobyteus/application-frontend-sdk": "^0.1.2"
   },
   "devDependencies": {
-    "@autobyteus/application-devkit": "^0.1.1"
+    "@autobyteus/application-devkit": "^0.1.2"
   }
 }

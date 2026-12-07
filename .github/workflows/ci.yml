@@ -13,7 +13,7 @@ permissions:
 
 env:
   # An AutoByteus release at or above the devkit's minimum. Its Linux AppImage is the engine that checks the package.
-  AUTOBYTEUS_RELEASE: v1.5.15-beta.8
+  AUTOBYTEUS_RELEASE: v1.5.15-beta.14
 
 jobs:
   verify:

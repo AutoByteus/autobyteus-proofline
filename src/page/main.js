@@ -4,7 +4,6 @@ import { $ } from './dom.js';
 import { wireChat } from './chat.js';
 import { loadExamples } from './examples.js';
 import { loadEval } from './eval-view.js';
-import { copyButton, linksOpen } from './links.js';
 import { runLive } from './live-run.js';
 import { refreshSetupStatus } from './setup-status.js';
 import { state } from './state.js';
@@ -29,7 +28,6 @@ export function startPage({ applicationClient, rootElement }) {
   state.backend = applicationClient.backend;
   rootElement.replaceChildren(document.getElementById('page-template').content.cloneNode(true));
 
-  document.querySelectorAll('a[data-copy]').forEach((a) => a.after(copyButton(a.getAttribute('href'))));
   document.querySelectorAll('[data-view]').forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); showView(a.dataset.view); }));
   $('form').addEventListener('submit', (ev) => {
     ev.preventDefault();
@@ -38,7 +36,6 @@ export function startPage({ applicationClient, rootElement }) {
   $('pill').addEventListener('click', () => { $('hero').classList.add('expanded'); $('pill').setAttribute('aria-expanded', 'true'); $('target').focus(); });
   wireChat();
 
-  document.querySelectorAll('.node-note').forEach((note) => { note.hidden = linksOpen; }); // inside a node a source's link opens nothing: say how to open it
   if (location.hash === '#eval') showView('eval');
   loadExamples();
   refreshSetupStatus();

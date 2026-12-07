@@ -1,6 +1,6 @@
 // The dossier on the page: claims with their quote and source, the section list, and the margin navigation.
 import { $, el, reducedMotion } from './dom.js';
-import { sourceTitle, urlLine } from './links.js';
+import { sourceLink } from './links.js';
 import { state } from './state.js';
 
 const FAMILIES = { 'www.uniprot.org': 'UniProt', 'platform.opentargets.org': 'Open Targets', 'pubmed.ncbi.nlm.nih.gov': 'PubMed', 'clinicaltrials.gov': 'ClinicalTrials.gov', 'pmc.ncbi.nlm.nih.gov': 'PMC full text' };
@@ -19,8 +19,7 @@ export function renderClaim(c, n) {
   const body = el('div', {},
     el('p', { className: 'text', textContent: c.text }),
     el('blockquote', { textContent: `“${c.quote}”` }),
-    el('div', { className: 'src' }, n ? el('span', { className: 'cite-n', textContent: String(n) }) : null, el('span', { className: 'fam', textContent: family(c) }), sourceTitle(c.url, shortTitle(c.sourceTitle), c.sourceTitle)),
-    el('div', { className: 'src-row' }, urlLine(c.url)),
+    el('div', { className: 'src' }, n ? el('span', { className: 'cite-n', textContent: String(n) }) : null, el('span', { className: 'fam', textContent: family(c) }), sourceLink(c.url, shortTitle(c.sourceTitle), c.sourceTitle)),
     c.verified ? null : el('div', { className: 'flag', textContent: 'Unverified: this quote was not found in the source text. Treat the claim with care.' }));
   return el('div', { className: `claim${c.verified ? '' : ' unverified'}` }, mark, body);
 }

@@ -10,7 +10,7 @@ Proofline is an **AutoByteus application**: you install it into your own AutoByt
 
 ## Install
 
-You need an AutoByteus release that installs applications from a file.
+You need AutoByteus v1.5.15-beta.14 or later, which installs applications from a file.
 
 1. Download `proofline-<version>.tar.gz` and `proofline-<version>.tar.gz.sha256` from the [releases](https://github.com/AutoByteus/autobyteus-proofline/releases) of this repository, and check the file: `sha256sum -c proofline-<version>.tar.gz.sha256`.
 2. In AutoByteus open **Settings → Applications → Install it yourself → From a file** and choose the `.tar.gz`. AutoByteus warns that it has not checked where the file came from, then runs its package checks.
@@ -30,7 +30,7 @@ Proofline has no other secret and no account of its own. It reads UniProt, Open 
 
 ## Use it
 
-Enter a target (and a disease) and choose **Build dossier**: the page shows the research steps live, then six sections of claims, each with its quote, source and ✓/!. Each source's URL is also shown as text with a **Copy link** button, because inside AutoByteus a page cannot open links itself: there a source's title is plain text, and you paste the copied link into your browser. Standalone, the title is a link too. **Ask about this dossier** answers a question from the dossier's own sources and the open-access full text of up to 6 of its PubMed papers (NCBI PubMed Central first, Europe PMC as a fallback); every claim in an answer is checked the same way, and "Not in the retrieved sources." is the answer when they do not hold it. The four saved example dossiers open without a model call.
+Enter a target (and a disease) and choose **Build dossier**: the page shows the research steps live, then six sections of claims, each with its quote, source and ✓/!. A source's title is its link; inside AutoByteus it opens in your browser after AutoByteus asks. **Ask about this dossier** answers a question from the dossier's own sources and the open-access full text of up to 6 of its PubMed papers (NCBI PubMed Central first, Europe PMC as a fallback); every claim in an answer is checked the same way, and "Not in the retrieved sources." is the answer when they do not hold it. The four saved example dossiers open without a model call.
 
 ## Run it standalone
 

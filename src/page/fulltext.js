@@ -2,7 +2,7 @@
 // A refusal that is about the key says so (the backend's message) and brings the setup note up to date; any other failure has one fixed text.
 import { $, el } from './dom.js';
 import { fullTextFine, statusLine } from './fulltext-summary.js';
-import { sourceTitle, urlLine } from './links.js';
+import { sourceLink } from './links.js';
 import { isKeyRefusal, refreshSetupStatus } from './setup-status.js';
 import { state } from './state.js';
 
@@ -40,7 +40,7 @@ export function ensureFulltext() {
       if (state.view !== v) return d;
       $('ft').classList.remove('is-reading');
       $('ft-status').textContent = statusLine(d.papers, d.of);
-      $('ft-list').replaceChildren(...d.papers.map((p) => el('li', {}, sourceTitle(p.url, `${p.id} · ${p.title}`), el('small', { textContent: `Licence: ${p.licence}` }), urlLine(p.url))));
+      $('ft-list').replaceChildren(...d.papers.map((p) => el('li', {}, sourceLink(p.url, `${p.id} · ${p.title}`), el('small', { textContent: `Licence: ${p.licence}` }))));
       $('ft-papers').hidden = !d.papers.length;
       setFine();
       return d;

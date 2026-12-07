@@ -52,14 +52,13 @@ test('the rendered page', { skip, timeout: 120_000 }, async (t) => {
   };
   const idle = "document.getElementById('go').textContent === 'Build dossier' && !document.getElementById('go').disabled";
 
-  await t.test('a live run: progress, steps, the dossier with its verification, sources as text with a copy button, the metrics', async () => {
+  await t.test('a live run: progress, steps, the dossier with its verification, each claim with the link to its source, the metrics', async () => {
     await live('ok');
     assert.ok(await browser.waitFor(`${idle} && document.querySelectorAll('#sections .claim').length > 0 && document.getElementById('progress').hidden`));
-    const view = await browser.evalJs(`({ score: document.getElementById('r-score').textContent, claims: document.querySelectorAll('#sections .claim').length, unverified: document.querySelectorAll('#sections .claim.unverified').length, steps: document.querySelectorAll('#steps li').length, failedSteps: document.querySelectorAll('#steps .ico.fail').length, sources: document.querySelectorAll('#source-list li').length, claimUrls: document.querySelectorAll('#sections .src-url code').length, copy: document.querySelectorAll('#sections .copy').length, metrics: document.getElementById('metrics').textContent, errorHidden: document.getElementById('error').hidden, toc: !document.getElementById('toc').hidden, askBar: !document.getElementById('ask-bar').hidden, title: document.getElementById('r-title').textContent, setup: document.getElementById('setup-note').hidden })`);
+    const view = await browser.evalJs(`({ score: document.getElementById('r-score').textContent, claims: document.querySelectorAll('#sections .claim').length, unverified: document.querySelectorAll('#sections .claim.unverified').length, steps: document.querySelectorAll('#steps li').length, failedSteps: document.querySelectorAll('#steps .ico.fail').length, sources: document.querySelectorAll('#source-list li').length, claimLinks: document.querySelectorAll('#sections .src a[target=_blank]').length, metrics: document.getElementById('metrics').textContent, errorHidden: document.getElementById('error').hidden, toc: !document.getElementById('toc').hidden, askBar: !document.getElementById('ask-bar').hidden, title: document.getElementById('r-title').textContent, setup: document.getElementById('setup-note').hidden })`);
     assert.equal(view.score, '! 2 of 4 claims verified');
     assert.deepEqual([view.claims, view.unverified, view.steps, view.failedSteps, view.sources], [4, 2, 2, 1, 2]);
-    assert.equal(view.claimUrls, 4);
-    assert.equal(view.copy, 4);
+    assert.equal(view.claimLinks, 4);
     assert.match(view.metrics, /nemotron-3-super-120b-a12b.*21\.0 s.*\$0\.0081.*2 tool calls.*2 sources/);
     assert.deepEqual([view.errorHidden, view.toc, view.askBar, view.title, view.setup], [true, true, true, 'KRAS · pancreatic cancer', true]);
     const sent = await browser.evalJs("window.__calls.find((c) => c[0] === 'ws.send')");
@@ -74,9 +73,9 @@ test('the rendered page', { skip, timeout: 120_000 }, async (t) => {
     assert.equal(await browser.evalJs("document.getElementById('ft-status').textContent"), 'Read 1 of 3 full papers (30 passages) · licence shown per paper');
     await browser.evalJs("document.querySelector('.chat-chip').click()");
     assert.ok(await browser.waitFor("document.querySelector('#ask-out .answer-card') !== null"));
-    const chat = await browser.evalJs("({ meta: document.querySelector('.ask-meta').textContent, papers: document.querySelectorAll('#ft-list li').length, ftUrl: document.querySelectorAll('#ft-list .src-url').length, body: JSON.parse(window.__calls.find((c) => c[1] === 'ask')[2]) })");
+    const chat = await browser.evalJs("({ meta: document.querySelector('.ask-meta').textContent, papers: document.querySelectorAll('#ft-list li').length, ftLinks: document.querySelectorAll('#ft-list li a[target=_blank]').length, body: JSON.parse(window.__calls.find((c) => c[1] === 'ask')[2]) })");
     assert.match(chat.meta, /^1 of 1 claims verified/);
-    assert.deepEqual([chat.papers, chat.ftUrl], [1, 1]);
+    assert.deepEqual([chat.papers, chat.ftLinks], [1, 1]);
     assert.deepEqual(chat.body.paperIds, ['PMC1']);
     assert.equal(chat.body.question, 'What are the main risks?');
     assert.equal('fulltext' in chat.body, false, 'the old field name is gone');
@@ -139,11 +138,14 @@ test('the rendered page', { skip, timeout: 120_000 }, async (t) => {
     assert.equal(await browser.evalJs("document.getElementById('view-app').textContent.includes('Nemotron') || document.getElementById('foot-app').textContent.includes('Nemotron')"), false, 'the app view and its footer name only the configured model (the evaluation view describes its benchmark and is left as it is)');
   });
 
-  // ---- source links: a page with its own origin, and the page as a node serves it ----
-  const NODE_NOTE = "Links can't open from inside AutoByteus: use Copy link and paste it into your browser.";
-  const URLS = { claim: 'https://www.uniprot.org/uniprotkb/P01116/entry', list: ['https://www.uniprot.org/uniprotkb/P01116/entry', 'https://pubmed.ncbi.nlm.nih.gov/12345/'], paper: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1/' };
-  // what the page must not do inside a node: open a window, or leave its address; and a copy that can be read back
-  const watch = () => browser.evalJs("window.__opened = []; window.open = (...args) => { window.__opened.push(args); return null; }; window.__copied = null; window.__start = location.href; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text) => { window.__copied = text; } } }); true");
+  // ---- source links: the same on a page with its own origin and on the page as a node serves it ----
+  const URLS = { claim: 'https://www.uniprot.org/uniprotkb/P01116/entry', list: ['https://www.uniprot.org/uniprotkb/P01116/entry', 'https://pubmed.ncbi.nlm.nih.gov/12345/'], paper: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1/', results: 'https://github.com/ryan-zheng-teki/proofline/tree/main/eval/results' };
+  // `__clicks` is what a listener on `window`, as the Application SDK has one inside a node, sees of each click on a link: a link the page
+  // leaves alone (not `handled`) is one AutoByteus opens; a link the page handles itself it never gets. The listener then stops the browser
+  // from following the link, so the test touches no network. Opening a window and leaving the address are watched too.
+  const watch = () => browser.evalJs("window.__opened = []; window.open = (...args) => { window.__opened.push(args); return null; }; window.__start = location.href; window.__clicks = []; window.addEventListener('click', (ev) => { const a = ev.target.closest('a'); if (!a) return; window.__clicks.push({ href: a.getAttribute('href'), handled: ev.defaultPrevented }); ev.preventDefault(); }); true");
+  const links = (selector) => browser.evalJs(`[...document.querySelectorAll(${JSON.stringify(selector)})].map((a) => ({ href: a.getAttribute('href'), text: a.textContent, target: a.getAttribute('target'), rel: a.getAttribute('rel') }))`);
+  const out = (href, text) => ({ href, text, target: '_blank', rel: 'noopener noreferrer' }); // a link that leaves the page
   const answerOnce = async () => {
     await browser.evalJs("document.getElementById('ask-open').click()");
     assert.ok(await browser.waitFor("document.getElementById('ft-status').textContent.startsWith('Read ')"));
@@ -180,47 +182,49 @@ test('the rendered page', { skip, timeout: 120_000 }, async (t) => {
     assert.deepEqual(left, { opened: 0, moved: false }, 'a citation opens nothing and leaves nothing');
   };
 
-  await t.test('a page with its own origin: a source title is a link that opens the source, with its URL as text and Copy link beside it; no node notice', async () => {
-    await live('ok');
+  const sourcesAreLinks = async (from, origin) => {
+    await live('ok', from);
     assert.ok(await browser.waitFor(`${idle} && document.querySelectorAll('#sections .claim').length > 0 && document.getElementById('progress').hidden`));
+    assert.equal(await browser.evalJs('self.origin'), origin(from));
+    assert.ok(await browser.waitFor("document.querySelectorAll('#examples .chip').length === 4"), 'its own files load');
     await watch();
-    const view = await browser.evalJs(`({ origin: self.origin === location.origin, titles: document.querySelectorAll('.src-title').length, claimLinks: [...document.querySelectorAll('#sections .src a')].map((a) => [a.getAttribute('target'), a.getAttribute('rel')]), listLinks: [...document.querySelectorAll('#source-list li a')].map((a) => a.getAttribute('href')), listUrls: [...document.querySelectorAll('#source-list li .src-url code')].map((c) => c.textContent), buttons: [...new Set([...document.querySelectorAll('#view-app .copy')].map((b) => b.textContent))], notes: [...document.querySelectorAll('.node-note')].map((n) => n.hidden) })`);
-    assert.equal(view.origin, true, 'a standalone page has its own origin');
-    assert.equal(view.titles, 0, 'no title is plain text');
-    assert.deepEqual(view.claimLinks, [['_blank', 'noopener noreferrer'], ['_blank', 'noopener noreferrer'], ['_blank', 'noopener noreferrer'], ['_blank', 'noopener noreferrer']]);
-    assert.deepEqual(view.listLinks, URLS.list);
-    assert.deepEqual(view.listUrls, URLS.list, 'the URL is also shown as text');
-    assert.deepEqual(view.buttons, ['Copy link']);
-    assert.deepEqual(view.notes, [true, true], 'the notice about links is for a node only');
+    assert.deepEqual(await links('#sections .src a'), Array(4).fill(out(URLS.claim, 'Function')), 'each claim: its source title is the link');
+    assert.equal(await browser.evalJs("document.querySelector('#sections .src a').title"), 'UniProt P01116 (GTPase KRas): function', 'the full title is the tooltip');
+    assert.deepEqual(await links('#source-list li a'), [out(URLS.list[0], 'UniProt P01116 (GTPase KRas): function'), out(URLS.list[1], 'PubMed 12345 (2024, J): KRAS paper')], 'the sources list');
     await answerOnce();
-    assert.deepEqual(await browser.evalJs("[...document.querySelectorAll('#ft-list li a')].map((a) => a.getAttribute('href'))"), [URLS.paper]);
+    assert.deepEqual(await links('#ft-list li a'), [out(URLS.paper, 'PMC1 · Sotorasib in KRAS cancer')], 'the full-text papers');
+    assert.deepEqual(await browser.evalJs("[...document.querySelectorAll('#source-list li a, #ft-list li a')].map((a) => a.getAttribute('title'))"), [null, null, null], 'a link given no tooltip has none (not the word "undefined")');
+    assert.deepEqual(await links('#ask-out .claim .src a'), [out(URLS.claim, 'Function')], 'a claim of an answer');
+    // the link style, with the mark that says it leaves the page
+    assert.deepEqual(await browser.evalJs("({ claim: getComputedStyle(document.querySelector('#sections .src'), '::after').content, list: getComputedStyle(document.querySelector('#source-list li a'), '::after').content, underline: getComputedStyle(document.querySelector('#sections .src a')).textDecorationLine })"), { claim: '"↗"', list: '" ↗"', underline: 'underline' });
+    // nothing in the page takes a click on a source away from AutoByteus
+    await browser.evalJs("document.getElementById('sources').open = true; document.getElementById('ft-papers').open = true; for (const s of ['#sections .src a', '#source-list li a', '#ft-list li a', '#ask-out .claim .src a']) document.querySelector(s).click()");
+    assert.deepEqual(await browser.evalJs('window.__clicks'), [URLS.claim, URLS.list[0], URLS.paper, URLS.claim].map((href) => ({ href, handled: false })));
+    await browser.evalJs('window.__clicks = []');
     await followCitations();
+    const cited = await browser.evalJs('window.__clicks');
+    assert.ok(cited.length >= 4 && cited.every((c) => c.href.startsWith('#ask-claim-') && c.handled), `the page handles every citation click itself: ${JSON.stringify(cited)}`);
+    await browser.viewport(390, 844, true);
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal(await browser.evalJs('document.documentElement.scrollWidth <= innerWidth'), true, 'no horizontal overflow at 390 × 844');
+    await browser.viewport(1280, 900);
+    // the evaluation view's footer link
+    await browser.evalJs("document.getElementById('ask-close').click(); document.getElementById('nav-view').click()");
+    assert.ok(await browser.waitFor("!document.getElementById('view-eval').hidden && document.querySelectorAll('.take').length === 3"));
+    assert.deepEqual(await links('.e-foot.proof a'), [out(URLS.results, 'github.com/ryan-zheng-teki/proofline/tree/main/eval/results')]);
+    await browser.evalJs("window.__clicks = []; document.querySelector('.e-foot.proof a').click()");
+    assert.deepEqual(await browser.evalJs('window.__clicks'), [{ href: URLS.results, handled: false }]);
+    // no copy button, no URL shown as text, no notice about links
+    assert.deepEqual(await browser.evalJs("({ copy: document.querySelectorAll('.copy').length, urlText: document.querySelectorAll('#view-app code').length, shownUrls: document.getElementById('app-root').textContent.includes('https://'), notice: document.getElementById('app-root').textContent.includes(\"Links can't open\") })"), { copy: 0, urlText: 0, shownUrls: false, notice: false });
+    assert.deepEqual(await browser.evalJs('window.__opened'), [], 'the page opens no window');
+  };
+
+  await t.test('a page with its own origin: every source title and the evaluation footer link is a link that opens a new tab; no URL text, no Copy link, no notice', async () => {
+    await sourcesAreLinks(site, (from) => new URL(from.url).origin);
   });
 
-  await t.test('inside a node (an opaque origin, no popups): no source is a link; each shows its title, its URL as text and Copy link; the notice says how to open it; a citation leads to its claim', async () => {
-    await live('ok', node);
-    assert.ok(await browser.waitFor(`${idle} && document.querySelectorAll('#sections .claim').length > 0 && document.getElementById('progress').hidden`));
-    assert.equal(await browser.evalJs('self.origin'), 'null', 'the page is served with the node\'s sandbox header: its origin is opaque');
-    assert.ok(await browser.waitFor("document.querySelectorAll('#examples .chip').length === 4"), 'its own files load across the opaque origin');
-    await watch();
-    const view = await browser.evalJs(`({ anchors: document.querySelectorAll('#view-app a[target]').length, titles: [...document.querySelectorAll('#sections .src-title')].map((t) => t.textContent), listTitles: [...document.querySelectorAll('#source-list li .src-title')].map((t) => t.textContent), listLinks: document.querySelectorAll('#source-list li a').length, listUrls: [...document.querySelectorAll('#source-list li .src-url code')].map((c) => c.textContent), claimUrls: [...document.querySelectorAll('#sections .src-row code')].map((c) => c.textContent), buttons: [...new Set([...document.querySelectorAll('#view-app .copy')].map((b) => b.textContent))], notes: [...document.querySelectorAll('.node-note')].map((n) => [n.hidden, n.textContent]), arrows: getComputedStyle(document.querySelector('#sections .src'), '::after').content })`);
-    assert.equal(view.anchors, 0, 'no link that opens a new tab, which the sandbox would not open');
-    assert.deepEqual(view.titles, Array(4).fill('Function'), 'every claim shows its source title (shortened as in the linked page)');
-    assert.deepEqual(view.listTitles, ['UniProt P01116 (GTPase KRas): function', 'PubMed 12345 (2024, J): KRAS paper']);
-    assert.equal(view.listLinks, 0);
-    assert.deepEqual(view.listUrls, URLS.list, 'each source in the list has its URL as text');
-    assert.deepEqual(view.claimUrls, Array(4).fill(URLS.claim), 'each claim has its source URL as text');
-    assert.deepEqual(view.buttons, ['Copy link']);
-    assert.deepEqual(view.notes, [[false, NODE_NOTE], [false, NODE_NOTE]], 'the notice about links is shown');
-    assert.equal(view.arrows, 'none', 'no arrow that promises a link');
-    await browser.evalJs("document.querySelectorAll('#source-list .copy')[1].click()");
-    assert.ok(await browser.waitFor("window.__copied !== null"));
-    assert.equal(await browser.evalJs('window.__copied'), URLS.list[1], 'the copy button puts the source URL on the clipboard');
-    assert.equal(await browser.evalJs("document.querySelectorAll('#source-list .copy')[1].textContent"), 'Copied');
-    assert.ok(await browser.waitFor("document.querySelectorAll('#source-list .copy')[1].textContent === 'Copy link'", 4000), 'the label returns to Copy link');
-    await answerOnce();
-    assert.deepEqual(await browser.evalJs("({ links: document.querySelectorAll('#ft-list a').length, titles: [...document.querySelectorAll('#ft-list .src-title')].map((t) => t.textContent), urls: [...document.querySelectorAll('#ft-list code')].map((c) => c.textContent), claimLinks: document.querySelectorAll('#ask-out a[target]').length })"), { links: 0, titles: ['PMC1 · Sotorasib in KRAS cancer'], urls: [URLS.paper], claimLinks: 0 });
-    await followCitations();
+  await t.test('inside a node (an opaque origin, no popups): the same links, which the page leaves for AutoByteus to open; a citation leads to its claim and is the page\'s own', async () => {
+    await sourcesAreLinks(node, () => 'null');
   });
 
   await t.test('a key refusal names the refused action and brings the setup note up to date: a run, full text, a question; any other failure keeps its own text', async () => {
