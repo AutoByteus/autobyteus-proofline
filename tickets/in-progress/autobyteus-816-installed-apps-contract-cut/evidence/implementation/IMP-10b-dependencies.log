@@ -1,0 +1,26 @@
+# IMP-10b | 2026-12-13 | macOS arm64, Node 22 | 1106f5a fresh clone: npm ci --include=dev; npm ls --include=dev; npm audit --json and npm audit --omit=dev --json on identical lock 8336efa
+## verify step 02
+
+added 17 packages, and audited 18 packages in 2s
+
+2 packages are looking for funding
+  run `npm fund` for details
+
+3 vulnerabilities (1 low, 2 high)
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+step 02 exit=0
+## verify step ls
+proofline@0.3.0 /private/tmp/p816.IKpDpp/verify2
++-- @autobyteus/application-backend-sdk@0.4.1
++-- @autobyteus/application-devkit@0.4.1
+`-- @autobyteus/application-frontend-sdk@0.4.1
+
+## codex/autobyteus-816-contract-7...origin/codex/autobyteus-816-contract-7
+step ls exit=0
+
+Audit excerpt: {'@autobyteus/application-devkit': ('high', False), 'esbuild': ('low', False), 'tar': ('high', False)} (severity, fixAvailable)
+Production: {'info': 0, 'low': 0, 'moderate': 0, 'high': 0, 'critical': 0, 'total': 0}

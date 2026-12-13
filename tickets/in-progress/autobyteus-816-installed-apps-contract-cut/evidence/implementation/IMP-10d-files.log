@@ -1,0 +1,5 @@
+# IMP-10d | 2026-12-13 | Proofline 1106f5a + staged evidence, macOS arm64, Node 22 | RELEASE.md file-name checks and node scripts/check-secrets.mjs --tree
+Windows-incompatible paths (expected none)
+case collisions (expected none)
+checked 734 repo files for key-shaped values
+no secret values found
