@@ -1,0 +1,92 @@
+# IMP-17 | Proofline 1106f5a | 2026-12-13 macOS arm64, Node 22, GNU tar 1.35 | release.yml steps 02-06, archive checks, local listing parser | build 1 min load 27.51, checks 40.44
+Separate fresh release2 clone, env -i, scratch HOME, TMPDIR and npm cache. GOMAXPROCS=2 UV_THREADPOOL_SIZE=2 for pack. No GitHub operation, release, tag or push.
+Workflow run blocks with bash -e; GITHUB_REF_NAME=v0.3.0 simulated, GITHUB_ENV file recorded VERSION=0.3.0; gh replaced by a recording stand-in.
+02 npm ci --include=dev (FU-002), 03 version match, 04 npm run build, 05 archive + checksum + members, 03 wrong tag (expected failure).
+sha256sum -c; GNU tar -tzf; reject members other than README.md and applications/proofline or enclosing dirs, reject AppleDouble.
+06 stable and prerelease flag checks; save the candidate THEN negative test 05 with an unexpected member (expected failure).
+
+added 17 packages, and audited 18 packages in 2s
+
+2 packages are looking for funding
+  run `npm fund` for details
+
+3 vulnerabilities (1 low, 2 high)
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+Sun Dec 13 05:28:11 CET 2026
+ 5:28  up 11 days, 11:52, 9 users, load averages: 27.51 38.45 42.76
+## release step 04
+
+> proofline@0.3.0 build
+> autobyteus-app pack
+
+Generated importable package at /private/tmp/p816.IKpDpp/release2/dist/importable-package
+Generated application root at /private/tmp/p816.IKpDpp/release2/dist/importable-package/applications/proofline
+step 04 exit=0
+## release step 05
+step 05 exit=0
+The tag v0.2.2 is not package.json's version v0.3.0.
+incorrect tag refused
+proofline-0.3.0.tar.gz: OK
+5297b7fce4daa05f4c95e8800e79f2041311ef02295ff6cf8a603c8d2eea2f83  proofline-0.3.0.tar.gz
+member count:       23
+all members allowed; AppleDouble: 0
+proofline@0.3.0 /private/tmp/p816.IKpDpp/release2
++-- @autobyteus/application-backend-sdk@0.4.1
++-- @autobyteus/application-devkit@0.4.1
+`-- @autobyteus/application-frontend-sdk@0.4.1
+
+## codex/autobyteus-816-contract-7...origin/codex/autobyteus-816-contract-7
+?? proofline-0.3.0.tar.gz
+?? proofline-0.3.0.tar.gz.sha256
+recorded only: gh release create v0.3.0 proofline-0.3.0.tar.gz proofline-0.3.0.tar.gz.sha256 --title Proofline 0.3.0 --generate-notes
+recorded only: gh release create v0.3.0-beta.1 proofline-0.3.0-beta.1.tar.gz proofline-0.3.0-beta.1.tar.gz.sha256 --title Proofline 0.3.0-beta.1 --generate-notes --prerelease
+Unexpected package content: README.md applications unexpected
+stray file refused
+release rehearsal complete; no actual tag, publication or gh connection
+
+./
+./README.md
+./applications/
+./applications/proofline/
+./applications/proofline/application.json
+./applications/proofline/backend/
+./applications/proofline/backend/bundle.json
+./applications/proofline/backend/dist/
+./applications/proofline/backend/dist/entry.mjs
+./applications/proofline/ui/
+./applications/proofline/ui/app.js
+./applications/proofline/ui/eval-dossiers.json
+./applications/proofline/ui/eval-results.json
+./applications/proofline/ui/eval-writers.json
+./applications/proofline/ui/examples/
+./applications/proofline/ui/examples/egfr-non-small-cell-lung-cancer.json
+./applications/proofline/ui/examples/index.json
+./applications/proofline/ui/examples/kras-pancreatic-cancer.json
+./applications/proofline/ui/examples/lrrk2-parkinson-disease.json
+./applications/proofline/ui/examples/pcsk9-hypercholesterolemia.json
+./applications/proofline/ui/index.html
+./applications/proofline/ui/logo.svg
+./applications/proofline/ui/style.css
+
+Saved pre-negative candidate only (dist/ir002; NOT for publication): sha256sum -c; extract tar.gz to scratch; compare files to engine-validated output; check application.json and backend/bundle.json.
+git init in extracted tree; node <Proofline>/scripts/check-secrets.mjs --tree (no key files).
+AutoByteus build 9b0a67a1f8: readApplicationListingEntry + isRunnableHere on fbade8c72e and listing-change.md fields with local SHA-256. No download of a candidate from the proposed URL.
+All application bytes are identical across jobs. Only the devkit-generated README.md absolute build path differs between clones (shown below).
+Sun Dec 13 05:30:20 CET 2026
+ 5:30  up 11 days, 11:54, 9 users, load averages: 40.44 38.11 41.86
+proofline-0.3.0.tar.gz: OK
+Files /tmp/p816.IKpDpp/verify2/dist/importable-package/README.md and /tmp/p816.IKpDpp/unpacked/README.md differ
+{"id":"proofline","manifestVersion":"5","ui":{"entryHtml":"ui/index.html","frontendSdkContractVersion":"7"},"sdkCompatibility":{"backendDefinitionContractVersion":"7","frontendSdkContractVersion":"7"}}
+checked 16 repo files for key-shaped values
+no secret values found
+listing base fbade8c72e: 0.2.2 not runnable on contract 7, local 0.3.0 candidate accepted and runnable
+autobyteus/proofline 0.3.0 https://github.com/AutoByteus/autobyteus-proofline/releases/download/v0.3.0/proofline-0.3.0.tar.gz {"manifestVersion":"5","frontendSdkContractVersion":"7","backendDefinitionContractVersion":"7"}
+local sha256 (not for publication) 5297b7fce4daa05f4c95e8800e79f2041311ef02295ff6cf8a603c8d2eea2f83
+diff -qr verify2/dist/importable-package/applications unpacked/applications: identical
+-- /private/tmp/p816.IKpDpp/verify2/dist/importable-package
++- /private/tmp/p816.IKpDpp/release2/dist/importable-package
+diff -qr release2/dist/importable-package unpacked -x .git: identical
