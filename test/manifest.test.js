@@ -25,6 +25,7 @@ test('the manifest and the backend agree: id, ids of commands and query, one Web
   assert.equal(manifest.id, 'proofline');
   assert.equal(manifest.manifestVersion, '5');
   assert.match(manifest.description, /A research aid, not medical advice\./);
+  assert.equal(manifest.ui.frontendSdkContractVersion, '7');
   assert.equal(app.definitionContractVersion, '7');
   assert.deepEqual(Object.keys(app.queries), ['status']);
   assert.deepEqual(Object.keys(app.commands).sort(), ['ask', 'readFullText']);
@@ -32,8 +33,8 @@ test('the manifest and the backend agree: id, ids of commands and query, one Web
   assert.equal(typeof app.webSocketRoutes[0].open, 'function');
 });
 
-test('the package: version 0.2.2, Apache-2.0, only the SDKs as runtime dependencies, the devkit as a dev dependency', () => {
-  assert.equal(pkg.version, '0.2.2');
+test('the package: version 0.3.0, Apache-2.0, only the SDKs as runtime dependencies, the devkit as a dev dependency', () => {
+  assert.equal(pkg.version, '0.3.0');
   assert.equal(pkg.license, 'Apache-2.0');
   assert.deepEqual(Object.keys(pkg.dependencies).sort(), ['@autobyteus/application-backend-sdk', '@autobyteus/application-frontend-sdk']);
   assert.deepEqual(Object.keys(pkg.devDependencies), ['@autobyteus/application-devkit']);
