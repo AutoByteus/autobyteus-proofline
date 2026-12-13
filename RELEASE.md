@@ -40,7 +40,7 @@ How a verified change in this repository is finalized and released. Read it befo
 ## Watching The Rollout
 
 - The release page shows both assets; `sha256sum -c proofline-<version>.tar.gz.sha256` says OK; `tar -tzf` lists only `./applications/proofline/…` and `./README.md`.
-- On a clean AutoByteus node: install the file (Settings → Applications → Install it yourself → From a file), open Proofline from the Applications list, check the setup page and the vault, run one dossier and one chat question (TESTING.md, "Node").
+- On a clean AutoByteus node: install the file (Applications → Install from file or folder → From a file), open Proofline from the Applications list, check the setup page and the vault, run one dossier and one chat question (TESTING.md, "Node").
 
 ## Recovery And Rollback
 
