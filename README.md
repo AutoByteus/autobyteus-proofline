@@ -10,7 +10,7 @@ Proofline is an **AutoByteus application**: you install it into your own AutoByt
 
 ## Install
 
-You need AutoByteus v1.5.15-beta.14 or later, which installs applications from a file.
+You need AutoByteus v1.5.16-beta.9 or later, which installs applications from a file.
 
 1. Download `proofline-<version>.tar.gz` and `proofline-<version>.tar.gz.sha256` from the [releases](https://github.com/AutoByteus/autobyteus-proofline/releases) of this repository, and check the file: `sha256sum -c proofline-<version>.tar.gz.sha256`.
 2. In AutoByteus open **Settings → Applications → Install it yourself → From a file** and choose the `.tar.gz`. AutoByteus warns that it has not checked where the file came from, then runs its package checks.
