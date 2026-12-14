@@ -116,7 +116,7 @@ footer a { color: var(--accent); font-weight: 600; text-decoration: none; } foot
 
 @media (max-width: 680px) {
   .bar { padding: 14px 18px; } main { padding: 0 18px 56px; }
-  .hero { padding-top: 24px; } h1 { font-size: 38px; } .sub { font-size: 17px; }
+  h1 { font-size: 38px; } .sub { font-size: 17px; }
   .search { flex-direction: column; padding: 8px; }
   .field { padding: 10px 14px; } .field + .field { border-left: 0; border-top: 1px solid var(--line); border-radius: 0; }
   #go { margin: 8px 0 0; padding: 15px; }
@@ -244,7 +244,7 @@ td.acc { min-width: 200px; }
 ::selection { background: rgba(15,118,110,.2); }
 
 /* ---- landing ---- */
-.hero { padding-top: 56px; }
+.hero { padding-top: 24px; }
 h1 { font-size: clamp(38px, 6.4vw, 60px); letter-spacing: -.04em; }
 .sub { font-size: clamp(17px, 2.2vw, 20px); margin-top: 16px; max-width: 620px; }
 .search { border-radius: var(--r-lg); border-color: var(--line); box-shadow: var(--shadow-1), var(--shadow-2); transition: box-shadow .18s, border-color .18s; }
@@ -259,7 +259,7 @@ h1 { font-size: clamp(38px, 6.4vw, 60px); letter-spacing: -.04em; }
 .notice { margin-top: 18px; color: var(--muted); }
 .hero.compact { padding-top: 10px; }
 .hero.compact .trust { display: none; }
-.bar { padding-top: 16px; padding-bottom: 16px; }
+.bar { padding-top: 10px; padding-bottom: 10px; }
 .bar nav a { border-radius: var(--r-sm); }
 
 /* ---- running state ---- */
@@ -397,8 +397,9 @@ blockquote { margin-top: 8px; padding: 1px 0 1px 14px; border-left: 2px solid va
   .bar-go { display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 16px; line-height: 1; }
 }
 @media (max-width: 699px) {
-  .bar { padding: 12px 16px; }
+  .bar { padding: 8px 16px; }
   main { padding: 0 16px 84px; }
+  .hero { padding-top: 12px; }
   .hero.compact { padding-top: 0; }
   .hero.compact:not(.expanded) .pill { display: flex; }
   .hero.compact:not(.expanded) .search, .hero.compact:not(.expanded) .try { display: none; }

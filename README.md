@@ -10,8 +10,8 @@ Proofline is an **AutoByteus application**: you install it into your own AutoByt
 
 ## Install
 
-Proofline 0.3.0 needs AutoByteus v1.5.16-beta.9 or later with frontend contract 7.
-If you installed Proofline from the listing, choose **Update 0.3.0** in **Applications** when offered.
+Proofline 0.3.1 needs AutoByteus v1.5.16-beta.9 or later with frontend contract 7.
+If you installed Proofline from the listing, choose **Update 0.3.1** in **Applications** when offered.
 Do not remove it first: updating keeps your model choice and saved keys. A separate file install is not a listing update.
 
 1. Download `proofline-<version>.tar.gz` and `proofline-<version>.tar.gz.sha256` from the [releases](https://github.com/AutoByteus/autobyteus-proofline/releases) of this repository, and check the file: `sha256sum -c proofline-<version>.tar.gz.sha256`.
