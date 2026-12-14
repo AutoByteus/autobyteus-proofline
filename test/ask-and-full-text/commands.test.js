@@ -2,10 +2,10 @@
 // references into the full-text cache (AR-005), the question's own deadline (AR-006), and the key never appearing in a result.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { askCommand, createAskCommand, readFullTextCommand } from '../src/backend/commands.js';
-import * as ft from '../src/backend/fulltext/index.js';
-import { clearNcbiLinks } from '../src/backend/fulltext/providers/ncbi-pmc.js';
-import { BASE_URL, FAKE_KEY, FAKE_NCBI_KEY, assertNoSecret, fakeContext, installFetch, json, stall } from './helpers/fetch.js';
+import { askCommand, createAskCommand, readFullTextCommand } from '../../src/backend/commands.js';
+import * as ft from '../../src/backend/fulltext/index.js';
+import { clearNcbiLinks } from '../../src/backend/fulltext/providers/ncbi-pmc.js';
+import { BASE_URL, FAKE_KEY, FAKE_NCBI_KEY, assertNoSecret, fakeContext, installFetch, json, stall } from '../helpers/fetch.js';
 
 const SRC = [
   { id: 'S1', url: 'https://www.uniprot.org/uniprotkb/P01116/entry', title: 'UniProt P01116 (GTPase KRas): function', text: 'Signal transducer in the Ras-MAPK signaling pathway that regulates cell proliferation and survival.' },
@@ -82,7 +82,7 @@ test('AR-006: a question that stalls ends at its own deadline with TIMEOUT and t
     assert.ok(Date.now() - started < 3000, 'it did not wait for the model client\'s retries');
     assert.equal(stub.calls.filter((c) => c.url.includes('/chat/completions')).length, 1);
   } finally { stub.restore(); }
-  const { ASK_DEADLINE_MS } = await import('../src/backend/ask.js');
+  const { ASK_DEADLINE_MS } = await import('../../src/backend/ask.js');
   assert.equal(ASK_DEADLINE_MS, 75_000);
 });
 

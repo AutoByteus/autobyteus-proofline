@@ -1,7 +1,7 @@
 // The one mapping from thrown errors to the codes and messages of the route and the commands.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ASK_TIMEOUT_MESSAGE, ProoflineError, toProoflineError } from '../src/backend/errors.js';
+import { ASK_TIMEOUT_MESSAGE, ProoflineError, toProoflineError } from '../../src/backend/errors.js';
 
 test('a ProoflineError keeps its code and its message; a code has a default message', () => {
   assert.deepEqual(toProoflineError(new ProoflineError('MODEL_ERROR', 'Model service returned HTTP 500.')), { code: 'MODEL_ERROR', message: 'Model service returned HTTP 500.' });

@@ -2,9 +2,9 @@
 // No network, a fake key, no model spend.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateAsk, runAsk, ASK_LIMITS } from '../src/backend/ask.js';
-import { createModelClient } from '../src/backend/model-client.js';
-import { BASE_URL, FAKE_KEY } from './helpers/fetch.js';
+import { validateAsk, runAsk, ASK_LIMITS } from '../../src/backend/ask.js';
+import { createModelClient } from '../../src/backend/model-client.js';
+import { BASE_URL, FAKE_KEY } from '../helpers/fetch.js';
 
 const MODEL = 'nvidia/nemotron-3-super-120b-a12b';
 const client = () => createModelClient({ apiKey: FAKE_KEY, baseUrl: BASE_URL, model: MODEL });

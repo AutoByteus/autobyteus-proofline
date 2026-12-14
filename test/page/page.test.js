@@ -9,9 +9,9 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { findBrowser, launchBrowser } from './helpers/browser.js';
+import { findBrowser, launchBrowser } from '../helpers/browser.js';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const root = fileURLToPath(new URL('../../', import.meta.url));
 let esbuild = null;
 try { esbuild = await import('esbuild'); } catch { /* skipped below */ }
 const skip = !findBrowser() ? 'no Chromium or Chrome found (set CHROME_BIN)' : !esbuild ? 'esbuild is not installed (npm ci --include=dev)' : false;

@@ -6,7 +6,7 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const SCRIPT = new URL('../scripts/check-secrets.mjs', import.meta.url).pathname;
+const SCRIPT = new URL('../../scripts/check-secrets.mjs', import.meta.url).pathname;
 const scan = (cwd) => spawnSync(process.execPath, [SCRIPT, '--tree'], { cwd, encoding: 'utf8' });
 
 function repoWith(files) {

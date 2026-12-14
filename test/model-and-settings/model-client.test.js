@@ -1,9 +1,9 @@
 // The Token Factory client: the key only in the Authorization header, MODEL_UNREACHABLE / MODEL_ERROR, retries, the caller's signal.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createModelClient, extractJson } from '../src/backend/model-client.js';
-import { ProoflineError } from '../src/backend/errors.js';
-import { BASE_URL, FAKE_KEY, assertNoSecret, installFetch, json, stall } from './helpers/fetch.js';
+import { createModelClient, extractJson } from '../../src/backend/model-client.js';
+import { ProoflineError } from '../../src/backend/errors.js';
+import { BASE_URL, FAKE_KEY, assertNoSecret, installFetch, json, stall } from '../helpers/fetch.js';
 
 const client = (baseUrl = BASE_URL) => createModelClient({ apiKey: FAKE_KEY, baseUrl, model: 'vendor/model' });
 const answer = (content) => json({ choices: [{ message: { content }, finish_reason: 'stop' }], usage: { prompt_tokens: 3, completion_tokens: 2 } });

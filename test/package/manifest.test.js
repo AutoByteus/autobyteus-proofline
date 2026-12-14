@@ -2,11 +2,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import app from '../src/backend/index.js';
-import { DEFAULT_MODEL } from '../src/shared/model-name.js';
+import app from '../../src/backend/index.js';
+import { DEFAULT_MODEL } from '../../src/shared/model-name.js';
 
-const manifest = JSON.parse(readFileSync(new URL('../application.json', import.meta.url), 'utf8'));
-const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+const manifest = JSON.parse(readFileSync(new URL('../../application.json', import.meta.url), 'utf8'));
+const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
 const field = (key) => manifest.configurationFields.find((f) => f.key === key);
 
 test('C1: the three configuration fields, with the key required and secret, the model defaulted, and the NCBI key optional', () => {

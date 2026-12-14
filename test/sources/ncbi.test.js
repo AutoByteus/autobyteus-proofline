@@ -1,9 +1,9 @@
 // FU-012 and AR-007: the shared NCBI queue (key, pacing, HTTP 429 retry) and the PubMed -> PMC link cache (hits, misses, and its bound).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ncbiRequest } from '../src/backend/sources/ncbi.js';
-import { MAX_CACHED_LINKS, clearNcbiLinks, ncbiLinkCount, ncbiPmc } from '../src/backend/fulltext/providers/ncbi-pmc.js';
-import { FAKE_NCBI_KEY, installFetch, json } from './helpers/fetch.js';
+import { ncbiRequest } from '../../src/backend/sources/ncbi.js';
+import { MAX_CACHED_LINKS, clearNcbiLinks, ncbiLinkCount, ncbiPmc } from '../../src/backend/fulltext/providers/ncbi-pmc.js';
+import { FAKE_NCBI_KEY, installFetch, json } from '../helpers/fetch.js';
 
 const elinkAnswer = (url) => {
   const ids = new URL(url).searchParams.getAll('id');

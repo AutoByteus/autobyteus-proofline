@@ -4,7 +4,7 @@
 // It costs about two dossiers and one chat answer of model spend. Run it with `npm run test:live`.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findBrowser, launchBrowser } from '../helpers/browser.js';
+import { findBrowser, launchBrowser } from '../../helpers/browser.js';
 
 const url = process.env.PROOFLINE_LIVE_URL;
 const skip = process.env.PROOFLINE_LIVE !== '1' ? 'set PROOFLINE_LIVE=1 to run the live checks'

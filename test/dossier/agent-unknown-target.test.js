@@ -3,10 +3,10 @@
 // stubbed: a fake key, no model spend.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runAgent } from '../src/backend/agent.js';
-import { createModelClient } from '../src/backend/model-client.js';
-import { ProoflineError } from '../src/backend/errors.js';
-import { BASE_URL, FAKE_KEY, installFetch, pipelineNetwork, uniprotEntry } from './helpers/fetch.js';
+import { runAgent } from '../../src/backend/agent.js';
+import { createModelClient } from '../../src/backend/model-client.js';
+import { ProoflineError } from '../../src/backend/errors.js';
+import { BASE_URL, FAKE_KEY, installFetch, pipelineNetwork, uniprotEntry } from '../helpers/fetch.js';
 
 const client = () => createModelClient({ apiKey: FAKE_KEY, baseUrl: BASE_URL, model: 'nvidia/nemotron-3-super-120b-a12b' });
 const OT_BRCA2 = { hits: [{ id: 'ENSG00000139618', name: 'BRCA2', object: { approvedSymbol: 'BRCA2', approvedName: 'BRCA2 DNA repair associated', symbolSynonyms: [{ label: 'FANCD1' }], nameSynonyms: [] } }], target: { approvedSymbol: 'BRCA2', approvedName: 'BRCA2 DNA repair associated', associatedDiseases: { rows: [] }, drugAndClinicalCandidates: { rows: [] } } };

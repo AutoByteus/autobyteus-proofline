@@ -10,9 +10,9 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { findBrowser, launchBrowser } from './helpers/browser.js';
+import { findBrowser, launchBrowser } from '../helpers/browser.js';
 
-const HELPER = pathToFileURL(new URL('./helpers/browser.js', import.meta.url).pathname).href;
+const HELPER = pathToFileURL(new URL('../helpers/browser.js', import.meta.url).pathname).href;
 const real = findBrowser();
 const skipReal = real ? false : 'no Chromium or Chrome found (set CHROME_BIN)';
 // short names: Chromium puts its SingletonSocket in TMPDIR and aborts with "Socket path too long" when TMPDIR plus about 45 characters passes 108

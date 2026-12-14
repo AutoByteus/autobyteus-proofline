@@ -1,8 +1,8 @@
 // How the running model is named (CR-001, CR-002): one pure module that the backend and the page both bundle. The manifest's default
-// equals its DEFAULT_MODEL in test/manifest.test.js.
+// equals its DEFAULT_MODEL in test/package/manifest.test.js.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_MODEL, modelName } from '../src/shared/model-name.js';
+import { DEFAULT_MODEL, modelName } from '../../src/shared/model-name.js';
 
 test('the default model keeps the name the page shipped with', () => {
   assert.equal(DEFAULT_MODEL, 'nvidia/nemotron-3-super-120b-a12b');

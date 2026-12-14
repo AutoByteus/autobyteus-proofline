@@ -1,7 +1,7 @@
 // AR-001: the run's one event channel never throws or rejects, keeps the order, and drops events after the first failed send.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createEventSender } from '../src/backend/event-sender.js';
+import { createEventSender } from '../../src/backend/event-sender.js';
 
 test('events go out in order as JSON text, and flush waits for them', async () => {
   const sent = [];

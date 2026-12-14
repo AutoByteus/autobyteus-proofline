@@ -2,8 +2,8 @@
 // the hard stop (AR-002), later frames (AR-003), and the key never appearing anywhere. The network and the configuration are fakes.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dossierRoute, runSession } from '../src/backend/dossier-route.js';
-import { BASE_URL, FAKE_KEY, assertNoSecret, fakeContext, fakeSession, installFetch, pipelineNetwork, uniprotEntry } from './helpers/fetch.js';
+import { dossierRoute, runSession } from '../../src/backend/dossier-route.js';
+import { BASE_URL, FAKE_KEY, assertNoSecret, fakeContext, fakeSession, installFetch, pipelineNetwork, uniprotEntry } from '../helpers/fetch.js';
 
 const run = (body) => ({ kind: 'text', text: JSON.stringify({ type: 'run', ...body }) });
 const WRITER = (body) => JSON.stringify({ sections: [{ title: 'Summary', claims: [{ text: 'It is a tyrosine kinase.', source: body.messages.at(-1).content.match(/\[(S\d+)\] UniProt/)[1], quote: 'Protein tyrosine kinase involved in growth signalling.' }] }] });

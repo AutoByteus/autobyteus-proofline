@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createLru } from '../src/backend/lru.js';
+import { createLru } from '../../src/backend/lru.js';
 
 test('the least recently used entry goes first; reading an entry keeps it', () => {
   const lru = createLru(3);

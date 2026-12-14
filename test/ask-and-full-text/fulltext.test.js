@@ -3,12 +3,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { parseJats, splitPassages } from '../src/backend/fulltext/jats.js';
-import { topK, cosine } from '../src/backend/fulltext/embed.js';
-import * as ft from '../src/backend/fulltext/index.js';
-import { runAsk, validateAsk } from '../src/backend/ask.js';
-import { createModelClient } from '../src/backend/model-client.js';
-import { BASE_URL, FAKE_KEY } from './helpers/fetch.js';
+import { parseJats, splitPassages } from '../../src/backend/fulltext/jats.js';
+import { topK, cosine } from '../../src/backend/fulltext/embed.js';
+import * as ft from '../../src/backend/fulltext/index.js';
+import { runAsk, validateAsk } from '../../src/backend/ask.js';
+import { createModelClient } from '../../src/backend/model-client.js';
+import { BASE_URL, FAKE_KEY } from '../helpers/fetch.js';
 
 const client = createModelClient({ apiKey: FAKE_KEY, baseUrl: BASE_URL, model: 'nvidia/nemotron-3-super-120b-a12b' });
 

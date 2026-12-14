@@ -1,5 +1,5 @@
 // The real page modules with a scripted application client: no node, no network, no key. The scenario comes from ?s=...
-// It is bundled by test/page.test.js and driven in a headless browser.
+// It is bundled by test/page/page.test.js and driven in a headless browser.
 // A test can change what the client answers while the page is open: `window.__keyState` is the key state that `status` reports, and
 // `window.__refuse = { run | ask | readFullText: <code> }` makes that action refuse with the backend's own message for the code; `window.__claims` is the number of claims an answer has (default 1).
 import { ProoflineError, toProoflineError } from '../../src/backend/errors.js';

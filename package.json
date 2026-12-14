@@ -11,8 +11,8 @@
     "validate": "autobyteus-app validate --package-root dist/importable-package",
     "dev": "autobyteus-app dev",
     "start": "autobyteus-app start",
-    "test": "node --test \"test/*.test.js\"",
-    "test:live": "node --test \"test/live/*.test.js\"",
+    "test": "node --test \"test/!(live)/**/*.test.js\"",
+    "test:live": "node --test \"test/live/**/*.test.js\"",
     "eval": "node eval/pubmedqa.js"
   },
   "dependencies": {
